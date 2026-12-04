@@ -1,0 +1,50 @@
+ref: ui/first-version
+sha: 8914cd4bcd70c40de4ddd571192726a71fafa517
+result: failure
+
+    |                           `- error: cannot convert value of type 'Any?' to expected argument type 'Double'
+    |                 `- error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
+/Users/runner/work/strom-plus/strom-plus/StromPlus/Core/Demo.swift:41:27: error: cannot convert value of type 'Any?' to expected argument type 'Double'
+/Users/runner/work/strom-plus/strom-plus/StromPlus/Core/Demo.swift:42:17: error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
+
+--- last lines ---
+SwiftCompile normal arm64 /Users/runner/work/strom-plus/strom-plus/StromPlus/UI/UsageView.swift (in target 'StromPlus' from project 'StromPlus')
+    cd /Users/runner/work/strom-plus/strom-plus
+    builtin-SwiftPerFileCompile UsageView.swift
+
+SwiftCompile normal arm64 /Users/runner/Library/Developer/Xcode/DerivedData/StromPlus-gmjpucpscensohaieoeacfciycfk/Build/Intermediates.noindex/StromPlus.build/Debug-iphonesimulator/StromPlus.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'StromPlus' from project 'StromPlus')
+    cd /Users/runner/work/strom-plus/strom-plus
+    builtin-SwiftPerFileCompile GeneratedAssetSymbols.swift
+
+SwiftCompile normal x86_64 Compiling\ Keychain.swift,\ NowView.swift,\ PlanView.swift,\ Planner.swift,\ PriceChart.swift,\ Pricing.swift /Users/runner/work/strom-plus/strom-plus/StromPlus/Core/Keychain.swift /Users/runner/work/strom-plus/strom-plus/StromPlus/UI/NowView.swift /Users/runner/work/strom-plus/strom-plus/StromPlus/UI/PlanView.swift /Users/runner/work/strom-plus/strom-plus/StromPlus/Core/Planner.swift /Users/runner/work/strom-plus/strom-plus/StromPlus/UI/PriceChart.swift /Users/runner/work/strom-plus/strom-plus/Shared/Pricing.swift (in target 'StromPlus' from project 'StromPlus')
+
+SwiftCompile normal x86_64 /Users/runner/work/strom-plus/strom-plus/StromPlus/Core/Keychain.swift (in target 'StromPlus' from project 'StromPlus')
+    cd /Users/runner/work/strom-plus/strom-plus
+    builtin-SwiftPerFileCompile Keychain.swift
+
+SwiftCompile normal x86_64 /Users/runner/work/strom-plus/strom-plus/StromPlus/UI/NowView.swift (in target 'StromPlus' from project 'StromPlus')
+    cd /Users/runner/work/strom-plus/strom-plus
+    builtin-SwiftPerFileCompile NowView.swift
+
+SwiftCompile normal x86_64 /Users/runner/work/strom-plus/strom-plus/StromPlus/UI/PlanView.swift (in target 'StromPlus' from project 'StromPlus')
+    cd /Users/runner/work/strom-plus/strom-plus
+    builtin-SwiftPerFileCompile PlanView.swift
+
+SwiftCompile normal x86_64 /Users/runner/work/strom-plus/strom-plus/StromPlus/Core/Planner.swift (in target 'StromPlus' from project 'StromPlus')
+    cd /Users/runner/work/strom-plus/strom-plus
+    builtin-SwiftPerFileCompile Planner.swift
+
+SwiftCompile normal x86_64 /Users/runner/work/strom-plus/strom-plus/StromPlus/UI/PriceChart.swift (in target 'StromPlus' from project 'StromPlus')
+    cd /Users/runner/work/strom-plus/strom-plus
+    builtin-SwiftPerFileCompile PriceChart.swift
+
+SwiftCompile normal x86_64 /Users/runner/work/strom-plus/strom-plus/Shared/Pricing.swift (in target 'StromPlus' from project 'StromPlus')
+    cd /Users/runner/work/strom-plus/strom-plus
+    builtin-SwiftPerFileCompile Pricing.swift
+
+PruneExplicitPrecompiledModules /Users/runner/Library/Developer/Xcode/DerivedData/StromPlus-gmjpucpscensohaieoeacfciycfk/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /Users/runner/Library/Developer/Xcode/DerivedData/StromPlus-gmjpucpscensohaieoeacfciycfk/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules
+
