@@ -213,16 +213,7 @@ struct UsageView: View {
             .environment(\.timeZone, Time.zone)
 
             Chart {
-                ForEach(data.buckets) { b in
-                    let gap = b.end.timeIntervalSince(b.start) * (res == .quarter ? 0.15 : 0.12)
-                    BarMark(xStart: .value("From", b.start.addingTimeInterval(gap / 2)),
-                            xEnd: .value("To", b.end.addingTimeInterval(-gap / 2)),
-                            yStart: .value("Zero", 0.0),
-                            yEnd: .value(metric.rawValue, value(b)))
-                        .foregroundStyle((level(b, data.scale)?.color ?? .gray).gradient)
-                        .cornerRadius(res == .quarter ? 1 : 3)
-                        .opacity(pick == nil || pick == b ? 1 : 0.4)
-                }
+                ForEach(data.buckets) { b in bar(b, data: data, pick: pick) }
             }
             .chartXScale(domain: data.domain)
             .chartXSelection(value: $selected)
@@ -260,6 +251,19 @@ struct UsageView: View {
                 .font(.caption)
                 .foregroundStyle(.secondary)
         }
+    }
+
+    private func bar(_ b: Bucket, data: PageData, pick: Bucket?) -> some ChartContent {
+        let gap: TimeInterval = b.end.timeIntervalSince(b.start) * (res == .quarter ? 0.15 : 0.12)
+        let from: Date = b.start.addingTimeInterval(gap / 2)
+        let to: Date = b.end.addingTimeInterval(-gap / 2)
+        let color: Color = level(b, data.scale)?.color ?? .gray
+        let dimmed: Bool = pick != nil && pick != b
+        return BarMark(xStart: .value("From", from), xEnd: .value("To", to),
+                       yStart: .value("Zero", 0.0), yEnd: .value(metric.rawValue, value(b)))
+            .foregroundStyle(color.gradient)
+            .cornerRadius(res == .quarter ? 1 : 3)
+            .opacity(dimmed ? 0.4 : 1)
     }
 
     private var xAxis: some AxisContent {

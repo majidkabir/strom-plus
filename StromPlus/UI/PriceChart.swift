@@ -24,6 +24,16 @@ struct PriceChart: View {
         return points.first { $0.start <= selected && selected < $0.end }
     }
 
+    private func bar(_ p: PricePoint) -> some ChartContent {
+        let gap: TimeInterval = p.end.timeIntervalSince(p.start) * 0.18
+        let end: Date = p.end.addingTimeInterval(-gap)
+        let dimmed: Bool = selectedPoint != nil && selectedPoint != p
+        return BarMark(xStart: .value("From", p.start), xEnd: .value("To", end),
+                       yStart: .value("Zero", 0.0), yEnd: .value("Price", p.price))
+            .foregroundStyle(p.level.color.gradient)
+            .opacity(dimmed ? 0.45 : 1)
+    }
+
     private var ticks: [Date] {
         guard let first = points.first?.start, let last = points.last?.end else { return [] }
         return Time.ticks(first, last, every: last.timeIntervalSince(first) > 30 * 3600 ? 6 : 3)
@@ -43,14 +53,7 @@ struct PriceChart: View {
                 RectangleMark(xStart: .value("From", highlight.0), xEnd: .value("To", highlight.1))
                     .foregroundStyle(Theme.saving.opacity(0.16))
             }
-            ForEach(points) { p in
-                BarMark(xStart: .value("From", p.start),
-                        xEnd: .value("To", p.end.addingTimeInterval(-p.end.timeIntervalSince(p.start) * 0.18)),
-                        yStart: .value("Zero", 0.0),
-                        yEnd: .value("Price", p.price))
-                    .foregroundStyle(p.level.color.gradient)
-                    .opacity(selectedPoint == nil || selectedPoint == p ? 1 : 0.45)
-            }
+            ForEach(points) { p in bar(p) }
             ForEach(midnights, id: \.self) { m in
                 RuleMark(x: .value("Midnight", m))
                     .foregroundStyle(.secondary.opacity(0.6))
