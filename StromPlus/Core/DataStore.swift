@@ -165,14 +165,21 @@ final class DataStore: ObservableObject {
         var from = Time.addDays(-Self.historyDays, to: today)
         // DataHub can correct the last few days, so fetch those again.
         if let last = latestUsageDay { from = max(from, Time.addDays(-4, to: last)) }
-        let tomorrow = Time.addDays(1, to: today)
+        // DataHub has data up to yesterday; the end date is exclusive and may not be in the future.
         var chunkStart = from
-        let total = max(1, Time.calendar.dateComponents([.day], from: from, to: tomorrow).day ?? 1)
-        while chunkStart < tomorrow {
-            let chunkEnd = min(Time.addDays(30, to: chunkStart), tomorrow)
+        let total = max(1, Time.calendar.dateComponents([.day], from: from, to: today).day ?? 1)
+        while chunkStart < today {
+            let chunkEnd = min(Time.addDays(30, to: chunkStart), today)
             let done = Time.calendar.dateComponents([.day], from: from, to: chunkStart).day ?? 0
             state = .working(total > 40 ? "Fetching your usage… \(Int(Double(done) / Double(total) * 100)) %" : "Fetching your usage…")
-            let part = try await client.usage(meter: meter, from: chunkStart, to: chunkEnd)
+            let part: [Slot: Double]
+            do {
+                part = try await client.usage(meter: meter, from: chunkStart, to: chunkEnd)
+            } catch Eloverblik.Failure.service {
+                // E.g. a period before you moved in: skip it, keep the rest.
+                chunkStart = chunkEnd
+                continue
+            }
             usage.merge(part) { _, new in new }
             Cache.saveSeries(usage, "usage")
             revision += 1
