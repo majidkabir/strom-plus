@@ -1,44 +1,46 @@
 ref: ui/first-version
-sha: 97827a69724d5a0630ebd5f5a9a0992caf0ddb54
+sha: 5f7573995b88983100e4633612fdc1150c3fcc80
 result: failure
 
-    |                 `- error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
-/Users/runner/work/strom-plus/strom-plus/StromPlus/UI/PriceChart.swift:47:17: error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
+    |                                                            `- error: type 'CGFloat?' has no member 'value'
+    |                                 `- error: type 'CGFloat?' has no member 'value'
+/Users/runner/work/strom-plus/strom-plus/StromPlus/UI/UsageView.swift:263:33: error: type 'CGFloat?' has no member 'value'
+/Users/runner/work/strom-plus/strom-plus/StromPlus/UI/UsageView.swift:263:60: error: type 'CGFloat?' has no member 'value'
 
 --- last lines ---
-SwiftCompile normal arm64 /Users/runner/work/strom-plus/strom-plus/Shared/Pricing.swift (in target 'StromPlus' from project 'StromPlus')
-    cd /Users/runner/work/strom-plus/strom-plus
-    builtin-SwiftPerFileCompile Pricing.swift
-
-SwiftCompile normal arm64 Compiling\ Analysis.swift,\ Components.swift,\ DataStore.swift,\ Demo.swift,\ Eloverblik.swift,\ EnergiData.swift,\ InsightsView.swift /Users/runner/work/strom-plus/strom-plus/StromPlus/Core/Analysis.swift /Users/runner/work/strom-plus/strom-plus/StromPlus/UI/Components.swift /Users/runner/work/strom-plus/strom-plus/StromPlus/Core/DataStore.swift /Users/runner/work/strom-plus/strom-plus/StromPlus/Core/Demo.swift /Users/runner/work/strom-plus/strom-plus/StromPlus/Core/Eloverblik.swift /Users/runner/work/strom-plus/strom-plus/Shared/EnergiData.swift /Users/runner/work/strom-plus/strom-plus/StromPlus/UI/InsightsView.swift (in target 'StromPlus' from project 'StromPlus')
-
-SwiftCompile normal arm64 /Users/runner/work/strom-plus/strom-plus/StromPlus/Core/Analysis.swift (in target 'StromPlus' from project 'StromPlus')
-    cd /Users/runner/work/strom-plus/strom-plus
-    builtin-SwiftPerFileCompile Analysis.swift
-
-SwiftCompile normal arm64 /Users/runner/work/strom-plus/strom-plus/StromPlus/UI/Components.swift (in target 'StromPlus' from project 'StromPlus')
-    cd /Users/runner/work/strom-plus/strom-plus
-    builtin-SwiftPerFileCompile Components.swift
-
-SwiftCompile normal arm64 /Users/runner/work/strom-plus/strom-plus/StromPlus/Core/DataStore.swift (in target 'StromPlus' from project 'StromPlus')
-    cd /Users/runner/work/strom-plus/strom-plus
-    builtin-SwiftPerFileCompile DataStore.swift
-
-SwiftCompile normal arm64 /Users/runner/work/strom-plus/strom-plus/StromPlus/Core/Demo.swift (in target 'StromPlus' from project 'StromPlus')
+SwiftCompile normal x86_64 /Users/runner/work/strom-plus/strom-plus/StromPlus/Core/Demo.swift (in target 'StromPlus' from project 'StromPlus')
     cd /Users/runner/work/strom-plus/strom-plus
     builtin-SwiftPerFileCompile Demo.swift
 
-SwiftCompile normal arm64 /Users/runner/work/strom-plus/strom-plus/StromPlus/Core/Eloverblik.swift (in target 'StromPlus' from project 'StromPlus')
+SwiftCompile normal x86_64 /Users/runner/work/strom-plus/strom-plus/StromPlus/Core/Eloverblik.swift (in target 'StromPlus' from project 'StromPlus')
     cd /Users/runner/work/strom-plus/strom-plus
     builtin-SwiftPerFileCompile Eloverblik.swift
 
-SwiftCompile normal arm64 /Users/runner/work/strom-plus/strom-plus/Shared/EnergiData.swift (in target 'StromPlus' from project 'StromPlus')
+SwiftCompile normal x86_64 /Users/runner/work/strom-plus/strom-plus/Shared/EnergiData.swift (in target 'StromPlus' from project 'StromPlus')
     cd /Users/runner/work/strom-plus/strom-plus
     builtin-SwiftPerFileCompile EnergiData.swift
 
-SwiftCompile normal arm64 /Users/runner/work/strom-plus/strom-plus/StromPlus/UI/InsightsView.swift (in target 'StromPlus' from project 'StromPlus')
+SwiftCompile normal x86_64 /Users/runner/work/strom-plus/strom-plus/StromPlus/UI/InsightsView.swift (in target 'StromPlus' from project 'StromPlus')
     cd /Users/runner/work/strom-plus/strom-plus
     builtin-SwiftPerFileCompile InsightsView.swift
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/SwiftUI-XCD89WE7D7XW3EV64D2QEN6D.pcm
+
+SwiftDriverJobDiscovery normal x86_64 Emitting module for StromPlus (in target 'StromPlus' from project 'StromPlus')
+
+SwiftDriver\ Compilation\ Requirements StromPlus normal x86_64 com.apple.xcode.tools.swift.compiler (in target 'StromPlus' from project 'StromPlus')
+    cd /Users/runner/work/strom-plus/strom-plus
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name StromPlus -Onone @/Users/runner/Library/Developer/Xcode/DerivedData/StromPlus-gmjpucpscensohaieoeacfciycfk/Build/Intermediates.noindex/StromPlus.build/Debug-iphonesimulator/StromPlus.build/Objects-normal/x86_64/StromPlus.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk -target x86_64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/Library/Developer/Xcode/DerivedData/StromPlus-gmjpucpscensohaieoeacfciycfk/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/Library/Developer/Xcode/DerivedData/StromPlus-gmjpucpscensohaieoeacfciycfk/Build/Products/Debug-iphonesimulator -F /Users/runner/Library/Developer/Xcode/DerivedData/StromPlus-gmjpucpscensohaieoeacfciycfk/Build/Products/Debug-iphonesimulator -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator27.1-24A94232-e829b21a6f8c9b70876ba0858053c0444d9d9db8bd6230e456490c80ea63f8ae.sdkstatcache -output-file-map /Users/runner/Library/Developer/Xcode/DerivedData/StromPlus-gmjpucpscensohaieoeacfciycfk/Build/Intermediates.noindex/StromPlus.build/Debug-iphonesimulator/StromPlus.build/Objects-normal/x86_64/StromPlus-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/Library/Developer/Xcode/DerivedData/StromPlus-gmjpucpscensohaieoeacfciycfk/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -sdk-module-cache-path /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/runner/Library/Developer/Xcode/DerivedData/StromPlus-gmjpucpscensohaieoeacfciycfk/Build/Intermediates.noindex/StromPlus.build/Debug-iphonesimulator/StromPlus.build/Objects-normal/x86_64/StromPlus.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/runner/Library/Developer/Xcode/DerivedData/StromPlus-gmjpucpscensohaieoeacfciycfk/Build/Intermediates.noindex/StromPlus.build/Debug-iphonesimulator/StromPlus.build/Objects-normal/x86_64/StromPlus-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /Users/runner/Library/Developer/Xcode/DerivedData/StromPlus-gmjpucpscensohaieoeacfciycfk/Build/Intermediates.noindex/StromPlus.build/Debug-iphonesimulator/StromPlus.build/Objects-normal/x86_64/StromPlus_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/Library/Developer/Xcode/DerivedData/StromPlus-gmjpucpscensohaieoeacfciycfk/Build/Intermediates.noindex/StromPlus.build/Debug-iphonesimulator/StromPlus.build/StromPlus-generated-files.hmap -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/StromPlus-gmjpucpscensohaieoeacfciycfk/Build/Intermediates.noindex/StromPlus.build/Debug-iphonesimulator/StromPlus.build/StromPlus-own-target-headers.hmap -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/StromPlus-gmjpucpscensohaieoeacfciycfk/Build/Intermediates.noindex/StromPlus.build/Debug-iphonesimulator/StromPlus.build/StromPlus-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/Library/Developer/Xcode/DerivedData/StromPlus-gmjpucpscensohaieoeacfciycfk/Build/Intermediates.noindex/StromPlus.build/Debug-iphonesimulator/StromPlus.build/StromPlus-project-headers.hmap -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/StromPlus-gmjpucpscensohaieoeacfciycfk/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/StromPlus-gmjpucpscensohaieoeacfciycfk/Build/Intermediates.noindex/StromPlus.build/Debug-iphonesimulator/StromPlus.build/DerivedSources-normal/x86_64 -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/StromPlus-gmjpucpscensohaieoeacfciycfk/Build/Intermediates.noindex/StromPlus.build/Debug-iphonesimulator/StromPlus.build/DerivedSources/x86_64 -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/StromPlus-gmjpucpscensohaieoeacfciycfk/Build/Intermediates.noindex/StromPlus.build/Debug-iphonesimulator/StromPlus.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/Library/Developer/Xcode/DerivedData/StromPlus-gmjpucpscensohaieoeacfciycfk/Build/Intermediates.noindex/StromPlus.build/Debug-iphonesimulator/StromPlus.build/Objects-normal/x86_64/StromPlus-Swift.h -working-directory /Users/runner/work/strom-plus/strom-plus -experimental-emit-module-separately -disable-cmo
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ StromPlus (in target 'StromPlus' from project 'StromPlus')
+
+SwiftCompile normal arm64 (in target 'StromPlus' from project 'StromPlus')
+    cd /Users/runner/work/strom-plus/strom-plus
+    
+
+Copy /Users/runner/Library/Developer/Xcode/DerivedData/StromPlus-gmjpucpscensohaieoeacfciycfk/Build/Products/Debug-iphonesimulator/StromPlus.swiftmodule/x86_64-apple-ios-simulator.swiftmodule /Users/runner/Library/Developer/Xcode/DerivedData/StromPlus-gmjpucpscensohaieoeacfciycfk/Build/Intermediates.noindex/StromPlus.build/Debug-iphonesimulator/StromPlus.build/Objects-normal/x86_64/StromPlus.swiftmodule (in target 'StromPlus' from project 'StromPlus')
+    cd /Users/runner/work/strom-plus/strom-plus
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/Library/Developer/Xcode/DerivedData/StromPlus-gmjpucpscensohaieoeacfciycfk/Build/Intermediates.noindex/StromPlus.build/Debug-iphonesimulator/StromPlus.build/Objects-normal/x86_64/StromPlus.swiftmodule /Users/runner/Library/Developer/Xcode/DerivedData/StromPlus-gmjpucpscensohaieoeacfciycfk/Build/Products/Debug-iphonesimulator/StromPlus.swiftmodule/x86_64-apple-ios-simulator.swiftmodule
 
 PruneExplicitPrecompiledModules /Users/runner/Library/Developer/Xcode/DerivedData/StromPlus-gmjpucpscensohaieoeacfciycfk/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
 
