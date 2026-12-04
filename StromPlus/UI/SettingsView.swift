@@ -1,0 +1,318 @@
+import SwiftUI
+
+struct SettingsView: View {
+    @EnvironmentObject private var store: DataStore
+    @State private var connecting = false
+    @State private var confirmDisconnect = false
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                meterSection
+                priceSection
+                tariffSection
+                dataSection
+                aboutSection
+            }
+            .navigationTitle("Settings")
+            .sheet(isPresented: $connecting) { OnboardingView() }
+            .confirmationDialog("Disconnect Eloverblik?", isPresented: $confirmDisconnect, titleVisibility: .visible) {
+                Button("Disconnect and delete usage", role: .destructive) { store.disconnect() }
+            } message: {
+                Text("The token and your usage data are removed from this phone. Prices stay.")
+            }
+        }
+    }
+
+    private var meterSection: some View {
+        Section {
+            if let m = store.meter {
+                LabeledContent("Address", value: [m.address, [m.postcode, m.city].compactMap { $0 }.joined(separator: " ")]
+                    .filter { !$0.isEmpty }.joined(separator: ", "))
+                if let s = m.supplier { LabeledContent("Supplier", value: s) }
+                if let g = m.gridOperator { LabeledContent("Grid company", value: g) }
+                LabeledContent("Meter", value: m.id).font(.footnote.monospacedDigit())
+                Button("Replace token") { connecting = true }
+                Button("Disconnect", role: .destructive) { confirmDisconnect = true }
+            } else {
+                Button { connecting = true } label: {
+                    Label("Connect Eloverblik", systemImage: "link")
+                }
+            }
+        } header: {
+            Text("Your meter")
+        } footer: {
+            Text("Usage comes from DataHub through Eloverblik. The token is kept in the Keychain on this phone and only sent to Eloverblik.")
+        }
+    }
+
+    private var priceSection: some View {
+        Section {
+            Picker("Price area", selection: $store.setup.area) {
+                ForEach(PriceArea.allCases) { Text($0.label).tag($0) }
+            }
+            LabeledContent("Supplier add-on") {
+                HStack(spacing: 4) {
+                    TextField("0", value: $store.setup.supplierOrePerKWh, format: .number.precision(.fractionLength(0...2)))
+                        .keyboardType(.decimalPad)
+                        .multilineTextAlignment(.trailing)
+                        .frame(maxWidth: 90)
+                    Text("øre/kWh").foregroundStyle(.secondary)
+                }
+            }
+            LabeledContent("Supplier subscription") {
+                HStack(spacing: 4) {
+                    TextField("0", value: $store.setup.supplierMonthly, format: .number.precision(.fractionLength(0...2)))
+                        .keyboardType(.decimalPad)
+                        .multilineTextAlignment(.trailing)
+                        .frame(maxWidth: 90)
+                    Text("kr/month").foregroundStyle(.secondary)
+                }
+            }
+        } header: {
+            Text("Your electricity deal")
+        } footer: {
+            Text("Both with VAT, as on your supplier's price page or bill (for Strømlinet: \"tillæg\" and \"abonnement\"). Strøm+ adds them to the spot price, your grid tariffs, Energinet's tariffs, elafgift and VAT.")
+        }
+    }
+
+    @ViewBuilder private var tariffSection: some View {
+        let now = Date()
+        let current = store.setup.tariffs.filter { $0.covers(now) }
+        Section {
+            if current.isEmpty {
+                Text(store.hasToken ? "Tariffs are fetched on the next sync." : "Connect Eloverblik to use your own grid tariffs.")
+                    .foregroundStyle(.secondary)
+            }
+            ForEach(current, id: \.self) { t in
+                VStack(alignment: .leading, spacing: 2) {
+                    HStack {
+                        Text(t.name)
+                        Spacer()
+                        Text(range(t)).monospacedDigit().foregroundStyle(.secondary)
+                    }
+                    if !t.owner.isEmpty, !t.owner.allSatisfy(\.isNumber) {
+                        Text(t.owner).font(.caption).foregroundStyle(.secondary)
+                    }
+                }
+            }
+            if store.setup.gridMonthlyExVAT > 0 {
+                LabeledContent("Subscriptions", value: Format.kr(store.setup.gridMonthlyExVAT * PriceSetup.vat) + "/month")
+            }
+        } header: {
+            Text("Tariffs and tax")
+        } footer: {
+            Text("From your grid company and Energinet through Eloverblik, shown with VAT. Past periods use the oldest tariffs Eloverblik returns.")
+        }
+    }
+
+    private func range(_ t: Tariff) -> String {
+        let lo = (t.quarters.min() ?? 0) * PriceSetup.vat, hi = (t.quarters.max() ?? 0) * PriceSetup.vat
+        let f: (Double) -> String = { $0.formatted(.number.precision(.fractionLength(2)).locale(Locale(identifier: "da_DK"))) }
+        return abs(hi - lo) < 0.005 ? f(lo) + " kr" : f(lo) + "–" + f(hi) + " kr"
+    }
+
+    private var dataSection: some View {
+        Section {
+            if let last = store.lastSync {
+                LabeledContent("Last updated", value: last.formatted(.relative(presentation: .named)))
+            }
+            if let first = store.firstUsageSlot, let day = store.latestUsageDay {
+                LabeledContent("Usage from", value: Format.shortDay(Time.date(first)) + " to " + Format.shortDay(day))
+            }
+            if let last = store.lastPriceSlot {
+                LabeledContent("Prices until", value: Format.shortDay(Time.date(last)) + " " + Format.time(last + 1))
+            }
+            Button {
+                Task { await store.sync(force: true) }
+            } label: {
+                HStack {
+                    Text("Update now")
+                    Spacer()
+                    if store.state.isWorking { ProgressView() }
+                }
+            }
+            .disabled(store.state.isWorking)
+        } header: {
+            Text("Data")
+        }
+    }
+
+    private var aboutSection: some View {
+        Section {
+            Link(destination: URL(string: "https://github.com/majidkabir/strom-plus")!) {
+                Label("Source code on GitHub", systemImage: "chevron.left.forwardslash.chevron.right")
+            }
+            Link(destination: URL(string: "https://eloverblik.dk")!) {
+                Label("eloverblik.dk", systemImage: "safari")
+            }
+            LabeledContent("Version", value: Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "")
+        } header: {
+            Text("About")
+        } footer: {
+            Text("Unofficial and open source. Prices: Energi Data Service (Energinet, CC BY 4.0). Usage and tariffs: DataHub through Eloverblik. Nothing leaves your phone except the calls to those two services.")
+        }
+    }
+}
+
+/// Paste an Eloverblik token, pick your meter.
+struct OnboardingView: View {
+    @EnvironmentObject private var store: DataStore
+    @Environment(\.dismiss) private var dismiss
+    @State private var token = ""
+    @State private var busy = false
+    @State private var failure: String?
+    @State private var meters: [Eloverblik.MeteringPoint] = []
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 18) {
+                    header
+                    if meters.count > 1 { meterPicker } else { steps; tokenField }
+                }
+                .padding(20)
+            }
+            .background(Color(.systemGroupedBackground))
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button(store.meter == nil ? "Skip" : "Close") { dismiss() }
+                }
+            }
+            .interactiveDismissDisabled(busy)
+        }
+    }
+
+    private var header: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Image(systemName: "bolt.house.fill")
+                .font(.system(size: 44))
+                .foregroundStyle(.tint)
+            Text("See your own usage").font(.largeTitle.weight(.bold))
+            Text("Strøm+ reads your meter from DataHub through Eloverblik, Energinet's official site. You need a token from there; it takes a minute.")
+                .foregroundStyle(.secondary)
+        }
+    }
+
+    private var steps: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            step(1, "Open eloverblik.dk", "Choose \"Privat\" and log in with MitID.", link: URL(string: "https://eloverblik.dk"))
+            step(2, "Open Datadeling", "In the menu, choose \"Datadeling\".")
+            step(3, "Create a token", "Tap \"Opret token\", give it any name (e.g. Strøm+) and copy it.")
+            step(4, "Paste it here", "The token is valid for a year.")
+        }
+        .padding(16)
+        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: Theme.corner, style: .continuous))
+    }
+
+    private func step(_ n: Int, _ title: String, _ text: String, link: URL? = nil) -> some View {
+        HStack(alignment: .top, spacing: 12) {
+            Text("\(n)")
+                .font(.subheadline.weight(.bold))
+                .foregroundStyle(.white)
+                .frame(width: 26, height: 26)
+                .background(Color.accentColor, in: Circle())
+            VStack(alignment: .leading, spacing: 2) {
+                if let link {
+                    Link(destination: link) {
+                        HStack(spacing: 4) { Text(title).font(.headline); Image(systemName: "arrow.up.right").font(.caption.weight(.bold)) }
+                    }
+                } else {
+                    Text(title).font(.headline)
+                }
+                Text(text).font(.subheadline).foregroundStyle(.secondary)
+            }
+        }
+    }
+
+    private var tokenField: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            ZStack(alignment: .topLeading) {
+                TextEditor(text: $token)
+                    .font(.footnote.monospaced())
+                    .frame(height: 110)
+                    .scrollContentBackground(.hidden)
+                    .padding(8)
+                    .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                    .autocorrectionDisabled()
+                    .textInputAutocapitalization(.never)
+                if token.isEmpty {
+                    Text("Token").font(.footnote).foregroundStyle(.tertiary).padding(16).allowsHitTesting(false)
+                }
+            }
+            HStack {
+                Button {
+                    if let text = UIPasteboard.general.string { token = text.trimmingCharacters(in: .whitespacesAndNewlines) }
+                } label: {
+                    Label("Paste", systemImage: "doc.on.clipboard")
+                }
+                .buttonStyle(.bordered)
+                Spacer()
+                Button {
+                    Task { await connect() }
+                } label: {
+                    HStack {
+                        if busy { ProgressView().tint(.white) }
+                        Text(busy ? "Connecting…" : "Connect")
+                    }
+                    .frame(minWidth: 120)
+                }
+                .buttonStyle(.borderedProminent)
+                .disabled(token.count < 20 || busy)
+            }
+            .controlSize(.large)
+            if let failure {
+                Label(failure, systemImage: "exclamationmark.triangle.fill")
+                    .font(.subheadline)
+                    .foregroundStyle(.orange)
+            }
+            Text("Without a token you still get live prices and the planner.")
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+        }
+    }
+
+    private var meterPicker: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text("Which meter?").font(.headline)
+            ForEach(meters) { m in
+                Button {
+                    store.choose(m)
+                    dismiss()
+                } label: {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(m.address.isEmpty ? m.id : m.address).font(.headline)
+                        Text([m.postcode, m.city, m.isConsumption ? "Consumption" : "Production"].compactMap { $0 }.joined(separator: " · "))
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(14)
+                    .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                }
+                .buttonStyle(.plain)
+            }
+        }
+    }
+
+    private func connect() async {
+        busy = true
+        failure = nil
+        defer { busy = false }
+        do {
+            let points = try await store.connect(token: token)
+            let consumption = points.filter(\.isConsumption)
+            let list = consumption.isEmpty ? points : consumption
+            if list.count == 1 {
+                store.choose(list[0])
+                Haptics.success()
+                dismiss()
+            } else {
+                meters = list
+            }
+        } catch {
+            failure = error.localizedDescription
+        }
+    }
+}

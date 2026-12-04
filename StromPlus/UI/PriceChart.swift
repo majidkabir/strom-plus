@@ -1,0 +1,176 @@
+import SwiftUI
+import Charts
+
+/// One bar of a price chart.
+struct PricePoint: Identifiable, Hashable {
+    var start: Date
+    var end: Date
+    var price: Double
+    var level: Level
+    var id: Date { start }
+}
+
+/// Prices over time as coloured bars: green is cheap, amber normal, red expensive.
+/// Marks now, midnight and an optional highlighted window; drag to read any bar.
+struct PriceChart: View {
+    let points: [PricePoint]
+    var now: Date? = nil
+    var highlight: (Date, Date, String)? = nil
+    var height: CGFloat = 220
+    @State private var selected: Date?
+
+    private var selectedPoint: PricePoint? {
+        guard let selected else { return nil }
+        return points.first { $0.start <= selected && selected < $0.end }
+    }
+
+    private var midnights: [Date] {
+        guard let first = points.first?.start, let last = points.last?.end else { return [] }
+        var out: [Date] = []
+        var d = Time.addDays(1, to: Time.startOfDay(first))
+        while d < last { out.append(d); d = Time.addDays(1, to: d) }
+        return out
+    }
+
+    var body: some View {
+        Chart {
+            if let highlight {
+                RectangleMark(xStart: .value("From", highlight.0), xEnd: .value("To", highlight.1))
+                    .foregroundStyle(Theme.saving.opacity(0.13))
+                    .annotation(position: .top, alignment: .center, spacing: 2) {
+                        Text(highlight.2)
+                            .font(.caption2.weight(.bold))
+                            .foregroundStyle(Theme.saving)
+                    }
+            }
+            ForEach(points) { p in
+                BarMark(xStart: .value("From", p.start),
+                        xEnd: .value("To", p.end.addingTimeInterval(-90)),
+                        y: .value("Price", p.price))
+                    .foregroundStyle(p.level.color.gradient)
+                    .opacity(selectedPoint == nil || selectedPoint == p ? 1 : 0.45)
+            }
+            ForEach(midnights, id: \.self) { m in
+                RuleMark(x: .value("Midnight", m))
+                    .foregroundStyle(.secondary.opacity(0.5))
+                    .lineStyle(StrokeStyle(lineWidth: 1))
+                    .annotation(position: .top, alignment: .leading, spacing: 2) {
+                        Text(Format.shortDay(m)).font(.caption2).foregroundStyle(.secondary)
+                    }
+            }
+            if let now, selectedPoint == nil {
+                RuleMark(x: .value("Now", now))
+                    .foregroundStyle(.primary)
+                    .lineStyle(StrokeStyle(lineWidth: 1.5, dash: [3, 3]))
+                    .annotation(position: .top, alignment: .center, spacing: 2) {
+                        Text("Now").font(.caption2.weight(.bold))
+                    }
+            }
+            if let p = selectedPoint {
+                RuleMark(x: .value("Selected", p.start.addingTimeInterval(p.end.timeIntervalSince(p.start) / 2)))
+                    .foregroundStyle(.primary.opacity(0.6))
+                    .annotation(position: .top, spacing: 4, overflowResolution: .init(x: .fit(to: .chart), y: .disabled)) {
+                        VStack(spacing: 1) {
+                            Text(Format.time(p.start) + "–" + Format.time(p.end)).font(.caption2).foregroundStyle(.secondary)
+                            Text(Format.perKWh(p.price)).font(.caption.weight(.bold).monospacedDigit()).foregroundStyle(p.level.color)
+                        }
+                        .padding(.horizontal, 8)
+                        .padding(.vertical, 4)
+                        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 8, style: .continuous))
+                    }
+            }
+        }
+        .chartXSelection(value: $selected)
+        .chartXAxis {
+            AxisMarks(values: .stride(by: .hour, count: points.count > 120 ? 6 : 3)) { _ in
+                AxisGridLine()
+                AxisValueLabel(format: .dateTime.hour(.twoDigits(amPM: .omitted)))
+            }
+        }
+        .chartYAxis {
+            AxisMarks(position: .leading) { value in
+                AxisGridLine()
+                AxisValueLabel {
+                    if let v = value.as(Double.self) { Text(v.formatted(.number.precision(.fractionLength(v.truncatingRemainder(dividingBy: 1) == 0 ? 0 : 1)))) }
+                }
+            }
+        }
+        .chartYAxisLabel("kr/kWh", position: .topLeading)
+        .environment(\.timeZone, Time.zone)
+        .frame(height: height)
+        .accessibilityLabel("Price chart")
+        .accessibilityValue(accessibilitySummary)
+    }
+
+    private var accessibilitySummary: String {
+        guard let low = points.min(by: { $0.price < $1.price }), let high = points.max(by: { $0.price < $1.price }) else { return "" }
+        return "Lowest \(Format.perKWh(low.price)) at \(Format.time(low.start)). Highest \(Format.perKWh(high.price)) at \(Format.time(high.start))."
+    }
+}
+
+/// A row of the three colours with what they mean.
+struct LevelLegend: View {
+    let scale: Level.Scale
+
+    var body: some View {
+        HStack(spacing: 14) {
+            item(.cheap, "under " + short(scale.low))
+            item(.normal, short(scale.low) + "–" + short(scale.high))
+            item(.expensive, "over " + short(scale.high))
+        }
+        .font(.caption)
+        .foregroundStyle(.secondary)
+    }
+
+    private func short(_ v: Double) -> String { v.formatted(.number.precision(.fractionLength(2)).locale(Locale(identifier: "da_DK"))) }
+
+    private func item(_ level: Level, _ text: String) -> some View {
+        HStack(spacing: 4) {
+            Circle().fill(level.color).frame(width: 8, height: 8)
+            Text(text)
+        }
+    }
+}
+
+/// Horizontal bar showing what a kWh is made of.
+struct PriceBreakdown: View {
+    let parts: KWhPrice
+
+    var body: some View {
+        let items: [(String, Double, Color)] = [
+            ("Spot", parts.spot, Theme.spot),
+            ("Grid, Energinet & tax", parts.grid, Theme.grid),
+            ("Supplier", parts.supplier, Theme.supplier),
+        ]
+        let total = max(0.0001, items.reduce(0) { $0 + max(0, $1.1) })
+        VStack(alignment: .leading, spacing: 8) {
+            GeometryReader { geo in
+                HStack(spacing: 2) {
+                    ForEach(items.indices, id: \.self) { i in
+                        let item = items[i]
+                        if item.1 > 0 {
+                            Rectangle().fill(item.2).frame(width: max(2, geo.size.width * item.1 / total - 2))
+                        }
+                    }
+                }
+                .clipShape(Capsule())
+            }
+            .frame(height: 8)
+            HStack(spacing: 12) {
+                ForEach(items.indices, id: \.self) { i in
+                    let item = items[i]
+                    HStack(spacing: 4) {
+                        Circle().fill(item.2).frame(width: 7, height: 7)
+                        Text(item.0 + " " + Format.kr(item.1)).monospacedDigit()
+                    }
+                }
+            }
+            .font(.caption2)
+            .foregroundStyle(.secondary)
+            .lineLimit(1)
+            .minimumScaleFactor(0.7)
+        }
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel("Spot \(Format.kr(parts.spot)), grid and tax \(Format.kr(parts.grid)), supplier \(Format.kr(parts.supplier)) per kWh")
+    }
+}

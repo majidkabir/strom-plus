@@ -1,0 +1,75 @@
+name: StromPlus
+options:
+  bundleIdPrefix: com.majidkabir
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  StromPlus:
+    type: application
+    platform: iOS
+    sources:
+      - StromPlus
+      - Shared
+    dependencies:
+      - target: StromPlusWidget
+    entitlements:
+      path: StromPlus/StromPlus.entitlements
+      properties:
+        com.apple.security.application-groups: [group.com.majidkabir.stromplus]
+    info:
+      path: StromPlus/Info.plist
+      properties:
+        CFBundleDisplayName: Strøm+
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        ITSAppUsesNonExemptEncryption: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.majidkabir.stromplus
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        TARGETED_DEVICE_FAMILY: "1,2"
+        CODE_SIGN_STYLE: Automatic
+  StromPlusWidget:
+    type: app-extension
+    platform: iOS
+    sources:
+      - StromPlusWidget
+      - Shared
+    entitlements:
+      path: StromPlusWidget/StromPlusWidget.entitlements
+      properties:
+        com.apple.security.application-groups: [group.com.majidkabir.stromplus]
+    info:
+      path: StromPlusWidget/Info.plist
+      properties:
+        CFBundleDisplayName: Strøm+
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.majidkabir.stromplus.widget
+        TARGETED_DEVICE_FAMILY: "1,2"
+        CODE_SIGN_STYLE: Automatic
+        SKIP_INSTALL: YES
+schemes:
+  StromPlus:
+    build:
+      targets:
+        StromPlus: all

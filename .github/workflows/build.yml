@@ -1,0 +1,61 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: xcode-27
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Generate project
+        run: xcodegen generate
+      - name: Build for iOS Simulator
+        run: |
+          set -o pipefail
+          xcodebuild build \
+            -project StromPlus.xcodeproj \
+            -scheme StromPlus \
+            -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO \
+            | tee build.log | grep -E "error:|warning: .*(deprecated|never)|\*\* BUILD" || true
+          grep -q "\*\* BUILD SUCCEEDED \*\*" build.log
+      # The build result and its errors go to the ci-logs branch, so they can be read without the Actions UI.
+      - name: Publish build log
+        if: always()
+        run: |
+          REF="${{ github.head_ref || github.ref_name }}"
+          URL="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          if git clone -q --depth 1 -b ci-logs "$URL" /tmp/logs 2>/dev/null; then cd /tmp/logs; else mkdir /tmp/logs && cd /tmp/logs && git init -q -b ci-logs; fi
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          NAME=$(echo "$REF" | tr '/' '-')
+          RESULT=failure
+          grep -q "\*\* BUILD SUCCEEDED \*\*" "$GITHUB_WORKSPACE/build.log" 2>/dev/null && RESULT=success
+          {
+            echo "ref: $REF"
+            echo "sha: ${{ github.sha }}"
+            echo "result: $RESULT"
+            echo
+            grep -E "error:|\*\* BUILD" "$GITHUB_WORKSPACE/build.log" 2>/dev/null | sort -u | head -300
+            echo
+            echo "--- last lines ---"
+            tail -40 "$GITHUB_WORKSPACE/build.log" 2>/dev/null
+          } > "$NAME.txt"
+          git add -A && git commit -qm "Build log for $REF ${GITHUB_SHA::7}"
+          for i in 1 2 3; do
+            git push -q "$URL" HEAD:ci-logs && break
+            git pull -q --rebase "$URL" ci-logs || true
+            sleep 3
+          done
