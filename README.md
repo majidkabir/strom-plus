@@ -5,7 +5,14 @@
 
 An unofficial, open-source iOS app for Danish households: the full electricity price every 15 minutes, your own usage from DataHub, and plain advice on when to run the dishwasher, the washing machine or charge the car. Built with SwiftUI and Swift Charts.
 
-<!-- screenshots -->
+<p>
+  <img src="docs/screenshots/now.png" width="200" alt="Price now and today's prices">
+  <img src="docs/screenshots/plan.png" width="200" alt="Cheapest time to run each appliance">
+  <img src="docs/screenshots/usage.png" width="200" alt="Usage per hour coloured by price">
+  <img src="docs/screenshots/insights.png" width="200" alt="Timing score and savings">
+</p>
+
+Screenshots use built-in sample data.
 
 ## Features
 
