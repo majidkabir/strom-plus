@@ -1,0 +1,69 @@
+import SwiftUI
+
+@main
+struct StromPlusApp: App {
+    @StateObject private var store = DataStore.shared
+
+    var body: some Scene {
+        WindowGroup {
+            RootView()
+                .environmentObject(store)
+        }
+    }
+}
+
+struct RootView: View {
+    @EnvironmentObject private var store: DataStore
+    @Environment(\.scenePhase) private var phase
+    @State private var tab: Int
+    @State private var onboarding = false
+    @AppStorage("onboarded") private var onboarded = false
+
+    init() {
+        let start: Int
+        switch Demo.screen {
+        case "plan": start = 1
+        case let s where s.hasPrefix("usage"): start = 2
+        case "insights": start = 3
+        case "settings", "onboarding": start = 4
+        default: start = 0
+        }
+        _tab = State(initialValue: Demo.isOn ? start : 0)
+    }
+
+    var body: some View {
+        TabView(selection: $tab) {
+            NowView(tab: $tab)
+                .tabItem { Label("Now", systemImage: "bolt.fill") }
+                .tag(0)
+            PlanView()
+                .tabItem { Label("Plan", systemImage: "calendar.badge.clock") }
+                .tag(1)
+            UsageView()
+                .tabItem { Label("Usage", systemImage: "chart.bar.fill") }
+                .tag(2)
+            InsightsView()
+                .tabItem { Label("Insights", systemImage: "lightbulb.fill") }
+                .tag(3)
+            SettingsView()
+                .tabItem { Label("Settings", systemImage: "gearshape.fill") }
+                .tag(4)
+        }
+        .sheet(isPresented: $onboarding) { OnboardingView() }
+        .task {
+            if Demo.isOn {
+                onboarding = Demo.screen == "onboarding"
+                return
+            }
+            if !store.hasToken && !onboarded {
+                onboarded = true
+                onboarding = true
+            }
+            await store.sync()
+        }
+        .onChange(of: phase) { _, new in
+            guard new == .active, !Demo.isOn else { return }
+            Task { await store.sync() }
+        }
+    }
+}
