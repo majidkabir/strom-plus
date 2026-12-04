@@ -147,7 +147,14 @@ struct InsightsView: View {
                     AxisValueLabel { if let h = v.as(Double.self) { Text(String(format: "%02d", Int(h) % 24)) } }
                 }
             }
+            .chartYAxis {
+                AxisMarks(position: .leading) { _ in
+                    AxisGridLine()
+                    AxisValueLabel()
+                }
+            }
             .chartYAxisLabel("kWh per hour", position: .topLeading)
+            .dynamicTypeSize(...DynamicTypeSize.xxLarge)
             .frame(height: 190)
             HStack(spacing: 6) {
                 RoundedRectangle(cornerRadius: 2).fill(Level.expensive.color.opacity(0.2)).frame(width: 14, height: 10)
@@ -209,6 +216,7 @@ struct InsightsView: View {
                 }
             }
             .environment(\.timeZone, Time.zone)
+            .dynamicTypeSize(...DynamicTypeSize.xxLarge)
             .frame(height: 150)
             Text("Above the line: you paid less than the day's average. Below: more.")
                 .font(.caption)
@@ -274,13 +282,16 @@ struct LoadRow: View {
                 .background(Color.accentColor.opacity(0.12), in: RoundedRectangle(cornerRadius: 9, style: .continuous))
             VStack(alignment: .leading, spacing: 3) {
                 Text(event.guess).font(.subheadline.weight(.semibold))
-                Text("\(Format.shortDay(Time.date(event.start))) · \(Format.span(event.start, event.end)) · \(Format.kWh(event.kWh))")
+                Text("\(Format.shortDay(Time.date(event.start))) · \(Format.span(event.start, event.end))")
+                    .font(.caption.monospacedDigit())
+                    .foregroundStyle(.secondary)
+                Text("\(Format.kWh(event.kWh)) · cost \(Format.kr(event.cost))")
                     .font(.caption.monospacedDigit())
                     .foregroundStyle(.secondary)
                 if event.saving >= 0.5 {
-                    Text("From \(Format.time(event.bestStart)): \(Format.kr(event.bestCost)) instead of \(Format.kr(event.cost))")
-                        .font(.caption.monospacedDigit())
-                        .foregroundStyle(.secondary)
+                    Label("From \(Format.time(event.bestStart)): \(Format.kr(event.bestCost))", systemImage: "arrow.turn.down.right")
+                        .font(.caption.weight(.semibold).monospacedDigit())
+                        .foregroundStyle(Theme.saving)
                 } else {
                     Text("Well timed: \(Format.kr(event.cost))")
                         .font(.caption)

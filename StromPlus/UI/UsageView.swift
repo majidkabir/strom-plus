@@ -211,6 +211,7 @@ struct UsageView: View {
             .chartYAxisLabel("Price kr/kWh", position: .topLeading)
             .frame(height: 80)
             .environment(\.timeZone, Time.zone)
+            .dynamicTypeSize(...DynamicTypeSize.xxLarge)
 
             Chart {
                 ForEach(data.buckets) { b in bar(b, data: data, pick: pick) }
@@ -236,6 +237,7 @@ struct UsageView: View {
             .chartYAxisLabel(metric == .kWh ? "kWh" : "kr", position: .topLeading)
             .frame(height: 220)
             .environment(\.timeZone, Time.zone)
+            .dynamicTypeSize(...DynamicTypeSize.xxLarge)
             .overlay {
                 if noUsage {
                     Text("Usage for this period isn't in DataHub yet. It usually arrives the next day.")

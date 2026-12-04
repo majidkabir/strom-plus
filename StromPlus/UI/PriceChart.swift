@@ -103,6 +103,7 @@ struct PriceChart: View {
         }
         .chartYAxisLabel("kr/kWh", position: .topLeading)
         .environment(\.timeZone, Time.zone)
+        .dynamicTypeSize(...DynamicTypeSize.xxLarge)
         .frame(height: height)
         .accessibilityLabel("Price chart")
         .accessibilityValue(accessibilitySummary)
@@ -126,6 +127,7 @@ struct LevelLegend: View {
         }
         .font(.caption)
         .foregroundStyle(.secondary)
+        .dynamicTypeSize(...DynamicTypeSize.xxLarge)
     }
 
     private func short(_ v: Double) -> String { v.formatted(.number.precision(.fractionLength(2)).locale(Locale(identifier: "da_DK"))) }
@@ -145,7 +147,7 @@ struct PriceBreakdown: View {
     var body: some View {
         let items: [(String, Double, Color)] = [
             ("Spot", parts.spot, Theme.spot),
-            ("Grid, Energinet & tax", parts.grid, Theme.grid),
+            ("Grid & tax", parts.grid, Theme.grid),
             ("Supplier", parts.supplier, Theme.supplier),
         ]
         let total = max(0.0001, items.reduce(0) { $0 + max(0, $1.1) })

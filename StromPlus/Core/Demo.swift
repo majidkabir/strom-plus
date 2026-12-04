@@ -56,7 +56,7 @@ enum Demo {
             let weekday = Time.calendar.component(.weekday, from: day)
             // Mostly well timed, with a few habits left to fix: one evening charge a week,
             // the dishwasher often right after dinner, laundry at the evening peak.
-            let evEvening = weekday == 3 && rng.chance(0.8)
+            let evEvening = weekday == 3 && rng.chance(0.45)
             let evNight = [5, 7].contains(weekday) && rng.chance(0.85)
             let dishwasher = rng.chance(0.75)
             let dishwasherAt = rng.chance(0.55) ? 23.0 : 19.75

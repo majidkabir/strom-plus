@@ -181,7 +181,7 @@ struct ApplianceCard: View {
 
     @ViewBuilder private func delayLabel(_ plan: Plan) -> some View {
         if !plan.startsNow {
-            Label("Delay timer: \(plan.delay)", systemImage: "timer")
+            Label("Delay \(plan.delay)", systemImage: "timer")
                 .font(.subheadline.weight(.medium))
                 .foregroundStyle(.secondary)
         }
@@ -222,7 +222,7 @@ struct PlanStrip: View {
                 ZStack(alignment: .topLeading) {
                     HStack(spacing: 0) {
                         ForEach(slots.indices, id: \.self) { i in
-                            Rectangle().fill(scale.level(prices[i]).color.opacity(slots[i] >= plan.start && slots[i] < plan.end ? 1 : 0.35))
+                            Rectangle().fill(scale.level(prices[i]).color.opacity(slots[i] >= plan.start && slots[i] < plan.end ? 1 : 0.45))
                         }
                     }
                     .clipShape(RoundedRectangle(cornerRadius: 5, style: .continuous))
