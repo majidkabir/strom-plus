@@ -259,10 +259,13 @@ struct UsageView: View {
         let to: Date = b.end.addingTimeInterval(-gap / 2)
         let color: Color = level(b, data.scale)?.color ?? .gray
         let dimmed: Bool = pick != nil && pick != b
-        return BarMark(xStart: .value("From", from), xEnd: .value("To", to),
-                       yStart: .value("Zero", 0.0), yEnd: .value(metric.rawValue, value(b)))
+        let radius: CGFloat = res == .quarter ? 1 : 3
+        let amount: Double = value(b)
+        let mark = BarMark(xStart: PlottableValue.value("From", from), xEnd: PlottableValue.value("To", to),
+                           yStart: PlottableValue.value("Zero", 0.0), yEnd: PlottableValue.value("Amount", amount))
+        return mark
             .foregroundStyle(color.gradient)
-            .cornerRadius(res == .quarter ? 1 : 3)
+            .cornerRadius(radius)
             .opacity(dimmed ? 0.4 : 1)
     }
 
