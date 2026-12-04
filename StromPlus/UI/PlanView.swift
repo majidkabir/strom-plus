@@ -136,57 +136,71 @@ struct ApplianceCard: View {
     }
 
     @ViewBuilder private func planBody(_ plan: Plan) -> some View {
-        HStack(alignment: .bottom) {
-            VStack(alignment: .leading, spacing: 0) {
-                Text(plan.startsNow ? "Start now" : "Start " + Time.date(plan.start).relativeDay)
-                    .font(.caption.weight(.semibold))
-                    .foregroundStyle(.secondary)
-                    .textCase(.uppercase)
-                Text(Format.time(plan.start))
-                    .font(.system(size: 38, weight: .bold, design: .rounded).monospacedDigit())
-                Text("until " + Format.time(plan.end))
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
-            }
-            Spacer()
-            VStack(alignment: .trailing, spacing: 4) {
-                if plan.saving >= 0.05 { SavingBadge(amount: plan.saving) }
-                Text(Format.kr(plan.cost)).font(.title3.weight(.semibold).monospacedDigit())
-                if let now = plan.nowCost, plan.saving >= 0.05 {
-                    Text("instead of \(Format.kr(now)) now")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                }
-            }
+        ViewThatFits(in: .horizontal) {
+            HStack(alignment: .bottom) { startBlock(plan).fixedSize(); Spacer(); costBlock(plan, align: .trailing).fixedSize() }
+            VStack(alignment: .leading, spacing: 10) { startBlock(plan); costBlock(plan, align: .leading) }
         }
         PlanStrip(plan: plan)
-        HStack(spacing: 10) {
-            if !plan.startsNow {
-                Label("Delay timer: \(plan.delay)", systemImage: "timer")
-                    .font(.subheadline.weight(.medium))
-                    .foregroundStyle(.secondary)
-            }
-            Spacer()
-            if !plan.startsNow {
-                if let reminder, abs(reminder.timeIntervalSince(Time.date(plan.start))) < 60 {
-                    Button { cancel() } label: {
-                        Label("Reminder " + Format.time(reminder), systemImage: "bell.fill")
-                    }
-                    .buttonStyle(.bordered)
-                    .tint(Theme.saving)
-                } else {
-                    Button { remind(plan) } label: {
-                        Label("Remind me", systemImage: "bell")
-                    }
-                    .buttonStyle(.borderedProminent)
-                }
-            }
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: 10) { delayLabel(plan).fixedSize(); Spacer(); reminderButton(plan) }
+            VStack(alignment: .leading, spacing: 10) { delayLabel(plan); reminderButton(plan) }
         }
         .controlSize(.small)
         if plan.limited && appliance.readyBy == nil {
             Text("Based on prices known until \(store.lastPriceSlot.map { Format.time($0 + 1) + " " + Time.date($0).relativeDay } ?? "now"). Check again after 13:00.")
                 .font(.caption)
                 .foregroundStyle(.secondary)
+        }
+    }
+
+    private func startBlock(_ plan: Plan) -> some View {
+        VStack(alignment: .leading, spacing: 0) {
+            Text(plan.startsNow ? "Start now" : "Start " + Time.date(plan.start).relativeDay)
+                .font(.caption.weight(.semibold))
+                .foregroundStyle(.secondary)
+                .textCase(.uppercase)
+            Text(Format.time(plan.start))
+                .font(.system(size: 38, weight: .bold, design: .rounded).monospacedDigit())
+            Text("until " + Format.time(plan.end))
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+        }
+    }
+
+    private func costBlock(_ plan: Plan, align: HorizontalAlignment) -> some View {
+        VStack(alignment: align, spacing: 4) {
+            if plan.saving >= 0.05 { SavingBadge(amount: plan.saving) }
+            Text(Format.kr(plan.cost)).font(.title3.weight(.semibold).monospacedDigit())
+            if let now = plan.nowCost, plan.saving >= 0.05 {
+                Text("instead of \(Format.kr(now)) now")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+        }
+    }
+
+    @ViewBuilder private func delayLabel(_ plan: Plan) -> some View {
+        if !plan.startsNow {
+            Label("Delay timer: \(plan.delay)", systemImage: "timer")
+                .font(.subheadline.weight(.medium))
+                .foregroundStyle(.secondary)
+        }
+    }
+
+    @ViewBuilder private func reminderButton(_ plan: Plan) -> some View {
+        if !plan.startsNow {
+            if let reminder, abs(reminder.timeIntervalSince(Time.date(plan.start))) < 60 {
+                Button { cancel() } label: {
+                    Label("Reminder " + Format.time(reminder), systemImage: "bell.fill")
+                }
+                .buttonStyle(.bordered)
+                .tint(Theme.saving)
+            } else {
+                Button { remind(plan) } label: {
+                    Label("Remind me", systemImage: "bell")
+                }
+                .buttonStyle(.borderedProminent)
+            }
         }
     }
 }

@@ -22,7 +22,7 @@ extension DataStore {
 struct NowView: View {
     @EnvironmentObject private var store: DataStore
     @Binding var tab: Int
-    @AppStorage("chart.hourly") private var hourly = false
+    @AppStorage("chart.hourly") private var hourly = true
     @State private var appliances = Planner.load()
 
     var body: some View {
@@ -75,12 +75,21 @@ struct NowView: View {
         let prices = (slot..<end).map { store.price($0) ?? 1000 }
         let best = Windows.cheapest(prices, first: slot, length: 4)
         return Card {
-            HStack(alignment: .firstTextBaseline) {
-                Text("Right now · " + Format.span(slot, slot + 1))
-                    .font(.subheadline.weight(.medium))
-                    .foregroundStyle(.secondary)
-                Spacer()
-                LevelChip(level: level)
+            ViewThatFits(in: .horizontal) {
+                HStack(alignment: .firstTextBaseline) {
+                    Text("Right now · " + Format.span(slot, slot + 1))
+                        .font(.subheadline.weight(.medium))
+                        .foregroundStyle(.secondary)
+                        .fixedSize()
+                    Spacer()
+                    LevelChip(level: level).fixedSize()
+                }
+                VStack(alignment: .leading, spacing: 6) {
+                    Text("Right now · " + Format.span(slot, slot + 1))
+                        .font(.subheadline.weight(.medium))
+                        .foregroundStyle(.secondary)
+                    LevelChip(level: level)
+                }
             }
             HStack(alignment: .firstTextBaseline, spacing: 6) {
                 Text(parts.total.formatted(.number.precision(.fractionLength(2)).locale(Locale(identifier: "da_DK"))))
@@ -132,20 +141,29 @@ struct NowView: View {
         let scale = Level.Scale(points.map(\.price))
         let hasTomorrow = to > from + 96 + 4
         return Card {
-            HStack {
-                CardTitle(title: hasTomorrow ? "Today and tomorrow" : "Today",
-                          subtitle: hasTomorrow ? nil : "Tomorrow's prices come around 13:00")
-                Spacer()
-                Picker("Detail", selection: $hourly) {
-                    Text("15 min").tag(false)
-                    Text("Hour").tag(true)
-                }
-                .pickerStyle(.segmented)
-                .fixedSize()
+            let title = CardTitle(title: hasTomorrow ? "Today and tomorrow" : "Today",
+                                  subtitle: hasTomorrow ? nil : "Tomorrow's prices come around 13:00")
+            let picker = Picker("Detail", selection: $hourly) {
+                Text("15 min").tag(false)
+                Text("Hour").tag(true)
+            }
+            .pickerStyle(.segmented)
+            .fixedSize()
+            ViewThatFits(in: .horizontal) {
+                HStack { title.fixedSize(horizontal: true, vertical: false); Spacer(); picker }
+                VStack(alignment: .leading, spacing: 8) { title; picker }
             }
             PriceChart(points: points, now: now,
                        highlight: window.map { (Time.date($0.start), Time.date($0.end), "Cheapest 3 h") })
             LevelLegend(scale: scale)
+            if let window {
+                HStack(spacing: 6) {
+                    RoundedRectangle(cornerRadius: 2).fill(Theme.saving.opacity(0.3)).frame(width: 14, height: 10)
+                    Text("Cheapest 3 hours ahead: \(Format.span(window.start, window.end)), \(Format.perKWh(window.average))")
+                }
+                .font(.caption)
+                .foregroundStyle(.secondary)
+            }
             if let low = points.filter({ $0.end > now }).min(by: { $0.price < $1.price }),
                let high = points.filter({ $0.end > now }).max(by: { $0.price < $1.price }) {
                 HStack {

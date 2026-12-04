@@ -217,7 +217,8 @@ struct UsageView: View {
                     let gap = b.end.timeIntervalSince(b.start) * (res == .quarter ? 0.15 : 0.12)
                     BarMark(xStart: .value("From", b.start.addingTimeInterval(gap / 2)),
                             xEnd: .value("To", b.end.addingTimeInterval(-gap / 2)),
-                            y: .value(metric.rawValue, value(b)))
+                            yStart: .value("Zero", 0.0),
+                            yEnd: .value(metric.rawValue, value(b)))
                         .foregroundStyle((level(b, data.scale)?.color ?? .gray).gradient)
                         .cornerRadius(res == .quarter ? 1 : 3)
                         .opacity(pick == nil || pick == b ? 1 : 0.4)
@@ -225,7 +226,16 @@ struct UsageView: View {
             }
             .chartXScale(domain: data.domain)
             .chartXSelection(value: $selected)
-            .chartXAxis { xAxis }
+            .chartXAxis {
+                if res == .quarter || res == .hour {
+                    AxisMarks(values: Time.ticks(data.domain.lowerBound, data.domain.upperBound, every: 3)) { v in
+                        AxisGridLine()
+                        AxisValueLabel { if let d = v.as(Date.self) { Text(Format.tick(d, days: false)) } }
+                    }
+                } else {
+                    xAxis
+                }
+            }
             .chartYAxis {
                 AxisMarks(position: .leading) { _ in
                     AxisGridLine()

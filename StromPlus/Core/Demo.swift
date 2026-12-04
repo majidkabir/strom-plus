@@ -54,11 +54,14 @@ enum Demo {
         while day < today {
             let next = Time.addDays(1, to: day)
             let weekday = Time.calendar.component(.weekday, from: day)
-            let evEvening = [2, 4, 5].contains(weekday) && rng.chance(0.8)
-            let evNight = weekday == 7 && rng.chance(0.7)
+            // Mostly well timed, with a few habits left to fix: one evening charge a week,
+            // the dishwasher often right after dinner, laundry at the evening peak.
+            let evEvening = weekday == 3 && rng.chance(0.8)
+            let evNight = [5, 7].contains(weekday) && rng.chance(0.85)
             let dishwasher = rng.chance(0.75)
-            let dishwasherAt = rng.chance(0.4) ? 22.5 : 19.75
+            let dishwasherAt = rng.chance(0.55) ? 23.0 : 19.75
             let laundry = rng.chance(0.35)
+            let laundryAt = rng.chance(0.5) ? 12.0 : 18.0
             let cooking = rng.chance(0.85)
             for s in Time.slots(day, next) {
                 let h = Double(Time.quarterOfDay(s)) / 4
@@ -67,7 +70,7 @@ enum Demo {
                 if h >= 19 && h < 23 { kW += 0.35 + rng.next() * 0.3 }
                 if cooking && h >= 17.25 && h < 18.5 { kW += 1.8 + rng.next() * 0.8 }
                 if dishwasher && h >= dishwasherAt && h < dishwasherAt + 1.5 { kW += 1.4 }
-                if laundry && h >= 18 && h < 20 { kW += 1.0 + rng.next() * 0.4 }
+                if laundry && h >= laundryAt && h < laundryAt + 2 { kW += 1.0 + rng.next() * 0.4 }
                 if evEvening && h >= 17.5 && h < 21 { kW += 11 }
                 if evNight && h >= 1 && h < 4.5 { kW += 11 }
                 usage[s] = kW / 4

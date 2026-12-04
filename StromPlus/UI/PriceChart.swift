@@ -24,6 +24,11 @@ struct PriceChart: View {
         return points.first { $0.start <= selected && selected < $0.end }
     }
 
+    private var ticks: [Date] {
+        guard let first = points.first?.start, let last = points.last?.end else { return [] }
+        return Time.ticks(first, last, every: last.timeIntervalSince(first) > 30 * 3600 ? 6 : 3)
+    }
+
     private var midnights: [Date] {
         guard let first = points.first?.start, let last = points.last?.end else { return [] }
         var out: [Date] = []
@@ -36,27 +41,20 @@ struct PriceChart: View {
         Chart {
             if let highlight {
                 RectangleMark(xStart: .value("From", highlight.0), xEnd: .value("To", highlight.1))
-                    .foregroundStyle(Theme.saving.opacity(0.13))
-                    .annotation(position: .top, alignment: .center, spacing: 2) {
-                        Text(highlight.2)
-                            .font(.caption2.weight(.bold))
-                            .foregroundStyle(Theme.saving)
-                    }
+                    .foregroundStyle(Theme.saving.opacity(0.16))
             }
             ForEach(points) { p in
                 BarMark(xStart: .value("From", p.start),
-                        xEnd: .value("To", p.end.addingTimeInterval(-90)),
-                        y: .value("Price", p.price))
+                        xEnd: .value("To", p.end.addingTimeInterval(-p.end.timeIntervalSince(p.start) * 0.18)),
+                        yStart: .value("Zero", 0.0),
+                        yEnd: .value("Price", p.price))
                     .foregroundStyle(p.level.color.gradient)
                     .opacity(selectedPoint == nil || selectedPoint == p ? 1 : 0.45)
             }
             ForEach(midnights, id: \.self) { m in
                 RuleMark(x: .value("Midnight", m))
-                    .foregroundStyle(.secondary.opacity(0.5))
+                    .foregroundStyle(.secondary.opacity(0.6))
                     .lineStyle(StrokeStyle(lineWidth: 1))
-                    .annotation(position: .top, alignment: .leading, spacing: 2) {
-                        Text(Format.shortDay(m)).font(.caption2).foregroundStyle(.secondary)
-                    }
             }
             if let now, selectedPoint == nil {
                 RuleMark(x: .value("Now", now))
@@ -82,9 +80,14 @@ struct PriceChart: View {
         }
         .chartXSelection(value: $selected)
         .chartXAxis {
-            AxisMarks(values: .stride(by: .hour, count: points.count > 120 ? 6 : 3)) { _ in
+            AxisMarks(values: ticks) { v in
                 AxisGridLine()
-                AxisValueLabel(format: .dateTime.hour(.twoDigits(amPM: .omitted)))
+                AxisValueLabel {
+                    if let d = v.as(Date.self) {
+                        let midnight = Time.calendar.component(.hour, from: d) == 0
+                        Text(Format.tick(d, days: true)).fontWeight(midnight ? .bold : .regular)
+                    }
+                }
             }
         }
         .chartYAxis {
@@ -156,21 +159,23 @@ struct PriceBreakdown: View {
                 .clipShape(Capsule())
             }
             .frame(height: 8)
-            HStack(spacing: 12) {
-                ForEach(items.indices, id: \.self) { i in
-                    let item = items[i]
-                    HStack(spacing: 4) {
-                        Circle().fill(item.2).frame(width: 7, height: 7)
-                        Text(item.0 + " " + Format.kr(item.1)).monospacedDigit()
-                    }
-                }
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 12) { legend(items) }
+                VStack(alignment: .leading, spacing: 4) { legend(items) }
             }
             .font(.caption2)
             .foregroundStyle(.secondary)
-            .lineLimit(1)
-            .minimumScaleFactor(0.7)
         }
         .accessibilityElement(children: .combine)
         .accessibilityLabel("Spot \(Format.kr(parts.spot)), grid and tax \(Format.kr(parts.grid)), supplier \(Format.kr(parts.supplier)) per kWh")
+    }
+
+    @ViewBuilder private func legend(_ items: [(String, Double, Color)]) -> some View {
+        ForEach(items.indices, id: \.self) { i in
+            HStack(spacing: 4) {
+                Circle().fill(items[i].2).frame(width: 7, height: 7)
+                Text(items[i].0 + " " + Format.kr(items[i].1)).monospacedDigit().fixedSize()
+            }
+        }
     }
 }

@@ -135,7 +135,7 @@ struct InsightsView: View {
                 }
                 ForEach(ins.hours) { h in
                     BarMark(xStart: .value("From", Double(h.hour) + 0.1), xEnd: .value("To", Double(h.hour) + 0.9),
-                            y: .value("kWh", h.kWh))
+                            yStart: .value("Zero", 0.0), yEnd: .value("kWh", h.kWh))
                         .foregroundStyle((h.price.map { scale.level($0).color } ?? .gray).gradient)
                         .cornerRadius(3)
                 }
@@ -151,7 +151,7 @@ struct InsightsView: View {
             .frame(height: 190)
             HStack(spacing: 6) {
                 RoundedRectangle(cornerRadius: 2).fill(Level.expensive.color.opacity(0.2)).frame(width: 14, height: 10)
-                Text("The 4 dearest hours: \(hourRanges(ins.dearestHours))")
+                Text("The 4 dearest hours: \(Format.hourRanges(ins.dearestHours))")
             }
             .font(.caption)
             .foregroundStyle(.secondary)
@@ -233,15 +233,6 @@ struct InsightsView: View {
                 .fixedSize(horizontal: false, vertical: true)
         }
     }
-
-    private func hourRanges(_ hours: [Int]) -> String {
-        guard !hours.isEmpty else { return "–" }
-        var ranges: [(Int, Int)] = []
-        for h in hours.sorted() {
-            if let last = ranges.last, last.1 == h { ranges[ranges.count - 1].1 = h + 1 } else { ranges.append((h, h + 1)) }
-        }
-        return ranges.map { String(format: "%02d–%02d", $0.0, $0.1 % 24 == 0 ? 24 : $0.1) }.joined(separator: ", ")
-    }
 }
 
 struct ScoreRing: View {
@@ -297,7 +288,7 @@ struct LoadRow: View {
                 }
             }
             Spacer(minLength: 0)
-            if event.saving >= 0.5 { SavingBadge(amount: event.saving, prefix: "−") }
+            if event.saving >= 0.5 { SavingBadge(amount: event.saving) }
         }
         .accessibilityElement(children: .combine)
     }
@@ -315,7 +306,7 @@ struct Tip: Identifiable {
         var tips: [Tip] = []
         let cheap = ins.cheapestHours
         let dear = Set(ins.dearestHours)
-        let cheapText = cheap.isEmpty ? "the night" : hourList(cheap)
+        let cheapText = cheap.isEmpty ? "the night" : Format.hourRanges(cheap)
 
         let ev = ins.events.filter { $0.guess == "EV charging" }
         if !ev.isEmpty {
@@ -347,7 +338,4 @@ struct Tip: Identifiable {
         return Array(tips.prefix(4))
     }
 
-    private static func hourList(_ hours: [Int]) -> String {
-        hours.sorted().map { String(format: "%02d", $0) }.joined(separator: ", ")
-    }
 }

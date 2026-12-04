@@ -34,6 +34,17 @@ enum Time {
 
     static func addDays(_ n: Int, to date: Date) -> Date { calendar.date(byAdding: .day, value: n, to: date) ?? date }
 
+    /// Axis ticks at whole Danish hours that are multiples of `every`, between two dates.
+    static func ticks(_ from: Date, _ to: Date, every: Int) -> [Date] {
+        var out: [Date] = []
+        var d = startOfDay(from)
+        while d <= to {
+            if d >= from { out.append(d) }
+            d = calendar.date(byAdding: .hour, value: every, to: d) ?? to.addingTimeInterval(1)
+        }
+        return out
+    }
+
     /// Slots from `from` (inclusive) to `to` (exclusive).
     static func slots(_ from: Date, _ to: Date) -> Range<Slot> {
         let a = slot(from), b = slot(to)

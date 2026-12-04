@@ -53,7 +53,7 @@ struct SettingsView: View {
             }
             LabeledContent("Supplier add-on") {
                 HStack(spacing: 4) {
-                    TextField("0", value: $store.setup.supplierOrePerKWh, format: .number.precision(.fractionLength(0...2)))
+                    TextField("0", value: $store.setup.supplierOrePerKWh, format: .number.precision(.fractionLength(0...2)).locale(Locale(identifier: "da_DK")))
                         .keyboardType(.decimalPad)
                         .multilineTextAlignment(.trailing)
                         .frame(maxWidth: 90)
@@ -62,7 +62,7 @@ struct SettingsView: View {
             }
             LabeledContent("Supplier subscription") {
                 HStack(spacing: 4) {
-                    TextField("0", value: $store.setup.supplierMonthly, format: .number.precision(.fractionLength(0...2)))
+                    TextField("0", value: $store.setup.supplierMonthly, format: .number.precision(.fractionLength(0...2)).locale(Locale(identifier: "da_DK")))
                         .keyboardType(.decimalPad)
                         .multilineTextAlignment(.trailing)
                         .frame(maxWidth: 90)

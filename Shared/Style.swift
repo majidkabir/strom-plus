@@ -40,6 +40,15 @@ enum Format {
         if h == 0 { return "\(m) min" }
         return m == 0 ? "\(h) h" : "\(h) h \(m) min"
     }
+    /// [1, 2, 3, 13] → "01–04, 13–14"
+    static func hourRanges(_ hours: [Int]) -> String {
+        guard !hours.isEmpty else { return "–" }
+        var ranges: [(Int, Int)] = []
+        for h in hours.sorted() {
+            if let last = ranges.last, last.1 == h { ranges[ranges.count - 1].1 = h + 1 } else { ranges.append((h, h + 1)) }
+        }
+        return ranges.map { String(format: "%02d–%02d", $0.0, $0.1) }.joined(separator: ", ")
+    }
     static func kW(_ v: Double) -> String { number(v, 1) + " kW" }
     static func percent(_ v: Double) -> String { number(v * 100, 0) + " %" }
 
@@ -51,10 +60,29 @@ enum Format {
         return f
     }
 
-    private static let hm = formatter("HH:mm")
+    private static let hm: DateFormatter = {
+        let f = DateFormatter()
+        f.locale = Locale(identifier: "en_US_POSIX")
+        f.timeZone = Time.zone
+        f.dateFormat = "HH:mm"
+        return f
+    }()
     private static let dayLong = formatter("EEEE d MMMM")
     private static let dayShort = formatter("EEE d MMM")
     private static let monthYear = formatter("MMMM yyyy")
+
+    private static let weekday = formatter("EEE")
+    private static let hh: DateFormatter = {
+        let f = DateFormatter()
+        f.locale = Locale(identifier: "en_US_POSIX")
+        f.timeZone = Time.zone
+        f.dateFormat = "HH"
+        return f
+    }()
+    /// Axis label: "Fri" at midnight when `days` is set, otherwise the 24-hour clock hour.
+    static func tick(_ date: Date, days: Bool) -> String {
+        days && Time.calendar.component(.hour, from: date) == 0 ? weekday.string(from: date) : hh.string(from: date)
+    }
 
     static func time(_ slot: Slot) -> String { hm.string(from: Time.date(slot)) }
     static func time(_ date: Date) -> String { hm.string(from: date) }
