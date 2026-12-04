@@ -261,7 +261,7 @@ struct UsageView: View {
         let dimmed: Bool = pick != nil && pick != b
         let radius: CGFloat = res == .quarter ? 1 : 3
         let amount: Double = value(b)
-        let mark = BarMark(xStart: PlottableValue.value("From", from), xEnd: PlottableValue.value("To", to),
+        let mark = RectangleMark(xStart: PlottableValue.value("From", from), xEnd: PlottableValue.value("To", to),
                            yStart: PlottableValue.value("Zero", 0.0), yEnd: PlottableValue.value("Amount", amount))
         return mark
             .foregroundStyle(color.gradient)

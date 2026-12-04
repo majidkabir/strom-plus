@@ -134,7 +134,7 @@ struct InsightsView: View {
                     }
                 }
                 ForEach(ins.hours) { h in
-                    BarMark(xStart: .value("From", Double(h.hour) + 0.1), xEnd: .value("To", Double(h.hour) + 0.9),
+                    RectangleMark(xStart: .value("From", Double(h.hour) + 0.1), xEnd: .value("To", Double(h.hour) + 0.9),
                             yStart: .value("Zero", 0.0), yEnd: .value("kWh", h.kWh))
                         .foregroundStyle((h.price.map { scale.level($0).color } ?? .gray).gradient)
                         .cornerRadius(3)

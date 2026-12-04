@@ -28,7 +28,7 @@ struct PriceChart: View {
         let gap: TimeInterval = p.end.timeIntervalSince(p.start) * 0.18
         let end: Date = p.end.addingTimeInterval(-gap)
         let dimmed: Bool = selectedPoint != nil && selectedPoint != p
-        return BarMark(xStart: .value("From", p.start), xEnd: .value("To", end),
+        return RectangleMark(xStart: .value("From", p.start), xEnd: .value("To", end),
                        yStart: .value("Zero", 0.0), yEnd: .value("Price", p.price))
             .foregroundStyle(p.level.color.gradient)
             .opacity(dimmed ? 0.45 : 1)
