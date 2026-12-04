@@ -29,7 +29,8 @@ enum Demo {
         var day = from
         while day < priceEnd {
             let month = Time.calendar.component(.month, from: day)
-            let season = [1: 1.25, 2: 1.15, 3: 0.95, 4: 0.8, 5: 0.65, 6: 0.6, 7: 0.6, 8: 0.7, 9: 0.85, 10: 1.0, 11: 1.15, 12: 1.3][month] ?? 1
+            let seasons: [Double] = [1.25, 1.15, 0.95, 0.8, 0.65, 0.6, 0.6, 0.7, 0.85, 1.0, 1.15, 1.3]
+            let season: Double = seasons[max(0, min(11, month - 1))]
             let wind = 0.45 + rng.next() * 1.1
             let next = Time.addDays(1, to: day)
             for s in Time.slots(day, next) {
@@ -38,8 +39,11 @@ enum Demo {
                 shape += 0.35 * bump(h, 8, 1.3)
                 shape += 0.75 * bump(h, 18.5, 1.7)
                 shape -= 0.30 * bump(h, 3.5, 2.2)
-                shape -= (season < 0.9 ? 0.45 : 0.2) * bump(h, 13, 2.0)
-                spot[s] = max(-40, 780 * season * wind * shape + (rng.next() - 0.5) * 60)
+                let solar: Double = season < 0.9 ? 0.45 : 0.2
+                shape -= solar * bump(h, 13, 2.0)
+                let noise: Double = (rng.next() - 0.5) * 60
+                let value: Double = 780 * season * wind * shape + noise
+                spot[s] = max(-40, value)
             }
             day = next
         }
