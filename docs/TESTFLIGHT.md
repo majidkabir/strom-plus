@@ -47,7 +47,7 @@ Then in https://github.com/majidkabir/strom-plus/settings/secrets/actions → **
 |---|---|
 | `ASC_KEY_ID` | Key ID of the App Store Connect API key |
 | `ASC_ISSUER_ID` | Issuer ID shown above the key table |
-| `ASC_KEY_P8` | paste (the base64 text you copied) |
+| `ASC_KEY_P8` | the whole text of the `.p8` file, from `-----BEGIN PRIVATE KEY-----` to `-----END PRIVATE KEY-----` (its base64 also works) |
 | `APPLE_TEAM_ID` | Team ID from https://developer.apple.com/account → Membership details |
 
 ## 4. Build and upload
@@ -67,7 +67,7 @@ A build stops working after 90 days, so run the workflow again before then.
 | Error | Fix |
 |---|---|
 | `Missing repository secret …` | Add that secret (step 3). |
-| `ASC_KEY_P8 is not the base64 of the .p8 file` | Redo the `base64 … \| pbcopy` command and paste again. |
+| `ASC_KEY_P8 must be the text of the .p8 file` | Paste the whole file text again, including the BEGIN and END lines. |
 | `No profiles for 'com.majidkabir.stromplus' were found` / certificate errors | The API key must have **Admin** access. |
 | `No suitable application records were found` | Step 2 isn't done, or the Bundle ID there differs. |
 | Upload says agreements are missing | App Store Connect → **Business** → accept the latest agreement. |

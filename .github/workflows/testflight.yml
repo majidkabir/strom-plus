@@ -47,9 +47,14 @@ jobs:
 
       - name: Write API key
         run: |
-          echo "$ASC_KEY_P8" | base64 --decode > "$RUNNER_TEMP/AuthKey.p8"
+          # The secret can be the .p8 file's text as is (easy to paste from a phone) or its base64.
+          if printf '%s' "$ASC_KEY_P8" | grep -q "BEGIN PRIVATE KEY"; then
+            printf '%s\n' "$ASC_KEY_P8" > "$RUNNER_TEMP/AuthKey.p8"
+          else
+            echo "$ASC_KEY_P8" | base64 --decode > "$RUNNER_TEMP/AuthKey.p8"
+          fi
           head -1 "$RUNNER_TEMP/AuthKey.p8" | grep -q "BEGIN PRIVATE KEY" \
-            || { echo "::error::ASC_KEY_P8 is not the base64 of the .p8 file"; exit 1; }
+            || { echo "::error::ASC_KEY_P8 must be the text of the .p8 file (or its base64)"; exit 1; }
 
       # Each runner is new, so Xcode makes a fresh development certificate every run. Apple allows only a
       # few, so remember which exist now and revoke the ones this run created at the end.
