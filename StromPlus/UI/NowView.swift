@@ -138,7 +138,6 @@ struct NowView: View {
         let points = store.pricePoints(from, to, hourly: hourly)
         let ahead = (nowSlot..<to).map { store.price($0) ?? 1000 }
         let window = Windows.cheapest(ahead, first: nowSlot, length: 12)
-        let scale = Level.Scale(points.map(\.price))
         let hasTomorrow = to > from + 96 + 4
         return Card {
             let title = CardTitle(title: hasTomorrow ? "Today and tomorrow" : "Today",
@@ -155,21 +154,15 @@ struct NowView: View {
             }
             PriceChart(points: points, now: now,
                        highlight: window.map { (Time.date($0.start), Time.date($0.end), "Cheapest 3 h") })
-            LevelLegend(scale: scale)
+            LevelLegend(note: hourly ? "per hour" : "per 15 min")
             if let window {
-                HStack(spacing: 6) {
-                    RoundedRectangle(cornerRadius: 2).fill(Theme.saving.opacity(0.3)).frame(width: 14, height: 10)
-                    Text("Cheapest 3 hours ahead: \(Format.span(window.start, window.end)), \(Format.perKWh(window.average))")
+                Label {
+                    Text("Cheapest 3 hours ahead: **\(Format.span(window.start, window.end))** at \(Format.perKWh(window.average))")
+                } icon: {
+                    RoundedRectangle(cornerRadius: 2).fill(Theme.saving.opacity(0.35)).frame(width: 14, height: 10)
                 }
-                .font(.caption)
+                .font(.footnote)
                 .foregroundStyle(.secondary)
-            }
-            if let low = points.filter({ $0.end > now }).min(by: { $0.price < $1.price }),
-               let high = points.filter({ $0.end > now }).max(by: { $0.price < $1.price }) {
-                HStack {
-                    Stat(value: Format.time(low.start), label: "Lowest ahead · " + Format.kr(low.price), tint: Level.cheap.color)
-                    Stat(value: Format.time(high.start), label: "Highest ahead · " + Format.kr(high.price), tint: Level.expensive.color)
-                }
             }
         }
     }
@@ -212,26 +205,31 @@ struct NowView: View {
 
     // MARK: - Usage
 
+    /// The month so far and where the bill is heading.
     @ViewBuilder private var usageCard: some View {
-        if let day = store.latestUsageDay {
-            let b = Analysis.bucket(store, day, Time.addDays(1, to: day))
-            let gain = b.marketPrice.flatMap { m in b.paidPrice.map { (m - $0) / m } }
+        if let m = Analysis.month(store) {
             Button { tab = 2 } label: {
                 Card {
                     HStack {
-                        CardTitle(title: "Your latest day", subtitle: Format.day(day).capitalized, symbol: "house.fill")
+                        CardTitle(title: Format.monthName(m.month) + " so far",
+                                  subtitle: "\(m.days) of \(m.daysInMonth) days · from your meter", symbol: "doc.text.fill")
                         Spacer()
                         Image(systemName: "chevron.right").font(.caption.weight(.semibold)).foregroundStyle(.tertiary)
                     }
-                    HStack {
-                        Stat(value: Format.kWh(b.kWh), label: "Used")
-                        Stat(value: Format.krWhole(b.cost), label: "Cost")
-                        if let gain {
-                            Stat(value: (gain >= 0 ? "−" : "+") + Format.percent(abs(gain)),
-                                 label: gain >= 0 ? "Below average" : "Above average",
-                                 tint: gain >= 0 ? Theme.saving : Level.expensive.color)
+                    HStack(alignment: .firstTextBaseline) {
+                        Stat(value: Format.krWhole(m.cost), label: "Energy so far")
+                        Stat(value: "≈ " + Format.krWhole(m.forecast), label: "Bill for the month")
+                        if let change = m.change {
+                            Stat(value: (change <= 0 ? "−" : "+") + Format.percent(abs(change)),
+                                 label: "vs same days last month",
+                                 tint: change <= 0 ? Theme.saving : Level.expensive.color)
                         }
                     }
+                    ProgressView(value: Double(m.days), total: Double(m.daysInMonth))
+                        .tint(.accentColor)
+                    Text("The bill includes about \(Format.krWhole(m.fixedPerMonth)) of fixed fees.")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
                 }
             }
             .buttonStyle(.plain)

@@ -117,25 +117,28 @@ struct PriceChart: View {
 
 /// A row of the three colours with what they mean.
 struct LevelLegend: View {
-    let scale: Level.Scale
+    var note: String? = nil
 
     var body: some View {
-        HStack(spacing: 14) {
-            item(.cheap, "under " + short(scale.low))
-            item(.normal, short(scale.low) + "–" + short(scale.high))
-            item(.expensive, "over " + short(scale.high))
+        HStack(spacing: 12) {
+            item(.cheap)
+            item(.normal)
+            item(.expensive)
+            if let note {
+                Spacer(minLength: 4)
+                Text(note).foregroundStyle(.tertiary)
+            }
         }
         .font(.caption)
         .foregroundStyle(.secondary)
+        .lineLimit(1)
         .dynamicTypeSize(...DynamicTypeSize.xxLarge)
     }
 
-    private func short(_ v: Double) -> String { v.formatted(.number.precision(.fractionLength(2)).locale(Locale(identifier: "da_DK"))) }
-
-    private func item(_ level: Level, _ text: String) -> some View {
+    private func item(_ level: Level) -> some View {
         HStack(spacing: 4) {
             Circle().fill(level.color).frame(width: 8, height: 8)
-            Text(text)
+            Text(level.label)
         }
     }
 }
@@ -182,5 +185,61 @@ struct PriceBreakdown: View {
                 Text(items[i].0 + " " + Format.kr(items[i].1)).monospacedDigit().fixedSize()
             }
         }
+    }
+}
+
+/// Stacked bar and rows: what a period's bill is made of.
+struct CostBreakdown: View {
+    let spot: Double
+    let grid: Double
+    let supplier: Double
+    let fixed: Double
+
+    private var items: [(String, String, Double, Color)] {
+        [("Electricity", "spot price", spot, Theme.spot),
+         ("Grid & tax", "tariffs, elafgift", grid, Theme.grid),
+         ("Supplier", "add-on", supplier, Theme.supplier),
+         ("Fixed fees", "subscriptions", fixed, Color.gray)]
+            .filter { $0.2 > 0.005 }
+    }
+
+    var body: some View {
+        let total = max(0.01, items.reduce(0) { $0 + $1.2 })
+        VStack(alignment: .leading, spacing: 10) {
+            GeometryReader { geo in
+                HStack(spacing: 2) {
+                    ForEach(items.indices, id: \.self) { i in
+                        Rectangle()
+                            .fill(items[i].3)
+                            .frame(width: max(3, geo.size.width * items[i].2 / total - 2))
+                    }
+                }
+                .clipShape(Capsule())
+            }
+            .frame(height: 10)
+            VStack(spacing: 6) {
+                ForEach(items.indices, id: \.self) { i in
+                    HStack(spacing: 8) {
+                        Circle().fill(items[i].3).frame(width: 8, height: 8)
+                        Text(items[i].0).font(.subheadline)
+                        Text(items[i].1).font(.caption).foregroundStyle(.tertiary)
+                        Spacer()
+                        Text(Format.krWhole(items[i].2)).font(.subheadline.weight(.semibold).monospacedDigit())
+                        Text(Format.percent(items[i].2 / total))
+                            .font(.caption.monospacedDigit())
+                            .foregroundStyle(.secondary)
+                            .frame(width: 40, alignment: .trailing)
+                    }
+                }
+                Divider()
+                HStack {
+                    Text(fixed > 0.005 ? "Total with fixed fees" : "Total incl. VAT").font(.subheadline.weight(.semibold))
+                    Spacer()
+                    Text(Format.krWhole(total)).font(.subheadline.weight(.bold).monospacedDigit())
+                        .padding(.trailing, 48)
+                }
+            }
+        }
+        .accessibilityElement(children: .combine)
     }
 }

@@ -41,9 +41,15 @@ struct Bucket: Identifiable, Hashable {
     var end: Date
     var kWh: Double
     var cost: Double
+    /// Parts of `cost`: spot, grid with tariffs and tax, supplier add-on (all with VAT).
+    var spotCost = 0.0
+    var gridCost = 0.0
+    var supplierCost = 0.0
     /// Average price over all slots in the bucket (as if usage were flat).
     var marketPrice: Double?
     var hasUsage: Bool
+    /// Days in the bucket with usage data, to flag partial months and years.
+    var daysWithUsage = 0
     var id: Date { start }
     var paidPrice: Double? { kWh > 0.0001 ? cost / kWh : nil }
 }
@@ -51,12 +57,33 @@ struct Bucket: Identifiable, Hashable {
 struct PageSummary {
     var kWh = 0.0
     var cost = 0.0
+    var spotCost = 0.0
+    var gridCost = 0.0
+    var supplierCost = 0.0
+    var days = 0
     var marketPrice: Double?
     var paidPrice: Double? { kWh > 0.0001 ? cost / kWh : nil }
     /// Positive means you paid less per kWh than the plain average.
     var timingGain: Double? {
         guard let paid = paidPrice, let market = marketPrice, market > 0 else { return nil }
         return (market - paid) / market
+    }
+}
+
+/// The current month so far and where the bill is heading.
+struct MonthStatus {
+    var month: Date
+    var kWh: Double
+    var cost: Double
+    var days: Int
+    var daysInMonth: Int
+    var fixedPerMonth: Double
+    /// Same days of the previous month, for comparison.
+    var previousCost: Double?
+    var forecast: Double { days > 0 ? cost / Double(days) * Double(daysInMonth) + fixedPerMonth : fixedPerMonth }
+    var change: Double? {
+        guard let p = previousCost, p > 1 else { return nil }
+        return (cost - p) / p
     }
 }
 
@@ -89,18 +116,26 @@ enum Analysis {
     }
 
     static func bucket(_ store: DataStore, _ from: Date, _ to: Date) -> Bucket {
-        var kWh = 0.0, cost = 0.0, priceSum = 0.0, priceCount = 0, any = false
+        var b = Bucket(start: from, end: to, kWh: 0, cost: 0, hasUsage: false)
+        var priceSum = 0.0, priceCount = 0, usageSlots = 0
         for s in Time.slots(from, to) {
-            let p = store.price(s)
-            if let p { priceSum += p; priceCount += 1 }
+            let parts = store.parts(s)
+            if let parts { priceSum += parts.total; priceCount += 1 }
             if let u = store.usage[s] {
-                any = true
-                kWh += u
-                if let p { cost += u * p }
+                b.hasUsage = true
+                usageSlots += 1
+                b.kWh += u
+                if let parts {
+                    b.spotCost += u * parts.spot
+                    b.gridCost += u * parts.grid
+                    b.supplierCost += u * parts.supplier
+                }
             }
         }
-        return Bucket(start: from, end: to, kWh: kWh, cost: cost,
-                      marketPrice: priceCount > 0 ? priceSum / Double(priceCount) : nil, hasUsage: any)
+        b.cost = b.spotCost + b.gridCost + b.supplierCost
+        b.marketPrice = priceCount > 0 ? priceSum / Double(priceCount) : nil
+        b.daysWithUsage = Int((Double(usageSlots) / 96).rounded())
+        return b
     }
 
     static func summary(_ buckets: [Bucket], store: DataStore) -> PageSummary {
@@ -110,43 +145,79 @@ enum Analysis {
         for slot in Time.slots(first.start, last.end) where store.usage[slot] != nil {
             if let p = store.price(slot) { priceSum += p; n += 1 }
         }
-        s.kWh = buckets.reduce(0) { $0 + $1.kWh }
-        s.cost = buckets.reduce(0) { $0 + $1.cost }
+        for b in buckets {
+            s.kWh += b.kWh
+            s.cost += b.cost
+            s.spotCost += b.spotCost
+            s.gridCost += b.gridCost
+            s.supplierCost += b.supplierCost
+        }
+        s.days = Int((Double(n) / 96).rounded())
         s.marketPrice = n > 0 ? priceSum / Double(n) : nil
         return s
+    }
+
+    /// The month of the newest usage data, with a forecast for the whole bill.
+    static func month(_ store: DataStore) -> MonthStatus? {
+        guard let latest = store.latestUsageDay else { return nil }
+        let cal = Time.calendar
+        guard let month = cal.dateInterval(of: .month, for: latest) else { return nil }
+        let end = Time.addDays(1, to: latest)
+        let now = bucket(store, month.start, end)
+        guard now.hasUsage else { return nil }
+        let days = cal.dateComponents([.day], from: month.start, to: end).day ?? 1
+        var previous: Double?
+        if let prevStart = cal.date(byAdding: .month, value: -1, to: month.start) {
+            let prevEnd = min(Time.addDays(days, to: prevStart), month.start)
+            let p = bucket(store, prevStart, prevEnd)
+            if p.daysWithUsage >= days - 1 { previous = p.cost }
+        }
+        return MonthStatus(month: month.start, kWh: now.kWh, cost: now.cost, days: days,
+                           daysInMonth: cal.range(of: .day, in: .month, for: month.start)?.count ?? 30,
+                           fixedPerMonth: store.setup.monthlyFixed, previousCost: previous)
     }
 }
 
 // MARK: - Insights
 
 struct LoadEvent: Identifiable, Hashable {
+    enum Kind { case car, cooking, appliance }
+
     var start: Slot
     var end: Slot
     var kWh: Double
     var cost: Double
     var bestStart: Slot
     var bestCost: Double
-    var id: Slot { start }
-    var saving: Double { max(0, cost - bestCost) }
     var peakKW: Double
+    var id: Slot { start }
     var length: Int { end - start }
     var paidPrice: Double { kWh > 0 ? cost / kWh : 0 }
-    var bestPrice: Double { kWh > 0 ? bestCost / kWh : 0 }
 
-    /// A rough guess at what it was, from size and power.
-    var guess: String {
-        if peakKW >= 6 && kWh >= 5 { return "EV charging" }
-        if peakKW >= 3 && length <= 8 { return "Oven, hob or dryer" }
-        if kWh >= 1 && length >= 6 { return "Washing or dishwasher" }
-        return "Big appliance"
+    /// A guess from size, power and time of day. Cooking happens when you eat, so it is never counted as movable.
+    var kind: Kind {
+        if peakKW >= 6 && kWh >= 5 { return .car }
+        let hour = Time.hourOfDay(start)
+        if (16...18).contains(hour) && length <= 8 { return .cooking }
+        return .appliance
+    }
+
+    var movable: Bool { kind != .cooking }
+    var saving: Double { movable ? max(0, cost - bestCost) : 0 }
+
+    var title: String {
+        switch kind {
+        case .car: "Car charging"
+        case .cooking: "Cooking"
+        case .appliance: "Washer, dryer or dishwasher"
+        }
     }
 
     var symbol: String {
-        switch guess {
-        case "EV charging": "car.fill"
-        case "Oven, hob or dryer": "flame.fill"
-        case "Washing or dishwasher": "washer.fill"
-        default: "bolt.fill"
+        switch kind {
+        case .car: "car.fill"
+        case .cooking: "frying.pan.fill"
+        case .appliance: "washer.fill"
         }
     }
 }
@@ -165,6 +236,15 @@ struct DayScore: Identifiable, Hashable {
     var id: Date { day }
 }
 
+/// One concrete thing to do, with what it is worth.
+struct SavingAction: Identifiable {
+    var id: String
+    var symbol: String
+    var title: String
+    var detail: String
+    var perMonth: Double
+}
+
 struct Insights {
     var from: Date
     var to: Date
@@ -172,30 +252,38 @@ struct Insights {
     var summary = PageSummary()
     var hours: [HourStat] = []
     var events: [LoadEvent] = []
-    /// kWh above the always-on level.
-    var flexibleKWh = 0.0
     var baseloadKW = 0.0
     var peakShareKWh = 0.0
     var peakShareCost = 0.0
     var dayScores: [DayScore] = []
+    /// Timing gain over the same number of days just before, for the trend.
+    var previousGain: Double?
 
-    var eventSavings: Double { events.reduce(0) { $0 + $1.saving } }
-    var savingsPerMonth: Double { days > 0 ? eventSavings / Double(days) * 30.4 : 0 }
-    var baseloadPerYear: Double { baseloadKW * 24 * 365 }
-
-    /// 0–100. 50 means you pay the plain average price; 100 means 20 % below it.
-    var score: Int? {
-        guard let g = summary.timingGain else { return nil }
-        return Int(max(0, min(100, (50 + g * 250).rounded())))
+    static func score(_ gain: Double?) -> Int? {
+        gain.map { Int(max(0, min(100, (50 + $0 * 250).rounded()))) }
     }
+
+    /// 0–100. 50 means you pay the plain average price; every 4 % below it adds 10 points.
+    var score: Int? { Self.score(summary.timingGain) }
+    var previousScore: Int? { Self.score(previousGain) }
+
+    /// The score if the movable loads had run at their best time.
+    var potentialScore: Int? {
+        guard let market = summary.marketPrice, market > 0, summary.kWh > 0 else { return nil }
+        let paid = (summary.cost - movableSavings) / summary.kWh
+        return Self.score((market - paid) / market)
+    }
+
+    var movableSavings: Double { events.reduce(0) { $0 + $1.saving } }
+    private func perMonth(_ total: Double) -> Double { days > 0 ? total / Double(days) * 30.4 : 0 }
 
     var grade: String {
         guard let s = score else { return "No data yet" }
         switch s {
-        case 80...: return "Excellent timing"
-        case 60..<80: return "Good timing"
-        case 40..<60: return "Average timing"
-        default: return "Room to improve"
+        case 75...: return "Great timing"
+        case 55..<75: return "Good timing"
+        case 45..<55: return "Average timing"
+        default: return "Room to save"
         }
     }
 
@@ -206,12 +294,6 @@ struct Insights {
         return n
     }
 
-    /// The hour most big loads start in.
-    var commonEventHour: Int? {
-        let counts = Dictionary(grouping: events, by: { Time.hourOfDay($0.start) }).mapValues(\.count)
-        return counts.max { $0.value < $1.value }?.key
-    }
-
     var cheapestHours: [Int] {
         hours.filter { $0.price != nil }.sorted { $0.price! < $1.price! }.prefix(4).map(\.hour).sorted()
     }
@@ -219,16 +301,64 @@ struct Insights {
     var dearestHours: [Int] {
         hours.filter { $0.price != nil }.sorted { $0.price! > $1.price! }.prefix(4).map(\.hour).sorted()
     }
+
+    private func mostCommonHour(_ slots: [Slot]) -> Int? {
+        let counts = Dictionary(grouping: slots, by: Time.hourOfDay).mapValues(\.count)
+        return counts.max { $0.value < $1.value }?.key
+    }
+
+    /// What to change, biggest first, in kr per month.
+    var actions: [SavingAction] {
+        var out: [SavingAction] = []
+        let car = events.filter { $0.kind == .car }
+        let carSaving = perMonth(car.reduce(0) { $0 + $1.saving })
+        if carSaving >= 5 {
+            let late = car.filter { $0.saving >= 1 }
+            let from = mostCommonHour(late.map(\.start)).map { String(format: "%02d:00", $0) } ?? "the evening"
+            let to = mostCommonHour(late.map(\.bestStart)).map { String(format: "%02d:00", $0) } ?? "night"
+            out.append(SavingAction(id: "car", symbol: "car.fill", title: "Charge the car from \(to)",
+                                    detail: "You often start around \(from). Set a scheduled start in the car app, or use Plan with \"ready by\".",
+                                    perMonth: carSaving))
+        }
+        let machines = events.filter { $0.kind == .appliance }
+        let machineSaving = perMonth(machines.reduce(0) { $0 + $1.saving })
+        if machineSaving >= 3 {
+            let cheap = cheapestHours.isEmpty ? "night" : Format.hourRanges(cheapestHours)
+            out.append(SavingAction(id: "machines", symbol: "washer.fill", title: "Use the delay timer on machines",
+                                    detail: "Washer, dryer and dishwasher: start them around \(cheap) instead of right away.",
+                                    perMonth: machineSaving))
+        }
+        if baseloadKW >= 0.15, let price = summary.marketPrice {
+            out.append(SavingAction(id: "base", symbol: "powerplug.fill", title: "Find 100 W of always-on use",
+                                    detail: "\(Format.kW(baseloadKW)) runs day and night. Old fridges, standby and heaters are typical.",
+                                    perMonth: 0.1 * 24 * 30.4 * price))
+        }
+        return out.sorted { $0.perMonth > $1.perMonth }
+    }
+
+    var actionTotal: Double { actions.filter { $0.id != "base" }.reduce(0) { $0 + $1.perMonth } }
 }
 
 extension Analysis {
+    /// Paid price compared with the average price over a span.
+    static func timingGain(_ store: DataStore, _ from: Date, _ to: Date) -> Double? {
+        var kWh = 0.0, cost = 0.0, sum = 0.0, n = 0
+        for s in Time.slots(from, to) {
+            guard let u = store.usage[s], let p = store.price(s) else { continue }
+            kWh += u; cost += u * p; sum += p; n += 1
+        }
+        guard n > 96, kWh > 0 else { return nil }
+        let market = sum / Double(n)
+        return (market - cost / kWh) / market
+    }
+
     /// How you used power over the `days` days ending with the newest usage data.
     static func insights(_ store: DataStore, days: Int) -> Insights {
         let end = store.latestUsageDay.map { Time.addDays(1, to: $0) } ?? Time.startOfDay(.now)
         let start = Time.addDays(-days, to: end)
         var ins = Insights(from: start, to: end, days: 0)
+        ins.previousGain = timingGain(store, Time.addDays(-days, to: start), start)
 
-        // Daily pass: baseline, peak hours, day score, big loads.
         var hourKWh = [Double](repeating: 0, count: 24)
         var hourPrice = [Double](repeating: 0, count: 24)
         var hourPriceN = [Int](repeating: 0, count: 24)
@@ -275,13 +405,13 @@ extension Analysis {
             let sortedUse = use.compactMap { $0 }.sorted()
             let base = sortedUse[sortedUse.count / 5]
             baseloads.append(base * 4)
-            for u in use.compactMap({ $0 }) { ins.flexibleKWh += max(0, u - base) }
 
             ins.events += events(store, slots: slots, use: use, base: base)
         }
 
         ins.days = dayCount
         ins.summary = total
+        ins.summary.days = dayCount
         ins.summary.marketPrice = priceN > 0 ? priceSum / Double(priceN) : nil
         ins.hours = (0..<24).map { h in
             HourStat(hour: h, kWh: dayCount > 0 ? hourKWh[h] / Double(dayCount) : 0,
@@ -318,7 +448,6 @@ extension Analysis {
             guard prices.allSatisfy({ $0 != nil }) else { continue }
             let cost = zip(profile, prices).reduce(0) { $0 + $1.0 * $1.1! }
 
-            // Try every start from 12 h before to 12 h after.
             var bestStart = first, bestCost = cost
             for shift in -48...48 where shift != 0 {
                 var c = 0.0

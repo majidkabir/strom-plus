@@ -17,6 +17,8 @@ struct UsageView: View {
         var summary: PageSummary
         var scale: Level.Scale
         var domain: ClosedRange<Date>
+        /// The page before, for "vs last month".
+        var previous: PageSummary?
     }
 
     var body: some View {
@@ -70,8 +72,14 @@ struct UsageView: View {
     private var currentStart: Date { pageStart ?? defaultStart(for: res, near: nil) }
 
     private func defaultStart(for res: Resolution, near: Date?) -> Date {
-        let anchor = near ?? store.latestUsageDay ?? Time.startOfDay(.now)
+        var anchor = near ?? store.latestUsageDay ?? Time.startOfDay(.now)
         guard let page = res.page else { return anchor }
+        // Early in a month the month view would be nearly empty: start on the last full month.
+        if near == nil, res == .day, Time.calendar.component(.day, from: anchor) < 7,
+           let prev = Time.calendar.date(byAdding: .month, value: -1, to: anchor),
+           let first = store.firstUsageSlot, Time.date(first) <= prev {
+            anchor = prev
+        }
         return Time.calendar.dateInterval(of: page, for: anchor)?.start ?? anchor
     }
 
@@ -129,7 +137,13 @@ struct UsageView: View {
         let prices = buckets.compactMap { $0.hasUsage ? ($0.paidPrice ?? $0.marketPrice) : $0.marketPrice }
         let first = buckets.first?.start ?? currentStart
         let last = buckets.last?.end ?? currentStart.addingTimeInterval(86_400)
-        data = PageData(buckets: buckets, summary: summary, scale: Level.Scale(prices), domain: first...last)
+        var previous: PageSummary?
+        if let page = res.page, let prevStart = Time.calendar.date(byAdding: page, value: -1, to: currentStart) {
+            let p = Analysis.summary(Analysis.buckets(store, res, pageStart: prevStart), store: store)
+            // Compare like with like: only when the earlier page has as many days of data.
+            if p.kWh > 0, p.days >= summary.days { previous = p }
+        }
+        data = PageData(buckets: buckets, summary: summary, scale: Level.Scale(prices), domain: first...last, previous: previous)
     }
 
     private func value(_ b: Bucket) -> Double { metric == .kWh ? b.kWh : b.cost }
@@ -159,62 +173,19 @@ struct UsageView: View {
         let pick = selectedBucket(data)
         let noUsage = !data.buckets.contains { $0.hasUsage }
         Card {
-            // What you are looking at: the selected bar, or the page total.
-            VStack(alignment: .leading, spacing: 2) {
-                Text(pick.map(label) ?? (metric == .kWh ? "Used" : "Cost"))
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
-                HStack(alignment: .firstTextBaseline, spacing: 8) {
-                    let b = pick
-                    let v = b.map(value) ?? (metric == .kWh ? data.summary.kWh : data.summary.cost)
-                    Text(metric == .kWh ? Format.kWh(v) : Format.krWhole(v))
-                        .font(.system(size: 34, weight: .bold, design: .rounded).monospacedDigit())
-                        .contentTransition(.numericText())
-                    if let b, let p = b.paidPrice ?? b.marketPrice {
-                        Text("at " + Format.perKWh(p))
-                            .font(.subheadline.weight(.semibold))
-                            .foregroundStyle(level(b, data.scale)?.color ?? .secondary)
-                    }
-                }
-                if let b = pick, b.hasUsage {
-                    Text(metric == .kWh ? Format.krWhole(b.cost) : Format.kWh(b.kWh))
-                        .font(.subheadline.monospacedDigit())
-                        .foregroundStyle(.secondary)
-                }
-            }
-            .frame(height: 76, alignment: .topLeading)
-            .accessibilityElement(children: .combine)
-
-            Chart {
-                ForEach(data.buckets) { b in
-                    if let p = b.marketPrice {
-                        LineMark(x: .value("Time", b.start.addingTimeInterval(b.end.timeIntervalSince(b.start) / 2)),
-                                 y: .value("Price", p))
-                            .interpolationMethod(res == .quarter || res == .hour ? .stepCenter : .monotone)
-                            .foregroundStyle(Theme.spot)
-                            .lineStyle(StrokeStyle(lineWidth: 2))
-                    }
-                }
-                if let pick {
-                    RuleMark(x: .value("Selected", pick.start.addingTimeInterval(pick.end.timeIntervalSince(pick.start) / 2)))
-                        .foregroundStyle(.primary.opacity(0.4))
-                }
-            }
-            .chartXScale(domain: data.domain)
-            .chartXAxis(.hidden)
-            .chartYAxis {
-                AxisMarks(position: .leading, values: .automatic(desiredCount: 3)) { _ in
-                    AxisGridLine()
-                    AxisValueLabel()
-                }
-            }
-            .chartYAxisLabel("Price kr/kWh", position: .topLeading)
-            .frame(height: 80)
-            .environment(\.timeZone, Time.zone)
-            .dynamicTypeSize(...DynamicTypeSize.xxLarge)
-
+            header(data, pick: pick)
             Chart {
                 ForEach(data.buckets) { b in bar(b, data: data, pick: pick) }
+                if res == .year {
+                    ForEach(data.buckets.filter { $0.hasUsage && $0.daysWithUsage < 360 }) { b in
+                        RuleMark(x: .value("Year", b.start.addingTimeInterval(b.end.timeIntervalSince(b.start) / 2)),
+                                 yStart: .value("Zero", 0.0), yEnd: .value("Top", value(b)))
+                            .foregroundStyle(.clear)
+                            .annotation(position: .top, spacing: 4) {
+                                Text("\(max(1, b.daysWithUsage / 30)) mo").font(.caption2).foregroundStyle(.secondary)
+                            }
+                    }
+                }
             }
             .chartXScale(domain: data.domain)
             .chartXSelection(value: $selected)
@@ -229,13 +200,13 @@ struct UsageView: View {
                 }
             }
             .chartYAxis {
-                AxisMarks(position: .leading) { _ in
+                AxisMarks(position: .leading, values: .automatic(desiredCount: 4)) { _ in
                     AxisGridLine()
                     AxisValueLabel()
                 }
             }
             .chartYAxisLabel(metric == .kWh ? "kWh" : "kr", position: .topLeading)
-            .frame(height: 220)
+            .frame(height: 210)
             .environment(\.timeZone, Time.zone)
             .dynamicTypeSize(...DynamicTypeSize.xxLarge)
             .overlay {
@@ -248,11 +219,50 @@ struct UsageView: View {
                         .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
                 }
             }
-            LevelLegend(scale: data.scale)
-            Text("Bars are coloured by the price you paid. The blue line is the price.")
-                .font(.caption)
-                .foregroundStyle(.secondary)
+            LevelLegend(note: res == .quarter || res == .hour ? "price at the time" : "price you paid")
         }
+    }
+
+    /// The selected bar, or the page total, in one compact block.
+    @ViewBuilder private func header(_ data: PageData, pick: Bucket?) -> some View {
+        let kWh = pick?.kWh ?? data.summary.kWh
+        let cost = pick?.cost ?? data.summary.cost
+        let paid = pick.flatMap { $0.paidPrice ?? $0.marketPrice } ?? data.summary.paidPrice
+        let gain = pick == nil ? data.summary.timingGain
+            : pick.flatMap { b in b.marketPrice.flatMap { m in b.paidPrice.map { (m - $0) / m } } }
+        VStack(alignment: .leading, spacing: 4) {
+            Text(pick.map(label) ?? "Total")
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+                .lineLimit(1)
+            HStack(alignment: .firstTextBaseline, spacing: 10) {
+                Text(metric == .kWh ? Format.kWh(kWh) : Format.krWhole(cost))
+                    .font(.system(size: 32, weight: .bold, design: .rounded).monospacedDigit())
+                    .contentTransition(.numericText())
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.6)
+                Text(metric == .kWh ? Format.krWhole(cost) : Format.kWh(kWh))
+                    .font(.headline.monospacedDigit())
+                    .foregroundStyle(.secondary)
+                    .lineLimit(1)
+            }
+            HStack(spacing: 8) {
+                if let paid { Text(Format.perKWh(paid)).monospacedDigit() }
+                if let gain, kWh > 0 {
+                    let good = gain >= 0
+                    Text("\(Format.percent(abs(gain))) \(good ? "below" : "above") average price")
+                        .font(.caption.weight(.semibold))
+                        .padding(.horizontal, 8)
+                        .padding(.vertical, 3)
+                        .foregroundStyle(good ? Theme.saving : Level.expensive.color)
+                        .background((good ? Theme.saving : Level.expensive.color).opacity(0.12), in: Capsule())
+                }
+            }
+            .font(.subheadline)
+            .foregroundStyle(.secondary)
+        }
+        .frame(minHeight: 84, alignment: .topLeading)
+        .accessibilityElement(children: .combine)
     }
 
     private func bar(_ b: Bucket, data: PageData, pick: Bucket?) -> some ChartContent {
@@ -292,34 +302,41 @@ struct UsageView: View {
 
     // MARK: - Summary
 
+    /// Where the money went, and how it compares with the period before.
     @ViewBuilder private func summary(_ data: PageData) -> some View {
         let s = data.summary
         if s.kWh > 0 {
+            let fixed = store.setup.monthlyFixed * Double(s.days) / 30.4
             Card {
-                LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], alignment: .leading, spacing: 14) {
-                    Stat(value: Format.kWh(s.kWh), label: "Used")
-                    Stat(value: Format.krWhole(s.cost), label: "Energy cost incl. VAT")
-                    if let paid = s.paidPrice { Stat(value: Format.perKWh(paid), label: "You paid on average") }
-                    if let gain = s.timingGain {
-                        Stat(value: (gain >= 0 ? "−" : "+") + Format.percent(abs(gain)),
-                             label: gain >= 0 ? "Below the average price" : "Above the average price",
-                             tint: gain >= 0 ? Theme.saving : Level.expensive.color)
+                CardTitle(title: "Where the money went", symbol: "chart.pie.fill")
+                CostBreakdown(spot: s.spotCost, grid: s.gridCost, supplier: s.supplierCost, fixed: fixed)
+                if let p = data.previous, p.cost > 0 {
+                    let change = (s.cost - p.cost) / p.cost
+                    let kWhChange = p.kWh > 0 ? (s.kWh - p.kWh) / p.kWh : 0
+                    Divider()
+                    HStack(spacing: 10) {
+                        Image(systemName: change <= 0 ? "arrow.down.right.circle.fill" : "arrow.up.right.circle.fill")
+                            .font(.title2)
+                            .foregroundStyle(change <= 0 ? Theme.saving : Level.expensive.color)
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("\(Format.percent(abs(change))) \(change <= 0 ? "less" : "more") than \(previousName)")
+                                .font(.subheadline.weight(.semibold))
+                            Text("\(Format.krWhole(p.cost)) then · use \(kWhChange <= 0 ? "down" : "up") \(Format.percent(abs(kWhChange)))")
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                        }
                     }
                 }
-                if let gain = s.timingGain, let market = s.marketPrice {
-                    Text(gain >= 0
-                         ? "Good timing: using power evenly would have cost \(Format.krWhole(market * s.kWh)), \(Format.krWhole(market * s.kWh - s.cost)) more."
-                         : "Using power evenly would have cost \(Format.krWhole(market * s.kWh)), \(Format.krWhole(s.cost - market * s.kWh)) less. See Insights for what to move.")
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
-                }
-                if res == .month || res == .year, store.setup.monthlyFixed > 0 {
-                    Divider()
-                    Text("Plus fixed fees of about \(Format.krWhole(store.setup.monthlyFixed)) a month (grid subscription and supplier fee).")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                }
             }
+        }
+    }
+
+    private var previousName: String {
+        switch res {
+        case .quarter, .hour: "the day before"
+        case .day: "the month before"
+        case .month: "the year before"
+        case .year: "before"
         }
     }
 

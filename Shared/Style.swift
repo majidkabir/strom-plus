@@ -90,4 +90,7 @@ enum Format {
     static func day(_ date: Date) -> String { dayLong.string(from: date) }
     static func shortDay(_ date: Date) -> String { dayShort.string(from: date) }
     static func month(_ date: Date) -> String { monthYear.string(from: date) }
+    private static let monthOnly = formatter("MMMM")
+    /// "December"
+    static func monthName(_ date: Date) -> String { monthOnly.string(from: date) }
 }
