@@ -77,10 +77,10 @@ struct PlanView: View {
                         .frame(width: 48, height: 48)
                         .background(Theme.saving.gradient, in: Circle())
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(today >= 0.5 ? "Waiting saves \(Format.kr(today)) now" : "Now is already a good time")
+                        Text(today >= 0.5 ? "Start at the times below: save \(Format.kr(today))" : "Now is already a good time")
                             .font(.headline)
                         if yearly >= 10 {
-                            Text("Timing like this every time: about \(Format.krWhole(yearly)) a year")
+                            Text("Doing this every time: about \(Format.krWhole(yearly)) a year")
                                 .font(.subheadline)
                                 .foregroundStyle(.secondary)
                         }
