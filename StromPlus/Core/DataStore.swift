@@ -33,7 +33,7 @@ final class DataStore: ObservableObject {
     }
     private(set) var pricer: Pricer
     /// Bumped whenever data changes, so views can cache derived results.
-    @Published private(set) var revision = 0
+    @Published private(set) var revision = 0 { didSet { days = [:] } }
 
     /// How far back the first sync goes.
     static let historyDays = 400
@@ -63,6 +63,30 @@ final class DataStore: ObservableObject {
 
     func parts(_ slot: Slot) -> KWhPrice? {
         spot[slot].map { pricer.price(spotPerMWh: $0, at: slot) }
+    }
+
+    /// Price facts for one day, cached by the day's first slot.
+    struct DayPrices {
+        var scale: Level.Scale
+        var average: Double
+    }
+    private var days: [Slot: DayPrices] = [:]
+
+    func day(_ s: Slot) -> DayPrices? {
+        let first = s - Time.quarterOfDay(s)
+        if let d = days[first] { return d }
+        let prices = (first..<(first + 96)).compactMap { price($0) }
+        guard !prices.isEmpty else { return nil }
+        let d = DayPrices(scale: Level.Scale(prices), average: prices.reduce(0, +) / Double(prices.count))
+        days[first] = d
+        return d
+    }
+
+    /// Where this slot's price sits within its own day: the cheapest, middle or dearest third.
+    /// Comparing within the day keeps winter and summer fair: it is about timing, not the season.
+    func dayLevel(_ s: Slot) -> Level? {
+        guard let p = price(s), let d = day(s) else { return nil }
+        return d.scale.level(p)
     }
 
     var lastUsageSlot: Slot? { usage.keys.max() }

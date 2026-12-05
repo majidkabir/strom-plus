@@ -1,7 +1,7 @@
 import SwiftUI
 import Charts
 
-/// How well your usage is timed, and exactly what to change to pay less.
+/// How well your usage is timed, what it costs you, and exactly what to change.
 struct InsightsView: View {
     @EnvironmentObject private var store: DataStore
     @State private var days = 30
@@ -21,9 +21,9 @@ struct InsightsView: View {
                         }
                         .pickerStyle(.segmented)
                         if let ins = insights, ins.days > 0 {
-                            scoreCard(ins)
-                            actionsCard(ins).id("tips")
-                            hoursCard(ins).id("hours")
+                            shareCard(ins)
+                            moneyCard(ins).id("tips")
+                            weekCard(ins).id("hours")
                             loadsCard(ins).id("loads")
                             trendCard(ins).id("days")
                         } else if insights != nil {
@@ -51,104 +51,78 @@ struct InsightsView: View {
 
     private var periodName: String { days == 365 ? "12 months" : "\(days) days" }
 
-    // MARK: - Score
+    // MARK: - Share
 
     @Environment(\.dynamicTypeSize) private var typeSize
 
-    private func scoreCard(_ ins: Insights) -> some View {
+    private func shareCard(_ ins: Insights) -> some View {
         let layout = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 12)) : AnyLayout(HStackLayout(spacing: 16))
+        let streak = self.streak(ins)
         return Card {
             layout {
-                ScoreRing(score: ins.score ?? 0)
-                    .frame(width: 96, height: 96)
+                ShareRing(split: ins.split)
+                    .frame(width: 104, height: 104)
                 VStack(alignment: .leading, spacing: 6) {
                     HStack(spacing: 2) {
                         Text(ins.grade).font(.title3.weight(.bold))
-                        InfoButton(title: "Timing score", text: Explain.score)
+                        InfoButton(title: "Cheap-hour share", text: Explain.share)
                     }
-                    if let paid = ins.summary.paidPrice, let market = ins.summary.marketPrice {
-                        Text("You paid **\(Format.perKWh(paid))**. Using power evenly would have cost \(Format.perKWh(market)).")
-                            .font(.subheadline)
-                            .foregroundStyle(.secondary)
-                            .fixedSize(horizontal: false, vertical: true)
-                    }
-                    HStack(spacing: 8) {
-                        if let now = ins.score, let before = ins.previousScore, now != before {
-                            Chip(text: "\(now > before ? "▲" : "▼") \(abs(now - before)) vs previous \(periodName)",
-                                 color: now > before ? Theme.saving : Level.expensive.color)
+                    Text("of your power ran at the day's cheapest hours. Spread evenly, it would be 33 %.")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                    HStack(spacing: 6) {
+                        if let before = ins.previousShare, abs(ins.share - before) >= 0.01 {
+                            let up = ins.share > before
+                            Chip(text: "\(up ? "▲ Up" : "▼ Down") from \(Format.percent(before))",
+                                 color: up ? Theme.saving : .orange)
                         }
-                        if ins.streak >= 2 {
-                            Chip(text: "🔥 \(ins.streak) good days", color: .orange)
-                        }
+                        if streak >= 2 { Chip(text: "🔥 \(streak) days in a row", color: .orange) }
                     }
                 }
             }
-            if let market = ins.summary.marketPrice, ins.summary.kWh > 0 {
-                // What timing was worth in money over the period, against using power evenly.
-                let effect = market * ins.summary.kWh - ins.summary.cost
-                Label {
-                    Text(effect >= 0
-                         ? "Good timing **saved you \(Format.krRound(effect))** in these \(periodName)."
-                         : "Timing **cost you \(Format.krRound(-effect)) extra** in these \(periodName).")
-                } icon: {
-                    Image(systemName: effect >= 0 ? "hand.thumbsup.fill" : "exclamationmark.circle.fill")
-                        .foregroundStyle(effect >= 0 ? Theme.saving : Level.expensive.color)
-                }
-                .font(.subheadline)
-            }
-            if let score = ins.score, let potential = ins.potentialScore, potential >= score + 3 {
-                Label {
-                    Text("Do the steps below and your score goes to **\(potential)**.")
-                } icon: {
-                    Image(systemName: "arrow.up.forward.circle.fill").foregroundStyle(Theme.saving)
-                }
-                .font(.subheadline)
+            let goal = ins.potentialShare
+            if goal >= ins.share + 0.03 {
+                GoalBar(now: ins.share, goal: goal)
             }
         }
     }
 
-    // MARK: - Actions
+    /// Days in a row, ending with the newest, that beat using power evenly.
+    private func streak(_ ins: Insights) -> Int {
+        var n = 0
+        for d in ins.dayShares.reversed() { if d.split.cheapShare > 1.0 / 3 { n += 1 } else { break } }
+        return n
+    }
 
-    private func actionsCard(_ ins: Insights) -> some View {
-        Card {
-            VStack(alignment: .leading, spacing: 2) {
-                HStack(spacing: 2) {
-                    Text("You could save").font(.subheadline).foregroundStyle(.secondary)
-                    InfoButton(title: "How this is worked out", text: Explain.savings)
-                }
-                HStack(alignment: .firstTextBaseline, spacing: 6) {
-                    Text(Format.krRound(ins.actionTotal))
-                        .font(.system(size: 40, weight: .bold, design: .rounded).monospacedDigit())
-                        .foregroundStyle(Theme.saving)
-                    Text("a month").font(.title3.weight(.semibold)).foregroundStyle(.secondary)
-                }
-                Text("About \(Format.krRound(ins.actionTotal * 12)) a year, just by changing when things run.")
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
+    // MARK: - Money and actions
+
+    private func moneyCard(_ ins: Insights) -> some View {
+        let top = max(ins.monthPaid, ins.monthEven, 1)
+        let effect = ins.monthEven - ins.monthPaid
+        return Card {
+            CardTitle(title: "Your power bill a month", subtitle: "Same power, three ways. Fixed fees not included.", info: Explain.money)
+            VStack(spacing: 10) {
+                BillRow(label: "You now", amount: ins.monthPaid, top: top, color: Color(.systemGray), bold: true)
+                BillRow(label: "Spread evenly", amount: ins.monthEven, top: top, color: Color(.systemGray3))
+                BillRow(label: "With the tips", amount: ins.monthBest, top: top, color: Theme.saving, bold: true)
             }
+            VStack(alignment: .leading, spacing: 4) {
+                if abs(effect) >= 1 {
+                    Text(effect >= 0
+                         ? "Your timing already saves **\(Format.krRound(effect))** a month."
+                         : "Your timing costs **\(Format.krRound(-effect))** a month extra.")
+                }
+                if ins.actionTotal >= 1 {
+                    Text("The tips below save **\(Format.krRound(ins.actionTotal))** a month, about \(Format.krRound(ins.actionTotal * 12)) a year.")
+                        .foregroundStyle(Theme.saving)
+                }
+            }
+            .font(.subheadline)
+            .fixedSize(horizontal: false, vertical: true)
             ForEach(ins.actions) { action in
                 Divider()
-                HStack(alignment: .top, spacing: 12) {
-                    Image(systemName: action.symbol)
-                        .font(.body.weight(.semibold))
-                        .foregroundStyle(.tint)
-                        .frame(width: 36, height: 36)
-                        .background(Color.accentColor.opacity(0.12), in: RoundedRectangle(cornerRadius: 9, style: .continuous))
-                    VStack(alignment: .leading, spacing: 2) {
-                        HStack(alignment: .firstTextBaseline) {
-                            Text(action.title).font(.subheadline.weight(.semibold))
-                            Spacer(minLength: 6)
-                            Text((action.maybe ? "up to " : "") + Format.krRound(action.perMonth) + "/mo")
-                                .font(.subheadline.weight(.bold).monospacedDigit())
-                                .foregroundStyle(action.maybe ? Color.secondary : Theme.saving)
-                                .fixedSize()
-                        }
-                        Text(action.detail)
-                            .font(.footnote)
-                            .foregroundStyle(.secondary)
-                            .fixedSize(horizontal: false, vertical: true)
-                    }
-                }
+                ActionRow(action: action)
             }
             if ins.events.contains(where: { $0.kind == .cooking }) {
                 Text("Cooking around dinner isn't counted: it happens when you eat.")
@@ -158,46 +132,22 @@ struct InsightsView: View {
         }
     }
 
-    // MARK: - Hours
+    // MARK: - Week
 
-    private func hoursCard(_ ins: Insights) -> some View {
-        let scale = Level.Scale(ins.hours.compactMap(\.price))
-        let dear = Set(ins.dearestHours)
-        return Card {
-            CardTitle(title: "Your day", subtitle: "How much power you use at each hour (kWh), on an average day.", info: Explain.yourDay)
-            Chart {
-                ForEach(ins.hours.filter { dear.contains($0.hour) }) { h in
-                    RectangleMark(xStart: .value("From", Double(h.hour)), xEnd: .value("To", Double(h.hour + 1)))
-                        .foregroundStyle(Level.expensive.color.opacity(0.08))
-                }
-                ForEach(ins.hours) { h in
-                    RectangleMark(xStart: .value("From", Double(h.hour) + 0.1), xEnd: .value("To", Double(h.hour) + 0.9),
-                                  yStart: .value("Zero", 0.0), yEnd: .value("kWh", h.kWh))
-                        .foregroundStyle((h.price.map { scale.level($0).color } ?? .gray).gradient)
-                        .cornerRadius(3)
+    private func weekCard(_ ins: Insights) -> some View {
+        Card {
+            CardTitle(title: "When you use power", subtitle: "Average per hour, by weekday. Darker is more.", info: Explain.yourDay)
+            WeekHeatmap(ins: ins)
+            Group {
+                if let hot = ins.hotSpot {
+                    Text("**\(WeekHeatmap.longDays[hot.weekday]) \(Format.hourRanges(hot.hours))** stands out: \(Format.kWh(hot.kWh)) on average, at the dearest time of day.")
+                } else {
+                    Text("**\(Format.hourRanges(ins.dearestHours))** is the dearest time of day.")
                 }
             }
-            .chartXScale(domain: 0.0...24.0)
-            .chartXAxis {
-                AxisMarks(values: [0.0, 3, 6, 9, 12, 15, 18, 21, 24]) { v in
-                    AxisGridLine()
-                    AxisValueLabel { if let h = v.as(Double.self) { Text(String(format: "%02d", Int(h) % 24)) } }
-                }
-            }
-            .chartYAxis {
-                AxisMarks(position: .leading, values: .automatic(desiredCount: 3)) { _ in
-                    AxisGridLine()
-                    AxisValueLabel()
-                }
-            }
-            .chartYAxisLabel("kWh", position: .topLeading)
-            .dynamicTypeSize(...DynamicTypeSize.xxLarge)
-            .frame(height: 160)
-            LevelLegend(note: "usual price")
-            Text("**\(Format.hourRanges(ins.dearestHours))** is the dearest time. \(Format.percent(ins.peakShareKWh)) of your power is used then, and it makes up \(Format.percent(ins.peakShareCost)) of the cost.")
-                .font(.subheadline)
-                .foregroundStyle(.secondary)
-                .fixedSize(horizontal: false, vertical: true)
+            .font(.subheadline)
+            .foregroundStyle(.secondary)
+            .fixedSize(horizontal: false, vertical: true)
         }
     }
 
@@ -207,10 +157,10 @@ struct InsightsView: View {
         let movable = ins.events.filter { $0.movable && $0.saving >= 0.5 }
         let shown = Array(movable.prefix(showAllLoads ? 20 : 3))
         return Card {
-            CardTitle(title: "Biggest missed savings",
-                      subtitle: "Big runs that would have been cheaper at another time the same day.", info: Explain.bigLoads)
+            CardTitle(title: "Runs worth moving",
+                      subtitle: "The same run, started at the cheapest time within 12 hours.", info: Explain.bigLoads)
             if shown.isEmpty {
-                Label("Nothing to move: your big loads already run at good times.", systemImage: "checkmark.seal.fill")
+                Label("Nothing to move: your big runs already start at good times.", systemImage: "checkmark.seal.fill")
                     .font(.subheadline)
                     .foregroundStyle(Theme.saving)
             }
@@ -231,56 +181,79 @@ struct InsightsView: View {
 
     private struct TrendPoint: Identifiable {
         var start: Date
-        var gain: Double
+        var split: LevelSplit
         var id: Date { start }
     }
 
     private func trend(_ ins: Insights) -> [TrendPoint] {
-        guard days > 30 else { return ins.dayScores.map { TrendPoint(start: $0.day, gain: $0.gain) } }
-        // Longer periods: one bar per week, weighted by use.
-        let weeks = Dictionary(grouping: ins.dayScores) { Time.calendar.dateInterval(of: .weekOfYear, for: $0.day)?.start ?? $0.day }
-        return weeks.map { start, list in
-            let kWh = list.reduce(0) { $0 + $1.kWh }
-            let gain = kWh > 0 ? list.reduce(0) { $0 + $1.gain * $1.kWh } / kWh : 0
-            return TrendPoint(start: start, gain: gain)
+        guard days > 30 else { return ins.dayShares.map { TrendPoint(start: $0.day, split: $0.split) } }
+        // Longer periods: one bar per week.
+        let weeks = Dictionary(grouping: ins.dayShares) { Time.calendar.dateInterval(of: .weekOfYear, for: $0.day)?.start ?? $0.day }
+        return weeks.map { start, list in TrendPoint(start: start, split: list.reduce(LevelSplit()) { $0 + $1.split }) }
+            .sorted { $0.start < $1.start }
+    }
+
+    private struct TrendPiece: Identifiable {
+        var start: Date
+        var level: Level
+        var low: Double
+        var high: Double
+        var id: String { "\(start.timeIntervalSince1970)-\(level.rawValue)" }
+    }
+
+    private func pieces(_ points: [TrendPoint]) -> [TrendPiece] {
+        points.flatMap { p in
+            var y = 0.0
+            return [Level.cheap, .normal, .expensive].map { l in
+                let v = p.split.share(l) * 100
+                defer { y += v }
+                return TrendPiece(start: p.start, level: l, low: y, high: y + v)
+            }
         }
-        .sorted { $0.start < $1.start }
     }
 
     private func trendCard(_ ins: Insights) -> some View {
         let points = trend(ins)
-        let good = points.filter { $0.gain >= 0 }.count
+        let good = points.filter { $0.split.cheapShare > 1.0 / 3 }.count
         let unit = days > 30 ? "weeks" : "days"
+        let barUnit: Calendar.Component = days > 30 ? .weekOfYear : .day
         return Card {
-            CardTitle(title: "Your timing over time",
-                      subtitle: "\(good) of \(points.count) \(unit) cheaper than the average price.", info: Explain.trend)
-            Chart(points) { p in
-                BarMark(x: .value("When", p.start, unit: days > 30 ? .weekOfYear : .day),
-                        y: .value("Gain", max(-0.5, min(0.5, p.gain)) * 100))
-                    .foregroundStyle(p.gain >= 0 ? Theme.saving : Level.expensive.color)
-                    .cornerRadius(2)
-            }
-            .chartYScale(domain: -50...50)
-            .chartYAxis {
-                AxisMarks(position: .leading, values: [-50, 0, 50]) { v in
-                    AxisGridLine()
-                    AxisValueLabel {
-                        if let p = v.as(Int.self) { Text(p == 0 ? "avg" : (p > 0 ? "cheaper" : "dearer")) }
+            CardTitle(title: "Day by day",
+                      subtitle: "\(good) of \(points.count) \(unit) beat using power evenly.", info: Explain.trend)
+            Chart {
+                ForEach(pieces(points)) { p in
+                    BarMark(x: .value("When", p.start, unit: barUnit),
+                            yStart: .value("Low", p.low), yEnd: .value("High", p.high))
+                        .foregroundStyle(p.level.color)
+                }
+                RuleMark(y: .value("Even", 100.0 / 3))
+                    .foregroundStyle(.primary.opacity(0.7))
+                    .lineStyle(StrokeStyle(lineWidth: 1.5, dash: [4, 3]))
+                    .annotation(position: .top, alignment: .trailing, spacing: 2) {
+                        Text("even").font(.caption2.weight(.semibold)).foregroundStyle(.secondary)
                     }
+            }
+            .chartYScale(domain: 0...100)
+            .chartYAxis {
+                AxisMarks(position: .leading, values: [0, 50, 100]) { v in
+                    AxisGridLine()
+                    AxisValueLabel { if let p = v.as(Int.self) { Text("\(p) %") } }
                 }
             }
             .chartXAxis {
                 AxisMarks(values: .automatic(desiredCount: 4)) { _ in
-                    AxisGridLine()
                     AxisValueLabel(format: .dateTime.day().month(.abbreviated))
                 }
             }
             .environment(\.timeZone, Time.zone)
             .dynamicTypeSize(...DynamicTypeSize.xxLarge)
-            .frame(height: 120)
+            .frame(height: 130)
+            LevelLegend(note: "share of each day's power")
         }
     }
 }
+
+// MARK: - Pieces
 
 struct Chip: View {
     let text: String
@@ -296,30 +269,185 @@ struct Chip: View {
     }
 }
 
-struct ScoreRing: View {
-    let score: Int
-    @State private var shown = 0.0
-
-    private var color: Color {
-        score >= 55 ? Level.cheap.color : (score >= 45 ? Level.normal.color : Level.expensive.color)
-    }
+/// A donut of the three shares with the cheap share in the middle.
+struct ShareRing: View {
+    let split: LevelSplit
 
     var body: some View {
+        let cheap = split.share(.cheap), normal = split.share(.normal)
         ZStack {
-            Circle().stroke(Color(.tertiarySystemFill), lineWidth: 11)
-            Circle()
-                .trim(from: 0, to: shown)
-                .stroke(color.gradient, style: StrokeStyle(lineWidth: 11, lineCap: .round))
-                .rotationEffect(.degrees(-90))
+            Circle().stroke(Color(.tertiarySystemFill), lineWidth: 12)
+            arc(from: 0, to: cheap, color: Level.cheap.color)
+            arc(from: cheap, to: cheap + normal, color: Level.normal.color)
+            arc(from: cheap + normal, to: 1, color: Level.expensive.color)
             VStack(spacing: 0) {
-                Text("\(score)").font(.system(size: 32, weight: .bold, design: .rounded).monospacedDigit())
-                Text("of 100").font(.caption2).foregroundStyle(.secondary)
+                Text(Format.percent(cheap))
+                    .font(.system(size: 28, weight: .bold, design: .rounded).monospacedDigit())
+                    .foregroundStyle(Level.cheap.color)
+                    .minimumScaleFactor(0.7)
+                Text("cheap").font(.caption).foregroundStyle(.secondary)
             }
         }
-        .onAppear { withAnimation(.easeOut(duration: Demo.isOn ? 0 : 0.8)) { shown = Double(score) / 100 } }
-        .onChange(of: score) { _, new in withAnimation(.easeOut(duration: 0.5)) { shown = Double(new) / 100 } }
+        .padding(6)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("Timing score \(score) of 100")
+        .accessibilityLabel("\(Format.percent(cheap)) of your power at cheap hours")
+    }
+
+    private func arc(from a: Double, to b: Double, color: Color) -> some View {
+        // A small gap between the parts keeps them apart.
+        let gap = b - a > 0.02 ? 0.006 : 0
+        return Circle()
+            .trim(from: a + gap, to: max(a + gap, b - gap))
+            .stroke(color, style: StrokeStyle(lineWidth: 12, lineCap: .butt))
+            .rotationEffect(.degrees(-90))
+    }
+}
+
+/// Where the cheap share is now, where the tips take it, and what even use gives.
+struct GoalBar: View {
+    let now: Double
+    let goal: Double
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            HStack {
+                Text("Now **\(Format.percent(now))**")
+                Spacer()
+                Text("With the tips below **\(Format.percent(goal))**").foregroundStyle(Theme.saving)
+            }
+            .font(.subheadline.monospacedDigit())
+            GeometryReader { geo in
+                let w = geo.size.width
+                ZStack(alignment: .leading) {
+                    Capsule().fill(Color(.tertiarySystemFill))
+                    Capsule().fill(Theme.saving.opacity(0.25)).frame(width: w * min(1, goal))
+                    Capsule().fill(Theme.saving).frame(width: w * min(1, now))
+                    Rectangle().fill(.primary.opacity(0.55)).frame(width: 2, height: 16).offset(x: w / 3 - 1)
+                }
+            }
+            .frame(height: 10)
+            GeometryReader { geo in
+                Text("even 33 %").font(.caption2).foregroundStyle(.secondary).fixedSize()
+                    .offset(x: geo.size.width / 3 - 24)
+            }
+            .frame(height: 12)
+        }
+        .accessibilityElement(children: .combine)
+    }
+}
+
+/// One horizontal bar of the monthly bill comparison.
+struct BillRow: View {
+    let label: String
+    let amount: Double
+    let top: Double
+    let color: Color
+    var bold = false
+
+    var body: some View {
+        HStack(spacing: 10) {
+            Text(label)
+                .font(.subheadline.weight(bold ? .semibold : .regular))
+                .frame(width: 104, alignment: .leading)
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
+            GeometryReader { geo in
+                RoundedRectangle(cornerRadius: 5, style: .continuous)
+                    .fill(color)
+                    .frame(width: max(4, geo.size.width * amount / top))
+            }
+            .frame(height: 22)
+            Text(Format.krRound(amount))
+                .font(.subheadline.weight(bold ? .bold : .regular).monospacedDigit())
+                .foregroundStyle(color == Theme.saving ? Theme.saving : .primary)
+                .frame(width: 72, alignment: .trailing)
+        }
+        .accessibilityElement(children: .combine)
+    }
+}
+
+struct ActionRow: View {
+    let action: SavingAction
+
+    var body: some View {
+        HStack(alignment: .top, spacing: 12) {
+            Image(systemName: action.symbol)
+                .font(.body.weight(.semibold))
+                .foregroundStyle(.tint)
+                .frame(width: 36, height: 36)
+                .background(Color.accentColor.opacity(0.12), in: RoundedRectangle(cornerRadius: 9, style: .continuous))
+            VStack(alignment: .leading, spacing: 2) {
+                HStack(alignment: .firstTextBaseline) {
+                    Text(action.title).font(.subheadline.weight(.semibold))
+                    Spacer(minLength: 6)
+                    Text((action.maybe ? "up to " : "") + Format.krRound(action.perMonth) + "/mo")
+                        .font(.subheadline.weight(.bold).monospacedDigit())
+                        .foregroundStyle(action.maybe ? Color.secondary : Theme.saving)
+                        .fixedSize()
+                }
+                Text(action.detail)
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+    }
+}
+
+/// Weekdays down, hours across: how much power you use when, under a strip of the usual price.
+struct WeekHeatmap: View {
+    let ins: Insights
+    static let shortDays = ["M", "T", "W", "T", "F", "S", "S"]
+    static let longDays = ["Mondays", "Tuesdays", "Wednesdays", "Thursdays", "Fridays", "Saturdays", "Sundays"]
+
+    var body: some View {
+        let top = max(0.01, ins.week.flatMap { $0 }.max() ?? 0.01)
+        let scale = Level.Scale(ins.hours.compactMap(\.price))
+        let hot = ins.hotSpot
+        let labelWidth: CGFloat = 16
+        let spacing: CGFloat = 2
+        VStack(alignment: .leading, spacing: 4) {
+            HStack(spacing: spacing) {
+                Text("").frame(width: labelWidth)
+                ForEach(0..<24, id: \.self) { h in
+                    RoundedRectangle(cornerRadius: 1.5)
+                        .fill(ins.hours[h].price.map { scale.level($0).color } ?? .gray)
+                        .frame(height: 5)
+                }
+            }
+            ForEach(0..<7, id: \.self) { d in
+                HStack(spacing: spacing) {
+                    Text(Self.shortDays[d]).font(.caption2.weight(.medium)).foregroundStyle(.secondary)
+                        .frame(width: labelWidth, alignment: .leading)
+                    ForEach(0..<24, id: \.self) { h in
+                        let v = ins.week[d][h] / top
+                        let marked = hot.map { $0.weekday == d && $0.hours.contains(h) } ?? false
+                        RoundedRectangle(cornerRadius: 2.5, style: .continuous)
+                            .fill(Theme.usage.opacity(0.07 + 0.93 * pow(v, 0.75)))
+                            .overlay {
+                                if marked {
+                                    RoundedRectangle(cornerRadius: 2.5, style: .continuous)
+                                        .stroke(Level.expensive.color, lineWidth: 1.5)
+                                }
+                            }
+                            .frame(height: 15)
+                    }
+                }
+            }
+            HStack(spacing: spacing) {
+                Text("").frame(width: labelWidth)
+                ForEach(0..<24, id: \.self) { h in
+                    Text(h % 6 == 0 ? String(format: "%02d", h) : "")
+                        .font(.caption2)
+                        .foregroundStyle(.secondary)
+                        .fixedSize()
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                }
+            }
+        }
+        .dynamicTypeSize(...DynamicTypeSize.xLarge)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("Usage by weekday and hour")
     }
 }
 
@@ -336,19 +464,22 @@ struct LoadRow: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text("\(Format.shortDay(Time.date(event.start))) · \(Format.span(event.start, event.end))")
                     .font(.subheadline.weight(.semibold).monospacedDigit())
-                Text("\(event.title) · \(Format.kWh(event.kWh)) · \(Format.kr(event.cost))")
+                Text("\(event.title) · \(Format.kWh(event.kWh)) · \(Format.krWhole(event.cost))")
                     .font(.caption.monospacedDigit())
                     .foregroundStyle(.secondary)
                     .lineLimit(1)
                     .minimumScaleFactor(0.8)
-                Text("Better from \(Format.time(event.bestStart)): \(Format.kr(event.bestCost))")
+                Text("From \(Format.time(event.bestStart)): \(Format.krWhole(event.bestCost))")
                     .font(.caption.weight(.medium).monospacedDigit())
                     .foregroundStyle(Theme.saving)
             }
             Spacer(minLength: 0)
-            Text("−" + Format.krWhole(event.saving))
-                .font(.subheadline.weight(.bold).monospacedDigit())
-                .foregroundStyle(Theme.saving)
+            VStack(alignment: .trailing, spacing: 0) {
+                Text(Format.krWhole(event.saving))
+                    .font(.subheadline.weight(.bold).monospacedDigit())
+                    .foregroundStyle(Theme.saving)
+                Text("to save").font(.caption2).foregroundStyle(.secondary)
+            }
         }
         .accessibilityElement(children: .combine)
     }

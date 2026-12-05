@@ -243,3 +243,29 @@ struct CostBreakdown: View {
         .accessibilityElement(children: .combine)
     }
 }
+
+/// Green, amber and red parts of one capsule: how much power ran at cheap, normal and expensive times.
+struct ShareBar: View {
+    let split: LevelSplit
+    var height: CGFloat = 8
+
+    var body: some View {
+        GeometryReader { geo in
+            HStack(spacing: split.totalKWh > 0 ? 2 : 0) {
+                if split.totalKWh > 0 {
+                    ForEach([Level.cheap, .normal, .expensive], id: \.self) { l in
+                        let w = geo.size.width * split.share(l)
+                        if w > 0.5 { Rectangle().fill(l.color).frame(width: max(2, w - 2)) }
+                    }
+                } else {
+                    Rectangle().fill(Color(.tertiarySystemFill))
+                }
+            }
+            .frame(width: geo.size.width, alignment: .leading)
+            .clipShape(Capsule())
+        }
+        .frame(height: height)
+        .accessibilityElement()
+        .accessibilityLabel("\(Format.percent(split.share(.cheap))) cheap, \(Format.percent(split.share(.normal))) normal, \(Format.percent(split.share(.expensive))) expensive")
+    }
+}
