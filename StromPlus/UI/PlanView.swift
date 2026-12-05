@@ -169,7 +169,7 @@ struct ApplianceCard: View {
             if plan.saving >= 0.05 { SavingBadge(amount: plan.saving) }
             Text(Format.kr(plan.cost)).font(.title3.weight(.semibold).monospacedDigit())
             if let now = plan.nowCost, plan.saving >= 0.05 {
-                Text("instead of \(Format.kr(now)) if started now")
+                Text("instead of \(Format.kr(now)) now")
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }

@@ -78,7 +78,7 @@ struct NowView: View {
         return Card {
             ViewThatFits(in: .horizontal) {
                 HStack(alignment: .center) {
-                    Text("Price right now · " + Format.span(slot, slot + 1))
+                    Text(Format.span(slot, slot + 1))
                         .font(.subheadline.weight(.medium))
                         .foregroundStyle(.secondary)
                         .fixedSize()
@@ -88,7 +88,7 @@ struct NowView: View {
                 }
                 VStack(alignment: .leading, spacing: 6) {
                     HStack {
-                        Text("Price right now · " + Format.span(slot, slot + 1))
+                        Text(Format.span(slot, slot + 1))
                             .font(.subheadline.weight(.medium))
                             .foregroundStyle(.secondary)
                         InfoButton(title: "The price right now", text: Explain.priceNow)
