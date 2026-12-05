@@ -82,7 +82,7 @@ struct MonthStatus {
     var previousPerDay: Double?
     var forecast: Double { days > 0 ? cost / Double(days) * Double(daysInMonth) + fixedPerMonth : fixedPerMonth }
     var change: Double? {
-        guard let p = previousPerDay, p > 0.1, days > 0 else { return nil }
+        guard let p = previousPerDay, p > 0.1, days >= 7 else { return nil }
         return (cost / Double(days) - p) / p
     }
 }

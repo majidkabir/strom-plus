@@ -80,6 +80,19 @@ struct InsightsView: View {
                     }
                 }
             }
+            if let market = ins.summary.marketPrice, ins.summary.kWh > 0 {
+                // What timing was worth in money over the period, against using power evenly.
+                let effect = market * ins.summary.kWh - ins.summary.cost
+                Label {
+                    Text(effect >= 0
+                         ? "Good timing **saved you \(Format.krRound(effect))** in these \(periodName)."
+                         : "Timing **cost you \(Format.krRound(-effect)) extra** in these \(periodName).")
+                } icon: {
+                    Image(systemName: effect >= 0 ? "hand.thumbsup.fill" : "exclamationmark.circle.fill")
+                        .foregroundStyle(effect >= 0 ? Theme.saving : Level.expensive.color)
+                }
+                .font(.subheadline)
+            }
             if let score = ins.score, let potential = ins.potentialScore, potential >= score + 3 {
                 Label {
                     Text("Do the steps below and your score goes to **\(potential)**.")
