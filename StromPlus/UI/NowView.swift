@@ -21,6 +21,7 @@ extension DataStore {
 
 struct NowView: View {
     @EnvironmentObject private var store: DataStore
+    @EnvironmentObject private var garage: Garage
     @Binding var tab: Int
     @AppStorage("chart.hourly") private var hourly = true
     @State private var appliances = Planner.load()
@@ -180,7 +181,8 @@ struct NowView: View {
     // MARK: - Plans
 
     private func plansCard(now: Date) -> some View {
-        let plans = appliances.compactMap { Planner.plan($0, store: store, now: now) }
+        let runs = garage.cars.map(\.charge) + appliances.filter { garage.cars.isEmpty || $0.symbol != "car.fill" }
+        let plans = runs.compactMap { Planner.plan($0, store: store, now: now) }
             .sorted { $0.saving > $1.saving }
             .prefix(3)
         return Card {

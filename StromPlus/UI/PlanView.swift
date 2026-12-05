@@ -3,18 +3,24 @@ import SwiftUI
 /// Pick the cheapest time for each appliance, set a delay timer or a reminder.
 struct PlanView: View {
     @EnvironmentObject private var store: DataStore
+    @EnvironmentObject private var garage: Garage
+    @State private var path: [UUID] = []
+    @State private var addingCar = false
     @State private var appliances = Planner.load()
     @State private var editing: Appliance?
     @State private var reminders: [String: Date] = [:]
 
     var body: some View {
-        NavigationStack {
+        NavigationStack(path: $path) {
             TimelineView(.everyMinute) { context in
                 ScrollView {
                     VStack(spacing: 14) {
                         SyncBanner()
+                        sectionHeader("Cars", action: garage.cars.isEmpty ? nil : ("Add car", { addingCar = true }))
+                        CarsSection(now: context.date)
+                        sectionHeader("Appliances", action: nil)
                         summary(now: context.date)
-                        ForEach(appliances) { a in
+                        ForEach(appliances.filter { garage.cars.isEmpty || $0.symbol != "car.fill" }) { a in
                             ApplianceCard(appliance: a, plan: Planner.plan(a, store: store, now: context.date),
                                           reminder: reminders["plan-\(a.id)"],
                                           edit: { editing = a },
@@ -46,6 +52,11 @@ struct PlanView: View {
                 .background(Color(.systemGroupedBackground))
             }
             .navigationTitle("Plan")
+            .navigationDestination(for: UUID.self) { CarDetailView(carID: $0) }
+            .sheet(isPresented: $addingCar) { CarEditor(car: nil) }
+            .onAppear {
+                if Demo.isOn, Demo.screen == "car", path.isEmpty, let car = garage.cars.first { path = [car.id] }
+            }
             .refreshable { await store.sync(force: true) }
             .task { reminders = await Planner.pendingReminders() }
             .sheet(item: $editing) { a in
@@ -63,9 +74,20 @@ struct PlanView: View {
         }
     }
 
+    private func sectionHeader(_ title: String, action: (String, () -> Void)?) -> some View {
+        HStack {
+            Text(title).font(.title3.weight(.bold))
+            Spacer()
+            if let action {
+                Button(action.0, action: action.1).font(.subheadline.weight(.semibold))
+            }
+        }
+        .padding(.top, 4)
+    }
+
     /// What following every plan saves, today and over a year.
     @ViewBuilder private func summary(now: Date) -> some View {
-        let plans = appliances.compactMap { Planner.plan($0, store: store, now: now) }
+        let plans = appliances.filter { garage.cars.isEmpty || $0.symbol != "car.fill" }.compactMap { Planner.plan($0, store: store, now: now) }
         let today = plans.reduce(0) { $0 + $1.saving }
         let yearly = plans.reduce(0) { $0 + $1.saving * Double($1.appliance.runsPerWeek) * 52 }
         if !plans.isEmpty {
@@ -300,6 +322,7 @@ struct ApplianceEditor: View {
                     Toggle("Must be done by", isOn: $hasDeadline)
                     if hasDeadline {
                         DatePicker("Time", selection: $deadline, displayedComponents: .hourAndMinute)
+                            .environment(\.locale, Locale(identifier: "en_DK"))
                     }
                 } footer: {
                     Text("For the car: when you leave in the morning. Strøm+ then only looks for slots that finish in time.")

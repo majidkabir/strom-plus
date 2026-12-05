@@ -23,6 +23,9 @@ enum Format {
         v.formatted(.number.precision(.fractionLength(digits)).locale(Locale(identifier: "da_DK")))
     }
 
+    /// "1.234" or "12,5" in Danish style.
+    static func number(_ v: Double, digits: Int = 0) -> String { number(v, digits) }
+
     /// "2,34 kr"
     static func kr(_ v: Double, digits: Int = 2) -> String { number(v, digits) + "\u{00A0}kr" }
     /// "1.234 kr" for bigger amounts.

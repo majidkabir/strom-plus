@@ -431,7 +431,7 @@ extension Analysis {
 
     /// Runs of quarters well above the always-on level (≥ 1.2 kW extra), and what they would
     /// have cost if started at the cheapest time within 12 hours either side.
-    private static func events(_ store: DataStore, slots: [Slot], use: [Double?], base: Double) -> [LoadEvent] {
+    static func events(_ store: DataStore, slots: [Slot], use: [Double?], base: Double) -> [LoadEvent] {
         let extra = use.map { ($0 ?? 0) - base }
         let threshold = 0.3   // kWh per quarter = 1.2 kW
         var out: [LoadEvent] = []
