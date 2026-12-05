@@ -77,10 +77,10 @@ struct PlanView: View {
                         .frame(width: 48, height: 48)
                         .background(Theme.saving.gradient, in: Circle())
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(today >= 0.5 ? "Waiting saves \(Format.kr(today)) now" : "Now is already a good time")
+                        Text(today >= 0.5 ? "Save \(Format.kr(today)) by waiting" : "Now is already a good time")
                             .font(.headline)
                         if yearly >= 10 {
-                            Text("Timing like this every time: about \(Format.krWhole(yearly)) a year")
+                            Text("Doing this every time: about \(Format.krWhole(yearly)) a year")
                                 .font(.subheadline)
                                 .foregroundStyle(.secondary)
                         }
@@ -155,15 +155,12 @@ struct ApplianceCard: View {
 
     private func startBlock(_ plan: Plan) -> some View {
         VStack(alignment: .leading, spacing: 0) {
-            Text(plan.startsNow ? "Start now" : "Start " + Time.date(plan.start).relativeDay)
+            Text((plan.startsNow ? "Start now" : "Start " + Time.date(plan.start).relativeDay) + " · done " + Format.time(plan.end))
                 .font(.caption.weight(.semibold))
                 .foregroundStyle(.secondary)
                 .textCase(.uppercase)
             Text(Format.time(plan.start))
                 .font(.system(size: 38, weight: .bold, design: .rounded).monospacedDigit())
-            Text("until " + Format.time(plan.end))
-                .font(.subheadline)
-                .foregroundStyle(.secondary)
         }
     }
 
@@ -181,7 +178,9 @@ struct ApplianceCard: View {
 
     @ViewBuilder private func delayLabel(_ plan: Plan) -> some View {
         if !plan.startsNow {
-            Label("Delay \(plan.delay)", systemImage: "timer")
+            // Cars are scheduled by clock time; machines usually have a delay-start button.
+            Label(plan.appliance.symbol == "car.fill" ? "Set the car to \(Format.time(plan.start))" : "Delay \(plan.delay)",
+                  systemImage: plan.appliance.symbol == "car.fill" ? "clock" : "timer")
                 .font(.subheadline.weight(.medium))
                 .foregroundStyle(.secondary)
         }
