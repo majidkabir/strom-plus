@@ -144,6 +144,7 @@ struct CarDetailView: View {
 
     var body: some View {
         if let car {
+            ScrollViewReader { proxy in
             ScrollView {
                 VStack(spacing: 14) {
                     batteryCard(car)
@@ -156,6 +157,8 @@ struct CarDetailView: View {
                 .page()
             }
             .background(Color(.systemGroupedBackground))
+            .modifier(DemoScroll(proxy: proxy))
+            }
             .navigationTitle(car.name)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -229,6 +232,8 @@ struct CarDetailView: View {
                     Spacer()
                     DatePicker("Ready by", selection: readyBinding, displayedComponents: .hourAndMinute)
                         .labelsHidden()
+                        .environment(\.timeZone, Time.zone)
+                        .environment(\.locale, Locale(identifier: "en_DK"))
                 }
             }
             if kWh <= 0.05 {

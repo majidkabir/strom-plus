@@ -322,6 +322,7 @@ struct ApplianceEditor: View {
                     Toggle("Must be done by", isOn: $hasDeadline)
                     if hasDeadline {
                         DatePicker("Time", selection: $deadline, displayedComponents: .hourAndMinute)
+                            .environment(\.locale, Locale(identifier: "en_DK"))
                     }
                 } footer: {
                     Text("For the car: when you leave in the morning. Strøm+ then only looks for slots that finish in time.")
