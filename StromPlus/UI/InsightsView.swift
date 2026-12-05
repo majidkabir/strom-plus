@@ -53,9 +53,12 @@ struct InsightsView: View {
 
     // MARK: - Score
 
+    @Environment(\.dynamicTypeSize) private var typeSize
+
     private func scoreCard(_ ins: Insights) -> some View {
-        Card {
-            HStack(spacing: 16) {
+        let layout = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 12)) : AnyLayout(HStackLayout(spacing: 16))
+        return Card {
+            layout {
                 ScoreRing(score: ins.score ?? 0)
                     .frame(width: 96, height: 96)
                 VStack(alignment: .leading, spacing: 6) {
@@ -95,12 +98,12 @@ struct InsightsView: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text("You could save").font(.subheadline).foregroundStyle(.secondary)
                 HStack(alignment: .firstTextBaseline, spacing: 6) {
-                    Text(Format.krWhole(ins.actionTotal))
+                    Text(Format.krRound(ins.actionTotal))
                         .font(.system(size: 40, weight: .bold, design: .rounded).monospacedDigit())
                         .foregroundStyle(Theme.saving)
                     Text("a month").font(.title3.weight(.semibold)).foregroundStyle(.secondary)
                 }
-                Text("About \(Format.krWhole(ins.actionTotal * 12)) a year, just by moving when things run.")
+                Text("About \(Format.krRound(ins.actionTotal * 12)) a year, just by changing when things run.")
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
             }
@@ -116,9 +119,9 @@ struct InsightsView: View {
                         HStack(alignment: .firstTextBaseline) {
                             Text(action.title).font(.subheadline.weight(.semibold))
                             Spacer(minLength: 6)
-                            Text(Format.krWhole(action.perMonth) + "/mo")
+                            Text((action.maybe ? "up to " : "") + Format.krRound(action.perMonth) + "/mo")
                                 .font(.subheadline.weight(.bold).monospacedDigit())
-                                .foregroundStyle(Theme.saving)
+                                .foregroundStyle(action.maybe ? Color.secondary : Theme.saving)
                                 .fixedSize()
                         }
                         Text(action.detail)

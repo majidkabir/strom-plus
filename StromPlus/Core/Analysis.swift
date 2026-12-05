@@ -78,12 +78,12 @@ struct MonthStatus {
     var days: Int
     var daysInMonth: Int
     var fixedPerMonth: Double
-    /// Same days of the previous month, for comparison.
-    var previousCost: Double?
+    /// The previous month's average cost per day, for comparison.
+    var previousPerDay: Double?
     var forecast: Double { days > 0 ? cost / Double(days) * Double(daysInMonth) + fixedPerMonth : fixedPerMonth }
     var change: Double? {
-        guard let p = previousCost, p > 1 else { return nil }
-        return (cost - p) / p
+        guard let p = previousPerDay, p > 0.1, days > 0 else { return nil }
+        return (cost / Double(days) - p) / p
     }
 }
 
@@ -168,13 +168,12 @@ enum Analysis {
         let days = cal.dateComponents([.day], from: month.start, to: end).day ?? 1
         var previous: Double?
         if let prevStart = cal.date(byAdding: .month, value: -1, to: month.start) {
-            let prevEnd = min(Time.addDays(days, to: prevStart), month.start)
-            let p = bucket(store, prevStart, prevEnd)
-            if p.daysWithUsage >= days - 1 { previous = p.cost }
+            let p = bucket(store, prevStart, month.start)
+            if p.daysWithUsage >= 20 { previous = p.cost / Double(p.daysWithUsage) }
         }
         return MonthStatus(month: month.start, kWh: now.kWh, cost: now.cost, days: days,
                            daysInMonth: cal.range(of: .day, in: .month, for: month.start)?.count ?? 30,
-                           fixedPerMonth: store.setup.monthlyFixed, previousCost: previous)
+                           fixedPerMonth: store.setup.monthlyFixed, previousPerDay: previous)
     }
 }
 
@@ -243,6 +242,8 @@ struct SavingAction: Identifiable {
     var title: String
     var detail: String
     var perMonth: Double
+    /// Only worth it if something is found; not part of the total.
+    var maybe = false
 }
 
 struct Insights {
@@ -304,7 +305,7 @@ struct Insights {
 
     private func mostCommonHour(_ slots: [Slot]) -> Int? {
         let counts = Dictionary(grouping: slots, by: Time.hourOfDay).mapValues(\.count)
-        return counts.max { $0.value < $1.value }?.key
+        return counts.max { $0.value != $1.value ? $0.value < $1.value : $0.key > $1.key }?.key
     }
 
     /// What to change, biggest first, in kr per month.
@@ -313,11 +314,13 @@ struct Insights {
         let car = events.filter { $0.kind == .car }
         let carSaving = perMonth(car.reduce(0) { $0 + $1.saving })
         if carSaving >= 5 {
-            let late = car.filter { $0.saving >= 1 }
-            let from = mostCommonHour(late.map(\.start)).map { String(format: "%02d:00", $0) } ?? "the evening"
-            let to = mostCommonHour(late.map(\.bestStart)).map { String(format: "%02d:00", $0) } ?? "night"
+            let late = car.filter { $0.saving >= 5 }
+            let fromHour = mostCommonHour(late.map(\.start))
+            let toHour = mostCommonHour(late.map(\.bestStart))
+            let to = toHour.map { String(format: "%02d:00", $0) } ?? "night"
+            let habit = fromHour.map { String(format: "Your costly charges start around %02d:00. ", $0) } ?? ""
             out.append(SavingAction(id: "car", symbol: "car.fill", title: "Charge the car from \(to)",
-                                    detail: "You often start around \(from). Set a scheduled start in the car app, or use Plan with \"ready by\".",
+                                    detail: habit + "Set a scheduled start in the car app, or use Plan with \"ready by\".",
                                     perMonth: carSaving))
         }
         let machines = events.filter { $0.kind == .appliance }
@@ -329,14 +332,16 @@ struct Insights {
                                     perMonth: machineSaving))
         }
         if baseloadKW >= 0.15, let price = summary.marketPrice {
-            out.append(SavingAction(id: "base", symbol: "powerplug.fill", title: "Find 100 W of always-on use",
-                                    detail: "\(Format.kW(baseloadKW)) runs day and night. Old fridges, standby and heaters are typical.",
-                                    perMonth: 0.1 * 24 * 30.4 * price))
+            out.sort { $0.perMonth > $1.perMonth }
+            out.append(SavingAction(id: "base", symbol: "powerplug.fill", title: "Check what is always on",
+                                    detail: "\(Format.kW(baseloadKW)) runs day and night. Every 100 W you find (old freezer, standby, a heater) is worth this much.",
+                                    perMonth: 0.1 * 24 * 30.4 * price, maybe: true))
+            return out
         }
         return out.sorted { $0.perMonth > $1.perMonth }
     }
 
-    var actionTotal: Double { actions.filter { $0.id != "base" }.reduce(0) { $0 + $1.perMonth } }
+    var actionTotal: Double { actions.filter { !$0.maybe }.reduce(0) { $0 + $1.perMonth } }
 }
 
 extension Analysis {

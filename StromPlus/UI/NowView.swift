@@ -72,7 +72,8 @@ struct NowView: View {
     // MARK: - Hero
 
     private func hero(now: Date, slot: Slot, parts: KWhPrice, level: Level, end: Slot) -> some View {
-        let prices = (slot..<end).map { store.price($0) ?? 1000 }
+        // Advice is about the next few hours: nobody waits 17 hours to boil water.
+        let prices = (slot..<min(end, slot + 32)).map { store.price($0) ?? 1000 }
         let best = Windows.cheapest(prices, first: slot, length: 4)
         return Card {
             ViewThatFits(in: .horizontal) {
@@ -111,7 +112,7 @@ struct NowView: View {
         let drop = current > 0 ? (current - best.average) / current : 0
         if best.start <= Time.slot(now) || drop < 0.08 {
             Label {
-                Text("Good time to use power. It won't get much cheaper in the prices known so far.")
+                Text("Good time to use power. It won't get much cheaper in the next 8 hours.")
             } icon: {
                 Image(systemName: "checkmark.seal.fill").foregroundStyle(Level.cheap.color)
             }
@@ -122,7 +123,7 @@ struct NowView: View {
                 VStack(alignment: .leading, spacing: 2) {
                     Text("Can it wait? In \(Format.duration(minutes: wait)) it's \(Format.percent(drop)) cheaper")
                         .font(.subheadline.weight(.semibold))
-                    Text("\(Format.perKWh(best.average)) from \(Format.time(best.start)) \(Time.date(best.start).relativeDay) for an hour")
+                    Text("\(Format.perKWh(best.average)) from \(Format.time(best.start)) \(Time.date(best.start).relativeDay), for an hour")
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                 }
@@ -221,7 +222,7 @@ struct NowView: View {
                         Stat(value: "≈ " + Format.krWhole(m.forecast), label: "Bill for the month")
                         if let change = m.change {
                             Stat(value: (change <= 0 ? "−" : "+") + Format.percent(abs(change)),
-                                 label: "vs same days last month",
+                                 label: "per day vs last month",
                                  tint: change <= 0 ? Theme.saving : Level.expensive.color)
                         }
                     }

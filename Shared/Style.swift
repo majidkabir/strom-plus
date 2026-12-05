@@ -24,21 +24,23 @@ enum Format {
     }
 
     /// "2,34 kr"
-    static func kr(_ v: Double, digits: Int = 2) -> String { number(v, digits) + " kr" }
+    static func kr(_ v: Double, digits: Int = 2) -> String { number(v, digits) + "\u{00A0}kr" }
     /// "1.234 kr" for bigger amounts.
-    static func krWhole(_ v: Double) -> String { abs(v) >= 100 ? number(v, 0) + " kr" : kr(v) }
+    static func krWhole(_ v: Double) -> String { abs(v) >= 100 ? number(v, 0) + "\u{00A0}kr" : kr(v) }
+    /// "61 kr", never decimals.
+    static func krRound(_ v: Double) -> String { number(v, 0) + "\u{00A0}kr" }
     /// "2,34 kr/kWh"
-    static func perKWh(_ v: Double) -> String { number(v, 2) + " kr/kWh" }
+    static func perKWh(_ v: Double) -> String { number(v, 2) + "\u{00A0}kr/kWh" }
     /// "12,3 kWh"
     static func kWh(_ v: Double) -> String {
         let a = abs(v)
-        return number(v, a >= 100 ? 0 : (a >= 10 ? 1 : 2)) + " kWh"
+        return number(v, a >= 100 ? 0 : (a >= 10 ? 1 : 2)) + "\u{00A0}kWh"
     }
     /// "3 h 15 min", "45 min"
     static func duration(minutes: Int) -> String {
         let h = minutes / 60, m = minutes % 60
-        if h == 0 { return "\(m) min" }
-        return m == 0 ? "\(h) h" : "\(h) h \(m) min"
+        if h == 0 { return "\(m)\u{00A0}min" }
+        return m == 0 ? "\(h)\u{00A0}h" : "\(h)\u{00A0}h \(m)\u{00A0}min"
     }
     /// [1, 2, 3, 13] → "01–04, 13–14"
     static func hourRanges(_ hours: [Int]) -> String {
@@ -49,8 +51,8 @@ enum Format {
         }
         return ranges.map { String(format: "%02d–%02d", $0.0, $0.1) }.joined(separator: ", ")
     }
-    static func kW(_ v: Double) -> String { number(v, 1) + " kW" }
-    static func percent(_ v: Double) -> String { number(v * 100, 0) + " %" }
+    static func kW(_ v: Double) -> String { number(v, 1) + "\u{00A0}kW" }
+    static func percent(_ v: Double) -> String { number(v * 100, 0) + "\u{00A0}%" }
 
     private static func formatter(_ pattern: String) -> DateFormatter {
         let f = DateFormatter()
