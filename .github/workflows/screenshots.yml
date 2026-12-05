@@ -64,6 +64,9 @@ jobs:
             shoot now "$1-now"
             shoot now "$1-now-plans" plans
             shoot plan "$1-plan"
+            shoot car "$1-car"
+            shoot car "$1-car-cost" cost
+            shoot car "$1-car-sessions" sessions
             shoot usage-quarter "$1-usage-quarter"
             shoot usage-hour "$1-usage-hour"
             shoot usage-day "$1-usage-day"
@@ -85,6 +88,7 @@ jobs:
           xcrun simctl ui "$UDID" content_size accessibility-large
           shoot now xl-now
           shoot plan xl-plan
+          shoot car xl-car
           shoot usage-hour xl-usage
           shoot insights xl-insights
           ls -la shots

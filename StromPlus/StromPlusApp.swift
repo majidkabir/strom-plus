@@ -3,11 +3,13 @@ import SwiftUI
 @main
 struct StromPlusApp: App {
     @StateObject private var store = DataStore.shared
+    @StateObject private var garage = Garage.shared
 
     var body: some Scene {
         WindowGroup {
             RootView()
                 .environmentObject(store)
+                .environmentObject(garage)
         }
     }
 }
@@ -22,7 +24,7 @@ struct RootView: View {
     init() {
         let start: Int
         switch Demo.screen {
-        case "plan": start = 1
+        case "plan", "car", "cars": start = 1
         case let s where s.hasPrefix("usage"): start = 2
         case "insights": start = 3
         case "settings", "onboarding": start = 4

@@ -82,6 +82,31 @@ enum Explain {
     "Better from" is the start time within 12 hours that would have been cheapest, and what the same run would have cost then.
     """
 
+    static let carCharge = """
+    Set the battery level the car shows now, how full you want it, and when you leave.
+
+    Strøm+ works out the energy needed (including about 10 % lost as heat while charging), how long it takes at your \
+    charging speed, and the cheapest start that is done in time, from the prices known so far.
+
+    The price is exact for the prices known now. Tomorrow's prices come around 13:00, so check again in the afternoon.
+    """
+
+    static let carCost = """
+    Charges are found in your meter data: long runs where the house uses several kW more than normal. \
+    Each 15 minutes is priced at that quarter's full price, and only the extra power above your normal use is counted.
+
+    "Driving it gives" turns the energy into km with the car's usage per 100 km. \
+    The petrol comparison uses the price and litres per 100 km in Settings → Cars.
+    """
+
+    static let carSessions = """
+    Each line is one charge at home: when it ran, how much energy it took from the wall, the average price you paid and what it cost.
+
+    If the same charge would have been cheaper starting at another time within 12 hours, you see that time and the price it would have had.
+
+    With more than one car, press and hold a charge to say which car it was.
+    """
+
     static let trend = """
     Each bar is one day (or one week) of usage.
 
