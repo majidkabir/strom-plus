@@ -220,8 +220,10 @@ struct InsightsView: View {
                 RuleMark(y: .value("Even", even))
                     .foregroundStyle(.secondary)
                     .lineStyle(StrokeStyle(lineWidth: 1, dash: [4, 3]))
-                    .annotation(position: .top, alignment: .leading, spacing: 1) {
-                        Text("even 33 %").font(.caption2).foregroundStyle(.secondary)
+                    .annotation(position: .top, alignment: .trailing, spacing: 1) {
+                        Text("even 33 %").font(.caption2.weight(.semibold)).foregroundStyle(.secondary)
+                            .padding(.horizontal, 4)
+                            .background(Color(.secondarySystemGroupedBackground), in: Capsule())
                     }
             }
             .chartYScale(domain: 0...100)
