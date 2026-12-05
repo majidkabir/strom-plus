@@ -179,7 +179,7 @@ struct ApplianceCard: View {
     @ViewBuilder private func delayLabel(_ plan: Plan) -> some View {
         if !plan.startsNow {
             // Cars are scheduled by clock time; machines usually have a delay-start button.
-            Label(plan.appliance.symbol == "car.fill" ? "Schedule \(Format.time(plan.start)) in the car app" : "Delay \(plan.delay)",
+            Label(plan.appliance.symbol == "car.fill" ? "Set the car to \(Format.time(plan.start))" : "Delay \(plan.delay)",
                   systemImage: plan.appliance.symbol == "car.fill" ? "clock" : "timer")
                 .font(.subheadline.weight(.medium))
                 .foregroundStyle(.secondary)
