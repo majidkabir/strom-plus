@@ -434,7 +434,7 @@ struct SessionRow: View {
                 Text("\(Format.kWh(session.kWh)) · \(Format.perKWh(session.price)) · +\(Int(car.km(fromGridKWh: session.kWh))) km")
                     .font(.caption.monospacedDigit())
                     .foregroundStyle(.secondary)
-                if session.saving >= 1 {
+                if session.saving >= max(2, session.cost * 0.05) {
                     Text("From \(Format.time(session.bestStart)) it would have been \(Format.kr(session.bestCost))")
                         .font(.caption.monospacedDigit())
                         .foregroundStyle(Level.normal.color)
