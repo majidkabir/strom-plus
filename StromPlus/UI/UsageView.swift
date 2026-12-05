@@ -247,10 +247,10 @@ struct UsageView: View {
                     .lineLimit(1)
             }
             HStack(spacing: 8) {
-                if let paid { Text(Format.perKWh(paid)).monospacedDigit() }
+                if let paid { Text("avg. " + Format.perKWh(paid)).monospacedDigit() }
                 if let gain, kWh > 0 {
                     let good = gain >= 0
-                    Text("\(Format.percent(abs(gain))) \(good ? "below" : "above") average price")
+                    Text("\(Format.percent(abs(gain))) \(good ? "cheaper" : "dearer") than average")
                         .font(.caption.weight(.semibold))
                         .padding(.horizontal, 8)
                         .padding(.vertical, 3)
@@ -262,6 +262,8 @@ struct UsageView: View {
             .foregroundStyle(.secondary)
         }
         .frame(minHeight: 84, alignment: .topLeading)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .overlay(alignment: .topTrailing) { InfoButton(title: "How to read this", text: Explain.usage) }
         .accessibilityElement(children: .combine)
     }
 
@@ -308,7 +310,7 @@ struct UsageView: View {
         if s.kWh > 0 {
             let fixed = store.setup.monthlyFixed * Double(s.days) / 30.4
             Card {
-                CardTitle(title: "Where the money went", symbol: "chart.pie.fill")
+                CardTitle(title: "Where the money went", symbol: "chart.pie.fill", info: Explain.breakdown)
                 CostBreakdown(spot: s.spotCost, grid: s.gridCost, supplier: s.supplierCost, fixed: fixed)
                 if let p = data.previous, p.cost > 0 {
                     let change = (s.cost - p.cost) / p.cost

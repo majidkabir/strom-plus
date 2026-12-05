@@ -27,12 +27,15 @@ struct CardTitle: View {
     let title: String
     var subtitle: String? = nil
     var symbol: String? = nil
+    /// Plain-language explanation behind an ⓘ next to the title.
+    var info: String? = nil
 
     var body: some View {
         VStack(alignment: .leading, spacing: 2) {
             HStack(spacing: 6) {
                 if let symbol { Image(systemName: symbol).foregroundStyle(.tint) }
                 Text(title).font(.headline)
+                if let info { InfoButton(title: title, text: info) }
             }
             if let subtitle {
                 Text(subtitle).font(.subheadline).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
@@ -172,6 +175,34 @@ struct DemoScroll: ViewModifier {
             guard Demo.isOn, let id = Demo.section else { return }
             try? await Task.sleep(nanoseconds: 900_000_000)
             proxy.scrollTo(id, anchor: .top)
+        }
+    }
+}
+
+/// A small ⓘ that explains a number in plain words.
+struct InfoButton: View {
+    let title: String
+    let text: String
+    @State private var shown = false
+
+    var body: some View {
+        Button { shown = true } label: {
+            Image(systemName: "info.circle")
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+                .frame(minWidth: 28, minHeight: 28)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("What is \(title)?")
+        .popover(isPresented: $shown) {
+            VStack(alignment: .leading, spacing: 8) {
+                Text(title).font(.headline)
+                Text(text).font(.subheadline).fixedSize(horizontal: false, vertical: true)
+            }
+            .padding(18)
+            .frame(width: 320, alignment: .leading)
+            .presentationCompactAdaptation(.popover)
         }
     }
 }

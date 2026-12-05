@@ -149,7 +149,7 @@ struct PriceBreakdown: View {
 
     var body: some View {
         let items: [(String, Double, Color)] = [
-            ("Spot", parts.spot, Theme.spot),
+            ("Electricity", parts.spot, Theme.spot),
             ("Grid & tax", parts.grid, Theme.grid),
             ("Supplier", parts.supplier, Theme.supplier),
         ]

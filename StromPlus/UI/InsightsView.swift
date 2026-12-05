@@ -62,7 +62,10 @@ struct InsightsView: View {
                 ScoreRing(score: ins.score ?? 0)
                     .frame(width: 96, height: 96)
                 VStack(alignment: .leading, spacing: 6) {
-                    Text(ins.grade).font(.title3.weight(.bold))
+                    HStack(spacing: 2) {
+                        Text(ins.grade).font(.title3.weight(.bold))
+                        InfoButton(title: "Timing score", text: Explain.score)
+                    }
                     if let paid = ins.summary.paidPrice, let market = ins.summary.marketPrice {
                         Text("You paid **\(Format.perKWh(paid))**. Using power evenly would have cost \(Format.perKWh(market)).")
                             .font(.subheadline)
@@ -109,7 +112,10 @@ struct InsightsView: View {
     private func actionsCard(_ ins: Insights) -> some View {
         Card {
             VStack(alignment: .leading, spacing: 2) {
-                Text("You could save").font(.subheadline).foregroundStyle(.secondary)
+                HStack(spacing: 2) {
+                    Text("You could save").font(.subheadline).foregroundStyle(.secondary)
+                    InfoButton(title: "How this is worked out", text: Explain.savings)
+                }
                 HStack(alignment: .firstTextBaseline, spacing: 6) {
                     Text(Format.krRound(ins.actionTotal))
                         .font(.system(size: 40, weight: .bold, design: .rounded).monospacedDigit())
@@ -158,7 +164,7 @@ struct InsightsView: View {
         let scale = Level.Scale(ins.hours.compactMap(\.price))
         let dear = Set(ins.dearestHours)
         return Card {
-            CardTitle(title: "Your day", subtitle: "Average use per hour, coloured by the usual price then.")
+            CardTitle(title: "Your day", subtitle: "How much power you use at each hour (kWh), on an average day.", info: Explain.yourDay)
             Chart {
                 ForEach(ins.hours.filter { dear.contains($0.hour) }) { h in
                     RectangleMark(xStart: .value("From", Double(h.hour)), xEnd: .value("To", Double(h.hour + 1)))
@@ -202,7 +208,7 @@ struct InsightsView: View {
         let shown = Array(movable.prefix(showAllLoads ? 20 : 3))
         return Card {
             CardTitle(title: "Biggest missed savings",
-                      subtitle: "Big runs that would have been cheaper at another time the same day.")
+                      subtitle: "Big runs that would have been cheaper at another time the same day.", info: Explain.bigLoads)
             if shown.isEmpty {
                 Label("Nothing to move: your big loads already run at good times.", systemImage: "checkmark.seal.fill")
                     .font(.subheadline)
@@ -247,7 +253,7 @@ struct InsightsView: View {
         let unit = days > 30 ? "weeks" : "days"
         return Card {
             CardTitle(title: "Your timing over time",
-                      subtitle: "\(good) of \(points.count) \(unit) cheaper than the average price.")
+                      subtitle: "\(good) of \(points.count) \(unit) cheaper than the average price.", info: Explain.trend)
             Chart(points) { p in
                 BarMark(x: .value("When", p.start, unit: days > 30 ? .weekOfYear : .day),
                         y: .value("Gain", max(-0.5, min(0.5, p.gain)) * 100))
@@ -307,7 +313,7 @@ struct ScoreRing: View {
                 .rotationEffect(.degrees(-90))
             VStack(spacing: 0) {
                 Text("\(score)").font(.system(size: 32, weight: .bold, design: .rounded).monospacedDigit())
-                Text("timing").font(.caption2).foregroundStyle(.secondary)
+                Text("of 100").font(.caption2).foregroundStyle(.secondary)
             }
         }
         .onAppear { withAnimation(.easeOut(duration: Demo.isOn ? 0 : 0.8)) { shown = Double(score) / 100 } }

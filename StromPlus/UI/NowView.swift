@@ -77,18 +77,22 @@ struct NowView: View {
         let best = Windows.cheapest(prices, first: slot, length: 4)
         return Card {
             ViewThatFits(in: .horizontal) {
-                HStack(alignment: .firstTextBaseline) {
-                    Text("Right now · " + Format.span(slot, slot + 1))
+                HStack(alignment: .center) {
+                    Text(Format.span(slot, slot + 1))
                         .font(.subheadline.weight(.medium))
                         .foregroundStyle(.secondary)
                         .fixedSize()
+                    InfoButton(title: "The price right now", text: Explain.priceNow)
                     Spacer()
                     LevelChip(level: level).fixedSize()
                 }
                 VStack(alignment: .leading, spacing: 6) {
-                    Text("Right now · " + Format.span(slot, slot + 1))
-                        .font(.subheadline.weight(.medium))
-                        .foregroundStyle(.secondary)
+                    HStack {
+                        Text(Format.span(slot, slot + 1))
+                            .font(.subheadline.weight(.medium))
+                            .foregroundStyle(.secondary)
+                        InfoButton(title: "The price right now", text: Explain.priceNow)
+                    }
                     LevelChip(level: level)
                 }
             }
@@ -100,6 +104,10 @@ struct NowView: View {
                 Text("kr/kWh").font(.title3.weight(.semibold)).foregroundStyle(.secondary)
             }
             .accessibilityElement(children: .combine)
+            Text("Everything included: electricity, grid, taxes, supplier and VAT. A dishwasher run uses about 1 kWh, so it costs about \(Format.kr(parts.total)) now.")
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
             PriceBreakdown(parts: parts)
             if let best {
                 Divider()
@@ -142,7 +150,8 @@ struct NowView: View {
         let hasTomorrow = to > from + 96 + 4
         return Card {
             let title = CardTitle(title: hasTomorrow ? "Today and tomorrow" : "Today",
-                                  subtitle: hasTomorrow ? nil : "Tomorrow's prices come around 13:00")
+                                  subtitle: hasTomorrow ? "Full price per kWh" : "Tomorrow's prices come around 13:00",
+                                  info: Explain.priceChart)
             let picker = Picker("Detail", selection: $hourly) {
                 Text("15 min").tag(false)
                 Text("Hour").tag(true)
@@ -213,16 +222,17 @@ struct NowView: View {
                 Card {
                     HStack {
                         CardTitle(title: Format.monthName(m.month) + " so far",
-                                  subtitle: "\(m.days) of \(m.daysInMonth) days · from your meter", symbol: "doc.text.fill")
+                                  subtitle: "\(m.days) of \(m.daysInMonth) days · from your meter", symbol: "doc.text.fill",
+                                  info: Explain.monthBill)
                         Spacer()
                         Image(systemName: "chevron.right").font(.caption.weight(.semibold)).foregroundStyle(.tertiary)
                     }
                     HStack(alignment: .firstTextBaseline) {
-                        Stat(value: Format.krWhole(m.cost), label: "Energy so far")
-                        Stat(value: "≈ " + Format.krWhole(m.forecast), label: "Bill for the month")
+                        Stat(value: Format.krWhole(m.cost), label: "Used so far")
+                        Stat(value: "≈ " + Format.krWhole(m.forecast), label: "Expected bill")
                         if let change = m.change {
                             Stat(value: (change <= 0 ? "−" : "+") + Format.percent(abs(change)),
-                                 label: "per day vs last month",
+                                 label: "a day vs last month",
                                  tint: change <= 0 ? Theme.saving : Level.expensive.color)
                         }
                     }
