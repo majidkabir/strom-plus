@@ -80,7 +80,7 @@ struct PlanView: View {
                         Text(today >= 0.5 ? "Save \(Format.kr(today)) by waiting" : "Now is already a good time")
                             .font(.headline)
                         if yearly >= 10 {
-                            Text("Doing this every time: about \(Format.krWhole(yearly)) a year")
+                            Text("Compared with starting everything now. Doing this every time saves about \(Format.krWhole(yearly)) a year.")
                                 .font(.subheadline)
                                 .foregroundStyle(.secondary)
                         }
@@ -169,7 +169,7 @@ struct ApplianceCard: View {
             if plan.saving >= 0.05 { SavingBadge(amount: plan.saving) }
             Text(Format.kr(plan.cost)).font(.title3.weight(.semibold).monospacedDigit())
             if let now = plan.nowCost, plan.saving >= 0.05 {
-                Text("instead of \(Format.kr(now)) now")
+                Text("instead of \(Format.kr(now)) if started now")
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
@@ -179,7 +179,7 @@ struct ApplianceCard: View {
     @ViewBuilder private func delayLabel(_ plan: Plan) -> some View {
         if !plan.startsNow {
             // Cars are scheduled by clock time; machines usually have a delay-start button.
-            Label(plan.appliance.symbol == "car.fill" ? "Set the car to \(Format.time(plan.start))" : "Delay \(plan.delay)",
+            Label(plan.appliance.symbol == "car.fill" ? "Set the car to \(Format.time(plan.start))" : "Delay timer \(plan.delay)",
                   systemImage: plan.appliance.symbol == "car.fill" ? "clock" : "timer")
                 .font(.subheadline.weight(.medium))
                 .foregroundStyle(.secondary)
