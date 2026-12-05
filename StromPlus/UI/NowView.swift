@@ -80,15 +80,15 @@ struct NowView: View {
         let drop = best.map { parts.total > 0 ? (parts.total - $0.average) / parts.total : 0 } ?? 0
         let wait = best.flatMap { $0.start > slot && drop >= 0.08 ? $0 : nil }
         return Card {
-            HStack(alignment: .top) {
-                LevelChip(level: level)
-                Spacer()
-                HStack(spacing: 0) {
-                    Text("Now " + Format.span(slot, slot + 1))
-                        .font(.subheadline.weight(.medium).monospacedDigit())
-                        .foregroundStyle(.secondary)
-                    InfoButton(title: "The price right now", text: Explain.priceNow)
-                }
+            let time = HStack(spacing: 0) {
+                Text("Now " + Format.span(slot, slot + 1))
+                    .font(.subheadline.weight(.medium).monospacedDigit())
+                    .foregroundStyle(.secondary)
+                InfoButton(title: "The price right now", text: Explain.priceNow)
+            }
+            ViewThatFits(in: .horizontal) {
+                HStack(alignment: .center) { LevelChip(level: level).fixedSize(); Spacer(); time.fixedSize() }
+                VStack(alignment: .leading, spacing: 6) { LevelChip(level: level); time }
             }
             VStack(alignment: .leading, spacing: 4) {
                 if let wait {
@@ -127,8 +127,9 @@ struct NowView: View {
 
     private func chartCard(from: Slot, to: Slot, nowSlot: Slot, now: Date) -> some View {
         let points = store.pricePoints(from, to, hourly: hourly)
-        let ahead = (nowSlot..<to).map { store.price($0) ?? 1000 }
-        let window = Windows.cheapest(ahead, first: nowSlot, length: 12)
+        // The same window the advice above uses: the cheapest hour in the next 8 hours.
+        let ahead = (nowSlot..<min(to, nowSlot + 32)).map { store.price($0) ?? 1000 }
+        let window = Windows.cheapest(ahead, first: nowSlot, length: 4)
         let hasTomorrow = to > from + 96 + 4
         return Card {
             let title = CardTitle(title: hasTomorrow ? "Today and tomorrow" : "Today",
@@ -145,11 +146,11 @@ struct NowView: View {
                 VStack(alignment: .leading, spacing: 8) { title; picker }
             }
             PriceChart(points: points, now: now,
-                       highlight: window.map { (Time.date($0.start), Time.date($0.end), "Cheapest 3 h") })
+                       highlight: window.map { (Time.date($0.start), Time.date($0.end), "Cheapest hour") })
             LevelLegend(note: hourly ? "per hour" : "per 15 min")
             if let window {
                 Label {
-                    Text("Cheapest 3 hours ahead: **\(Format.span(window.start, window.end))** at \(Format.perKWh(window.average))")
+                    Text("Cheapest hour in the next 8 hours: **\(Format.span(window.start, window.end))** at \(Format.perKWh(window.average))")
                 } icon: {
                     RoundedRectangle(cornerRadius: 2).fill(Theme.saving.opacity(0.35)).frame(width: 14, height: 10)
                 }

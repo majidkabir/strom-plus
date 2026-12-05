@@ -309,12 +309,16 @@ struct Insights {
     var monthEven: Double { perMonth(summary.evenCost) }
     var monthBest: Double { monthPaid - actionTotal }
 
+    /// What timing is worth a month against spreading the same power evenly. Negative costs you.
+    var monthEffect: Double { monthEven - monthPaid }
+
+    /// Graded on money, because that is what timing is for.
     var grade: String {
-        guard summary.kWh > 0 else { return "No data yet" }
-        switch share {
-        case 0.5...: return "Great timing"
-        case 0.4..<0.5: return "Good timing"
-        case 0.3..<0.4: return "About average"
+        guard summary.kWh > 0, monthEven > 0 else { return "No data yet" }
+        switch monthEffect / monthEven {
+        case 0.08...: return "Great timing"
+        case 0.02..<0.08: return "Good timing"
+        case -0.02..<0.02: return "About even"
         default: return "Room to improve"
         }
     }

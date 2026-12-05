@@ -67,7 +67,7 @@ struct InsightsView: View {
                         Text(ins.grade).font(.title3.weight(.bold))
                         InfoButton(title: "Cheap-hour share", text: Explain.share)
                     }
-                    Text("of your power ran at the day's cheapest hours. Spread evenly, it would be 33 %.")
+                    Text(summaryText(ins))
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
@@ -88,6 +88,22 @@ struct InsightsView: View {
         }
     }
 
+    private func summaryText(_ ins: Insights) -> AttributedString {
+        let share = Format.percent(ins.share)
+        let effect = Format.krRound(abs(ins.monthEffect))
+        let text: String
+        if ins.monthEffect >= 1 {
+            text = "\(share) of your power ran at cheap hours. That saves you **\(effect) a month**."
+        } else if ins.monthEffect > -1 {
+            text = "\(share) of your power ran at cheap hours, about what spreading it evenly gives."
+        } else if ins.share > 1.0 / 3 {
+            text = "\(share) ran at cheap hours, but the dear hours still cost you **\(effect) a month** extra."
+        } else {
+            text = "Only \(share) ran at cheap hours. That costs you **\(effect) a month** extra."
+        }
+        return (try? AttributedString(markdown: text)) ?? AttributedString(text)
+    }
+
     /// Days in a row, ending with the newest, that beat using power evenly.
     private func streak(_ ins: Insights) -> Int {
         var n = 0
@@ -99,7 +115,6 @@ struct InsightsView: View {
 
     private func moneyCard(_ ins: Insights) -> some View {
         let top = max(ins.monthPaid, ins.monthEven, 1)
-        let effect = ins.monthEven - ins.monthPaid
         return Card {
             CardTitle(title: "Your power bill a month", subtitle: "Same power, three ways. Fixed fees not included.", info: Explain.money)
             VStack(spacing: 10) {
@@ -107,19 +122,12 @@ struct InsightsView: View {
                 BillRow(label: "Spread evenly", amount: ins.monthEven, top: top, color: Color(.systemGray3))
                 BillRow(label: "With the tips", amount: ins.monthBest, top: top, color: Theme.saving, bold: true)
             }
-            VStack(alignment: .leading, spacing: 4) {
-                if abs(effect) >= 1 {
-                    Text(effect >= 0
-                         ? "Your timing already saves **\(Format.krRound(effect))** a month."
-                         : "Your timing costs **\(Format.krRound(-effect))** a month extra.")
-                }
-                if ins.actionTotal >= 1 {
-                    Text("The tips below save **\(Format.krRound(ins.actionTotal))** a month, about \(Format.krRound(ins.actionTotal * 12)) a year.")
-                        .foregroundStyle(Theme.saving)
-                }
+            if ins.actionTotal >= 1 {
+                Text("The tips below save **\(Format.krRound(ins.actionTotal))** a month, about \(Format.krRound(ins.actionTotal * 12)) a year.")
+                    .font(.subheadline)
+                    .foregroundStyle(Theme.saving)
+                    .fixedSize(horizontal: false, vertical: true)
             }
-            .font(.subheadline)
-            .fixedSize(horizontal: false, vertical: true)
             ForEach(ins.actions) { action in
                 Divider()
                 ActionRow(action: action)
@@ -193,44 +201,27 @@ struct InsightsView: View {
             .sorted { $0.start < $1.start }
     }
 
-    private struct TrendPiece: Identifiable {
-        var start: Date
-        var level: Level
-        var low: Double
-        var high: Double
-        var id: String { "\(start.timeIntervalSince1970)-\(level.rawValue)" }
-    }
-
-    private func pieces(_ points: [TrendPoint]) -> [TrendPiece] {
-        points.flatMap { p in
-            var y = 0.0
-            return [Level.cheap, .normal, .expensive].map { l in
-                let v = p.split.share(l) * 100
-                defer { y += v }
-                return TrendPiece(start: p.start, level: l, low: y, high: y + v)
-            }
-        }
-    }
-
     private func trendCard(_ ins: Insights) -> some View {
         let points = trend(ins)
-        let good = points.filter { $0.split.cheapShare > 1.0 / 3 }.count
+        let even = 100.0 / 3
+        let good = points.filter { $0.split.cheapShare * 100 > even }.count
         let unit = days > 30 ? "weeks" : "days"
         let barUnit: Calendar.Component = days > 30 ? .weekOfYear : .day
         return Card {
             CardTitle(title: "Day by day",
-                      subtitle: "\(good) of \(points.count) \(unit) beat using power evenly.", info: Explain.trend)
+                      subtitle: "Power used at cheap hours. \(good) of \(points.count) \(unit) beat spreading it evenly.", info: Explain.trend)
             Chart {
-                ForEach(pieces(points)) { p in
-                    BarMark(x: .value("When", p.start, unit: barUnit),
-                            yStart: .value("Low", p.low), yEnd: .value("High", p.high))
-                        .foregroundStyle(p.level.color)
+                ForEach(points) { p in
+                    let v = p.split.cheapShare * 100
+                    BarMark(x: .value("When", p.start, unit: barUnit), y: .value("Cheap", v))
+                        .foregroundStyle(v > even ? Level.cheap.color : Color(.systemGray3))
+                        .cornerRadius(2)
                 }
-                RuleMark(y: .value("Even", 100.0 / 3))
-                    .foregroundStyle(.primary.opacity(0.7))
-                    .lineStyle(StrokeStyle(lineWidth: 1.5, dash: [4, 3]))
-                    .annotation(position: .top, alignment: .trailing, spacing: 2) {
-                        Text("even").font(.caption2.weight(.semibold)).foregroundStyle(.secondary)
+                RuleMark(y: .value("Even", even))
+                    .foregroundStyle(.secondary)
+                    .lineStyle(StrokeStyle(lineWidth: 1, dash: [4, 3]))
+                    .annotation(position: .top, alignment: .leading, spacing: 1) {
+                        Text("even 33 %").font(.caption2).foregroundStyle(.secondary)
                     }
             }
             .chartYScale(domain: 0...100)
@@ -247,8 +238,7 @@ struct InsightsView: View {
             }
             .environment(\.timeZone, Time.zone)
             .dynamicTypeSize(...DynamicTypeSize.xxLarge)
-            .frame(height: 130)
-            LevelLegend(note: "share of each day's power")
+            .frame(height: 120)
         }
     }
 }
@@ -287,6 +277,7 @@ struct ShareRing: View {
                     .minimumScaleFactor(0.7)
                 Text("cheap").font(.caption).foregroundStyle(.secondary)
             }
+            .dynamicTypeSize(...DynamicTypeSize.large)
         }
         .padding(6)
         .accessibilityElement(children: .ignore)
@@ -475,7 +466,7 @@ struct LoadRow: View {
             }
             Spacer(minLength: 0)
             VStack(alignment: .trailing, spacing: 0) {
-                Text(Format.krWhole(event.saving))
+                Text(event.saving >= 10 ? Format.krRound(event.saving) : Format.kr(event.saving))
                     .font(.subheadline.weight(.bold).monospacedDigit())
                     .foregroundStyle(Theme.saving)
                 Text("to save").font(.caption2).foregroundStyle(.secondary)

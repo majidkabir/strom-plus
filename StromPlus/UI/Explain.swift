@@ -15,7 +15,7 @@ enum Explain {
     static let priceChart = """
     Each bar is the full price of 1 kWh for one hour (or 15 minutes). Green bars are the cheapest third, red the dearest third.
 
-    The dashed line is now. The green band is the cheapest 3 hours still ahead: the best time for the car, dryer or dishwasher.
+    The dashed line is now. The green band is the cheapest hour in the next 8 hours, the same time the advice at the top points to.
 
     Prices for tomorrow are published around 13:00 every day.
     """
@@ -55,7 +55,11 @@ enum Explain {
     static let share = """
     How much of your power you used in the cheapest third of each day's hours.
 
-    Used evenly around the clock, that would be 33 %. Above 40 % is good timing, above 50 % is great.
+    Used evenly around the clock, that would be 33 %.
+
+    The words above it ("Good timing", "Room to improve") are about money: what your power cost compared with \
+    spreading the same power evenly over each day. The dearest hours can cost three times the cheapest, \
+    so a little power at the wrong time can outweigh a lot at the right time.
 
     The goal is what you would reach if the runs below started at their cheapest time.
     """
