@@ -204,11 +204,10 @@ struct InsightsView: View {
         let points = trend(ins)
         let even = 100.0 / 3
         let good = points.filter { $0.split.cheapShare * 100 > even }.count
-        let unit = days > 30 ? "weeks" : "days"
         let barUnit: Calendar.Component = days > 30 ? .weekOfYear : .day
         return Card {
             CardTitle(title: "Day by day",
-                      subtitle: "Power used at cheap hours. \(good) of \(points.count) \(unit) beat spreading it evenly.", info: Explain.trend)
+                      subtitle: days > 30 ? "Power used at cheap hours. \(good) of \(points.count) weeks beat spreading it evenly." : "Power used at cheap hours. \(good) of \(points.count) days beat spreading it evenly.", info: Explain.trend)
             Chart {
                 ForEach(points) { p in
                     let v = p.split.cheapShare * 100

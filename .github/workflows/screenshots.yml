@@ -52,7 +52,7 @@ jobs:
           # shoot <screen> <file> [section]
           shoot() {
             xcrun simctl terminate "$UDID" $BUNDLE 2>/dev/null || true
-            xcrun simctl launch "$UDID" $BUNDLE -demo YES -screen "$1" ${3:+-section "$3"}
+            xcrun simctl launch "$UDID" $BUNDLE -demo YES -screen "$1" ${3:+-section "$3"} $LANG_ARGS
             sleep 7
             xcrun simctl io "$UDID" screenshot "shots/$2.png"
             if [ "$(stat -f%z "shots/$2.png")" -lt 90000 ]; then
@@ -85,6 +85,22 @@ jobs:
           xcrun simctl ui "$UDID" appearance dark
           all dark
           xcrun simctl ui "$UDID" appearance light
+          LANG_ARGS='-AppleLanguages (da) -AppleLocale da_DK'
+          shoot now da-now
+          shoot now da-now-plans plans
+          shoot plan da-plan
+          shoot car da-car
+          shoot car da-car-cost cost
+          shoot usage-day da-usage-day
+          shoot usage-hour da-usage-hour
+          shoot insights da-insights
+          shoot insights da-insights-tips tips
+          shoot insights da-insights-hours hours
+          shoot insights da-insights-loads loads
+          shoot insights da-insights-days days
+          shoot settings da-settings
+          shoot onboarding da-onboarding
+          LANG_ARGS=''
           xcrun simctl ui "$UDID" content_size accessibility-large
           shoot now xl-now
           shoot plan xl-plan

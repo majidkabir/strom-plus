@@ -400,8 +400,8 @@ struct CarDetailView: View {
             CardTitle(title: "About this car", symbol: "info.circle")
             Grid(alignment: .leading, horizontalSpacing: 12, verticalSpacing: 8) {
                 spec("Battery", String(localized: "\(Format.kWh(car.batteryKWh)) usable"))
-                spec("Range", "≈ \(Int(car.range)) km on a full battery")
-                spec("Uses", Format.number(car.kWhPer100km, digits: 1) + " kWh per 100 km")
+                spec("Range", String(localized: "≈ \(Int(car.range)) km on a full battery"))
+                spec("Uses", String(localized: "\(Format.number(car.kWhPer100km, digits: 1)) kWh per 100 km"))
                 spec("Charges at", String(localized: "\(Format.kW(car.chargeKW)) at home"))
                 spec("0 → 100 %", Format.duration(minutes: car.minutes(forGridKWh: car.gridKWh(from: 0, to: 100))))
                 spec("Charging loss", Format.percent(1 - car.chargingEfficiency))

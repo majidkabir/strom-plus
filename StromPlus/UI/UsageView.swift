@@ -281,7 +281,7 @@ struct UsageView: View {
                 HStack(spacing: 6) {
                     Text("**\(Format.percent(split.cheapShare))** at cheap hours")
                         .foregroundStyle(split.cheapShare >= 0.4 ? Theme.saving : .primary)
-                    if let paid { Text("· avg. " + Format.perKWh(paid)).foregroundStyle(.secondary) }
+                    if let paid { Text("· avg. \(Format.perKWh(paid))").foregroundStyle(.secondary) }
                 }
                 .font(.subheadline.monospacedDigit())
                 .lineLimit(1)
@@ -344,7 +344,7 @@ struct UsageView: View {
                         VStack(alignment: .leading, spacing: 2) {
                             Text(change <= 0 ? "\(Format.percent(abs(change))) less than \(previousName)" : "\(Format.percent(abs(change))) more than \(previousName)")
                                 .font(.subheadline.weight(.semibold))
-                            Text("\(Format.krWhole(p.cost)) then · use \(kWhChange <= 0 ? "down" : "up") \(Format.percent(abs(kWhChange)))")
+                            Text(kWhChange <= 0 ? "\(Format.krWhole(p.cost)) then · use down \(Format.percent(abs(kWhChange)))" : "\(Format.krWhole(p.cost)) then · use up \(Format.percent(abs(kWhChange)))")
                                 .font(.caption)
                                 .foregroundStyle(.secondary)
                         }

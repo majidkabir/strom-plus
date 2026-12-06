@@ -1,6 +1,4450 @@
 {
-  "sourceLanguage" : "en",
-  "strings" : {
-  },
-  "version" : "1.0"
+  "sourceLanguage": "en",
+  "version": "1.0",
+  "strings": {
+    "\"Used so far\" is what the electricity you used this month has cost, from your meter readings (they arrive a day late).\n\n\"Expected bill\" continues your daily average to the end of the month and adds your fixed monthly fees (grid subscription and supplier fee). It is an estimate; your real bill may differ a little.\n\n\"A day vs last month\" compares your average cost per day with last month's.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "\"Brugt indtil nu\" er, hvad den strøm, du har brugt denne måned, har kostet, ud fra dine måleraflæsninger (de kommer en dag forsinket).\n\n\"Forventet regning\" fortsætter dit daglige gennemsnit til månedens slutning og lægger dine faste månedlige gebyrer til (netabonnement og elselskabets gebyr). Det er et skøn; din rigtige regning kan afvige lidt.\n\n\"Pr. dag mod sidste måned\" sammenligner din gennemsnitlige pris pr. dag med sidste måneds."
+          }
+        }
+      }
+    },
+    "%@ %% · about %@ km left": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ %% · cirka %@ km tilbage"
+          }
+        }
+      }
+    },
+    "%@ at %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ kl. %@"
+          }
+        }
+      }
+    },
+    "%@ at home": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ hjemme"
+          }
+        }
+      }
+    },
+    "%@ cheap, %@ normal, %@ expensive": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ billig, %@ normal, %@ dyr"
+          }
+        }
+      }
+    },
+    "%@ cheaper then": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ billigere da"
+          }
+        }
+      }
+    },
+    "%@ kWh per 100 km": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ kWh pr. 100 km"
+          }
+        }
+      }
+    },
+    "%@ less than %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ mindre end %@"
+          }
+        }
+      }
+    },
+    "%@ mo": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ md"
+          }
+        }
+      }
+    },
+    "%@ more than %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ mere end %@"
+          }
+        }
+      }
+    },
+    "%@ of %@ days · from your meter": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ af %@ dage · fra din måler"
+          }
+        }
+      }
+    },
+    "%@ of your power at cheap hours": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ af din strøm i billige timer"
+          }
+        }
+      }
+    },
+    "%@ of your power ran at cheap hours, about what spreading it evenly gives.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ af din strøm blev brugt i billige timer, cirka det samme som jævnt fordelt forbrug giver."
+          }
+        }
+      }
+    },
+    "%@ of your power ran at cheap hours. That saves you **%@ a month**.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ af din strøm blev brugt i billige timer. Det sparer dig **%@ om måneden**."
+          }
+        }
+      }
+    },
+    "%@ ran at cheap hours, but the dear hours still cost you **%@ a month** extra.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ blev brugt i billige timer, men de dyre timer koster dig stadig **%@ om måneden** ekstra."
+          }
+        }
+      }
+    },
+    "%@ runs day and night. Each 100 W you switch off (old freezer, standby) saves this.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ kører døgnet rundt. Hver 100 W, du slukker (gammel fryser, standby), sparer dette."
+          }
+        }
+      }
+    },
+    "%@ so far": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ indtil nu"
+          }
+        }
+      }
+    },
+    "%@ then · use down %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ dengang · forbrug ned %@"
+          }
+        }
+      }
+    },
+    "%@ then · use up %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ dengang · forbrug op %@"
+          }
+        }
+      }
+    },
+    "%@ to %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ til %@"
+          }
+        }
+      }
+    },
+    "%@ usable": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ brugbart"
+          }
+        }
+      }
+    },
+    "%@ · %@ · +%@ km": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · %@ · +%@ km"
+          }
+        }
+      }
+    },
+    "%@ · %@ · +%lld km": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · %@ · +%lld km"
+          }
+        }
+      }
+    },
+    "%@/mo": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@/md"
+          }
+        }
+      }
+    },
+    "%@/month": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@/md"
+          }
+        }
+      }
+    },
+    "%lld %% · about %lld km left": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld %% · cirka %lld km tilbage"
+          }
+        }
+      }
+    },
+    "%lld mo": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld md"
+          }
+        }
+      }
+    },
+    "%lld of %lld days · from your meter": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld af %lld dage · fra din måler"
+          }
+        }
+      }
+    },
+    "**%@ %@** stands out: %@ on average, at the dearest time of day.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**%@ %@** skiller sig ud: %@ i gennemsnit, på dagens dyreste tid."
+          }
+        }
+      }
+    },
+    "**%@** at cheap hours": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**%@** i billige timer"
+          }
+        }
+      }
+    },
+    "**%@** is the dearest time of day.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**%@** er dagens dyreste tid."
+          }
+        }
+      }
+    },
+    "**%@** of it at cheap hours · bill includes %@ fixed fees": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**%@** af det i billige timer · regningen inkluderer %@ i faste gebyrer"
+          }
+        }
+      }
+    },
+    "+%@ km": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "+%@ km"
+          }
+        }
+      }
+    },
+    "+%lld km": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "+%lld km"
+          }
+        }
+      }
+    },
+    "12 mo": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "12 md"
+          }
+        }
+      }
+    },
+    "12 months": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "12 måneder"
+          }
+        }
+      }
+    },
+    "15 min": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "15 min"
+          }
+        }
+      }
+    },
+    "30 d": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "30 d"
+          }
+        }
+      }
+    },
+    "30 days": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "30 dage"
+          }
+        }
+      }
+    },
+    "90 days": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "90 dage"
+          }
+        }
+      }
+    },
+    "A petrol car (%@ L/100 km at %@/L) would have cost **%@**. You saved **%@**.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En benzinbil (%@ l/100 km til %@/l) ville have kostet **%@**. Du sparede **%@**."
+          }
+        }
+      }
+    },
+    "About": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Om"
+          }
+        }
+      }
+    },
+    "About even": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cirka lige"
+          }
+        }
+      }
+    },
+    "About this car": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Om bilen"
+          }
+        }
+      }
+    },
+    "Add": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tilføj"
+          }
+        }
+      }
+    },
+    "Add a car": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tilføj en bil"
+          }
+        }
+      }
+    },
+    "Add car": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tilføj bil"
+          }
+        }
+      }
+    },
+    "Add the dishwasher, washer or dryer, and Strøm+ finds the cheapest time to run them.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tilføj opvaskemaskine, vaskemaskine eller tørretumbler, så finder Strøm+ det billigste tidspunkt at køre dem."
+          }
+        }
+      }
+    },
+    "Add your appliances in Plan to see when to run them.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tilføj dine apparater i Plan for at se, hvornår de skal køre."
+          }
+        }
+      }
+    },
+    "Add your electric car": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tilføj din elbil"
+          }
+        }
+      }
+    },
+    "Address": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adresse"
+          }
+        }
+      }
+    },
+    "All years": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle år"
+          }
+        }
+      }
+    },
+    "Already at %@ %%. Nothing to charge.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allerede på %@ %%. Intet at oplade."
+          }
+        }
+      }
+    },
+    "Already at %lld %%. Nothing to charge.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allerede på %lld %%. Intet at oplade."
+          }
+        }
+      }
+    },
+    "Appliance": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apparat"
+          }
+        }
+      }
+    },
+    "Appliances": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apparater"
+          }
+        }
+      }
+    },
+    "At %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Til %@"
+          }
+        }
+      }
+    },
+    "Average per hour, by weekday. Darker is more.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gennemsnit pr. time, pr. ugedag. Mørkere er mere."
+          }
+        }
+      }
+    },
+    "Average power %@. For a car: energy to add ÷ charger power = time. 40 kWh at 11 kW takes about 3 h 40 min.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gennemsnitlig effekt %@. For en bil: energi, der skal lades ÷ ladeeffekt = tid. 40 kWh ved 11 kW tager cirka 3 t 40 min."
+          }
+        }
+      }
+    },
+    "Average price": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gennemsnitspris"
+          }
+        }
+      }
+    },
+    "Battery": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Batteri"
+          }
+        }
+      }
+    },
+    "Battery %@ percent, target %@ percent": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Batteri %@ procent, mål %@ procent"
+          }
+        }
+      }
+    },
+    "Battery %lld percent, target %lld percent": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Batteri %lld procent, mål %lld procent"
+          }
+        }
+      }
+    },
+    "Battery now": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Batteri nu"
+          }
+        }
+      }
+    },
+    "Best time to run": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bedste tid at køre"
+          }
+        }
+      }
+    },
+    "Both with VAT, as on your supplier's price page or bill (for Strømlinet: \"tillæg\" and \"abonnement\"). Strøm+ adds them to the spot price, your grid tariffs, Energinet's tariffs, elafgift and VAT.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Begge med moms, som på dit elselskabs prisside eller regning (for Strømlinet: \"tillæg\" og \"abonnement\"). Strøm+ lægger dem oven i spotprisen, dine nettariffer, Energinets tariffer, elafgift og moms."
+          }
+        }
+      }
+    },
+    "Cancel": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Annuller"
+          }
+        }
+      }
+    },
+    "Cancel reminder": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Annuller påmindelse"
+          }
+        }
+      }
+    },
+    "Car": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bil"
+          }
+        }
+      }
+    },
+    "Car charging": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opladning af bil"
+          }
+        }
+      }
+    },
+    "Car removed": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bil fjernet"
+          }
+        }
+      }
+    },
+    "Cars": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Biler"
+          }
+        }
+      }
+    },
+    "Charge now": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oplad nu"
+          }
+        }
+      }
+    },
+    "Charge the car from %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oplad bilen fra %@"
+          }
+        }
+      }
+    },
+    "Charge to": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oplad til"
+          }
+        }
+      }
+    },
+    "Charged to %@ %%, nothing to do": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opladet til %@ %%, intet at gøre"
+          }
+        }
+      }
+    },
+    "Charged to %lld %%, nothing to do": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opladet til %lld %%, intet at gøre"
+          }
+        }
+      }
+    },
+    "Charges are found in your meter data: long runs where the house uses several kW more than normal. Each 15 minutes is priced at that quarter's full price, and only the extra power above your normal use is counted.\n\n\"Driving it gives\" turns the energy into km with the car's usage per 100 km. The petrol comparison uses the price and litres per 100 km in Settings → Cars.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opladninger findes i dine måledata: lange perioder, hvor huset bruger flere kW mere end normalt. Hvert kvarter prissættes til kvarterets fulde pris, og kun den ekstra strøm over dit normale forbrug tælles med.\n\n\"Det giver kørsel på\" omregner energien til km med bilens forbrug pr. 100 km. Sammenligningen med benzin bruger prisen og liter pr. 100 km i Indstillinger → Biler."
+          }
+        }
+      }
+    },
+    "Charges at": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lader med"
+          }
+        }
+      }
+    },
+    "Charging at home": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opladning hjemme"
+          }
+        }
+      }
+    },
+    "Charging at the best times would have cost %@: **%@ less**.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opladning på de bedste tidspunkter ville have kostet %@: **%@ mindre**."
+          }
+        }
+      }
+    },
+    "Charging loss": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ladetab"
+          }
+        }
+      }
+    },
+    "Cheap": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Billig"
+          }
+        }
+      }
+    },
+    "Cheap-hour share": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Andel i billige timer"
+          }
+        }
+      }
+    },
+    "Cheapest hour": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Billigste time"
+          }
+        }
+      }
+    },
+    "Cheapest hour in the next 8 hours: **%@** at %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Billigste time de næste 8 timer: **%@** til %@"
+          }
+        }
+      }
+    },
+    "Cheapest run from %@ to %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Billigste kørsel fra %@ til %@"
+          }
+        }
+      }
+    },
+    "Choose \"Privat\" and log in with MitID.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vælg \"Privat\", og log ind med MitID."
+          }
+        }
+      }
+    },
+    "Close": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luk"
+          }
+        }
+      }
+    },
+    "Colour %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Farve %@"
+          }
+        }
+      }
+    },
+    "Colour %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Farve %lld"
+          }
+        }
+      }
+    },
+    "Connect": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forbind"
+          }
+        }
+      }
+    },
+    "Connect Eloverblik": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forbind Eloverblik"
+          }
+        }
+      }
+    },
+    "Connect Eloverblik in Settings to see what each charge cost.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forbind Eloverblik i Indstillinger for at se, hvad hver opladning kostede."
+          }
+        }
+      }
+    },
+    "Connect Eloverblik in Settings to see what you use and what it costs, every 15 minutes.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forbind Eloverblik i Indstillinger for at se, hvad du bruger, og hvad det koster, hvert kvarter."
+          }
+        }
+      }
+    },
+    "Connect Eloverblik in Settings, and Strøm+ shows where you can save.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forbind Eloverblik i Indstillinger, så viser Strøm+, hvor du kan spare."
+          }
+        }
+      }
+    },
+    "Connect Eloverblik to use your own grid tariffs.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forbind Eloverblik for at bruge dine egne nettariffer."
+          }
+        }
+      }
+    },
+    "Connect my own meter": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forbind min egen måler"
+          }
+        }
+      }
+    },
+    "Connecting…": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forbinder…"
+          }
+        }
+      }
+    },
+    "Consumption": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forbrug"
+          }
+        }
+      }
+    },
+    "Cooking": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Madlavning"
+          }
+        }
+      }
+    },
+    "Cooking around dinner isn't counted: it happens when you eat.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Madlavning omkring aftensmaden tæller ikke med: den sker, når I spiser."
+          }
+        }
+      }
+    },
+    "Costly charges start around %@.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dyre opladninger starter omkring %@."
+          }
+        }
+      }
+    },
+    "Create a token": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opret et token"
+          }
+        }
+      }
+    },
+    "DK1 · West (Jutland, Funen)": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DK1 · Vest (Jylland, Fyn)"
+          }
+        }
+      }
+    },
+    "DK2 · East (Zealand, Bornholm)": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DK2 · Øst (Sjælland, Bornholm)"
+          }
+        }
+      }
+    },
+    "Data": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Data"
+          }
+        }
+      }
+    },
+    "DataHub usually has yesterday's usage in the morning. Pull down to check.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DataHub har som regel gårsdagens forbrug om morgenen. Træk ned for at tjekke."
+          }
+        }
+      }
+    },
+    "Day": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dag"
+          }
+        }
+      }
+    },
+    "Day by day": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dag for dag"
+          }
+        }
+      }
+    },
+    "Delay %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Udskyd %@"
+          }
+        }
+      }
+    },
+    "Delay the machines": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Udskyd maskinerne"
+          }
+        }
+      }
+    },
+    "Delete appliance": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Slet apparat"
+          }
+        }
+      }
+    },
+    "Detail": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Detalje"
+          }
+        }
+      }
+    },
+    "Disconnect": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afbryd"
+          }
+        }
+      }
+    },
+    "Disconnect Eloverblik?": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afbryd Eloverblik?"
+          }
+        }
+      }
+    },
+    "Disconnect and delete usage": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afbryd og slet forbrug"
+          }
+        }
+      }
+    },
+    "Dishwasher": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opvaskemaskine"
+          }
+        }
+      }
+    },
+    "Done": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Færdig"
+          }
+        }
+      }
+    },
+    "Driving it gives": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Det giver kørsel på"
+          }
+        }
+      }
+    },
+    "EV charging": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opladning af elbil"
+          }
+        }
+      }
+    },
+    "Each bar is one day (or one week). Green is the part of the power used at that day's cheapest hours.\n\nThe dashed line is 33 %: what using power evenly gives. Above it, your timing beat the clock.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hver søjle er én dag (eller én uge). Grøn er den del af strømmen, der blev brugt i dagens billigste timer.\n\nDen stiplede linje er 33 %: hvad jævnt forbrug giver. Over den slog din timing uret."
+          }
+        }
+      }
+    },
+    "Each bar is the full price of 1 kWh for one hour (or 15 minutes). Green bars are the cheapest third, red the dearest third.\n\nThe dashed line is now. The green band is the cheapest hour in the next 8 hours, the same time the advice at the top points to.\n\nPrices for tomorrow are published around 13:00 every day.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hver søjle er den fulde pris for 1 kWh i en time (eller et kvarter). Grønne søjler er den billigste tredjedel, røde den dyreste tredjedel.\n\nDen stiplede linje er nu. Det grønne bånd er den billigste time de næste 8 timer, samme tidspunkt som rådet øverst peger på.\n\nMorgendagens priser offentliggøres omkring kl. 13 hver dag."
+          }
+        }
+      }
+    },
+    "Each line is one charge at home: when it ran, how much energy it took from the wall, the average price you paid and what it cost.\n\nIf the same charge would have been cheaper starting at another time within 12 hours, you see that time and the price it would have had.\n\nWith more than one car, press and hold a charge to say which car it was.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hver linje er én opladning hjemme: hvornår den kørte, hvor meget energi den tog fra stikkontakten, den gennemsnitlige pris, du betalte, og hvad den kostede.\n\nHvis den samme opladning ville have været billigere med start på et andet tidspunkt inden for 12 timer, ser du det tidspunkt og prisen, den ville have haft.\n\nMed mere end én bil kan du trykke og holde på en opladning for at angive, hvilken bil det var."
+          }
+        }
+      }
+    },
+    "Each square is one hour of one weekday. The darker it is, the more power you use then, on average.\n\nThe strip on top is the usual price at that hour. Dark squares under red are the ones worth moving.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hvert felt er én time på én ugedag. Jo mørkere, jo mere strøm bruger du da i gennemsnit.\n\nStriben øverst er den sædvanlige pris i den time. Mørke felter under rødt er dem, der er værd at flytte."
+          }
+        }
+      }
+    },
+    "Edit": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rediger"
+          }
+        }
+      }
+    },
+    "Edit appliance": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rediger apparat"
+          }
+        }
+      }
+    },
+    "Edit car": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rediger bil"
+          }
+        }
+      }
+    },
+    "Electricity": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El"
+          }
+        }
+      }
+    },
+    "Electricity price": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elpris"
+          }
+        }
+      }
+    },
+    "Eloverblik answered %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eloverblik svarede %@"
+          }
+        }
+      }
+    },
+    "Eloverblik answered %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eloverblik svarede %lld"
+          }
+        }
+      }
+    },
+    "Eloverblik did not accept the token. Create a new one on eloverblik.dk under Datadeling and paste it in Settings.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eloverblik godtog ikke token. Opret et nyt på eloverblik.dk under Datadeling, og indsæt det i Indstillinger."
+          }
+        }
+      }
+    },
+    "Eloverblik is busy right now. Try again in a few minutes.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eloverblik har travlt lige nu. Prøv igen om et par minutter."
+          }
+        }
+      }
+    },
+    "Energi Data Service answered %@.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Energi Data Service svarede %@."
+          }
+        }
+      }
+    },
+    "Energi Data Service answered %lld.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Energi Data Service svarede %lld."
+          }
+        }
+      }
+    },
+    "Energy from the wall": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Energi fra stikkontakten"
+          }
+        }
+      }
+    },
+    "Energy per run": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Energi pr. kørsel"
+          }
+        }
+      }
+    },
+    "Even": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jævnt"
+          }
+        }
+      }
+    },
+    "Every bar is split by when the power was used:\n\n• Green: in the cheapest third of that day's hours.\n• Amber: the middle third.\n• Red: the dearest third.\n\nEach day is compared with its own prices, so winter and summer are fair. If you used power evenly around the clock, a third would be green. More green means a smaller bill for the same power.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hver søjle er delt op efter, hvornår strømmen blev brugt:\n\n• Grøn: i den billigste tredjedel af dagens timer.\n• Gul: den midterste tredjedel.\n• Rød: den dyreste tredjedel.\n\nHver dag sammenlignes med sine egne priser, så vinter og sommer er fair. Hvis du brugte strøm jævnt døgnet rundt, ville en tredjedel være grøn. Mere grønt betyder en mindre regning for den samme strøm."
+          }
+        }
+      }
+    },
+    "Every charge": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle opladninger"
+          }
+        }
+      }
+    },
+    "Exact price from your meter and the price per 15 minutes.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Præcis pris ud fra din måler og prisen pr. kvarter."
+          }
+        }
+      }
+    },
+    "Expected bill": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forventet regning"
+          }
+        }
+      }
+    },
+    "Expensive": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dyr"
+          }
+        }
+      }
+    },
+    "Explains this in plain words": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forklarer det med almindelige ord"
+          }
+        }
+      }
+    },
+    "Explore with sample data": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Udforsk med eksempeldata"
+          }
+        }
+      }
+    },
+    "Fetching prices…": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Henter priser…"
+          }
+        }
+      }
+    },
+    "Fetching your tariffs…": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Henter dine tariffer…"
+          }
+        }
+      }
+    },
+    "Fetching your usage…": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Henter dit forbrug…"
+          }
+        }
+      }
+    },
+    "Fetching your usage… %@ %%": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Henter dit forbrug… %@ %%"
+          }
+        }
+      }
+    },
+    "Fetching your usage… %lld %%": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Henter dit forbrug… %lld %%"
+          }
+        }
+      }
+    },
+    "Figures": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tal"
+          }
+        }
+      }
+    },
+    "Filled in with typical figures for the model. \"Charges at\" is the lower of what the car and your home charger can do (11 kW for most cars on a three-phase charger). About 10 % is lost as heat while charging.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Udfyldt med typiske tal for modellen. \"Lader med\" er det laveste af, hvad bilen og din ladeboks kan (11 kW for de fleste biler på en 3-faset ladeboks). Cirka 10 % går tabt som varme under opladning."
+          }
+        }
+      }
+    },
+    "Find what is always on": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Find det, der altid er tændt"
+          }
+        }
+      }
+    },
+    "Fixed fees": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Faste gebyrer"
+          }
+        }
+      }
+    },
+    "For the car: when you leave in the morning. Strøm+ then only looks for slots that finish in time.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "For bilen: når du kører om morgenen. Strøm+ leder så kun efter tider, der bliver færdige i tide."
+          }
+        }
+      }
+    },
+    "Fridays": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fredage"
+          }
+        }
+      }
+    },
+    "From": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fra"
+          }
+        }
+      }
+    },
+    "From %@ it would have been %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fra %@ ville det have været %@"
+          }
+        }
+      }
+    },
+    "From %@: %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fra %@: %@"
+          }
+        }
+      }
+    },
+    "From the wall": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fra stikkontakten"
+          }
+        }
+      }
+    },
+    "From your grid company and Energinet through Eloverblik, shown with VAT. Past periods use the oldest tariffs Eloverblik returns.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fra dit netselskab og Energinet via Eloverblik, vist med moms. Tidligere perioder bruger de ældste tariffer, Eloverblik returnerer."
+          }
+        }
+      }
+    },
+    "Full charge now": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fuld opladning nu"
+          }
+        }
+      }
+    },
+    "Full price per kWh": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fuld pris pr. kWh"
+          }
+        }
+      }
+    },
+    "Good time now": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Godt tidspunkt nu"
+          }
+        }
+      }
+    },
+    "Good time to use power": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Godt tidspunkt at bruge strøm"
+          }
+        }
+      }
+    },
+    "Good timing": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "God timing"
+          }
+        }
+      }
+    },
+    "Great timing": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Flot timing"
+          }
+        }
+      }
+    },
+    "Grid & tax": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Net og afgift"
+          }
+        }
+      }
+    },
+    "Grid company": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Netselskab"
+          }
+        }
+      }
+    },
+    "High": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Høj"
+          }
+        }
+      }
+    },
+    "Hour": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Time"
+          }
+        }
+      }
+    },
+    "How much of your power you used in the cheapest third of each day's hours.\n\nUsed evenly around the clock, that would be 33 %.\n\nThe words above it (\"Good timing\", \"Room to improve\") are about money: what your power cost compared with spreading the same power evenly over each day. The dearest hours can cost three times the cheapest, so a little power at the wrong time can outweigh a lot at the right time.\n\nThe goal is what you would reach if the runs below started at their cheapest time.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hvor meget af din strøm du brugte i den billigste tredjedel af hver dags timer.\n\nBrugt jævnt døgnet rundt ville det være 33 %.\n\nOrdene over (\"God timing\", \"Plads til forbedring\") handler om penge: hvad din strøm kostede sammenlignet med at fordele den samme strøm jævnt over hver dag. De dyreste timer kan koste tre gange så meget som de billigste, så lidt strøm på det forkerte tidspunkt kan veje tungere end meget på det rigtige.\n\nMålet er, hvad du ville nå, hvis kørslerne herunder startede på deres billigste tidspunkt."
+          }
+        }
+      }
+    },
+    "How to read this": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sådan læser du det"
+          }
+        }
+      }
+    },
+    "In the Tesla app: Charging → Schedule → Scheduled charging → start at %@. Set the charge limit to %@ %%.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I Tesla-appen: Opladning → Planlæg → Planlagt opladning → start kl. %@. Sæt opladningsgrænsen til %@ %%."
+          }
+        }
+      }
+    },
+    "In the Tesla app: Charging → Schedule → Scheduled charging → start at %@. Set the charge limit to %lld %%.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I Tesla-appen: Opladning → Planlæg → Planlagt opladning → start kl. %@. Sæt opladningsgrænsen til %lld %%."
+          }
+        }
+      }
+    },
+    "In the menu, choose \"Datadeling\".": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vælg \"Datadeling\" i menuen."
+          }
+        }
+      }
+    },
+    "Insights": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indsigt"
+          }
+        }
+      }
+    },
+    "Insights need a few full days of usage from DataHub.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indsigt kræver nogle hele dages forbrug fra DataHub."
+          }
+        }
+      }
+    },
+    "It stays this dear for the next 8 hours.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Det forbliver så dyrt de næste 8 timer."
+          }
+        }
+      }
+    },
+    "It won't get much cheaper in the next 8 hours.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Det bliver ikke meget billigere de næste 8 timer."
+          }
+        }
+      }
+    },
+    "Last updated": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Senest opdateret"
+          }
+        }
+      }
+    },
+    "Leave sample data": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forlad eksempeldata"
+          }
+        }
+      }
+    },
+    "Low": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lav"
+          }
+        }
+      }
+    },
+    "Lowest %@ at %@. Highest %@ at %@.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lavest %@ kl. %@. Højest %@ kl. %@."
+          }
+        }
+      }
+    },
+    "Make": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mærke"
+          }
+        }
+      }
+    },
+    "Meter": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Måler"
+          }
+        }
+      }
+    },
+    "Midnight": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Midnat"
+          }
+        }
+      }
+    },
+    "Model": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Model"
+          }
+        }
+      }
+    },
+    "Mondays": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mandage"
+          }
+        }
+      }
+    },
+    "Month": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Måned"
+          }
+        }
+      }
+    },
+    "Must be done by": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skal være færdig kl."
+          }
+        }
+      }
+    },
+    "Name": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Navn"
+          }
+        }
+      }
+    },
+    "New appliance": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nyt apparat"
+          }
+        }
+      }
+    },
+    "Next": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Næste"
+          }
+        }
+      }
+    },
+    "Next charge": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Næste opladning"
+          }
+        }
+      }
+    },
+    "No appliances yet": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ingen apparater endnu"
+          }
+        }
+      }
+    },
+    "No data yet": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ingen data endnu"
+          }
+        }
+      }
+    },
+    "No electricity meter was found for this token.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der blev ikke fundet en elmåler til dette token."
+          }
+        }
+      }
+    },
+    "No home charges found in your meter data for this period.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ingen hjemmeopladninger fundet i dine måledata for denne periode."
+          }
+        }
+      }
+    },
+    "No prices yet": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ingen priser endnu"
+          }
+        }
+      }
+    },
+    "No token yet? Explore with sample data": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Intet token endnu? Udforsk med eksempeldata"
+          }
+        }
+      }
+    },
+    "No usage yet": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Intet forbrug endnu"
+          }
+        }
+      }
+    },
+    "Normal": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Normal"
+          }
+        }
+      }
+    },
+    "Not enough prices known yet to fit this charge in before %@. Tomorrow's prices come around 13:00.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der kendes endnu ikke nok priser til at nå opladningen før %@. Morgendagens priser kommer omkring kl. 13."
+          }
+        }
+      }
+    },
+    "Nothing to analyse yet": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Intet at analysere endnu"
+          }
+        }
+      }
+    },
+    "Nothing to move: your big runs already start at good times.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Intet at flytte: dine store forbrug starter allerede på gode tidspunkter."
+          }
+        }
+      }
+    },
+    "Now": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nu"
+          }
+        }
+      }
+    },
+    "Now %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nu %@"
+          }
+        }
+      }
+    },
+    "Now **%@**": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nu **%@**"
+          }
+        }
+      }
+    },
+    "Now is already a good time": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nu er allerede et godt tidspunkt"
+          }
+        }
+      }
+    },
+    "Only %@ ran at cheap hours. That costs you **%@ a month** extra.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kun %@ blev brugt i billige timer. Det koster dig **%@ om måneden** ekstra."
+          }
+        }
+      }
+    },
+    "Open Datadeling": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Åbn Datadeling"
+          }
+        }
+      }
+    },
+    "Open Settings": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Åbn Indstillinger"
+          }
+        }
+      }
+    },
+    "Open eloverblik.dk": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Åbn eloverblik.dk"
+          }
+        }
+      }
+    },
+    "Other car": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anden bil"
+          }
+        }
+      }
+    },
+    "Paste": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indsæt"
+          }
+        }
+      }
+    },
+    "Paste it here": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indsæt det her"
+          }
+        }
+      }
+    },
+    "Per 100 km": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pr. 100 km"
+          }
+        }
+      }
+    },
+    "Period": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Periode"
+          }
+        }
+      }
+    },
+    "Petrol car": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Benzinbil"
+          }
+        }
+      }
+    },
+    "Petrol price": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Benzinpris"
+          }
+        }
+      }
+    },
+    "Plan": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plan"
+          }
+        }
+      }
+    },
+    "Plug in, start %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sæt i, start %@"
+          }
+        }
+      }
+    },
+    "Power is at its cheapest for the next %@: %@. You save about %@.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Strømmen er billigst de næste %@: %@. Du sparer cirka %@."
+          }
+        }
+      }
+    },
+    "Power used at cheap hours. %@ of %@ days beat spreading it evenly.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Strøm brugt i billige timer. %@ af %@ dage slog jævnt fordelt forbrug."
+          }
+        }
+      }
+    },
+    "Power used at cheap hours. %@ of %@ weeks beat spreading it evenly.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Strøm brugt i billige timer. %@ af %@ uger slog jævnt fordelt forbrug."
+          }
+        }
+      }
+    },
+    "Power used at cheap hours. %lld of %lld days beat spreading it evenly.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Strøm brugt i billige timer. %lld af %lld dage slog jævnt fordelt forbrug."
+          }
+        }
+      }
+    },
+    "Power used at cheap hours. %lld of %lld weeks beat spreading it evenly.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Strøm brugt i billige timer. %lld af %lld uger slog jævnt fordelt forbrug."
+          }
+        }
+      }
+    },
+    "Previous": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forrige"
+          }
+        }
+      }
+    },
+    "Price": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pris"
+          }
+        }
+      }
+    },
+    "Price area": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prisområde"
+          }
+        }
+      }
+    },
+    "Price chart": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prisgraf"
+          }
+        }
+      }
+    },
+    "Prices until": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Priser indtil"
+          }
+        }
+      }
+    },
+    "Production": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Produktion"
+          }
+        }
+      }
+    },
+    "Range": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rækkevidde"
+          }
+        }
+      }
+    },
+    "Range added": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ekstra rækkevidde"
+          }
+        }
+      }
+    },
+    "Ready by": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klar kl."
+          }
+        }
+      }
+    },
+    "Remind me at %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Påmind mig kl. %@"
+          }
+        }
+      }
+    },
+    "Reminder at %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Påmindelse kl. %@"
+          }
+        }
+      }
+    },
+    "Remove": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fjern"
+          }
+        }
+      }
+    },
+    "Remove %@?": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fjern %@?"
+          }
+        }
+      }
+    },
+    "Remove car": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fjern bil"
+          }
+        }
+      }
+    },
+    "Replace token": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Udskift token"
+          }
+        }
+      }
+    },
+    "Resolution": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opløsning"
+          }
+        }
+      }
+    },
+    "Retry": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prøv igen"
+          }
+        }
+      }
+    },
+    "Room to improve": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plads til forbedring"
+          }
+        }
+      }
+    },
+    "Run at these times every time: about **%@ a year**.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kør på disse tider hver gang: cirka **%@ om året**."
+          }
+        }
+      }
+    },
+    "Runs for": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kører i"
+          }
+        }
+      }
+    },
+    "Runs where you used at least 1.2 kW more than your always-on level, like charging the car or a dryer.\n\n\"Better from\" is the start time within 12 hours that would have been cheapest, and what the same run would have cost then.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kørsler, hvor du brugte mindst 1,2 kW mere end dit faste grundforbrug, som at lade bilen eller køre tørretumbleren.\n\n\"Bedre fra\" er det starttidspunkt inden for 12 timer, der ville have været billigst, og hvad den samme kørsel ville have kostet da."
+          }
+        }
+      }
+    },
+    "Runs worth moving": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kørsler, der er værd at flytte"
+          }
+        }
+      }
+    },
+    "Same power, three ways. Fixed fees not included.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Samme strøm, tre måder. Faste gebyrer er ikke med."
+          }
+        }
+      }
+    },
+    "Sample data. Connect your own meter in Settings.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eksempeldata. Forbind din egen måler i Indstillinger."
+          }
+        }
+      }
+    },
+    "Saturdays": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lørdage"
+          }
+        }
+      }
+    },
+    "Save": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gem"
+          }
+        }
+      }
+    },
+    "Schedule it in the car app, or use Plan.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Planlæg det i bilens app, eller brug Plan."
+          }
+        }
+      }
+    },
+    "See the exact price of every charge and the cheapest time to plug in.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se den præcise pris på hver opladning og det billigste tidspunkt at sætte i."
+          }
+        }
+      }
+    },
+    "See your own usage": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se dit eget forbrug"
+          }
+        }
+      }
+    },
+    "Selected": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valgt"
+          }
+        }
+      }
+    },
+    "Set a charging start of %@ in the car's app or on your charger, with the limit at %@ %%.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sæt opladningen til at starte kl. %@ i bilens app eller på din ladeboks, med grænsen på %@ %%."
+          }
+        }
+      }
+    },
+    "Set a charging start of %@ in the car's app or on your charger, with the limit at %lld %%.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sæt opladningen til at starte kl. %@ i bilens app eller på din ladeboks, med grænsen på %lld %%."
+          }
+        }
+      }
+    },
+    "Set it to what the car shows.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sæt det til det, bilen viser."
+          }
+        }
+      }
+    },
+    "Set start time": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sæt starttid"
+          }
+        }
+      }
+    },
+    "Set the battery level the car shows now, how full you want it, and when you leave.\n\nStrøm+ works out the energy needed (including about 10 % lost as heat while charging), how long it takes at your charging speed, and the cheapest start that is done in time, from the prices known so far.\n\nThe price is exact for the prices known now. Tomorrow's prices come around 13:00, so check again in the afternoon.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sæt det batteriniveau, bilen viser nu, hvor fuld du vil have den, og hvornår du kører.\n\nStrøm+ regner den nødvendige energi ud (inklusive cirka 10 %, der går tabt som varme under opladning), hvor lang tid det tager med din ladeeffekt, og den billigste start, der bliver færdig i tide, ud fra de priser, der kendes indtil nu.\n\nPrisen er præcis for de priser, der kendes nu. Morgendagens priser kommer omkring kl. 13, så tjek igen om eftermiddagen."
+          }
+        }
+      }
+    },
+    "Settings": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indstillinger"
+          }
+        }
+      }
+    },
+    "Show": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vis"
+          }
+        }
+      }
+    },
+    "Show %@ more": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vis %@ mere"
+          }
+        }
+      }
+    },
+    "Show %lld more": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vis %lld mere"
+          }
+        }
+      }
+    },
+    "Show all %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vis alle %@"
+          }
+        }
+      }
+    },
+    "Show all %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vis alle %lld"
+          }
+        }
+      }
+    },
+    "Show fewer": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vis færre"
+          }
+        }
+      }
+    },
+    "Skip": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spring over"
+          }
+        }
+      }
+    },
+    "Source code on GitHub": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kildekode på GitHub"
+          }
+        }
+      }
+    },
+    "Spot %@, grid and tax %@, supplier %@ per kWh": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spot %@, net og afgift %@, elselskab %@ pr. kWh"
+          }
+        }
+      }
+    },
+    "Spread evenly": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jævnt fordelt"
+          }
+        }
+      }
+    },
+    "Start %@ %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start %@ %@"
+          }
+        }
+      }
+    },
+    "Start %@ · done %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start %@ · færdig %@"
+          }
+        }
+      }
+    },
+    "Start now": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start nu"
+          }
+        }
+      }
+    },
+    "Start now · done %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start nu · færdig %@"
+          }
+        }
+      }
+    },
+    "Stays dear for now": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forbliver dyrt indtil videre"
+          }
+        }
+      }
+    },
+    "Strøm+ finds the big runs in your meter data (car charging, washer, dryer, dishwasher) and works out what each would have cost if it had started at the cheapest time within 12 hours.\n\nThe difference, per month, is what you could save without using less power. Cooking around dinner is left out, because it happens when you eat.\n\n\"Always on\" is shown separately: it only saves money if you find something to switch off.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Strøm+ finder de store kørsler i dine måledata (opladning af bil, vaskemaskine, tørretumbler, opvaskemaskine) og regner ud, hvad hver ville have kostet, hvis den var startet på det billigste tidspunkt inden for 12 timer.\n\nForskellen pr. måned er, hvad du kunne spare uden at bruge mindre strøm. Madlavning omkring aftensmaden er udeladt, fordi den sker, når I spiser.\n\n\"Altid tændt\" vises for sig: det sparer kun penge, hvis du finder noget at slukke."
+          }
+        }
+      }
+    },
+    "Strøm+ gets prices from Energinet. Check your connection and pull down to try again.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Strøm+ henter priser fra Energinet. Tjek din forbindelse, og træk ned for at prøve igen."
+          }
+        }
+      }
+    },
+    "Strøm+ reads your meter from DataHub through Eloverblik, Energinet's official site. You need a token from there; it takes a minute.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Strøm+ læser din måler fra DataHub via Eloverblik, Energinets officielle side. Du skal bruge et token derfra; det tager et minut."
+          }
+        }
+      }
+    },
+    "Strøm+ reads your meter through Eloverblik. Add your token in Settings.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Strøm+ læser din måler via Eloverblik. Tilføj dit token i Indstillinger."
+          }
+        }
+      }
+    },
+    "Subscriptions": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abonnementer"
+          }
+        }
+      }
+    },
+    "Sundays": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Søndage"
+          }
+        }
+      }
+    },
+    "Supplier": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elselskab"
+          }
+        }
+      }
+    },
+    "Supplier add-on": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elselskabets tillæg"
+          }
+        }
+      }
+    },
+    "Supplier subscription": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elselskabets abonnement"
+          }
+        }
+      }
+    },
+    "Symbol": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Symbol"
+          }
+        }
+      }
+    },
+    "Tap \"Opret token\", give it any name (e.g. Strøm+) and copy it.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tryk på \"Opret token\", giv det et navn (f.eks. Strøm+), og kopiér det."
+          }
+        }
+      }
+    },
+    "Tariffs and tax": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tariffer og afgift"
+          }
+        }
+      }
+    },
+    "Tariffs are fetched on the next sync.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tarifferne hentes ved næste synkronisering."
+          }
+        }
+      }
+    },
+    "The full price right now, and the cheapest time to use power.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Den fulde pris lige nu og det billigste tidspunkt at bruge strøm."
+          }
+        }
+      }
+    },
+    "The price right now": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prisen lige nu"
+          }
+        }
+      }
+    },
+    "The same run, started at the cheapest time within 12 hours.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Den samme kørsel, startet på det billigste tidspunkt inden for 12 timer."
+          }
+        }
+      }
+    },
+    "The tips below save **%@** a month, about %@ a year.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tipsene herunder sparer **%@** om måneden, cirka %@ om året."
+          }
+        }
+      }
+    },
+    "The token and your usage data are removed from this phone. Prices stay.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Token og dine forbrugsdata fjernes fra telefonen. Priserne bliver."
+          }
+        }
+      }
+    },
+    "The token is valid for a year.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Token er gyldigt i et år."
+          }
+        }
+      }
+    },
+    "Then it's **%@ cheaper**: %@ instead of %@ kr/kWh.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Så er det **%@ billigere**: %@ i stedet for %@ kr/kWh."
+          }
+        }
+      }
+    },
+    "This car is no longer in your list.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilen er ikke længere på din liste."
+          }
+        }
+      }
+    },
+    "This was %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Det var %@"
+          }
+        }
+      }
+    },
+    "Thursdays": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Torsdage"
+          }
+        }
+      }
+    },
+    "Time": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tid"
+          }
+        }
+      }
+    },
+    "Time to start: %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tid til at starte: %@"
+          }
+        }
+      }
+    },
+    "Times a week": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gange om ugen"
+          }
+        }
+      }
+    },
+    "To": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Til"
+          }
+        }
+      }
+    },
+    "To %@ %% by %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Til %@ %% kl. %@"
+          }
+        }
+      }
+    },
+    "To %lld %% by %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Til %lld %% kl. %@"
+          }
+        }
+      }
+    },
+    "Today": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I dag"
+          }
+        }
+      }
+    },
+    "Today and tomorrow": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I dag og i morgen"
+          }
+        }
+      }
+    },
+    "Token": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Token"
+          }
+        }
+      }
+    },
+    "Tomorrow's prices come around 13:00": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Morgendagens priser kommer omkring kl. 13"
+          }
+        }
+      }
+    },
+    "Tomorrow's prices come around 13:00. Times may move then.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Morgendagens priser kommer omkring kl. 13. Tiderne kan flytte sig da."
+          }
+        }
+      }
+    },
+    "Top": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Top"
+          }
+        }
+      }
+    },
+    "Total": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I alt"
+          }
+        }
+      }
+    },
+    "Total incl. VAT": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I alt inkl. moms"
+          }
+        }
+      }
+    },
+    "Total with fixed fees": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I alt med faste gebyrer"
+          }
+        }
+      }
+    },
+    "Try again": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prøv igen"
+          }
+        }
+      }
+    },
+    "Tuesdays": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tirsdage"
+          }
+        }
+      }
+    },
+    "Tumble dryer": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tørretumbler"
+          }
+        }
+      }
+    },
+    "Typical figures for this model. Tap Edit to match your car.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Typiske tal for modellen. Tryk på Rediger for at tilpasse til din bil."
+          }
+        }
+      }
+    },
+    "Unofficial and open source. Prices: Energi Data Service (Energinet, CC BY 4.0). Usage and tariffs: DataHub through Eloverblik. Nothing leaves your phone except the calls to those two services.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uofficiel og open source. Priser: Energi Data Service (Energinet, CC BY 4.0). Forbrug og tariffer: DataHub via Eloverblik. Intet forlader din telefon ud over kaldene til de to tjenester."
+          }
+        }
+      }
+    },
+    "Update now": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opdater nu"
+          }
+        }
+      }
+    },
+    "Updated %@. Set it to what the car shows.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opdateret %@. Sæt det til det, bilen viser."
+          }
+        }
+      }
+    },
+    "Usable battery": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brugbart batteri"
+          }
+        }
+      }
+    },
+    "Usage": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forbrug"
+          }
+        }
+      }
+    },
+    "Usage by weekday and hour": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forbrug pr. ugedag og time"
+          }
+        }
+      }
+    },
+    "Usage comes from DataHub through Eloverblik. The token is kept in the Keychain on this phone and only sent to Eloverblik.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forbruget kommer fra DataHub via Eloverblik. Token gemmes i nøgleringen på telefonen og sendes kun til Eloverblik."
+          }
+        }
+      }
+    },
+    "Usage for this period isn't in DataHub yet. It usually arrives the next day.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forbruget for perioden er ikke i DataHub endnu. Det kommer som regel dagen efter."
+          }
+        }
+      }
+    },
+    "Usage from": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forbrug fra"
+          }
+        }
+      }
+    },
+    "Use what you need now": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brug det, du har brug for nu"
+          }
+        }
+      }
+    },
+    "Used so far": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brugt indtil nu"
+          }
+        }
+      }
+    },
+    "Uses": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bruger"
+          }
+        }
+      }
+    },
+    "Version": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version"
+          }
+        }
+      }
+    },
+    "Wait until %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vent til %@"
+          }
+        }
+      }
+    },
+    "Wait until %@ if you can": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vent til %@, hvis du kan"
+          }
+        }
+      }
+    },
+    "Waiting for prices": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Venter på priser"
+          }
+        }
+      }
+    },
+    "Waiting saves %@ today": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "At vente sparer %@ i dag"
+          }
+        }
+      }
+    },
+    "Washer, dryer or dishwasher": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vaskemaskine, tørretumbler eller opvaskemaskine"
+          }
+        }
+      }
+    },
+    "Washer, dryer, dishwasher: use the delay timer to run at %@.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vaskemaskine, tørretumbler, opvaskemaskine: brug udskudt start, så de kører %@."
+          }
+        }
+      }
+    },
+    "Washing machine": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vaskemaskine"
+          }
+        }
+      }
+    },
+    "Wednesdays": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Onsdage"
+          }
+        }
+      }
+    },
+    "Well timed": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "God timing"
+          }
+        }
+      }
+    },
+    "What 1 kWh costs you in this 15-minute slot, everything included: the power itself (spot price), grid tariffs, elafgift, your supplier's add-on and 25 % VAT.\n\n1 kWh is about one dishwasher run, or 6 km in an electric car.\n\n\"Cheap\", \"Normal\" and \"Expensive\" compare this price with all known prices from now until tomorrow night: the cheapest third is green, the dearest third is red.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hvad 1 kWh koster dig i dette kvarter, alt inklusive: selve strømmen (spotpris), nettariffer, elafgift, dit elselskabs tillæg og 25 % moms.\n\n1 kWh svarer cirka til én kørsel med opvaskemaskinen eller 6 km i en elbil.\n\n\"Billig\", \"Normal\" og \"Dyr\" sammenligner prisen med alle kendte priser fra nu til i morgen aften: den billigste tredjedel er grøn, den dyreste tredjedel er rød."
+          }
+        }
+      }
+    },
+    "What a month of your power costs, three ways (fixed fees not included):\n\n• You now: what you actually paid.\n• Spread evenly: the same kWh spread evenly over each day's hours.\n• With the tips: if the car and machines below had started at the cheapest time within 12 hours.\n\nThe difference between the first and last bar is the total of the tips.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hvad en måneds strøm koster dig, på tre måder (faste gebyrer er ikke med):\n\n• Dig nu: hvad du faktisk betalte.\n• Jævnt fordelt: de samme kWh fordelt jævnt over hver dags timer.\n• Med tipsene: hvis bilen og maskinerne herunder var startet på det billigste tidspunkt inden for 12 timer.\n\nForskellen mellem første og sidste søjle er summen af tipsene."
+          }
+        }
+      }
+    },
+    "When": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hvornår"
+          }
+        }
+      }
+    },
+    "When you use power": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hvornår du bruger strøm"
+          }
+        }
+      }
+    },
+    "Where the money went": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hvor pengene gik hen"
+          }
+        }
+      }
+    },
+    "Which meter?": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hvilken måler?"
+          }
+        }
+      }
+    },
+    "With the tips": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Med tipsene"
+          }
+        }
+      }
+    },
+    "With the tips below **%@**": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Med tipsene herunder **%@**"
+          }
+        }
+      }
+    },
+    "Without a token you still get live prices and the planner.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uden token får du stadig aktuelle priser og planlæggeren."
+          }
+        }
+      }
+    },
+    "Year": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "År"
+          }
+        }
+      }
+    },
+    "You now": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dig nu"
+          }
+        }
+      }
+    },
+    "You're looking at sample data": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du ser eksempeldata"
+          }
+        }
+      }
+    },
+    "Your electricity cost split into its parts:\n\n• Electricity: the market (spot) price of the power itself.\n• Grid & tax: your grid company's tariff, Energinet's tariffs and elafgift. The grid tariff is much higher 17–21.\n• Supplier: your electricity company's add-on per kWh.\n• Fixed fees: monthly subscriptions you pay whatever you use.\n\nAll amounts include VAT.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Din elpris delt op i dens dele:\n\n• El: markedsprisen (spotprisen) på selve strømmen.\n• Net og afgift: dit netselskabs tarif, Energinets tariffer og elafgift. Nettariffen er meget højere kl. 17–21.\n• Elselskab: dit elselskabs tillæg pr. kWh.\n• Faste gebyrer: månedlige abonnementer, du betaler uanset forbrug.\n\nAlle beløb er inkl. moms."
+          }
+        }
+      }
+    },
+    "Your electricity deal": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Din elaftale"
+          }
+        }
+      }
+    },
+    "Your meter": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Din måler"
+          }
+        }
+      }
+    },
+    "Your power bill a month": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Din elregning pr. måned"
+          }
+        }
+      }
+    },
+    "Zero": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nul"
+          }
+        }
+      }
+    },
+    "a day vs last month": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "pr. dag mod sidste måned"
+          }
+        }
+      }
+    },
+    "add-on": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "tillæg"
+          }
+        }
+      }
+    },
+    "all included": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "alt inkl."
+          }
+        }
+      }
+    },
+    "before": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "før"
+          }
+        }
+      }
+    },
+    "cheap": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "billig"
+          }
+        }
+      }
+    },
+    "done %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "færdig %@"
+          }
+        }
+      }
+    },
+    "even 33 %": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "jævnt 33 %"
+          }
+        }
+      }
+    },
+    "for %@ charges": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "for %@ opladninger"
+          }
+        }
+      }
+    },
+    "for %lld charges": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "for %lld opladninger"
+          }
+        }
+      }
+    },
+    "h": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "t"
+          }
+        }
+      }
+    },
+    "hours of each day": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "timer på hver dag"
+          }
+        }
+      }
+    },
+    "instead of %@ now": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "i stedet for %@ nu"
+          }
+        }
+      }
+    },
+    "kWh/100 km": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "kWh/100 km"
+          }
+        }
+      }
+    },
+    "kr/kWh": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "kr/kWh"
+          }
+        }
+      }
+    },
+    "kr/kWh · %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "kr/kWh · %@"
+          }
+        }
+      }
+    },
+    "kr/month": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "kr/md"
+          }
+        }
+      }
+    },
+    "night": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "nat"
+          }
+        }
+      }
+    },
+    "per 15 min": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "pr. 15 min"
+          }
+        }
+      }
+    },
+    "per hour": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "pr. time"
+          }
+        }
+      }
+    },
+    "save %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "spar %@"
+          }
+        }
+      }
+    },
+    "spot price": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "spotpris"
+          }
+        }
+      }
+    },
+    "subscriptions": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "abonnementer"
+          }
+        }
+      }
+    },
+    "tariffs, elafgift": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "tariffer, elafgift"
+          }
+        }
+      }
+    },
+    "the day before": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dagen før"
+          }
+        }
+      }
+    },
+    "the month before": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "måneden før"
+          }
+        }
+      }
+    },
+    "the year before": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "året før"
+          }
+        }
+      }
+    },
+    "to save": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "at spare"
+          }
+        }
+      }
+    },
+    "today": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "i dag"
+          }
+        }
+      }
+    },
+    "tomorrow": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "i morgen"
+          }
+        }
+      }
+    },
+    "tonight": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "i nat"
+          }
+        }
+      }
+    },
+    "up to %@/mo": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "op til %@/md"
+          }
+        }
+      }
+    },
+    "· avg. %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "· gns. %@"
+          }
+        }
+      }
+    },
+    "øre/kWh": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "øre/kWh"
+          }
+        }
+      }
+    },
+    "≈ %@ km": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "≈ %@ km"
+          }
+        }
+      }
+    },
+    "≈ %@ km on a full battery": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "≈ %@ km på fuldt batteri"
+          }
+        }
+      }
+    },
+    "≈ %lld km": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "≈ %lld km"
+          }
+        }
+      }
+    },
+    "≈ %lld km on a full battery": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "≈ %lld km på fuldt batteri"
+          }
+        }
+      }
+    },
+    "▲ Up from %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "▲ Op fra %@"
+          }
+        }
+      }
+    },
+    "▼ Down from %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "▼ Ned fra %@"
+          }
+        }
+      }
+    },
+    "⚡︎ %@ kr · %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⚡︎ %@ kr · %@"
+          }
+        }
+      }
+    },
+    "⚡︎ %@ kr/kWh": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⚡︎ %@ kr/kWh"
+          }
+        }
+      }
+    },
+    "🔥 %@ days in a row": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🔥 %@ dage i træk"
+          }
+        }
+      }
+    },
+    "🔥 %lld days in a row": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🔥 %lld dage i træk"
+          }
+        }
+      }
+    }
+  }
 }

@@ -161,7 +161,7 @@ struct PriceWidgetView: View {
                 .foregroundStyle(entry.level.color)
                 .minimumScaleFactor(0.6)
                 .lineLimit(1)
-            Text("kr/kWh · " + entry.level.label).font(.caption).foregroundStyle(.secondary)
+            Text("kr/kWh · \(entry.level.label)").font(.caption).foregroundStyle(.secondary)
             Spacer(minLength: 0)
             if entry.price != nil { advice }
         }
