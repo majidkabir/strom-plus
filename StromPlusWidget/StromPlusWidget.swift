@@ -6,6 +6,7 @@ struct PriceEntry: TimelineEntry {
     var date: Date
     var price: Double?
     var level: Level = .normal
+    /// The cheapest hour in the next 8 hours, same as the app's advice.
     var best: Window?
     /// Hourly prices from this hour on, for the chart.
     var hours: [HourPrice] = []
@@ -70,7 +71,7 @@ struct PriceProvider: TimelineProvider {
                 h += 4
             }
             out.append(PriceEntry(date: i == 0 ? now : Time.date(slot), price: p, level: scale.level(p),
-                                  best: Windows.cheapest(ahead, first: slot, length: 12), hours: hours))
+                                  best: Windows.cheapest(Array(ahead.prefix(32)), first: slot, length: 4), hours: hours))
         }
         return out
     }
@@ -83,7 +84,7 @@ extension PriceEntry {
         let values: [Double] = [2.4, 2.9, 3.1, 2.6, 2.1, 1.8, 1.5, 1.2, 0.9, 0.8, 0.9, 1.1]
         let scale = Level.Scale(values)
         return PriceEntry(date: now, price: 2.41, level: .expensive,
-                          best: Window(start: Time.slot(now) + 32, length: 12, average: 0.86),
+                          best: Window(start: Time.slot(now) + 20, length: 4, average: 1.21),
                           hours: values.enumerated().map { HourPrice(start: start.addingTimeInterval(Double($0.offset) * 3600), price: $0.element, level: scale.level($0.element)) })
     }
 }
@@ -109,10 +110,39 @@ struct PriceWidgetView: View {
         return p.formatted(.number.precision(.fractionLength(2)).locale(Locale(identifier: "da_DK")))
     }
 
-    private var bestText: String? {
-        guard let b = entry.best else { return nil }
-        if b.start <= Time.slot(entry.date) { return "Cheapest now" }
-        return "Best 3 h: " + Format.time(b.start)
+    /// The hour to wait for, when waiting is worth at least 8 %.
+    private var wait: Window? {
+        guard let b = entry.best, let p = entry.price, p > 0, b.start > Time.slot(entry.date),
+              (p - b.average) / p >= 0.08 else { return nil }
+        return b
+    }
+
+    private var drop: Double {
+        guard let w = wait, let p = entry.price, p > 0 else { return 0 }
+        return (p - w.average) / p
+    }
+
+    /// The answer, same words as the app.
+    private var adviceText: String {
+        if let w = wait { return "Wait until " + Format.time(w.start) }
+        return entry.level == .expensive ? "Stays dear for now" : "Good time now"
+    }
+
+    private var bestText: String? { entry.price == nil ? nil : adviceText }
+
+    @ViewBuilder private var advice: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            Label(adviceText, systemImage: wait == nil ? (entry.level == .expensive ? "hourglass" : "checkmark.circle.fill") : "clock.fill")
+                .font(.caption.weight(.bold))
+                .foregroundStyle(wait != nil || entry.level != .expensive ? Level.cheap.color : .secondary)
+                .lineLimit(1)
+                .minimumScaleFactor(0.75)
+            if wait != nil {
+                Text("\(Format.percent(drop)) cheaper then")
+                    .font(.caption2)
+                    .foregroundStyle(.secondary)
+            }
+        }
     }
 
     private var small: some View {
@@ -133,23 +163,23 @@ struct PriceWidgetView: View {
                 .lineLimit(1)
             Text("kr/kWh · " + entry.level.label).font(.caption).foregroundStyle(.secondary)
             Spacer(minLength: 0)
-            if let bestText {
-                Label(bestText, systemImage: "clock")
-                    .font(.caption.weight(.semibold))
-                    .foregroundStyle(Level.cheap.color)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.8)
-            }
+            if entry.price != nil { advice }
         }
     }
 
     private var medium: some View {
         HStack(spacing: 14) {
             small.frame(maxWidth: 130)
-            Chart(entry.hours) { h in
-                BarMark(x: .value("Hour", h.start, unit: .hour), y: .value("kr", h.price))
-                    .foregroundStyle(h.level.color.gradient)
-                    .cornerRadius(2)
+            Chart {
+                if let w = wait {
+                    RectangleMark(xStart: .value("From", Time.date(w.start)), xEnd: .value("To", Time.date(w.end)))
+                        .foregroundStyle(Level.cheap.color.opacity(0.18))
+                }
+                ForEach(entry.hours) { h in
+                    BarMark(x: .value("Hour", h.start, unit: .hour), y: .value("kr", h.price))
+                        .foregroundStyle(h.level.color.gradient)
+                        .cornerRadius(2)
+                }
             }
             .chartXAxis {
                 AxisMarks(values: .stride(by: .hour, count: 3)) { _ in
