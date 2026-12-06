@@ -95,7 +95,7 @@ struct UsageView: View {
         case .quarter, .hour: return Format.day(d).capitalized
         case .day: return Format.month(d).capitalized
         case .month: return String(Time.calendar.component(.year, from: d))
-        case .year: return "All years"
+        case .year: return String(localized: "All years")
         }
     }
 
@@ -261,7 +261,7 @@ struct UsageView: View {
         let paid = pick.map(\.paidPrice) ?? data.summary.paidPrice
         let split = pick?.split ?? data.summary.split
         VStack(alignment: .leading, spacing: 6) {
-            Text(pick.map(label) ?? "Total")
+            Text(pick.map(label) ?? String(localized: "Total"))
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
                 .lineLimit(1)
@@ -342,7 +342,7 @@ struct UsageView: View {
                             .font(.title2)
                             .foregroundStyle(change <= 0 ? Theme.saving : Level.expensive.color)
                         VStack(alignment: .leading, spacing: 2) {
-                            Text("\(Format.percent(abs(change))) \(change <= 0 ? "less" : "more") than \(previousName)")
+                            Text(change <= 0 ? "\(Format.percent(abs(change))) less than \(previousName)" : "\(Format.percent(abs(change))) more than \(previousName)")
                                 .font(.subheadline.weight(.semibold))
                             Text("\(Format.krWhole(p.cost)) then · use \(kWhChange <= 0 ? "down" : "up") \(Format.percent(abs(kWhChange)))")
                                 .font(.caption)
@@ -356,10 +356,10 @@ struct UsageView: View {
 
     private var previousName: String {
         switch res {
-        case .quarter, .hour: "the day before"
-        case .day: "the month before"
-        case .month: "the year before"
-        case .year: "before"
+        case .quarter, .hour: String(localized: "the day before")
+        case .day: String(localized: "the month before")
+        case .month: String(localized: "the year before")
+        case .year: String(localized: "before")
         }
     }
 

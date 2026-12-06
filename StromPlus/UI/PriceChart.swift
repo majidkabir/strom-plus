@@ -111,13 +111,13 @@ struct PriceChart: View {
 
     private var accessibilitySummary: String {
         guard let low = points.min(by: { $0.price < $1.price }), let high = points.max(by: { $0.price < $1.price }) else { return "" }
-        return "Lowest \(Format.perKWh(low.price)) at \(Format.time(low.start)). Highest \(Format.perKWh(high.price)) at \(Format.time(high.start))."
+        return String(localized: "Lowest \(Format.perKWh(low.price)) at \(Format.time(low.start)). Highest \(Format.perKWh(high.price)) at \(Format.time(high.start)).")
     }
 }
 
 /// A row of the three colours with what they mean.
 struct LevelLegend: View {
-    var note: String? = nil
+    var note: LocalizedStringKey? = nil
 
     var body: some View {
         HStack(spacing: 12) {
@@ -148,7 +148,7 @@ struct PriceBreakdown: View {
     let parts: KWhPrice
 
     var body: some View {
-        let items: [(String, Double, Color)] = [
+        let items: [(LocalizedStringKey, Double, Color)] = [
             ("Electricity", parts.spot, Theme.spot),
             ("Grid & tax", parts.grid, Theme.grid),
             ("Supplier", parts.supplier, Theme.supplier),
@@ -178,11 +178,11 @@ struct PriceBreakdown: View {
         .accessibilityLabel("Spot \(Format.kr(parts.spot)), grid and tax \(Format.kr(parts.grid)), supplier \(Format.kr(parts.supplier)) per kWh")
     }
 
-    @ViewBuilder private func legend(_ items: [(String, Double, Color)]) -> some View {
+    @ViewBuilder private func legend(_ items: [(LocalizedStringKey, Double, Color)]) -> some View {
         ForEach(items.indices, id: \.self) { i in
             HStack(spacing: 4) {
                 Circle().fill(items[i].2).frame(width: 7, height: 7)
-                Text(items[i].0 + " " + Format.kr(items[i].1)).monospacedDigit().fixedSize()
+                (Text(items[i].0) + Text(verbatim: " " + Format.kr(items[i].1))).monospacedDigit().fixedSize()
             }
         }
     }
@@ -195,7 +195,7 @@ struct CostBreakdown: View {
     let supplier: Double
     let fixed: Double
 
-    private var items: [(String, String, Double, Color)] {
+    private var items: [(LocalizedStringKey, LocalizedStringKey, Double, Color)] {
         [("Electricity", "spot price", spot, Theme.spot),
          ("Grid & tax", "tariffs, elafgift", grid, Theme.grid),
          ("Supplier", "add-on", supplier, Theme.supplier),

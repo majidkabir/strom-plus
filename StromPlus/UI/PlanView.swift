@@ -51,7 +51,7 @@ struct PlanView: View {
         }
     }
 
-    private func sectionHeader(_ title: String, action: (String, () -> Void)?) -> some View {
+    private func sectionHeader(_ title: LocalizedStringKey, action: (LocalizedStringKey, () -> Void)?) -> some View {
         HStack {
             Text(title).font(.title3.weight(.bold))
             Spacer()
@@ -147,7 +147,7 @@ struct ApplianceRow: View {
                                 .minimumScaleFactor(0.85)
                             Spacer(minLength: 4)
                             if let plan {
-                                Text("done " + Format.time(plan.end))
+                                Text("done \(Format.time(plan.end))")
                                     .font(.caption.monospacedDigit())
                                     .foregroundStyle(.secondary)
                                     .fixedSize()
@@ -167,12 +167,12 @@ struct ApplianceRow: View {
     private var detail: String {
         guard let plan else { return "Waiting for prices" }
         if plan.startsNow { return Format.duration(minutes: appliance.minutes) }
-        return appliance.symbol == "car.fill" ? "Set start time" : "Delay \(plan.delay)"
+        return appliance.symbol == "car.fill" ? String(localized: "Set start time") : String(localized: "Delay \(plan.delay)")
     }
 
     private var savingText: Text {
         guard let plan, plan.saving >= 0.05 else { return Text("") }
-        return Text(" · save \(Format.kr(plan.saving))").fontWeight(.bold).foregroundColor(Theme.saving)
+        return Text(verbatim: " · ") + Text("save \(Format.kr(plan.saving))").fontWeight(.bold).foregroundColor(Theme.saving)
     }
 
     @ViewBuilder private var bell: some View {
@@ -384,7 +384,7 @@ struct ApplianceEditor: View {
                         } else {
                             a.readyBy = nil
                         }
-                        if a.name.trimmingCharacters(in: .whitespaces).isEmpty { a.name = "Appliance" }
+                        if a.name.trimmingCharacters(in: .whitespaces).isEmpty { a.name = String(localized: "Appliance") }
                         done(a)
                         dismiss()
                     }

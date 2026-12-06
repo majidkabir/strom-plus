@@ -10,11 +10,11 @@ actor Eloverblik {
 
         var errorDescription: String? {
             switch self {
-            case .badToken: "Eloverblik did not accept the token. Create a new one on eloverblik.dk under Datadeling and paste it in Settings."
-            case .busy: "Eloverblik is busy right now. Try again in a few minutes."
-            case .http(let code, let text): "Eloverblik answered \(code)\(text.isEmpty ? "" : ": " + text)"
+            case .badToken: String(localized: "Eloverblik did not accept the token. Create a new one on eloverblik.dk under Datadeling and paste it in Settings.")
+            case .busy: String(localized: "Eloverblik is busy right now. Try again in a few minutes.")
+            case .http(let code, let text): String(localized: "Eloverblik answered \(code)") + (text.isEmpty ? "" : ": " + text)
             case .service(let text): "Eloverblik: \(text)"
-            case .noMeter: "No electricity meter was found for this token."
+            case .noMeter: String(localized: "No electricity meter was found for this token.")
             }
         }
     }

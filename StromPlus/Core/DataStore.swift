@@ -156,7 +156,7 @@ final class DataStore: ObservableObject {
             try await syncPrices()
             if force || !recent || usage.isEmpty, let token = Keychain.read("refresh"), let meter {
                 let client = Eloverblik(refreshToken: token)
-                state = .working("Fetching your tariffs…")
+                state = .working(String(localized: "Fetching your tariffs…"))
                 let charges = try await client.charges(meter: meter.id)
                 if !charges.tariffs.isEmpty {
                     var s = setup
@@ -187,7 +187,7 @@ final class DataStore: ObservableObject {
             from = Time.startOfDay(Time.date(last))
             if Time.date(last + 1) >= end { return }
         }
-        state = .working("Fetching prices…")
+        state = .working(String(localized: "Fetching prices…"))
         let fresh = try await EnergiData.spot(area: setup.area, from: from, to: end)
         spot.merge(fresh) { _, new in new }
         Cache.saveSeries(spot, "spot-\(setup.area.rawValue)")
@@ -205,7 +205,7 @@ final class DataStore: ObservableObject {
         while chunkStart < today {
             let chunkEnd = min(Time.addDays(30, to: chunkStart), today)
             let done = Time.calendar.dateComponents([.day], from: from, to: chunkStart).day ?? 0
-            state = .working(total > 40 ? "Fetching your usage… \(Int(Double(done) / Double(total) * 100)) %" : "Fetching your usage…")
+            state = .working(total > 40 ? String(localized: "Fetching your usage… \(Int(Double(done) / Double(total) * 100)) %") : String(localized: "Fetching your usage…"))
             let part: [Slot: Double]
             do {
                 part = try await client.usage(meter: meter, from: chunkStart, to: chunkEnd)

@@ -55,7 +55,7 @@ enum Time {
 enum PriceArea: String, Codable, CaseIterable, Identifiable {
     case dk1 = "DK1", dk2 = "DK2"
     var id: String { rawValue }
-    var label: String { self == .dk1 ? "DK1 · West (Jutland, Funen)" : "DK2 · East (Zealand, Bornholm)" }
+    var label: String { self == .dk1 ? String(localized: "DK1 · West (Jutland, Funen)") : String(localized: "DK2 · East (Zealand, Bornholm)") }
 
     /// Postcodes 1000–4999 are east of the Great Belt.
     static func from(postcode: String?) -> PriceArea {
@@ -190,9 +190,9 @@ enum Level: Int, Comparable {
 
     var label: String {
         switch self {
-        case .cheap: "Cheap"
-        case .normal: "Normal"
-        case .expensive: "Expensive"
+        case .cheap: String(localized: "Cheap")
+        case .normal: String(localized: "Normal")
+        case .expensive: String(localized: "Expensive")
         }
     }
 
