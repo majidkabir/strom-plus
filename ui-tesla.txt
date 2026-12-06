@@ -1,47 +1,49 @@
 ref: ui/tesla
-sha: 39c202f91619ebc3b2fbe50f0d184d668d44c034
-result: success
+sha: 624dc927619a60c70c814302a9d9916da262e1c1
+result: failure
 
-** BUILD SUCCEEDED **
+    |                `- error: type 'Answer' cannot be nested in generic function 'run'
+ 69 |         struct Answer<D: Decodable>: Decodable { var ok: Bool; var error: String?; var data: D? }
+/Users/runner/work/strom-plus/strom-plus/StromPlus/Core/Tesla.swift:69:16: error: type 'Answer' cannot be nested in generic function 'run'
 
 --- last lines ---
-    /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v27.1.266.1.XXUQtL/Metal.xctoolchain --module-name StromPlus --sdk-root /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk --xcode-version 27A9275 --platform-family iOS --deployment-target 17.0 --bundle-identifier com.majidkabir.stromplus --output /Users/runner/Library/Developer/Xcode/DerivedData/StromPlus-gmjpucpscensohaieoeacfciycfk/Build/Products/Debug-iphonesimulator/StromPlus.app --target-triple arm64-apple-ios17.0-simulator --target-triple x86_64-apple-ios17.0-simulator --binary-file /Users/runner/Library/Developer/Xcode/DerivedData/StromPlus-gmjpucpscensohaieoeacfciycfk/Build/Products/Debug-iphonesimulator/StromPlus.app/StromPlus --dependency-file /Users/runner/Library/Developer/Xcode/DerivedData/StromPlus-gmjpucpscensohaieoeacfciycfk/Build/Intermediates.noindex/StromPlus.build/Debug-iphonesimulator/StromPlus.build/Objects-normal/arm64/StromPlus_dependency_info.dat --dependency-file /Users/runner/Library/Developer/Xcode/DerivedData/StromPlus-gmjpucpscensohaieoeacfciycfk/Build/Intermediates.noindex/StromPlus.build/Debug-iphonesimulator/StromPlus.build/Objects-normal/x86_64/StromPlus_dependency_info.dat --stringsdata-file /Users/runner/Library/Developer/Xcode/DerivedData/StromPlus-gmjpucpscensohaieoeacfciycfk/Build/Intermediates.noindex/StromPlus.build/Debug-iphonesimulator/StromPlus.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --stringsdata-file /Users/runner/Library/Developer/Xcode/DerivedData/StromPlus-gmjpucpscensohaieoeacfciycfk/Build/Intermediates.noindex/StromPlus.build/Debug-iphonesimulator/StromPlus.build/Objects-normal/x86_64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/Library/Developer/Xcode/DerivedData/StromPlus-gmjpucpscensohaieoeacfciycfk/Build/Intermediates.noindex/StromPlus.build/Debug-iphonesimulator/StromPlus.build/Objects-normal/arm64/StromPlus.SwiftFileList --source-file-list /Users/runner/Library/Developer/Xcode/DerivedData/StromPlus-gmjpucpscensohaieoeacfciycfk/Build/Intermediates.noindex/StromPlus.build/Debug-iphonesimulator/StromPlus.build/Objects-normal/x86_64/StromPlus.SwiftFileList --metadata-file-list /Users/runner/Library/Developer/Xcode/DerivedData/StromPlus-gmjpucpscensohaieoeacfciycfk/Build/Intermediates.noindex/StromPlus.build/Debug-iphonesimulator/StromPlus.build/StromPlus.DependencyMetadataFileList --static-metadata-file-list /Users/runner/Library/Developer/Xcode/DerivedData/StromPlus-gmjpucpscensohaieoeacfciycfk/Build/Intermediates.noindex/StromPlus.build/Debug-iphonesimulator/StromPlus.build/StromPlus.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/Library/Developer/Xcode/DerivedData/StromPlus-gmjpucpscensohaieoeacfciycfk/Build/Intermediates.noindex/StromPlus.build/Debug-iphonesimulator/StromPlus.build/Objects-normal/arm64/StromPlus.SwiftConstValuesFileList --swift-const-vals-list /Users/runner/Library/Developer/Xcode/DerivedData/StromPlus-gmjpucpscensohaieoeacfciycfk/Build/Intermediates.noindex/StromPlus.build/Debug-iphonesimulator/StromPlus.build/Objects-normal/x86_64/StromPlus.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --no-app-shortcuts-localization
-2026-12-06 15:56:51.063 appintentsmetadataprocessor[11895:34952] Starting appintentsmetadataprocessor export
-2026-12-06 15:56:51.129 appintentsmetadataprocessor[11895:34952] Extracted no relevant App Intents symbols, skipping writing output
-
-CopySwiftLibs /Users/runner/Library/Developer/Xcode/DerivedData/StromPlus-gmjpucpscensohaieoeacfciycfk/Build/Products/Debug-iphonesimulator/StromPlus.app (in target 'StromPlus' from project 'StromPlus')
+SwiftCompile normal x86_64 /Users/runner/work/strom-plus/strom-plus/StromPlus/UI/InsightsView.swift (in target 'StromPlus' from project 'StromPlus')
     cd /Users/runner/work/strom-plus/strom-plus
-    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/Library/Developer/Xcode/DerivedData/StromPlus-gmjpucpscensohaieoeacfciycfk/Build/Products/Debug-iphonesimulator/StromPlus.app/StromPlus.debug.dylib --scan-folder /Users/runner/Library/Developer/Xcode/DerivedData/StromPlus-gmjpucpscensohaieoeacfciycfk/Build/Products/Debug-iphonesimulator/StromPlus.app/Frameworks --scan-folder /Users/runner/Library/Developer/Xcode/DerivedData/StromPlus-gmjpucpscensohaieoeacfciycfk/Build/Products/Debug-iphonesimulator/StromPlus.app/PlugIns --scan-folder /Users/runner/Library/Developer/Xcode/DerivedData/StromPlus-gmjpucpscensohaieoeacfciycfk/Build/Products/Debug-iphonesimulator/StromPlus.app/SystemExtensions --scan-folder /Users/runner/Library/Developer/Xcode/DerivedData/StromPlus-gmjpucpscensohaieoeacfciycfk/Build/Products/Debug-iphonesimulator/StromPlus.app/Extensions --platform iphonesimulator --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v27.1.266.1.XXUQtL/Metal.xctoolchain --toolchain /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/Library/Developer/Xcode/DerivedData/StromPlus-gmjpucpscensohaieoeacfciycfk/Build/Products/Debug-iphonesimulator/StromPlus.app/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/Library/Developer/Xcode/DerivedData/StromPlus-gmjpucpscensohaieoeacfciycfk/Build/Intermediates.noindex/StromPlus.build/Debug-iphonesimulator/StromPlus.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os --back-deploy-swift-span
-Ignoring --strip-bitcode because --sign was not passed
+    builtin-SwiftPerFileCompile InsightsView.swift
 
-ValidateEmbeddedBinary /Users/runner/Library/Developer/Xcode/DerivedData/StromPlus-gmjpucpscensohaieoeacfciycfk/Build/Products/Debug-iphonesimulator/StromPlus.app/PlugIns/StromPlusWidget.appex (in target 'StromPlus' from project 'StromPlus')
+SwiftCompile normal x86_64 /Users/runner/work/strom-plus/strom-plus/StromPlus/Core/Keychain.swift (in target 'StromPlus' from project 'StromPlus')
     cd /Users/runner/work/strom-plus/strom-plus
-    /Applications/Xcode_27.1.app/Contents/Developer/usr/bin/embeddedBinaryValidationUtility /Users/runner/Library/Developer/Xcode/DerivedData/StromPlus-gmjpucpscensohaieoeacfciycfk/Build/Products/Debug-iphonesimulator/StromPlus.app/PlugIns/StromPlusWidget.appex -info-plist-path /Users/runner/Library/Developer/Xcode/DerivedData/StromPlus-gmjpucpscensohaieoeacfciycfk/Build/Products/Debug-iphonesimulator/StromPlus.app/Info.plist
+    builtin-SwiftPerFileCompile Keychain.swift
 
-AppIntentsSSUTraining (in target 'StromPlus' from project 'StromPlus')
+SwiftCompile normal x86_64 /Users/runner/work/strom-plus/strom-plus/StromPlus/UI/NowView.swift (in target 'StromPlus' from project 'StromPlus')
     cd /Users/runner/work/strom-plus/strom-plus
-    /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/Library/Developer/Xcode/DerivedData/StromPlus-gmjpucpscensohaieoeacfciycfk/Build/Products/Debug-iphonesimulator/StromPlus.app/Info.plist --temp-dir-path /Users/runner/Library/Developer/Xcode/DerivedData/StromPlus-gmjpucpscensohaieoeacfciycfk/Build/Intermediates.noindex/StromPlus.build/Debug-iphonesimulator/StromPlus.build/ssu --bundle-id com.majidkabir.stromplus --product-path /Users/runner/Library/Developer/Xcode/DerivedData/StromPlus-gmjpucpscensohaieoeacfciycfk/Build/Products/Debug-iphonesimulator/StromPlus.app --extracted-metadata-path /Users/runner/Library/Developer/Xcode/DerivedData/StromPlus-gmjpucpscensohaieoeacfciycfk/Build/Products/Debug-iphonesimulator/StromPlus.app/Metadata.appintents --metadata-file-list /Users/runner/Library/Developer/Xcode/DerivedData/StromPlus-gmjpucpscensohaieoeacfciycfk/Build/Intermediates.noindex/StromPlus.build/Debug-iphonesimulator/StromPlus.build/StromPlus.DependencyMetadataFileList --source-file /Users/runner/Library/Developer/Xcode/DerivedData/StromPlus-gmjpucpscensohaieoeacfciycfk/Build/Products/Debug-iphonesimulator/StromPlus.app/Info.plist --archive-ssu-assets
-2026-12-06 15:56:51.157 appintentsnltrainingprocessor[11897:34956] Parsing options for appintentsnltrainingprocessor
-2026-12-06 15:56:51.157 appintentsnltrainingprocessor[11897:34956] Starting AppIntents SSU YAML Generation
-2026-12-06 15:56:51.157 appintentsnltrainingprocessor[11897:34956] No AppShortcuts found - Skipping.
+    builtin-SwiftPerFileCompile NowView.swift
 
-RegisterExecutionPolicyException /Users/runner/Library/Developer/Xcode/DerivedData/StromPlus-gmjpucpscensohaieoeacfciycfk/Build/Products/Debug-iphonesimulator/StromPlus.app (in target 'StromPlus' from project 'StromPlus')
+SwiftCompile normal x86_64 /Users/runner/work/strom-plus/strom-plus/StromPlus/UI/PlanView.swift (in target 'StromPlus' from project 'StromPlus')
     cd /Users/runner/work/strom-plus/strom-plus
-    builtin-RegisterExecutionPolicyException /Users/runner/Library/Developer/Xcode/DerivedData/StromPlus-gmjpucpscensohaieoeacfciycfk/Build/Products/Debug-iphonesimulator/StromPlus.app
+    builtin-SwiftPerFileCompile PlanView.swift
 
-Validate /Users/runner/Library/Developer/Xcode/DerivedData/StromPlus-gmjpucpscensohaieoeacfciycfk/Build/Products/Debug-iphonesimulator/StromPlus.app (in target 'StromPlus' from project 'StromPlus')
+SwiftCompile normal x86_64 /Users/runner/work/strom-plus/strom-plus/StromPlus/Core/Planner.swift (in target 'StromPlus' from project 'StromPlus')
     cd /Users/runner/work/strom-plus/strom-plus
-    builtin-validationUtility /Users/runner/Library/Developer/Xcode/DerivedData/StromPlus-gmjpucpscensohaieoeacfciycfk/Build/Products/Debug-iphonesimulator/StromPlus.app -shallow-bundle -infoplist-subpath Info.plist
+    builtin-SwiftPerFileCompile Planner.swift
 
-Touch /Users/runner/Library/Developer/Xcode/DerivedData/StromPlus-gmjpucpscensohaieoeacfciycfk/Build/Products/Debug-iphonesimulator/StromPlus.app (in target 'StromPlus' from project 'StromPlus')
+SwiftCompile normal x86_64 /Users/runner/work/strom-plus/strom-plus/StromPlus/UI/PriceChart.swift (in target 'StromPlus' from project 'StromPlus')
     cd /Users/runner/work/strom-plus/strom-plus
-    /usr/bin/touch -c /Users/runner/Library/Developer/Xcode/DerivedData/StromPlus-gmjpucpscensohaieoeacfciycfk/Build/Products/Debug-iphonesimulator/StromPlus.app
+    builtin-SwiftPerFileCompile PriceChart.swift
 
-PruneExplicitPrecompiledModules /Users/runner/Library/Developer/Xcode/DerivedData/StromPlus-gmjpucpscensohaieoeacfciycfk/Build/Intermediates.noindex/ExplicitPrecompiledModules
+SwiftCompile normal x86_64 /Users/runner/work/strom-plus/strom-plus/Shared/Pricing.swift (in target 'StromPlus' from project 'StromPlus')
+    cd /Users/runner/work/strom-plus/strom-plus
+    builtin-SwiftPerFileCompile Pricing.swift
 
-PruneExplicitPrecompiledModules /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules
+SwiftEmitModule normal arm64 Emitting\ module\ for\ StromPlus (in target 'StromPlus' from project 'StromPlus')
+
+SwiftCompile normal arm64 (in target 'StromPlus' from project 'StromPlus')
+    cd /Users/runner/work/strom-plus/strom-plus
+    
 
 PruneExplicitPrecompiledModules /Users/runner/Library/Developer/Xcode/DerivedData/StromPlus-gmjpucpscensohaieoeacfciycfk/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
 
-** BUILD SUCCEEDED **
+PruneExplicitPrecompiledModules /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /Users/runner/Library/Developer/Xcode/DerivedData/StromPlus-gmjpucpscensohaieoeacfciycfk/Build/Intermediates.noindex/ExplicitPrecompiledModules
 
