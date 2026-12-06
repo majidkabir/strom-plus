@@ -519,6 +519,17 @@
         }
       }
     },
+    "Add key in the Tesla app": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tilføj nøgle i Tesla-appen"
+          }
+        }
+      }
+    },
     "Add the dishwasher, washer or dryer, and Strøm+ finds the cheapest time to run them.": {
       "extractionState": "manual",
       "localizations": {
@@ -526,6 +537,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tilføj opvaskemaskine, vaskemaskine eller tørretumbler, så finder Strøm+ det billigste tidspunkt at køre dem."
+          }
+        }
+      }
+    },
+    "Add the key to the car": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tilføj nøglen til bilen"
           }
         }
       }
@@ -574,6 +596,39 @@
         }
       }
     },
+    "Allow every permission Tesla asks for: vehicle information, location and charging.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Giv alle de tilladelser, Tesla beder om: bilinformation, placering og opladning."
+          }
+        }
+      }
+    },
+    "Allowed origin URL": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allowed origin URL"
+          }
+        }
+      }
+    },
+    "Allowed redirect URI": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allowed redirect URI"
+          }
+        }
+      }
+    },
     "Already at %@ %%. Nothing to charge.": {
       "extractionState": "manual",
       "localizations": {
@@ -614,6 +669,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Apparater"
+          }
+        }
+      }
+    },
+    "Application name": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Application name"
           }
         }
       }
@@ -959,6 +1025,28 @@
         }
       }
     },
+    "Check the key": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tjek nøglen"
+          }
+        }
+      }
+    },
+    "Check with Tesla": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tjek hos Tesla"
+          }
+        }
+      }
+    },
     "Choose \"Privat\" and log in with MitID.": {
       "extractionState": "manual",
       "localizations": {
@@ -966,6 +1054,39 @@
           "stringUnit": {
             "state": "translated",
             "value": "Vælg \"Privat\", og log ind med MitID."
+          }
+        }
+      }
+    },
+    "Choose the car": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vælg bilen"
+          }
+        }
+      }
+    },
+    "Client ID": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Client ID"
+          }
+        }
+      }
+    },
+    "Client secret": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Client secret"
           }
         }
       }
@@ -1069,6 +1190,17 @@
         }
       }
     },
+    "Connect Tesla": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forbind Tesla"
+          }
+        }
+      }
+    },
     "Connect my own meter": {
       "extractionState": "manual",
       "localizations": {
@@ -1076,6 +1208,39 @@
           "stringUnit": {
             "state": "translated",
             "value": "Forbind min egen måler"
+          }
+        }
+      }
+    },
+    "Connect the car first.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forbind bilen først."
+          }
+        }
+      }
+    },
+    "Connect the car to do this for you": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forbind bilen, så gør Strøm+ det for dig"
+          }
+        }
+      }
+    },
+    "Connected. Strøm+ reads the battery and can send charging times to the car.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forbundet. Strøm+ læser batteriet og kan sende ladetider til bilen."
           }
         }
       }
@@ -1124,6 +1289,17 @@
         }
       }
     },
+    "Copy": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopiér"
+          }
+        }
+      }
+    },
     "Costly charges start around %@.": {
       "extractionState": "manual",
       "localizations": {
@@ -1135,6 +1311,17 @@
         }
       }
     },
+    "Create a key for your car": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opret en nøgle til din bil"
+          }
+        }
+      }
+    },
     "Create a token": {
       "extractionState": "manual",
       "localizations": {
@@ -1142,6 +1329,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Opret et token"
+          }
+        }
+      }
+    },
+    "Create key": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opret nøgle"
           }
         }
       }
@@ -1274,6 +1472,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Afbryd Eloverblik?"
+          }
+        }
+      }
+    },
+    "Disconnect Tesla": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afbryd Tesla"
           }
         }
       }
@@ -1685,6 +1894,17 @@
         }
       }
     },
+    "Find my cars": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Find mine biler"
+          }
+        }
+      }
+    },
     "Find what is always on": {
       "extractionState": "manual",
       "localizations": {
@@ -1758,6 +1978,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "Fra %@: %@"
+          }
+        }
+      }
+    },
+    "From the car": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fra bilen"
+          }
+        }
+      }
+    },
+    "From the car, %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fra bilen, %@"
           }
         }
       }
@@ -2048,6 +2290,17 @@
         }
       }
     },
+    "Make your Tesla developer app": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lav din Tesla-udviklerapp"
+          }
+        }
+      }
+    },
     "Meter": {
       "extractionState": "manual",
       "localizations": {
@@ -2323,6 +2576,28 @@
         }
       }
     },
+    "OAuth grant type: **Authorization Code and Machine-to-Machine**. Scopes: **Vehicle Information**, **Vehicle Location**, **Vehicle Charging Management**.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OAuth grant type: **Authorization Code and Machine-to-Machine**. Scopes: **Vehicle Information**, **Vehicle Location**, **Vehicle Charging Management**."
+          }
+        }
+      }
+    },
+    "On developer.tesla.com, sign in with your Tesla account, choose **Request app access** and fill in:": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "På developer.tesla.com logger du ind med din Tesla-konto, vælger **Request app access** og udfylder:"
+          }
+        }
+      }
+    },
     "Only %@ ran at cheap hours. That costs you **%@ a month** extra.": {
       "extractionState": "manual",
       "localizations": {
@@ -2352,6 +2627,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Åbn Indstillinger"
+          }
+        }
+      }
+    },
+    "Open developer.tesla.com": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Åbn developer.tesla.com"
           }
         }
       }
@@ -2396,6 +2682,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Indsæt det her"
+          }
+        }
+      }
+    },
+    "Paste the app's ID and secret": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indsæt appens ID og hemmelighed"
           }
         }
       }
@@ -2609,6 +2906,17 @@
         }
       }
     },
+    "Read the battery from the car": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Læs batteriet fra bilen"
+          }
+        }
+      }
+    },
     "Ready by": {
       "extractionState": "manual",
       "localizations": {
@@ -2671,6 +2979,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Fjern bil"
+          }
+        }
+      }
+    },
+    "Removes the key, the app details and the sign-in from Strøm+'s server. Also remove the key in the car: Controls → Locks.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fjerner nøglen, appens oplysninger og login fra Strøm+'s server. Fjern også nøglen i bilen: Betjening → Låse."
           }
         }
       }
@@ -2862,6 +3181,28 @@
         }
       }
     },
+    "Send to the car: charge %@–%@": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Send til bilen: oplad %@–%@"
+          }
+        }
+      }
+    },
+    "Sent to the car: %@–%@": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sendt til bilen: %@–%@"
+          }
+        }
+      }
+    },
     "Set a charging start of %@ in the car's app or on your charger, with the limit at %@ %%.": {
       "extractionState": "manual",
       "localizations": {
@@ -2913,6 +3254,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sæt det batteriniveau, bilen viser nu, hvor fuld du vil have den, og hvornår du kører.\n\nStrøm+ regner den nødvendige energi ud (inklusive cirka 10 %, der går tabt som varme under opladning), hvor lang tid det tager med din ladeeffekt, og den billigste start, der bliver færdig i tide, ud fra de priser, der kendes indtil nu.\n\nPrisen er præcis for de priser, der kendes nu. Morgendagens priser kommer omkring kl. 13, så tjek igen om eftermiddagen."
+          }
+        }
+      }
+    },
+    "Sets the charge limit to %@ %% and a one-time charging schedule in the car.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sætter opladningsgrænsen til %@ %% og en engangs-ladeplan i bilen."
+          }
+        }
+      }
+    },
+    "Sets the charge limit to %lld %% and a one-time charging schedule in the car.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sætter opladningsgrænsen til %lld %% og en engangs-ladeplan i bilen."
           }
         }
       }
@@ -2990,6 +3353,39 @@
           "stringUnit": {
             "state": "translated",
             "value": "Vis færre"
+          }
+        }
+      }
+    },
+    "Sign in with Tesla": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Log ind med Tesla"
+          }
+        }
+      }
+    },
+    "Sign-in was cancelled.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Login blev annulleret."
+          }
+        }
+      }
+    },
+    "Sit in the car with your phone (it is the car's key). Tap below, open it in the Tesla app and approve. The car shows \"%@\".": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sæt dig i bilen med din telefon (den er bilens nøgle). Tryk herunder, åbn det i Tesla-appen, og godkend. Bilen viser \"%@\"."
           }
         }
       }
@@ -3089,6 +3485,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "Forbliver dyrt indtil videre"
+          }
+        }
+      }
+    },
+    "Strøm+ %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Strøm+ %@"
+          }
+        }
+      }
+    },
+    "Strøm+ can read the battery and send the cheapest charging time straight to the car. Tesla charges for its API, so you use your own free Tesla developer account: about 10 minutes, once.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Strøm+ kan læse batteriet og sende det billigste ladetidspunkt direkte til bilen. Tesla tager betaling for sit API, så du bruger din egen gratis Tesla-udviklerkonto: cirka 10 minutter, én gang."
           }
         }
       }
@@ -3232,6 +3650,83 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tarifferne hentes ved næste synkronisering."
+          }
+        }
+      }
+    },
+    "Tesla connection": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tesla-forbindelse"
+          }
+        }
+      }
+    },
+    "Tesla may ask for billing details. One car's use (reading the battery, a charging time a day) normally stays within Tesla's monthly free allowance, and the dashboard lets you cap spending.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tesla kan bede om betalingsoplysninger. Én bils brug (læse batteriet, én ladetid om dagen) holder sig normalt inden for Teslas gratis månedlige beløb, og i oversigten kan du sætte et loft over udgifterne."
+          }
+        }
+      }
+    },
+    "Tesla sign-in failed.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Login hos Tesla mislykkedes."
+          }
+        }
+      }
+    },
+    "The Tesla connection answered %@.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tesla-forbindelsen svarede %@."
+          }
+        }
+      }
+    },
+    "The Tesla connection answered %lld.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tesla-forbindelsen svarede %lld."
+          }
+        }
+      }
+    },
+    "The car doesn't have the key yet.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilen har ikke nøglen endnu."
+          }
+        }
+      }
+    },
+    "The car is asleep, so this is the last known level. Strøm+ doesn't wake it just to read.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilen sover, så dette er det senest kendte niveau. Strøm+ vækker den ikke bare for at læse."
           }
         }
       }
@@ -3738,6 +4233,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "At vente sparer %@ i dag"
+          }
+        }
+      }
+    },
+    "Waking the car and sending… up to a minute.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vækker bilen og sender… op til et minut."
           }
         }
       }
