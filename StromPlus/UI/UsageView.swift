@@ -15,7 +15,6 @@ struct UsageView: View {
     struct PageData {
         var buckets: [Bucket]
         var summary: PageSummary
-        var scale: Level.Scale
         var domain: ClosedRange<Date>
         /// The page before, for "vs last month".
         var previous: PageSummary?
@@ -134,7 +133,6 @@ struct UsageView: View {
     private func compute() {
         let buckets = Analysis.buckets(store, res, pageStart: currentStart)
         let summary = Analysis.summary(buckets, store: store)
-        let prices = buckets.compactMap { $0.hasUsage ? ($0.paidPrice ?? $0.marketPrice) : $0.marketPrice }
         let first = buckets.first?.start ?? currentStart
         let last = buckets.last?.end ?? currentStart.addingTimeInterval(86_400)
         var previous: PageSummary?
@@ -143,14 +141,47 @@ struct UsageView: View {
             // Compare like with like: only when the earlier page has as many days of data.
             if p.kWh > 0, p.days >= summary.days { previous = p }
         }
-        data = PageData(buckets: buckets, summary: summary, scale: Level.Scale(prices), domain: first...last, previous: previous)
+        data = PageData(buckets: buckets, summary: summary, domain: first...last, previous: previous)
     }
 
     private func value(_ b: Bucket) -> Double { metric == .kWh ? b.kWh : b.cost }
 
-    private func level(_ b: Bucket, _ scale: Level.Scale) -> Level? {
-        guard let p = b.hasUsage ? (b.paidPrice ?? b.marketPrice) : b.marketPrice else { return nil }
-        return scale.level(p)
+    /// One coloured piece of a stacked bar.
+    private struct Segment: Identifiable {
+        var id: String
+        var from: Date
+        var to: Date
+        var low: Double
+        var high: Double
+        var color: Color
+        var dimmed: Bool
+    }
+
+    /// Each bar stacked from green (used at the day's cheap hours) to red (dear hours).
+    private func segments(_ data: PageData, pick: Bucket?) -> [Segment] {
+        var out: [Segment] = []
+        for b in data.buckets where b.hasUsage {
+            let gap: TimeInterval = b.end.timeIntervalSince(b.start) * (res == .quarter ? 0.15 : 0.12)
+            let from = b.start.addingTimeInterval(gap / 2)
+            let to = b.end.addingTimeInterval(-gap / 2)
+            let dimmed = pick != nil && pick != b
+            let parts = metric == .kWh ? b.split.kWh : b.split.cost
+            let known = parts.reduce(0, +)
+            var y = 0.0
+            for l in [Level.cheap, .normal, .expensive] where parts[l.rawValue] > 0 {
+                let v = parts[l.rawValue]
+                out.append(Segment(id: "\(b.start.timeIntervalSince1970)-\(l.rawValue)", from: from, to: to,
+                                   low: y, high: y + v, color: l.color, dimmed: dimmed))
+                y += v
+            }
+            // Usage without a known price yet.
+            let rest = value(b) - known
+            if rest > 0.0001 {
+                out.append(Segment(id: "\(b.start.timeIntervalSince1970)-x", from: from, to: to,
+                                   low: y, high: y + rest, color: .gray, dimmed: dimmed))
+            }
+        }
+        return out
     }
 
     private func selectedBucket(_ data: PageData) -> Bucket? {
@@ -175,7 +206,7 @@ struct UsageView: View {
         Card {
             header(data, pick: pick)
             Chart {
-                ForEach(data.buckets) { b in bar(b, data: data, pick: pick) }
+                ForEach(segments(data, pick: pick)) { seg in bar(seg) }
                 if res == .year {
                     ForEach(data.buckets.filter { $0.hasUsage && $0.daysWithUsage < 360 }) { b in
                         RuleMark(x: .value("Year", b.start.addingTimeInterval(b.end.timeIntervalSince(b.start) / 2)),
@@ -219,7 +250,7 @@ struct UsageView: View {
                         .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
                 }
             }
-            LevelLegend(note: res == .quarter || res == .hour ? "price at the time" : "price you paid")
+            LevelLegend(note: "hours of each day")
         }
     }
 
@@ -227,10 +258,9 @@ struct UsageView: View {
     @ViewBuilder private func header(_ data: PageData, pick: Bucket?) -> some View {
         let kWh = pick?.kWh ?? data.summary.kWh
         let cost = pick?.cost ?? data.summary.cost
-        let paid = pick.flatMap { $0.paidPrice ?? $0.marketPrice } ?? data.summary.paidPrice
-        let gain = pick == nil ? data.summary.timingGain
-            : pick.flatMap { b in b.marketPrice.flatMap { m in b.paidPrice.map { (m - $0) / m } } }
-        VStack(alignment: .leading, spacing: 4) {
+        let paid = pick.map(\.paidPrice) ?? data.summary.paidPrice
+        let split = pick?.split ?? data.summary.split
+        VStack(alignment: .leading, spacing: 6) {
             Text(pick.map(label) ?? "Total")
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
@@ -246,41 +276,32 @@ struct UsageView: View {
                     .foregroundStyle(.secondary)
                     .lineLimit(1)
             }
-            HStack(spacing: 8) {
-                if let paid { Text("avg. " + Format.perKWh(paid)).monospacedDigit() }
-                if let gain, kWh > 0 {
-                    let good = gain >= 0
-                    Text("\(Format.percent(abs(gain))) \(good ? "cheaper" : "dearer") than average")
-                        .font(.caption.weight(.semibold))
-                        .padding(.horizontal, 8)
-                        .padding(.vertical, 3)
-                        .foregroundStyle(good ? Theme.saving : Level.expensive.color)
-                        .background((good ? Theme.saving : Level.expensive.color).opacity(0.12), in: Capsule())
+            if split.totalKWh > 0 {
+                ShareBar(split: split, height: 8)
+                HStack(spacing: 6) {
+                    Text("**\(Format.percent(split.cheapShare))** at cheap hours")
+                        .foregroundStyle(split.cheapShare >= 0.4 ? Theme.saving : .primary)
+                    if let paid { Text("· avg. " + Format.perKWh(paid)).foregroundStyle(.secondary) }
                 }
+                .font(.subheadline.monospacedDigit())
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
             }
-            .font(.subheadline)
-            .foregroundStyle(.secondary)
         }
-        .frame(minHeight: 84, alignment: .topLeading)
+        .frame(minHeight: 96, alignment: .topLeading)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .overlay(alignment: .topTrailing) { InfoButton(title: "How to read this", text: Explain.usage) }
+        .padding(.trailing, 28)
+        .overlay(alignment: .topTrailing) { InfoButton(title: "How to read this", text: Explain.usage).offset(x: 6, y: -4) }
         .accessibilityElement(children: .combine)
     }
 
-    private func bar(_ b: Bucket, data: PageData, pick: Bucket?) -> some ChartContent {
-        let gap: TimeInterval = b.end.timeIntervalSince(b.start) * (res == .quarter ? 0.15 : 0.12)
-        let from: Date = b.start.addingTimeInterval(gap / 2)
-        let to: Date = b.end.addingTimeInterval(-gap / 2)
-        let color: Color = level(b, data.scale)?.color ?? .gray
-        let dimmed: Bool = pick != nil && pick != b
-        let radius: CGFloat = res == .quarter ? 1 : 3
-        let amount: Double = value(b)
-        let mark = RectangleMark(xStart: PlottableValue.value("From", from), xEnd: PlottableValue.value("To", to),
-                           yStart: PlottableValue.value("Zero", 0.0), yEnd: PlottableValue.value("Amount", amount))
+    private func bar(_ seg: Segment) -> some ChartContent {
+        let mark = RectangleMark(xStart: PlottableValue.value("From", seg.from), xEnd: PlottableValue.value("To", seg.to),
+                                 yStart: PlottableValue.value("Low", seg.low), yEnd: PlottableValue.value("High", seg.high))
         return mark
-            .foregroundStyle(color.gradient)
-            .cornerRadius(radius)
-            .opacity(dimmed ? 0.4 : 1)
+            .foregroundStyle(seg.color)
+            .cornerRadius(res == .quarter ? 1 : 2)
+            .opacity(seg.dimmed ? 0.35 : 1)
     }
 
     private var xAxis: some AxisContent {
@@ -353,8 +374,8 @@ struct UsageView: View {
                                 drill(into: b)
                             } label: {
                                 HStack(spacing: 10) {
-                                    Circle().fill(level(b, data.scale)?.color ?? .gray).frame(width: 10, height: 10)
-                                    Text(label(b)).font(.subheadline)
+                                    Text(label(b)).font(.subheadline).lineLimit(1)
+                                    ShareBar(split: b.split, height: 6).frame(width: 48)
                                     Spacer()
                                     VStack(alignment: .trailing, spacing: 1) {
                                         Text(Format.krWhole(b.cost)).font(.subheadline.weight(.semibold).monospacedDigit())
@@ -369,7 +390,7 @@ struct UsageView: View {
                                 .contentShape(Rectangle())
                             }
                             .buttonStyle(.plain)
-                            if b != rows.last { Divider().padding(.leading, 36) }
+                            if b != rows.last { Divider().padding(.leading, 16) }
                         }
                     }
                 }

@@ -72,73 +72,54 @@ struct NowView: View {
 
     // MARK: - Hero
 
+    /// The answer first (use it now, or wait until when), then the price that backs it up.
     private func hero(now: Date, slot: Slot, parts: KWhPrice, level: Level, end: Slot) -> some View {
         // Advice is about the next few hours: nobody waits 17 hours to boil water.
         let prices = (slot..<min(end, slot + 32)).map { store.price($0) ?? 1000 }
         let best = Windows.cheapest(prices, first: slot, length: 4)
+        let drop = best.map { parts.total > 0 ? (parts.total - $0.average) / parts.total : 0 } ?? 0
+        let wait = best.flatMap { $0.start > slot && drop >= 0.08 ? $0 : nil }
         return Card {
+            let time = HStack(spacing: 0) {
+                Text("Now " + Format.span(slot, slot + 1))
+                    .font(.subheadline.weight(.medium).monospacedDigit())
+                    .foregroundStyle(.secondary)
+                InfoButton(title: "The price right now", text: Explain.priceNow)
+            }
             ViewThatFits(in: .horizontal) {
-                HStack(alignment: .center) {
-                    Text(Format.span(slot, slot + 1))
-                        .font(.subheadline.weight(.medium))
+                HStack(alignment: .center) { LevelChip(level: level).fixedSize(); Spacer(); time.fixedSize() }
+                VStack(alignment: .leading, spacing: 6) { LevelChip(level: level); time }
+            }
+            VStack(alignment: .leading, spacing: 4) {
+                if let wait {
+                    Text("Wait until \(Format.time(wait.start)) if you can")
+                        .font(.title2.weight(.bold))
+                    Text("Then it's **\(Format.percent(drop)) cheaper**: \(Format.number(wait.average, digits: 2)) instead of \(Format.number(parts.total, digits: 2)) kr/kWh.")
+                        .font(.subheadline)
                         .foregroundStyle(.secondary)
-                        .fixedSize()
-                    InfoButton(title: "The price right now", text: Explain.priceNow)
-                    Spacer()
-                    LevelChip(level: level).fixedSize()
-                }
-                VStack(alignment: .leading, spacing: 6) {
-                    HStack {
-                        Text(Format.span(slot, slot + 1))
-                            .font(.subheadline.weight(.medium))
-                            .foregroundStyle(.secondary)
-                        InfoButton(title: "The price right now", text: Explain.priceNow)
-                    }
-                    LevelChip(level: level)
-                }
-            }
-            HStack(alignment: .firstTextBaseline, spacing: 6) {
-                Text(parts.total.formatted(.number.precision(.fractionLength(2)).locale(Locale(identifier: "da_DK"))))
-                    .font(.system(size: 54, weight: .bold, design: .rounded).monospacedDigit())
-                    .foregroundStyle(level.color)
-                    .contentTransition(.numericText())
-                Text("kr/kWh").font(.title3.weight(.semibold)).foregroundStyle(.secondary)
-            }
-            .accessibilityElement(children: .combine)
-            Text("Everything included: electricity, grid, taxes, supplier and VAT. A dishwasher run uses about 1 kWh, so it costs about \(Format.kr(parts.total)) now.")
-                .font(.footnote)
-                .foregroundStyle(.secondary)
-                .fixedSize(horizontal: false, vertical: true)
-            PriceBreakdown(parts: parts)
-            if let best {
-                Divider()
-                advice(now: now, current: parts.total, best: best, level: level)
-            }
-        }
-    }
-
-    @ViewBuilder private func advice(now: Date, current: Double, best: Window, level: Level) -> some View {
-        let drop = current > 0 ? (current - best.average) / current : 0
-        if best.start <= Time.slot(now) || drop < 0.08 {
-            Label {
-                Text("Good time to use power. It won't get much cheaper in the next 8 hours.")
-            } icon: {
-                Image(systemName: "checkmark.seal.fill").foregroundStyle(Level.cheap.color)
-            }
-            .font(.subheadline)
-        } else {
-            let wait = Int(Time.date(best.start).timeIntervalSince(now) / 60)
-            Label {
-                VStack(alignment: .leading, spacing: 2) {
-                    Text("Can it wait? In \(Format.duration(minutes: wait)) it's \(Format.percent(drop)) cheaper")
-                        .font(.subheadline.weight(.semibold))
-                    Text("\(Format.perKWh(best.average)) from \(Format.time(best.start)) \(Time.date(best.start).relativeDay), for an hour")
+                } else {
+                    Text(level == .expensive ? "Use what you need now" : "Good time to use power")
+                        .font(.title2.weight(.bold))
+                    Text(level == .expensive
+                         ? "It stays this dear for the next 8 hours."
+                         : "It won't get much cheaper in the next 8 hours.")
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                 }
-            } icon: {
-                Image(systemName: "clock.arrow.circlepath").foregroundStyle(Theme.saving)
             }
+            .fixedSize(horizontal: false, vertical: true)
+            HStack(alignment: .firstTextBaseline, spacing: 6) {
+                Text(Format.number(parts.total, digits: 2))
+                    .font(.system(size: 44, weight: .bold, design: .rounded).monospacedDigit())
+                    .foregroundStyle(level.color)
+                    .contentTransition(.numericText())
+                VStack(alignment: .leading, spacing: 0) {
+                    Text("kr/kWh").font(.headline).foregroundStyle(.secondary)
+                    Text("all included").font(.caption).foregroundStyle(.tertiary)
+                }
+            }
+            .accessibilityElement(children: .combine)
+            PriceBreakdown(parts: parts)
         }
     }
 
@@ -146,8 +127,9 @@ struct NowView: View {
 
     private func chartCard(from: Slot, to: Slot, nowSlot: Slot, now: Date) -> some View {
         let points = store.pricePoints(from, to, hourly: hourly)
-        let ahead = (nowSlot..<to).map { store.price($0) ?? 1000 }
-        let window = Windows.cheapest(ahead, first: nowSlot, length: 12)
+        // The same window the advice above uses: the cheapest hour in the next 8 hours.
+        let ahead = (nowSlot..<min(to, nowSlot + 32)).map { store.price($0) ?? 1000 }
+        let window = Windows.cheapest(ahead, first: nowSlot, length: 4)
         let hasTomorrow = to > from + 96 + 4
         return Card {
             let title = CardTitle(title: hasTomorrow ? "Today and tomorrow" : "Today",
@@ -164,11 +146,11 @@ struct NowView: View {
                 VStack(alignment: .leading, spacing: 8) { title; picker }
             }
             PriceChart(points: points, now: now,
-                       highlight: window.map { (Time.date($0.start), Time.date($0.end), "Cheapest 3 h") })
+                       highlight: window.map { (Time.date($0.start), Time.date($0.end), "Cheapest hour") })
             LevelLegend(note: hourly ? "per hour" : "per 15 min")
             if let window {
                 Label {
-                    Text("Cheapest 3 hours ahead: **\(Format.span(window.start, window.end))** at \(Format.perKWh(window.average))")
+                    Text("Cheapest hour in the next 8 hours: **\(Format.span(window.start, window.end))** at \(Format.perKWh(window.average))")
                 } icon: {
                     RoundedRectangle(cornerRadius: 2).fill(Theme.saving.opacity(0.35)).frame(width: 14, height: 10)
                 }
@@ -238,11 +220,14 @@ struct NowView: View {
                                  tint: change <= 0 ? Theme.saving : Level.expensive.color)
                         }
                     }
-                    ProgressView(value: Double(m.days), total: Double(m.daysInMonth))
-                        .tint(.accentColor)
-                    Text("The bill includes about \(Format.krWhole(m.fixedPerMonth)) of fixed fees.")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
+                    if m.split.totalKWh > 0 {
+                        VStack(alignment: .leading, spacing: 6) {
+                            ShareBar(split: m.split, height: 8)
+                            Text("**\(Format.percent(m.split.cheapShare))** of it at cheap hours · bill includes \(Format.krWhole(m.fixedPerMonth)) fixed fees")
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                        }
+                    }
                 }
             }
             .buttonStyle(.plain)

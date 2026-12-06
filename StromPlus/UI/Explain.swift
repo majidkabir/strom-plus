@@ -3,19 +3,19 @@ import Foundation
 /// Plain-language explanations shown behind the ⓘ buttons.
 enum Explain {
     static let priceNow = """
-    What 1 kWh of electricity costs you in this 15-minute slot, everything included: the electricity itself (spot price), \
-    the grid company's tariff, Energinet's tariffs, elafgift, your supplier's add-on and 25 % VAT.
+    What 1 kWh costs you in this 15-minute slot, everything included: the power itself (spot price), \
+    grid tariffs, elafgift, your supplier's add-on and 25 % VAT.
 
-    1 kWh is about one dishwasher run, one hour of a small heater, or 6 km in an electric car.
+    1 kWh is about one dishwasher run, or 6 km in an electric car.
 
-    "Cheap", "Average" and "Expensive" compare this price with all known prices from now until tomorrow night: \
+    "Cheap", "Normal" and "Expensive" compare this price with all known prices from now until tomorrow night: \
     the cheapest third is green, the dearest third is red.
     """
 
     static let priceChart = """
     Each bar is the full price of 1 kWh for one hour (or 15 minutes). Green bars are the cheapest third, red the dearest third.
 
-    The dashed line is now. The green band is the cheapest 3 hours still ahead: the best time for the car, dryer or dishwasher.
+    The dashed line is now. The green band is the cheapest hour in the next 8 hours, the same time the advice at the top points to.
 
     Prices for tomorrow are published around 13:00 every day.
     """
@@ -30,14 +30,14 @@ enum Explain {
     """
 
     static let usage = """
-    The big number is how much electricity you used (kWh) and what it cost (kr), for the whole period or for the bar you touch.
+    Every bar is split by when the power was used:
 
-    "avg." is the average price you paid per kWh.
+    • Green: in the cheapest third of that day's hours.
+    • Amber: the middle third.
+    • Red: the dearest third.
 
-    "Cheaper/dearer than average" compares that with the price you would have paid if you had used the same amount evenly, \
-    spread over every hour. Cheaper means your usage fell in cheap hours. Dearer means it fell in expensive hours.
-
-    Bar colours show the price you paid: green cheap, red expensive.
+    Each day is compared with its own prices, so winter and summer are fair. \
+    If you used power evenly around the clock, a third would be green. More green means a smaller bill for the same power.
     """
 
     static let breakdown = """
@@ -51,13 +51,27 @@ enum Explain {
     All amounts include VAT.
     """
 
-    static let score = """
-    How well your usage is timed, from 0 to 100.
 
-    50 means you paid the same as if you used power evenly around the clock. \
-    Higher means more of your power was used in cheap hours; lower means more in expensive hours.
+    static let share = """
+    How much of your power you used in the cheapest third of each day's hours.
 
-    Every 4 % cheaper than average adds 10 points. 70 or more is great.
+    Used evenly around the clock, that would be 33 %.
+
+    The words above it ("Good timing", "Room to improve") are about money: what your power cost compared with \
+    spreading the same power evenly over each day. The dearest hours can cost three times the cheapest, \
+    so a little power at the wrong time can outweigh a lot at the right time.
+
+    The goal is what you would reach if the runs below started at their cheapest time.
+    """
+
+    static let money = """
+    What a month of your power costs, three ways (fixed fees not included):
+
+    • You now: what you actually paid.
+    • Spread evenly: the same kWh spread evenly over each day's hours.
+    • With the tips: if the car and machines below had started at the cheapest time within 12 hours.
+
+    The difference between the first and last bar is the total of the tips.
     """
 
     static let savings = """
@@ -71,9 +85,9 @@ enum Explain {
     """
 
     static let yourDay = """
-    Each bar is how much electricity you use in that hour on an average day. Its colour is the usual price at that hour.
+    Each square is one hour of one weekday. The darker it is, the more power you use then, on average.
 
-    The red band marks the 4 dearest hours. Tall bars there cost the most; moving them is the quickest saving.
+    The strip on top is the usual price at that hour. Dark squares under red are the ones worth moving.
     """
 
     static let bigLoads = """
@@ -108,9 +122,8 @@ enum Explain {
     """
 
     static let trend = """
-    Each bar is one day (or one week) of usage.
+    Each bar is one day (or one week). Green is the part of the power used at that day's cheapest hours.
 
-    Green above the line: you paid less per kWh than that day's average price.
-    Red below the line: you paid more, because your usage fell in expensive hours.
+    The dashed line is 33 %: what using power evenly gives. Above it, your timing beat the clock.
     """
 }

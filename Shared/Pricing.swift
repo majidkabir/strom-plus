@@ -191,7 +191,7 @@ enum Level: Int, Comparable {
     var label: String {
         switch self {
         case .cheap: "Cheap"
-        case .normal: "Average"
+        case .normal: "Normal"
         case .expensive: "Expensive"
         }
     }
