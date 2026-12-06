@@ -139,6 +139,9 @@ struct CarDetailView: View {
     @State private var editing = false
     @State private var reminder: Date?
     @State private var showAllSessions = false
+    @State private var connecting = false
+    @State private var carMessage: String?
+    @State private var sending = false
 
     private var car: Car? { garage.cars.first { $0.id == carID } }
 
@@ -165,6 +168,11 @@ struct CarDetailView: View {
                 ToolbarItem(placement: .topBarTrailing) { Button("Edit") { editing = true } }
             }
             .sheet(isPresented: $editing) { CarEditor(car: car) }
+            .sheet(isPresented: $connecting) { TeslaConnectView(carID: car.id) }
+            .task(id: car.vin) {
+                guard car.vin != nil, !Demo.isOn else { return }
+                carMessage = await CarSync.readBattery(car, garage: garage)
+            }
             .task(id: "\(days)-\(store.revision)-\(garage.assignments.count)-\(car.chargingEfficiency)-\(car.kWhPer100km)") {
                 stats = Analysis.stats(store, garage: garage, car: car, days: days)
             }
@@ -201,6 +209,23 @@ struct CarDetailView: View {
                 }
             }
             BatteryBar(percent: car.batteryPercent, target: car.targetPercent, color: car.color)
+            if car.vin != nil {
+                HStack {
+                    Button { connecting = true } label: {
+                        Label(car.batteryUpdated.map { String(localized: "From the car, \($0.formatted(.relative(presentation: .named)))") }
+                              ?? String(localized: "From the car"), systemImage: "antenna.radiowaves.left.and.right")
+                            .font(.caption)
+                    }
+                    .foregroundStyle(.secondary)
+                    .accessibilityHint("Tesla connection")
+                    Spacer()
+                    Button {
+                        Task { carMessage = await CarSync.readBattery(car, garage: garage) }
+                    } label: { Image(systemName: "arrow.clockwise") }
+                    .accessibilityLabel("Read the battery from the car")
+                }
+                if let carMessage { Text(carMessage).font(.caption).foregroundStyle(.orange) }
+            } else {
             VStack(alignment: .leading, spacing: 4) {
                 Text("Battery now").font(.subheadline.weight(.semibold))
                 Slider(value: binding(\.batteryPercent), in: 0...100, step: 1)
@@ -209,6 +234,7 @@ struct CarDetailView: View {
                      ?? String(localized: "Set it to what the car shows."))
                     .font(.caption)
                     .foregroundStyle(.secondary)
+            }
             }
         }
     }
@@ -267,11 +293,21 @@ struct CarDetailView: View {
                         }
                     }
                     PlanStrip(plan: plan)
+                    if let vin = car.vin {
+                        sendButton(car, vin: vin, plan: plan)
+                    } else {
                     Text(instructions(car, plan))
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
-                    if !plan.startsNow {
+                    if car.make == "Tesla" {
+                        Button { connecting = true } label: {
+                            Label("Connect the car to do this for you", systemImage: "link").frame(maxWidth: .infinity)
+                        }
+                        .buttonStyle(.bordered)
+                    }
+                    }
+                    if car.vin == nil, !plan.startsNow {
                         if let reminder, abs(reminder.timeIntervalSince(Time.date(plan.start))) < 60 {
                             Button { Planner.cancel(car.charge); self.reminder = nil } label: {
                                 Label("Reminder at \(Format.time(reminder))", systemImage: "bell.fill").frame(maxWidth: .infinity)
@@ -296,6 +332,40 @@ struct CarDetailView: View {
                         .foregroundStyle(.secondary)
                 }
             }
+        }
+    }
+
+    /// Sends the plan to a connected car: charge limit and a one-time charging schedule.
+    @ViewBuilder private func sendButton(_ car: Car, vin: String, plan: Plan) -> some View {
+        let sent = car.sentStart.map { abs($0.timeIntervalSince(Time.date(plan.start))) < 60 } ?? false
+        VStack(spacing: 6) {
+            Button {
+                Task {
+                    sending = true; carMessage = nil
+                    do {
+                        try await TeslaLink.shared.send(vin: vin, start: Time.date(plan.start), end: Time.date(plan.end),
+                                                        limit: Int(car.targetPercent))
+                        var c = car
+                        c.sentStart = Time.date(plan.start)
+                        garage.update(c)
+                        Haptics.success()
+                    } catch { carMessage = error.localizedDescription }
+                    sending = false
+                }
+            } label: {
+                Label(sent ? "Sent to the car: \(Format.time(plan.start))–\(Format.time(plan.end))"
+                           : "Send to the car: charge \(Format.time(plan.start))–\(Format.time(plan.end))",
+                      systemImage: sent ? "checkmark.circle.fill" : "paperplane.fill")
+                    .frame(maxWidth: .infinity)
+            }
+            .buttonStyle(.borderedProminent)
+            .tint(sent ? Theme.saving : .accentColor)
+            .disabled(sending)
+            .overlay { if sending { ProgressView() } }
+            Text(sending ? "Waking the car and sending… up to a minute." : "Sets the charge limit to \(Int(car.targetPercent)) % and a one-time charging schedule in the car.")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+            if let carMessage { Text(carMessage).font(.caption).foregroundStyle(.orange) }
         }
     }
 
