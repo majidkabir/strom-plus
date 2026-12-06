@@ -17,9 +17,9 @@ struct Appliance: Codable, Identifiable, Hashable {
 
     static let presets: [Appliance] = [
         Appliance(name: "EV charging", symbol: "car.fill", minutes: 225, kWh: 40, readyBy: 7 * 60, runsPerWeek: 3),
-        Appliance(name: "Dishwasher", symbol: "dishwasher.fill", minutes: 150, kWh: 1.0, runsPerWeek: 5),
-        Appliance(name: "Washing machine", symbol: "washer.fill", minutes: 120, kWh: 0.9, runsPerWeek: 3),
-        Appliance(name: "Tumble dryer", symbol: "dryer.fill", minutes: 100, kWh: 2.2, runsPerWeek: 2),
+        Appliance(name: String(localized: "Dishwasher"), symbol: "dishwasher.fill", minutes: 150, kWh: 1.0, runsPerWeek: 5),
+        Appliance(name: String(localized: "Washing machine"), symbol: "washer.fill", minutes: 120, kWh: 0.9, runsPerWeek: 3),
+        Appliance(name: String(localized: "Tumble dryer"), symbol: "dryer.fill", minutes: 100, kWh: 2.2, runsPerWeek: 2),
     ]
 
     static let symbols = ["car.fill", "dishwasher.fill", "washer.fill", "dryer.fill", "oven.fill",
@@ -45,8 +45,8 @@ struct Plan: Hashable {
         let minutes = max(0, Int(Time.date(start).timeIntervalSince(.now) / 60))
         let rounded = Int((Double(minutes) / 15).rounded()) * 15
         let h = rounded / 60, m = rounded % 60
-        if rounded == 0 { return "Start now" }
-        return h > 0 ? (m > 0 ? "\(h) h \(m) min" : "\(h) h") : "\(m) min"
+        if rounded == 0 { return String(localized: "Start now") }
+        return Format.duration(minutes: rounded)
     }
 }
 
@@ -102,9 +102,8 @@ enum Planner {
         let granted = (try? await center.requestAuthorization(options: [.alert, .sound])) ?? false
         guard granted else { return false }
         let content = UNMutableNotificationContent()
-        content.title = "Time to start: \(plan.appliance.name)"
-        content.body = "Power is at its cheapest for the next \(plan.appliance.minutes / 60 > 0 ? "\(plan.appliance.minutes / 60) h" : "\(plan.appliance.minutes) min"): "
-            + Format.perKWh(plan.averagePrice) + ". You save about " + Format.kr(plan.saving) + "."
+        content.title = String(localized: "Time to start: \(plan.appliance.name)")
+        content.body = String(localized: "Power is at its cheapest for the next \(Format.duration(minutes: plan.appliance.minutes)): \(Format.perKWh(plan.averagePrice)). You save about \(Format.kr(plan.saving)).")
         content.sound = .default
         let date = Time.date(plan.start)
         let parts = Time.calendar.dateComponents(in: Time.zone, from: date)

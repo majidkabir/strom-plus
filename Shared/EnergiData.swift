@@ -11,7 +11,7 @@ enum EnergiData {
         case http(Int)
         var errorDescription: String? {
             switch self {
-            case .http(let code): "Energi Data Service answered \(code)."
+            case .http(let code): String(localized: "Energi Data Service answered \(code).")
             }
         }
     }

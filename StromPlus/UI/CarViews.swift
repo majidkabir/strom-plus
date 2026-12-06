@@ -205,8 +205,8 @@ struct CarDetailView: View {
                 Text("Battery now").font(.subheadline.weight(.semibold))
                 Slider(value: binding(\.batteryPercent), in: 0...100, step: 1)
                     .accessibilityLabel("Battery now")
-                Text(car.batteryUpdated.map { "Updated " + $0.formatted(.relative(presentation: .named)) + ". Set it to what the car shows." }
-                     ?? "Set it to what the car shows.")
+                Text(car.batteryUpdated.map { String(localized: "Updated \($0.formatted(.relative(presentation: .named))). Set it to what the car shows.") }
+                     ?? String(localized: "Set it to what the car shows."))
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
@@ -250,7 +250,7 @@ struct CarDetailView: View {
                     Divider()
                     HStack(alignment: .bottom) {
                         VStack(alignment: .leading, spacing: 0) {
-                            Text((plan.startsNow ? "Start now" : "Start " + Time.date(plan.start).relativeDay) + " · done " + Format.time(plan.end))
+                            Text(plan.startsNow ? "Start now · done \(Format.time(plan.end))" : "Start \(Time.date(plan.start).relativeDay) · done \(Format.time(plan.end))")
                                 .font(.caption.weight(.semibold))
                                 .foregroundStyle(.secondary)
                                 .textCase(.uppercase)
@@ -313,8 +313,8 @@ struct CarDetailView: View {
     private func instructions(_ car: Car, _ plan: Plan) -> String {
         let t = Format.time(plan.start)
         switch car.make {
-        case "Tesla": return "In the Tesla app: Charging → Schedule → Scheduled charging → start at \(t). Set the charge limit to \(Int(car.targetPercent)) %."
-        default: return "Set a charging start of \(t) in the car's app or on your charger, with the limit at \(Int(car.targetPercent)) %."
+        case "Tesla": return String(localized: "In the Tesla app: Charging → Schedule → Scheduled charging → start at \(t). Set the charge limit to \(Int(car.targetPercent)) %.")
+        default: return String(localized: "Set a charging start of \(t) in the car's app or on your charger, with the limit at \(Int(car.targetPercent)) %.")
         }
     }
 
@@ -399,10 +399,10 @@ struct CarDetailView: View {
         Card {
             CardTitle(title: "About this car", symbol: "info.circle")
             Grid(alignment: .leading, horizontalSpacing: 12, verticalSpacing: 8) {
-                spec("Battery", Format.kWh(car.batteryKWh) + " usable")
-                spec("Range", "≈ \(Int(car.range)) km on a full battery")
-                spec("Uses", Format.number(car.kWhPer100km, digits: 1) + " kWh per 100 km")
-                spec("Charges at", Format.kW(car.chargeKW) + " at home")
+                spec("Battery", String(localized: "\(Format.kWh(car.batteryKWh)) usable"))
+                spec("Range", String(localized: "≈ \(Int(car.range)) km on a full battery"))
+                spec("Uses", String(localized: "\(Format.number(car.kWhPer100km, digits: 1)) kWh per 100 km"))
+                spec("Charges at", String(localized: "\(Format.kW(car.chargeKW)) at home"))
                 spec("0 → 100 %", Format.duration(minutes: car.minutes(forGridKWh: car.gridKWh(from: 0, to: 100))))
                 spec("Charging loss", Format.percent(1 - car.chargingEfficiency))
                 spec("Full charge now", Format.kr(car.gridKWh(from: 0, to: 100) * (store.price(Time.slot(.now)) ?? 0)))
@@ -413,7 +413,7 @@ struct CarDetailView: View {
         }
     }
 
-    private func spec(_ label: String, _ value: String) -> some View {
+    private func spec(_ label: LocalizedStringKey, _ value: String) -> some View {
         GridRow {
             Text(label).font(.subheadline).foregroundStyle(.secondary)
             Text(value).font(.subheadline.weight(.medium).monospacedDigit())

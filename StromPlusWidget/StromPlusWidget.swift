@@ -124,8 +124,8 @@ struct PriceWidgetView: View {
 
     /// The answer, same words as the app.
     private var adviceText: String {
-        if let w = wait { return "Wait until " + Format.time(w.start) }
-        return entry.level == .expensive ? "Stays dear for now" : "Good time now"
+        if let w = wait { return String(localized: "Wait until \(Format.time(w.start))") }
+        return entry.level == .expensive ? String(localized: "Stays dear for now") : String(localized: "Good time now")
     }
 
     private var bestText: String? { entry.price == nil ? nil : adviceText }
@@ -161,7 +161,7 @@ struct PriceWidgetView: View {
                 .foregroundStyle(entry.level.color)
                 .minimumScaleFactor(0.6)
                 .lineLimit(1)
-            Text("kr/kWh · " + entry.level.label).font(.caption).foregroundStyle(.secondary)
+            Text("kr/kWh · \(entry.level.label)").font(.caption).foregroundStyle(.secondary)
             Spacer(minLength: 0)
             if entry.price != nil { advice }
         }

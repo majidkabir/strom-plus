@@ -1,0 +1,42 @@
+name: Localization export
+
+# Exports every localizable string (with the exact keys Xcode uses) as XLIFF,
+# so translations can be written without a Mac. Push to an l10n/** branch to run.
+on:
+  push:
+    branches: ['l10n/**']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  export:
+    runs-on: xcode-27
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Generate project
+        run: xcodegen generate
+      - name: Export strings
+        run: |
+          set -o pipefail
+          xcodebuild -exportLocalizations \
+            -project StromPlus.xcodeproj \
+            -localizationPath out \
+            -exportLanguage da \
+            CODE_SIGNING_ALLOWED=NO 2>&1 | tee export.log | tail -30
+      - name: Publish to the l10n-export branch
+        if: always()
+        run: |
+          URL="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          mkdir /tmp/pub && cd /tmp/pub && git init -q -b l10n-export
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          find "$GITHUB_WORKSPACE/out" -name "*.xliff" -exec cp {} da.xliff \; 2>/dev/null || true
+          grep -E "error|warning" "$GITHUB_WORKSPACE/export.log" | sort -u | head -200 > export-errors.txt || true
+          tail -60 "$GITHUB_WORKSPACE/export.log" > export-tail.txt
+          echo "${{ github.sha }}" > SOURCE
+          git add -A && git commit -qm "Strings from ${GITHUB_SHA::7}"
+          git push -qf "$URL" HEAD:l10n-export

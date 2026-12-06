@@ -81,7 +81,7 @@ struct NowView: View {
         let wait = best.flatMap { $0.start > slot && drop >= 0.08 ? $0 : nil }
         return Card {
             let time = HStack(spacing: 0) {
-                Text("Now " + Format.span(slot, slot + 1))
+                Text("Now \(Format.span(slot, slot + 1))")
                     .font(.subheadline.weight(.medium).monospacedDigit())
                     .foregroundStyle(.secondary)
                 InfoButton(title: "The price right now", text: Explain.priceNow)
@@ -205,7 +205,7 @@ struct NowView: View {
             Button { tab = 2 } label: {
                 Card {
                     HStack {
-                        CardTitle(title: Format.monthName(m.month) + " so far",
+                        CardTitle(title: "\(Format.monthName(m.month).capitalized) so far",
                                   subtitle: "\(m.days) of \(m.daysInMonth) days · from your meter", symbol: "doc.text.fill",
                                   info: Explain.monthBill)
                         Spacer()

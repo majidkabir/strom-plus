@@ -49,7 +49,6 @@ struct InsightsView: View {
         }
     }
 
-    private var periodName: String { days == 365 ? "12 months" : "\(days) days" }
 
     // MARK: - Share
 
@@ -74,7 +73,7 @@ struct InsightsView: View {
                     HStack(spacing: 6) {
                         if let before = ins.previousShare, abs(ins.share - before) >= 0.01 {
                             let up = ins.share > before
-                            Chip(text: "\(up ? "▲ Up" : "▼ Down") from \(Format.percent(before))",
+                            Chip(text: up ? "▲ Up from \(Format.percent(before))" : "▼ Down from \(Format.percent(before))",
                                  color: up ? Theme.saving : .orange)
                         }
                         if streak >= 2 { Chip(text: "🔥 \(streak) days in a row", color: .orange) }
@@ -93,13 +92,13 @@ struct InsightsView: View {
         let effect = Format.krRound(abs(ins.monthEffect))
         let text: String
         if ins.monthEffect >= 1 {
-            text = "\(share) of your power ran at cheap hours. That saves you **\(effect) a month**."
+            text = String(localized: "\(share) of your power ran at cheap hours. That saves you **\(effect) a month**.")
         } else if ins.monthEffect > -1 {
-            text = "\(share) of your power ran at cheap hours, about what spreading it evenly gives."
+            text = String(localized: "\(share) of your power ran at cheap hours, about what spreading it evenly gives.")
         } else if ins.share > 1.0 / 3 {
-            text = "\(share) ran at cheap hours, but the dear hours still cost you **\(effect) a month** extra."
+            text = String(localized: "\(share) ran at cheap hours, but the dear hours still cost you **\(effect) a month** extra.")
         } else {
-            text = "Only \(share) ran at cheap hours. That costs you **\(effect) a month** extra."
+            text = String(localized: "Only \(share) ran at cheap hours. That costs you **\(effect) a month** extra.")
         }
         return (try? AttributedString(markdown: text)) ?? AttributedString(text)
     }
@@ -205,11 +204,10 @@ struct InsightsView: View {
         let points = trend(ins)
         let even = 100.0 / 3
         let good = points.filter { $0.split.cheapShare * 100 > even }.count
-        let unit = days > 30 ? "weeks" : "days"
         let barUnit: Calendar.Component = days > 30 ? .weekOfYear : .day
         return Card {
             CardTitle(title: "Day by day",
-                      subtitle: "Power used at cheap hours. \(good) of \(points.count) \(unit) beat spreading it evenly.", info: Explain.trend)
+                      subtitle: days > 30 ? "Power used at cheap hours. \(good) of \(points.count) weeks beat spreading it evenly." : "Power used at cheap hours. \(good) of \(points.count) days beat spreading it evenly.", info: Explain.trend)
             Chart {
                 ForEach(points) { p in
                     let v = p.split.cheapShare * 100
@@ -248,7 +246,7 @@ struct InsightsView: View {
 // MARK: - Pieces
 
 struct Chip: View {
-    let text: String
+    let text: LocalizedStringKey
     let color: Color
     var body: some View {
         Text(text)
@@ -331,7 +329,7 @@ struct GoalBar: View {
 
 /// One horizontal bar of the monthly bill comparison.
 struct BillRow: View {
-    let label: String
+    let label: LocalizedStringKey
     let amount: Double
     let top: Double
     let color: Color
@@ -373,7 +371,7 @@ struct ActionRow: View {
                 HStack(alignment: .firstTextBaseline) {
                     Text(action.title).font(.subheadline.weight(.semibold))
                     Spacer(minLength: 6)
-                    Text((action.maybe ? "up to " : "") + Format.krRound(action.perMonth) + "/mo")
+                    Text(action.maybe ? "up to \(Format.krRound(action.perMonth))/mo" : "\(Format.krRound(action.perMonth))/mo")
                         .font(.subheadline.weight(.bold).monospacedDigit())
                         .foregroundStyle(action.maybe ? Color.secondary : Theme.saving)
                         .fixedSize()
@@ -390,8 +388,16 @@ struct ActionRow: View {
 /// Weekdays down, hours across: how much power you use when, under a strip of the usual price.
 struct WeekHeatmap: View {
     let ins: Insights
-    static let shortDays = ["M", "T", "W", "T", "F", "S", "S"]
-    static let longDays = ["Mondays", "Tuesdays", "Wednesdays", "Thursdays", "Fridays", "Saturdays", "Sundays"]
+    /// One letter per weekday, Monday first, in the app's language.
+    static let shortDays: [String] = {
+        var cal = Calendar(identifier: .gregorian)
+        cal.locale = Format.locale
+        let s = cal.veryShortStandaloneWeekdaySymbols
+        return Array(s[1...]) + [s[0]]
+    }()
+    static let longDays = [String(localized: "Mondays"), String(localized: "Tuesdays"), String(localized: "Wednesdays"),
+                           String(localized: "Thursdays"), String(localized: "Fridays"), String(localized: "Saturdays"),
+                           String(localized: "Sundays")]
 
     var body: some View {
         let top = max(0.01, ins.week.flatMap { $0 }.max() ?? 0.01)

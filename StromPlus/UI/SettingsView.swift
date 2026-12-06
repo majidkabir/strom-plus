@@ -104,7 +104,7 @@ struct SettingsView: View {
                 }
             }
             if store.setup.gridMonthlyExVAT > 0 {
-                LabeledContent("Subscriptions", value: Format.kr(store.setup.gridMonthlyExVAT * PriceSetup.vat) + "/month")
+                LabeledContent("Subscriptions", value: String(localized: "\(Format.kr(store.setup.gridMonthlyExVAT * PriceSetup.vat))/month"))
             }
         } header: {
             Text("Tariffs and tax")
@@ -125,7 +125,7 @@ struct SettingsView: View {
                 LabeledContent("Last updated", value: last.formatted(.relative(presentation: .named)))
             }
             if let first = store.firstUsageSlot, let day = store.latestUsageDay {
-                LabeledContent("Usage from", value: Format.shortDay(Time.date(first)) + " to " + Format.shortDay(day))
+                LabeledContent("Usage from", value: String(localized: "\(Format.shortDay(Time.date(first))) to \(Format.shortDay(day))"))
             }
             if let last = store.lastPriceSlot {
                 LabeledContent("Prices until", value: Format.shortDay(Time.date(last)) + " " + Format.time(last + 1))
@@ -302,7 +302,7 @@ struct OnboardingView: View {
                 } label: {
                     VStack(alignment: .leading, spacing: 2) {
                         Text(m.address.isEmpty ? m.id : m.address).font(.headline)
-                        Text([m.postcode, m.city, m.isConsumption ? "Consumption" : "Production"].compactMap { $0 }.joined(separator: " · "))
+                        Text([m.postcode, m.city, m.isConsumption ? String(localized: "Consumption") : String(localized: "Production")].compactMap { $0 }.joined(separator: " · "))
                             .font(.subheadline)
                             .foregroundStyle(.secondary)
                     }

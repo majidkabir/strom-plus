@@ -19,6 +19,9 @@ extension Level {
 }
 
 enum Format {
+    /// Dates in the app's language: Danish when the phone is Danish, otherwise British English.
+    static let locale = Locale(identifier: Bundle.main.preferredLocalizations.first == "da" ? "da_DK" : "en_GB")
+
     private static func number(_ v: Double, _ digits: Int) -> String {
         v.formatted(.number.precision(.fractionLength(digits)).locale(Locale(identifier: "da_DK")))
     }
@@ -42,8 +45,9 @@ enum Format {
     /// "3 h 15 min", "45 min"
     static func duration(minutes: Int) -> String {
         let h = minutes / 60, m = minutes % 60
+        let hour = String(localized: "h", comment: "Short for hours, as in 3 h")
         if h == 0 { return "\(m)\u{00A0}min" }
-        return m == 0 ? "\(h)\u{00A0}h" : "\(h)\u{00A0}h \(m)\u{00A0}min"
+        return m == 0 ? "\(h)\u{00A0}\(hour)" : "\(h)\u{00A0}\(hour) \(m)\u{00A0}min"
     }
     /// [1, 2, 3, 13] → "01–04, 13–14"
     static func hourRanges(_ hours: [Int]) -> String {
@@ -59,7 +63,7 @@ enum Format {
 
     private static func formatter(_ pattern: String) -> DateFormatter {
         let f = DateFormatter()
-        f.locale = Locale(identifier: "en_GB")
+        f.locale = Format.locale
         f.timeZone = Time.zone
         f.setLocalizedDateFormatFromTemplate(pattern)
         return f

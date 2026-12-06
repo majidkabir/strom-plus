@@ -24,8 +24,8 @@ struct Card<Content: View>: View {
 }
 
 struct CardTitle: View {
-    let title: String
-    var subtitle: String? = nil
+    let title: LocalizedStringKey
+    var subtitle: LocalizedStringKey? = nil
     var symbol: String? = nil
     /// Plain-language explanation behind an ⓘ next to the title.
     var info: String? = nil
@@ -60,7 +60,7 @@ struct LevelChip: View {
 /// Small figure with a caption: "18,4 kWh / Used".
 struct Stat: View {
     let value: String
-    let label: String
+    let label: LocalizedStringKey
     var tint: Color = .primary
 
     var body: some View {
@@ -80,9 +80,8 @@ struct Stat: View {
 /// Green "Save 12,40 kr" capsule.
 struct SavingBadge: View {
     let amount: Double
-    var prefix = "Save"
     var body: some View {
-        Text("\(prefix) \(Format.kr(amount))")
+        Text("Save \(Format.kr(amount))", comment: "Badge: money saved by waiting")
             .font(.caption.weight(.bold).monospacedDigit())
             .padding(.horizontal, 8)
             .padding(.vertical, 4)
@@ -94,9 +93,9 @@ struct SavingBadge: View {
 /// Explains an empty state with a symbol and an optional action.
 struct EmptyNote: View {
     let symbol: String
-    let title: String
-    let text: String
-    var action: (String, () -> Void)? = nil
+    let title: LocalizedStringKey
+    let text: LocalizedStringKey
+    var action: (LocalizedStringKey, () -> Void)? = nil
 
     var body: some View {
         VStack(spacing: 10) {
@@ -172,8 +171,8 @@ extension Date {
     var relativeDay: String {
         let cal = Time.calendar
         let hour = cal.component(.hour, from: self)
-        if cal.isDateInToday(self) { return hour >= 18 ? "tonight" : "today" }
-        if cal.isDateInTomorrow(self) { return hour < 6 ? "tonight" : "tomorrow" }
+        if cal.isDateInToday(self) { return hour >= 18 ? String(localized: "tonight") : String(localized: "today") }
+        if cal.isDateInTomorrow(self) { return hour < 6 ? String(localized: "tonight") : String(localized: "tomorrow") }
         return Format.shortDay(self)
     }
 }
@@ -192,7 +191,7 @@ struct DemoScroll: ViewModifier {
 
 /// A small ⓘ that explains a number in plain words.
 struct InfoButton: View {
-    let title: String
+    let title: LocalizedStringKey
     let text: String
     @State private var shown = false
 
@@ -205,7 +204,8 @@ struct InfoButton: View {
                 .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .accessibilityLabel("What is \(title)?")
+        .accessibilityLabel(Text(title))
+        .accessibilityHint(Text("Explains this in plain words"))
         .popover(isPresented: $shown) {
             VStack(alignment: .leading, spacing: 8) {
                 Text(title).font(.headline)

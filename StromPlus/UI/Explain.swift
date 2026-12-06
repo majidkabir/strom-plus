@@ -2,7 +2,7 @@ import Foundation
 
 /// Plain-language explanations shown behind the ⓘ buttons.
 enum Explain {
-    static let priceNow = """
+    static let priceNow = String(localized: """
     What 1 kWh costs you in this 15-minute slot, everything included: the power itself (spot price), \
     grid tariffs, elafgift, your supplier's add-on and 25 % VAT.
 
@@ -10,26 +10,26 @@ enum Explain {
 
     "Cheap", "Normal" and "Expensive" compare this price with all known prices from now until tomorrow night: \
     the cheapest third is green, the dearest third is red.
-    """
+    """)
 
-    static let priceChart = """
+    static let priceChart = String(localized: """
     Each bar is the full price of 1 kWh for one hour (or 15 minutes). Green bars are the cheapest third, red the dearest third.
 
     The dashed line is now. The green band is the cheapest hour in the next 8 hours, the same time the advice at the top points to.
 
     Prices for tomorrow are published around 13:00 every day.
-    """
+    """)
 
-    static let monthBill = """
+    static let monthBill = String(localized: """
     "Used so far" is what the electricity you used this month has cost, from your meter readings (they arrive a day late).
 
     "Expected bill" continues your daily average to the end of the month and adds your fixed monthly fees \
     (grid subscription and supplier fee). It is an estimate; your real bill may differ a little.
 
     "A day vs last month" compares your average cost per day with last month's.
-    """
+    """)
 
-    static let usage = """
+    static let usage = String(localized: """
     Every bar is split by when the power was used:
 
     • Green: in the cheapest third of that day's hours.
@@ -38,9 +38,9 @@ enum Explain {
 
     Each day is compared with its own prices, so winter and summer are fair. \
     If you used power evenly around the clock, a third would be green. More green means a smaller bill for the same power.
-    """
+    """)
 
-    static let breakdown = """
+    static let breakdown = String(localized: """
     Your electricity cost split into its parts:
 
     • Electricity: the market (spot) price of the power itself.
@@ -49,10 +49,10 @@ enum Explain {
     • Fixed fees: monthly subscriptions you pay whatever you use.
 
     All amounts include VAT.
-    """
+    """)
 
 
-    static let share = """
+    static let share = String(localized: """
     How much of your power you used in the cheapest third of each day's hours.
 
     Used evenly around the clock, that would be 33 %.
@@ -62,9 +62,9 @@ enum Explain {
     so a little power at the wrong time can outweigh a lot at the right time.
 
     The goal is what you would reach if the runs below started at their cheapest time.
-    """
+    """)
 
-    static let money = """
+    static let money = String(localized: """
     What a month of your power costs, three ways (fixed fees not included):
 
     • You now: what you actually paid.
@@ -72,9 +72,9 @@ enum Explain {
     • With the tips: if the car and machines below had started at the cheapest time within 12 hours.
 
     The difference between the first and last bar is the total of the tips.
-    """
+    """)
 
-    static let savings = """
+    static let savings = String(localized: """
     Strøm+ finds the big runs in your meter data (car charging, washer, dryer, dishwasher) and works out \
     what each would have cost if it had started at the cheapest time within 12 hours.
 
@@ -82,48 +82,48 @@ enum Explain {
     Cooking around dinner is left out, because it happens when you eat.
 
     "Always on" is shown separately: it only saves money if you find something to switch off.
-    """
+    """)
 
-    static let yourDay = """
+    static let yourDay = String(localized: """
     Each square is one hour of one weekday. The darker it is, the more power you use then, on average.
 
     The strip on top is the usual price at that hour. Dark squares under red are the ones worth moving.
-    """
+    """)
 
-    static let bigLoads = """
+    static let bigLoads = String(localized: """
     Runs where you used at least 1.2 kW more than your always-on level, like charging the car or a dryer.
 
     "Better from" is the start time within 12 hours that would have been cheapest, and what the same run would have cost then.
-    """
+    """)
 
-    static let carCharge = """
+    static let carCharge = String(localized: """
     Set the battery level the car shows now, how full you want it, and when you leave.
 
     Strøm+ works out the energy needed (including about 10 % lost as heat while charging), how long it takes at your \
     charging speed, and the cheapest start that is done in time, from the prices known so far.
 
     The price is exact for the prices known now. Tomorrow's prices come around 13:00, so check again in the afternoon.
-    """
+    """)
 
-    static let carCost = """
+    static let carCost = String(localized: """
     Charges are found in your meter data: long runs where the house uses several kW more than normal. \
     Each 15 minutes is priced at that quarter's full price, and only the extra power above your normal use is counted.
 
     "Driving it gives" turns the energy into km with the car's usage per 100 km. \
     The petrol comparison uses the price and litres per 100 km in Settings → Cars.
-    """
+    """)
 
-    static let carSessions = """
+    static let carSessions = String(localized: """
     Each line is one charge at home: when it ran, how much energy it took from the wall, the average price you paid and what it cost.
 
     If the same charge would have been cheaper starting at another time within 12 hours, you see that time and the price it would have had.
 
     With more than one car, press and hold a charge to say which car it was.
-    """
+    """)
 
-    static let trend = """
+    static let trend = String(localized: """
     Each bar is one day (or one week). Green is the part of the power used at that day's cheapest hours.
 
     The dashed line is 33 %: what using power evenly gives. Above it, your timing beat the clock.
-    """
+    """)
 }

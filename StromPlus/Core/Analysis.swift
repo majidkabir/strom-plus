@@ -8,10 +8,10 @@ enum Resolution: String, CaseIterable, Identifiable {
     var label: String {
         switch self {
         case .quarter: "15 min"
-        case .hour: "Hour"
-        case .day: "Day"
-        case .month: "Month"
-        case .year: "Year"
+        case .hour: String(localized: "Hour")
+        case .day: String(localized: "Day")
+        case .month: String(localized: "Month")
+        case .year: String(localized: "Year")
         }
     }
 
@@ -238,9 +238,9 @@ struct LoadEvent: Identifiable, Hashable {
 
     var title: String {
         switch kind {
-        case .car: "Car charging"
-        case .cooking: "Cooking"
-        case .appliance: "Washer, dryer or dishwasher"
+        case .car: String(localized: "Car charging")
+        case .cooking: String(localized: "Cooking")
+        case .appliance: String(localized: "Washer, dryer or dishwasher")
         }
     }
 
@@ -314,12 +314,12 @@ struct Insights {
 
     /// Graded on money, because that is what timing is for.
     var grade: String {
-        guard summary.kWh > 0, monthEven > 0 else { return "No data yet" }
+        guard summary.kWh > 0, monthEven > 0 else { return String(localized: "No data yet") }
         switch monthEffect / monthEven {
-        case 0.08...: return "Great timing"
-        case 0.02..<0.08: return "Good timing"
-        case -0.02..<0.02: return "About even"
-        default: return "Room to improve"
+        case 0.08...: return String(localized: "Great timing")
+        case 0.02..<0.08: return String(localized: "Good timing")
+        case -0.02..<0.02: return String(localized: "About even")
+        default: return String(localized: "Room to improve")
         }
     }
 
@@ -379,23 +379,23 @@ struct Insights {
             let late = events.filter { $0.kind == .car && $0.saving >= 5 }
             let fromHour = mostCommonHour(late.map(\.start))
             let toHour = mostCommonHour(late.map(\.bestStart))
-            let to = toHour.map { String(format: "%02d:00", $0) } ?? "night"
-            let habit = fromHour.map { String(format: "Costly charges start around %02d:00. ", $0) } ?? ""
-            out.append(SavingAction(id: "car", symbol: "car.fill", title: "Charge the car from \(to)",
-                                    detail: habit + "Schedule it in the car app, or use Plan.",
+            let to = toHour.map { String(format: "%02d:00", $0) } ?? String(localized: "night")
+            let habit = fromHour.map { String(localized: "Costly charges start around \(String(format: "%02d:00", $0)).") + " " } ?? ""
+            out.append(SavingAction(id: "car", symbol: "car.fill", title: String(localized: "Charge the car from \(to)"),
+                                    detail: habit + String(localized: "Schedule it in the car app, or use Plan."),
                                     perMonth: perMonth(saving(.car))))
         }
         if kinds.contains(.appliance) {
-            let cheap = cheapestHours.isEmpty ? "night" : Format.hourRanges(cheapestHours)
-            out.append(SavingAction(id: "machines", symbol: "washer.fill", title: "Delay the machines",
-                                    detail: "Washer, dryer, dishwasher: use the delay timer to run at \(cheap).",
+            let cheap = cheapestHours.isEmpty ? String(localized: "night") : Format.hourRanges(cheapestHours)
+            out.append(SavingAction(id: "machines", symbol: "washer.fill", title: String(localized: "Delay the machines"),
+                                    detail: String(localized: "Washer, dryer, dishwasher: use the delay timer to run at \(cheap)."),
                                     perMonth: perMonth(saving(.appliance))))
         }
         out.sort { $0.perMonth > $1.perMonth }
         if baseloadKW >= 0.15, days > 0, summary.kWh > 0 {
             let price = summary.evenCost / summary.kWh
-            out.append(SavingAction(id: "base", symbol: "powerplug.fill", title: "Find what is always on",
-                                    detail: "\(Format.kW(baseloadKW)) runs day and night. Each 100 W you switch off (old freezer, standby) saves this.",
+            out.append(SavingAction(id: "base", symbol: "powerplug.fill", title: String(localized: "Find what is always on"),
+                                    detail: String(localized: "\(Format.kW(baseloadKW)) runs day and night. Each 100 W you switch off (old freezer, standby) saves this."),
                                     perMonth: 0.1 * 24 * 30.4 * price, maybe: true))
         }
         return out
