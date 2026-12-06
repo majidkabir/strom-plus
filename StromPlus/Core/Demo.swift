@@ -1,9 +1,12 @@
 import Foundation
 
-/// Sample data for screenshots and trying the app: launch with `-demo YES -screen <name>`.
+/// Sample data for trying the app (and for App Review), or for screenshots: launch with `-demo YES -screen <name>`.
 /// In demo mode nothing touches the network, the Keychain or the cache.
 enum Demo {
-    static let isOn = UserDefaults.standard.bool(forKey: "demo")
+    static var isOn: Bool { UserDefaults.standard.bool(forKey: "demo") }
+    static func set(_ on: Bool) { UserDefaults.standard.set(on, forKey: "demo") }
+    /// Started by the screenshot workflow (a launch argument), so no sample-data banner.
+    static var screenshots: Bool { UserDefaults.standard.volatileDomain(forName: UserDefaults.argumentDomain)["demo"] != nil }
     static let screen = UserDefaults.standard.string(forKey: "screen") ?? "now"
     /// A card id to scroll to, for screenshots of long pages.
     static let section = UserDefaults.standard.string(forKey: "section")
