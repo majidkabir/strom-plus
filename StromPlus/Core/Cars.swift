@@ -57,6 +57,10 @@ struct Car: Codable, Identifiable, Hashable {
     var targetPercent: Double = 80
     /// Minutes after midnight the car should be ready.
     var readyBy: Int = 7 * 60
+    /// Set when the car is connected through Tesla's API: battery read from the car, plans sent to it.
+    var vin: String?
+    /// The start of the last charging time sent to the car.
+    var sentStart: Date?
 
     static let colors: [Color] = [
         Color(red: 0.85, green: 0.16, blue: 0.20), Color(red: 0.20, green: 0.42, blue: 0.85),

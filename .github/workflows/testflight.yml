@@ -26,6 +26,12 @@ jobs:
       APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.24'
+          cache-dependency-path: mobile/tesla/go.mod
+      - name: Build the Tesla library
+        run: mobile/tesla/build-ios.sh
 
       - name: Build number
         # Builds 1–3 were uploaded from another repository's workflow; start above them.

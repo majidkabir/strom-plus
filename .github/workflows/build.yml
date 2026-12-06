@@ -17,6 +17,12 @@ jobs:
     runs-on: xcode-27
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.24'
+          cache-dependency-path: mobile/tesla/go.mod
+      - name: Build the Tesla library
+        run: mobile/tesla/build-ios.sh
       - name: Install XcodeGen
         run: brew install xcodegen
       - name: Generate project
