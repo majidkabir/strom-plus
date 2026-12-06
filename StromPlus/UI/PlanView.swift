@@ -140,13 +140,16 @@ struct ApplianceRow: View {
                             Text(plan.map { $0.startsNow ? "Now" : Format.time($0.start) } ?? "–")
                                 .font(.title3.weight(.bold).monospacedDigit())
                         }
-                        HStack(spacing: 6) {
-                            Text(detail).font(.caption).foregroundStyle(.secondary).lineLimit(1).minimumScaleFactor(0.85)
+                        HStack(alignment: .firstTextBaseline, spacing: 6) {
+                            (Text(detail).foregroundStyle(.secondary) + savingText)
+                                .font(.caption)
+                                .lineLimit(1)
+                                .minimumScaleFactor(0.85)
                             Spacer(minLength: 4)
-                            if let plan, plan.saving >= 0.05 {
-                                Text("save \(Format.kr(plan.saving))")
-                                    .font(.caption.weight(.bold).monospacedDigit())
-                                    .foregroundStyle(Theme.saving)
+                            if let plan {
+                                Text("done " + Format.time(plan.end))
+                                    .font(.caption.monospacedDigit())
+                                    .foregroundStyle(.secondary)
                                     .fixedSize()
                             }
                         }
@@ -163,9 +166,13 @@ struct ApplianceRow: View {
 
     private var detail: String {
         guard let plan else { return "Waiting for prices" }
-        if plan.startsNow { return Format.duration(minutes: appliance.minutes) + " · done " + Format.time(plan.end) }
-        let how = appliance.symbol == "car.fill" ? "Set start time" : "Delay \(plan.delay)"
-        return how + " · done " + Format.time(plan.end)
+        if plan.startsNow { return Format.duration(minutes: appliance.minutes) }
+        return appliance.symbol == "car.fill" ? "Set start time" : "Delay \(plan.delay)"
+    }
+
+    private var savingText: Text {
+        guard let plan, plan.saving >= 0.05 else { return Text("") }
+        return Text(" · save \(Format.kr(plan.saving))").fontWeight(.bold).foregroundColor(Theme.saving)
     }
 
     @ViewBuilder private var bell: some View {
