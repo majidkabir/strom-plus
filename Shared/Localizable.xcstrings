@@ -2807,6 +2807,17 @@
         }
       }
     },
+    "Save %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spar %@"
+          }
+        }
+      }
+    },
     "Schedule it in the car app, or use Plan.": {
       "extractionState": "manual",
       "localizations": {
@@ -4265,7 +4276,7 @@
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "at spare"
+            "value": "kan spares"
           }
         }
       }

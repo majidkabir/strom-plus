@@ -80,9 +80,8 @@ struct Stat: View {
 /// Green "Save 12,40 kr" capsule.
 struct SavingBadge: View {
     let amount: Double
-    var prefix: LocalizedStringKey = "Save"
     var body: some View {
-        (Text(prefix) + Text(verbatim: " " + Format.kr(amount)))
+        Text("Save \(Format.kr(amount))", comment: "Badge: money saved by waiting")
             .font(.caption.weight(.bold).monospacedDigit())
             .padding(.horizontal, 8)
             .padding(.vertical, 4)
