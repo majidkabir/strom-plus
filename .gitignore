@@ -7,3 +7,4 @@ build/
 StromPlus/Info.plist
 StromPlusWidget/Info.plist
 *.entitlements
+Frameworks/

@@ -1,7 +1,8 @@
 import SwiftUI
 
-/// Connecting a Tesla, step by step. Each person uses their own Tesla developer app, so Tesla bills
-/// their own account (its monthly free allowance covers one car) and no one else's.
+/// Connecting a Tesla, step by step, all from this phone. The user's own Tesla developer app pays for
+/// the calls (its monthly free allowance covers one car); the public half of the car key goes on a website
+/// the user controls, because Tesla reads it from there.
 struct TeslaConnectView: View {
     let carID: UUID
     @EnvironmentObject private var garage: Garage
@@ -13,15 +14,17 @@ struct TeslaConnectView: View {
     @State private var secret = ""
     @State private var busy = false
     @State private var error: String?
+    @State private var keyChecked = false
     @State private var vehicles: [TeslaLink.Vehicle] = []
     @State private var paired: Bool?
 
     private var car: Car? { garage.cars.first { $0.id == carID } }
 
     private var step: Int {
-        guard let s = link.status else { return 1 }
-        if !s.registered { return 2 }
-        if !s.signed_in { return 4 }
+        if link.domain.isEmpty { return 1 }
+        if !link.hasKey || (!link.registered && !keyChecked) { return 2 }
+        if !link.registered { return 3 }
+        if !link.signedIn { return 4 }
         if car?.vin == nil { return 5 }
         return paired == true ? 7 : 6
     }
@@ -30,32 +33,35 @@ struct TeslaConnectView: View {
         NavigationStack {
             List {
                 Section {
-                    Text("Strøm+ can read the battery and send the cheapest charging time straight to the car. Tesla charges for its API, so you use your own free Tesla developer account: about 10 minutes, once.")
+                    Text("Strøm+ can read the battery and send the cheapest charging time straight to the car. Everything runs on this phone with your own Tesla developer app: about 15 minutes, once.")
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                 }
-                stepRow(1, "Create a key for your car") {
-                    if link.status == nil {
-                        action("Create key") { try await link.create() }
-                    } else if let s = link.status {
-                        Text(s.domain).font(.footnote.monospaced()).foregroundStyle(.secondary).textSelection(.enabled)
-                    }
+                stepRow(1, "Your website for the key") {
+                    TextField("yourname.github.io", text: $link.domain)
+                        .textInputAutocapitalization(.never).autocorrectionDisabled().keyboardType(.URL)
+                        .font(.footnote.monospaced())
+                    Text("Tesla reads the car key's public half from a website you control. A free GitHub Pages site works.")
+                        .font(.footnote).foregroundStyle(.secondary)
                 }
-                stepRow(2, "Make your Tesla developer app") { appSteps }
-                stepRow(3, "Paste the app's ID and secret") {
-                    if step <= 3 || link.status?.registered == false {
-                        TextField("Client ID", text: $clientID)
-                            .textInputAutocapitalization(.never).autocorrectionDisabled()
-                            .font(.footnote.monospaced())
-                        SecureField("Client secret", text: $secret)
-                            .font(.footnote.monospaced())
-                        action("Check with Tesla") {
-                            try await link.setApp(clientID: clientID, secret: secret)
-                            secret = ""
+                stepRow(2, "Make the car key") {
+                    if let pem = link.publicKey, link.hasKey {
+                        Text("Put this public key on the website at:").font(.footnote)
+                        Text("\(link.origin)/.well-known/appspecific/com.tesla.3p.public-key.pem")
+                            .font(.caption.monospaced()).textSelection(.enabled)
+                        Text(pem).font(.system(size: 10, design: .monospaced)).textSelection(.enabled)
+                        HStack {
+                            Button { UIPasteboard.general.string = pem; Haptics.success() } label: { Label("Copy", systemImage: "doc.on.doc") }
+                            Spacer()
+                            ShareLink(item: pem) { Label("Share", systemImage: "square.and.arrow.up") }
                         }
-                        .disabled(link.status == nil || clientID.count < 8 || secret.count < 8)
+                        .buttonStyle(.borderless)
+                        action("Check the website") { try await link.checkKeyOnline(); keyChecked = true }
+                    } else {
+                        action("Make key") { try await link.makeKey() }
                     }
                 }
+                stepRow(3, "Make your Tesla developer app") { appSteps }
                 stepRow(4, "Sign in with Tesla") {
                     if step == 4 {
                         Text("Allow every permission Tesla asks for: vehicle information, location and charging.")
@@ -64,31 +70,29 @@ struct TeslaConnectView: View {
                     }
                 }
                 stepRow(5, "Choose the car") {
-                    if step >= 5 {
-                        ForEach(vehicles) { v in
-                            Button {
-                                guard var c = car else { return }
-                                c.vin = v.vin
-                                garage.update(c)
-                                paired = nil
-                                Task { await checkKey() }
-                            } label: {
-                                HStack {
-                                    VStack(alignment: .leading) {
-                                        Text(v.name.isEmpty ? v.vin : v.name)
-                                        Text(v.vin).font(.caption.monospaced()).foregroundStyle(.secondary)
-                                    }
-                                    Spacer()
-                                    if car?.vin == v.vin { Image(systemName: "checkmark").foregroundStyle(.tint) }
+                    ForEach(vehicles) { v in
+                        Button {
+                            guard var c = car else { return }
+                            c.vin = v.vin
+                            garage.update(c)
+                            paired = nil
+                            Task { await checkKey() }
+                        } label: {
+                            HStack {
+                                VStack(alignment: .leading) {
+                                    Text(v.name.isEmpty ? v.vin : v.name)
+                                    Text(v.vin).font(.caption.monospaced()).foregroundStyle(.secondary)
                                 }
+                                Spacer()
+                                if car?.vin == v.vin { Image(systemName: "checkmark").foregroundStyle(.tint) }
                             }
                         }
-                        if vehicles.isEmpty { action("Find my cars") { try await loadVehicles() } }
                     }
+                    if vehicles.isEmpty { action("Find my cars") { try await loadVehicles() } }
                 }
                 stepRow(6, "Add the key to the car") {
-                    if step >= 6, let s = link.status, let url = URL(string: s.pairing_url) {
-                        Text("Sit in the car with your phone (it is the car's key). Tap below, open it in the Tesla app and approve. The car shows \"\(s.domain)\".")
+                    if let url = link.pairingURL {
+                        Text("Sit in the car with your phone (it is the car's key). Tap below, open it in the Tesla app and approve. The car shows \"\(link.domain)\".")
                             .font(.footnote).foregroundStyle(.secondary)
                         Button { openURL(url) } label: { Label("Add key in the Tesla app", systemImage: "key.fill") }
                         action("Check the key") { await checkKey() }
@@ -107,17 +111,15 @@ struct TeslaConnectView: View {
                 if let error {
                     Section { Text(error).font(.footnote).foregroundStyle(.red) }
                 }
-                if link.status != nil {
+                if link.hasKey {
                     Section {
                         Button("Disconnect Tesla", role: .destructive) {
-                            Task {
-                                await link.disconnect()
-                                for var c in garage.cars where c.vin != nil { c.vin = nil; garage.update(c) }
-                                vehicles = []; paired = nil
-                            }
+                            link.disconnect()
+                            for var c in garage.cars where c.vin != nil { c.vin = nil; garage.update(c) }
+                            vehicles = []; paired = nil; keyChecked = false
                         }
                     } footer: {
-                        Text("Removes the key, the app details and the sign-in from Strøm+'s server. Also remove the key in the car: Controls → Locks.")
+                        Text("Removes the key, the app details and the sign-in from this phone. Also remove the key in the car: Controls → Locks.")
                     }
                 }
             }
@@ -127,20 +129,18 @@ struct TeslaConnectView: View {
             .disabled(busy)
             .overlay { if busy { ProgressView().controlSize(.large) } }
             .task {
-                guard link.status != nil else { return }
-                try? await link.refresh()
                 if link.isConnected { try? await loadVehicles(); if car?.vin != nil { await checkKey() } }
             }
         }
     }
 
     @ViewBuilder private var appSteps: some View {
-        if let s = link.status, step == 2 || step == 3 {
+        if step == 3 {
             VStack(alignment: .leading, spacing: 8) {
                 Text("On developer.tesla.com, sign in with your Tesla account, choose **Request app access** and fill in:")
                 field("Application name", "Strøm+ \(car?.name ?? "car")")
-                field("Allowed origin URL", s.origin)
-                field("Allowed redirect URI", s.redirect_uri)
+                field("Allowed origin URL", link.origin)
+                field("Allowed redirect URI", link.redirectURI)
                 Text("OAuth grant type: **Authorization Code and Machine-to-Machine**. Scopes: **Vehicle Information**, **Vehicle Location**, **Vehicle Charging Management**.")
                 Text("Tesla may ask for billing details. One car's use (reading the battery, a charging time a day) normally stays within Tesla's monthly free allowance, and the dashboard lets you cap spending.")
                     .foregroundStyle(.secondary)
@@ -149,6 +149,16 @@ struct TeslaConnectView: View {
             Button { openURL(URL(string: "https://developer.tesla.com/dashboard")!) } label: {
                 Label("Open developer.tesla.com", systemImage: "safari")
             }
+            TextField("Client ID", text: $clientID)
+                .textInputAutocapitalization(.never).autocorrectionDisabled()
+                .font(.footnote.monospaced())
+            SecureField("Client secret", text: $secret)
+                .font(.footnote.monospaced())
+            action("Check with Tesla") {
+                try await link.setApp(clientID: clientID, secret: secret)
+                secret = ""
+            }
+            .disabled(clientID.count < 8 || secret.count < 8)
         }
     }
 
@@ -173,7 +183,7 @@ struct TeslaConnectView: View {
                     .font(.title3)
                 Text(title).font(.headline).foregroundStyle(step >= n ? .primary : .secondary)
             }
-            if step >= n { content() }
+            if step == n || (n == 1 && !link.registered) { content() }
         }
     }
 

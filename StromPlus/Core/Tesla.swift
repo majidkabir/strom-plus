@@ -1,27 +1,15 @@
 import Foundation
 import AuthenticationServices
 import UIKit
+import StromTesla
 
-/// Talks to Strøm+'s small Tesla server (server/tesla), which holds this phone's car key and
-/// signs charge commands. The user's own Tesla developer app pays for the calls, so the
-/// connection takes a few steps the first time; after that the app reads the battery and
-/// sends charging times by itself.
+/// Connects Strøm+ to a Tesla straight from this phone, through the user's own Tesla developer app.
+/// The car key is made here and its private part stays in the Keychain; commands are signed on the
+/// phone with Tesla's vehicle-command library (mobile/tesla). The only thing online is the public key,
+/// on a website the user controls (e.g. a free GitHub Pages site), because Tesla reads it from there.
 @MainActor
 final class TeslaLink: ObservableObject {
     static let shared = TeslaLink()
-    static let base = URL(string: "https://tesla.sootcase.org")!
-
-    struct Status: Codable, Equatable {
-        var id: String
-        var domain: String
-        var origin: String
-        var redirect_uri: String
-        var pairing_url: String
-        var has_app: Bool
-        var registered: Bool
-        var signed_in: Bool
-        var token: String?
-    }
 
     struct Vehicle: Codable, Identifiable, Hashable {
         var vin: String
@@ -45,123 +33,165 @@ final class TeslaLink: ObservableObject {
         var errorDescription: String? { message }
     }
 
-    @Published private(set) var status: Status?
+    private struct Tokens: Codable {
+        var access: String
+        var refresh: String
+        var expires_at: Int
+    }
 
-    private var token: String? { Keychain.read("tesla.token") }
-    var isSetUp: Bool { token != nil }
-    var isConnected: Bool { status?.signed_in == true }
+    private let defaults = UserDefaults.standard
+
+    /// The website that serves the public key, e.g. "name.github.io".
+    @Published var domain: String { didSet { defaults.set(domain, forKey: "tesla.domain") } }
+    @Published private(set) var clientID: String
+    @Published private(set) var registered: Bool
+    @Published private(set) var signedIn: Bool
+    @Published private(set) var publicKey: String?
+
+    var hasKey: Bool { Keychain.read("tesla.private") != nil }
+    var isConnected: Bool { signedIn }
+    var origin: String { "https://" + domain }
+    var redirectURI: String { "https://" + domain + "/strom/callback.html" }
+    var pairingURL: URL? { URL(string: "https://www.tesla.com/_ak/" + domain) }
 
     private init() {
-        if let data = UserDefaults.standard.data(forKey: "tesla.status") {
-            status = try? JSONDecoder().decode(Status.self, from: data)
-        }
+        domain = defaults.string(forKey: "tesla.domain") ?? ""
+        clientID = defaults.string(forKey: "tesla.client") ?? ""
+        registered = defaults.bool(forKey: "tesla.registered")
+        signedIn = Keychain.read("tesla.refresh") != nil
+        publicKey = defaults.string(forKey: "tesla.public")
     }
 
-    private func keep(_ s: Status) {
-        var s = s
-        if let t = s.token { Keychain.write(t, for: "tesla.token") }
-        s.token = nil
-        status = s
-        UserDefaults.standard.set(try? JSONEncoder().encode(s), forKey: "tesla.status")
+    // MARK: Library calls (blocking Go code, run off the main thread)
+
+    private func run<T: Decodable>(_ type: T.Type, _ work: @escaping @Sendable () -> String) async throws -> T {
+        let json = await Task.detached(priority: .userInitiated) { work() }.value
+        struct Answer<D: Decodable>: Decodable { var ok: Bool; var error: String?; var data: D? }
+        guard let data = json.data(using: .utf8) else { throw Failure(message: "No answer") }
+        let a = try JSONDecoder().decode(Answer<T>.self, from: data)
+        guard a.ok, let d = a.data else { throw Failure(message: a.error ?? String(localized: "Tesla sign-in failed.")) }
+        return d
     }
 
-    // MARK: Calls
+    // MARK: Setup steps
 
-    private func call<T: Decodable>(_ method: String, _ path: String, body: Encodable? = nil, auth: Bool = true,
-                                    timeout: TimeInterval = 30) async throws -> T {
-        var req = URLRequest(url: Self.base.appendingPathComponent(path))
-        req.httpMethod = method
-        req.timeoutInterval = timeout
-        if auth {
-            guard let token else { throw Failure(message: String(localized: "Connect the car first.")) }
-            req.setValue("Bearer " + token, forHTTPHeaderField: "Authorization")
-        }
-        if let body {
-            req.setValue("application/json", forHTTPHeaderField: "Content-Type")
-            let enc = JSONEncoder()
-            enc.dateEncodingStrategy = .iso8601
-            req.httpBody = try enc.encode(body)
-        }
-        let (data, resp) = try await URLSession.shared.data(for: req)
-        let code = (resp as? HTTPURLResponse)?.statusCode ?? 0
-        guard (200..<300).contains(code) else {
-            let msg = (try? JSONDecoder().decode([String: String].self, from: data))?["error"]
-            if code == 401, msg == "unknown token" { forget() }
-            throw Failure(message: msg ?? String(localized: "The Tesla connection answered \(code)."))
-        }
-        if T.self == Empty.self { return Empty() as! T }
-        return try JSONDecoder().decode(T.self, from: data)
+    /// Step 1: a new car key. Its public part goes on the website.
+    func makeKey() async throws {
+        struct Pair: Decodable { var `private`: String; var `public`: String }
+        let pair = try await run(Pair.self) { StromteslaNewKey() }
+        Keychain.write(pair.private, for: "tesla.private")
+        publicKey = pair.public
+        defaults.set(pair.public, forKey: "tesla.public")
+        registered = false
+        defaults.set(false, forKey: "tesla.registered")
     }
 
-    private struct Empty: Decodable {}
-
-    /// Step 1: a key pair and a web address of its own for this phone.
-    func create() async throws {
-        let s: Status = try await call("POST", "v1/accounts", auth: false)
-        keep(s)
+    /// Checks the website shows this phone's public key.
+    func checkKeyOnline() async throws {
+        guard let priv = Keychain.read("tesla.private") else { throw Failure(message: String(localized: "Connect the car first.")) }
+        let d = domain
+        _ = try await run(Bool.self) { StromteslaKeyOnline(d, priv) }
     }
 
-    func refresh() async throws {
-        let s: Status = try await call("GET", "v1/account")
-        keep(s)
+    /// Step 3: the developer app's client ID and secret; registers the website with Tesla.
+    func setApp(clientID id: String, secret: String) async throws {
+        let id = id.trimmingCharacters(in: .whitespacesAndNewlines)
+        let secret = secret.trimmingCharacters(in: .whitespacesAndNewlines)
+        try await checkKeyOnline()
+        let d = domain
+        _ = try await run(Bool.self) { StromteslaRegisterPartner(id, secret, d) }
+        Keychain.write(secret, for: "tesla.secret")
+        clientID = id
+        defaults.set(id, forKey: "tesla.client")
+        registered = true
+        defaults.set(true, forKey: "tesla.registered")
     }
 
-    /// Step 3: the developer app's client ID and secret. Tesla checks them right away.
-    func setApp(clientID: String, secret: String) async throws {
-        let s: Status = try await call("PUT", "v1/account/app",
-                                       body: ["client_id": clientID, "client_secret": secret], timeout: 60)
-        keep(s)
-    }
-
-    /// Step 4: sign in with Tesla in a browser sheet; the server finishes the sign-in.
+    /// Step 4: sign in with Tesla in a browser sheet. The website's callback page hands the code back.
     func signIn() async throws {
-        let r: [String: String] = try await call("POST", "v1/account/login")
-        guard let s = r["url"], let url = URL(string: s) else { throw Failure(message: "No sign-in address") }
+        guard let secret = Keychain.read("tesla.secret") else { throw Failure(message: String(localized: "Connect the car first.")) }
+        let state = UUID().uuidString
+        guard let url = URL(string: StromteslaSignInURL(clientID, redirectURI, state)) else { return }
         let back = try await WebSignIn.run(url: url, scheme: "stromplus")
-        if back.path == "/error" {
-            let msg = URLComponents(url: back, resolvingAgainstBaseURL: false)?.queryItems?
-                .first { $0.name == "message" }?.value
-            throw Failure(message: msg ?? String(localized: "Tesla sign-in failed."))
+        let items = URLComponents(url: back, resolvingAgainstBaseURL: false)?.queryItems ?? []
+        if let e = items.first(where: { $0.name == "error" })?.value {
+            throw Failure(message: "Tesla: " + e)
         }
-        try await refresh()
+        guard items.first(where: { $0.name == "state" })?.value == state,
+              let code = items.first(where: { $0.name == "code" })?.value else {
+            throw Failure(message: String(localized: "Tesla sign-in failed."))
+        }
+        let (id, redirect) = (clientID, redirectURI)
+        let t = try await run(Tokens.self) { StromteslaExchangeCode(id, secret, code, redirect) }
+        keep(t)
     }
 
-    func vehicles() async throws -> [Vehicle] { try await call("GET", "v1/vehicles") }
+    private func keep(_ t: Tokens) {
+        Keychain.write(t.access, for: "tesla.access")
+        if !t.refresh.isEmpty { Keychain.write(t.refresh, for: "tesla.refresh") }
+        defaults.set(t.expires_at, forKey: "tesla.expires")
+        signedIn = true
+    }
+
+    /// A valid access token, refreshed when it is about to run out.
+    private func token() async throws -> String {
+        let expires = defaults.integer(forKey: "tesla.expires")
+        if let access = Keychain.read("tesla.access"), Double(expires) - Date().timeIntervalSince1970 > 300 {
+            return access
+        }
+        guard let refresh = Keychain.read("tesla.refresh") else {
+            signedIn = false
+            throw Failure(message: String(localized: "Connect the car first."))
+        }
+        let id = clientID
+        do {
+            let t = try await run(Tokens.self) { StromteslaRefreshTokens(id, refresh) }
+            keep(t)
+            return t.access
+        } catch let f as Failure where f.message.contains(" 400") || f.message.contains(" 401") {
+            Keychain.write(nil, for: "tesla.refresh")
+            signedIn = false
+            throw Failure(message: String(localized: "Sign in with Tesla again."))
+        }
+    }
+
+    // MARK: Cars
+
+    func vehicles() async throws -> [Vehicle] {
+        let t = try await token()
+        return try await run([Vehicle].self) { StromteslaVehicles(t) }
+    }
 
     /// Battery and limit, without waking the car.
-    func charge(vin: String) async throws -> ChargeState { try await call("GET", "v1/vehicles/\(vin)/charge") }
-
-    func keyPaired(vin: String) async throws -> Bool {
-        let r: [String: Bool] = try await call("GET", "v1/vehicles/\(vin)/key")
-        return r["paired"] ?? false
+    func charge(vin: String) async throws -> ChargeState {
+        let t = try await token()
+        return try await run(ChargeState.self) { StromteslaCharge(t, vin) }
     }
 
-    private struct PlanBody: Encodable {
-        var start: Date
-        var end: Date
-        var limit: Int
+    func keyPaired(vin: String) async throws -> Bool {
+        let t = try await token()
+        return try await run(Bool.self) { StromteslaKeyPaired(t, vin) }
     }
 
     /// Wakes the car, sets the charge limit and a one-time charging schedule.
     func send(vin: String, start: Date, end: Date, limit: Int) async throws {
-        let _: [String: Bool] = try await call("PUT", "v1/vehicles/\(vin)/plan",
-                                               body: PlanBody(start: start, end: end, limit: limit), timeout: 160)
+        let t = try await token()
+        guard let priv = Keychain.read("tesla.private") else { throw Failure(message: String(localized: "Connect the car first.")) }
+        let (s, e) = (Int64(start.timeIntervalSince1970), Int64(end.timeIntervalSince1970))
+        _ = try await run(Bool.self) { StromteslaSendPlan(t, vin, priv, s, e, limit) }
     }
 
     func cancel(vin: String) async throws {
-        let _: [String: Bool] = try await call("DELETE", "v1/vehicles/\(vin)/plan", timeout: 160)
+        let t = try await token()
+        guard let priv = Keychain.read("tesla.private") else { return }
+        _ = try await run(Bool.self) { StromteslaCancelPlan(t, vin, priv) }
     }
 
-    /// Removes the key, the app details and the sign-in from the server and this phone.
-    func disconnect() async {
-        if token != nil { _ = try? await call("DELETE", "v1/account") as Empty }
-        forget()
-    }
-
-    private func forget() {
-        Keychain.write(nil, for: "tesla.token")
-        UserDefaults.standard.removeObject(forKey: "tesla.status")
-        status = nil
+    /// Forgets the key, the app details and the sign-in on this phone.
+    func disconnect() {
+        for k in ["tesla.private", "tesla.secret", "tesla.refresh", "tesla.access"] { Keychain.write(nil, for: k) }
+        for k in ["tesla.client", "tesla.registered", "tesla.expires", "tesla.public"] { defaults.removeObject(forKey: k) }
+        clientID = ""; registered = false; signedIn = false; publicKey = nil
     }
 }
 
