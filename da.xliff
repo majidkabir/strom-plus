@@ -1,0 +1,380 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="1.2" xsi:schemaLocation="urn:oasis:names:tc:xliff:document:1.2 http://docs.oasis-open.org/xliff/v1.2/os/xliff-core-1.2-strict.xsd">
+  <file original="Shared/Localizable.xcstrings" source-language="en" target-language="da" datatype="plaintext">
+    <header>
+      <tool tool-id="com.apple.dt.xcode" tool-name="Xcode" tool-version="27.1" build-num="27A9275"/>
+    </header>
+    <body>
+      <trans-unit id="" xml:space="preserve">
+        <source/>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%@" xml:space="preserve">
+        <source>%@</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%@ %%" xml:space="preserve">
+        <source>%@ %%</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%@ %% · about %@ km left" xml:space="preserve">
+        <source>%1$@ %% · about %2$@ km left</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%@ cheaper then" xml:space="preserve">
+        <source>%@ cheaper then</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%@ mo" xml:space="preserve">
+        <source>%@ mo</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%@ then · use %@ %@" xml:space="preserve">
+        <source>%1$@ then · use %2$@ %3$@</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%@ · %@" xml:space="preserve">
+        <source>%1$@ · %2$@</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%@ · %@ · %@" xml:space="preserve">
+        <source>%1$@ · %2$@ · %3$@</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%@ · %@ · +%@ km" xml:space="preserve">
+        <source>%1$@ · %2$@ · +%3$@ km</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="**%@ %@** stands out: %@ on average, at the dearest time of day." xml:space="preserve">
+        <source>**%1$@ %2$@** stands out: %3$@ on average, at the dearest time of day.</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="**%@** at cheap hours" xml:space="preserve">
+        <source>**%@** at cheap hours</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="**%@** is the dearest time of day." xml:space="preserve">
+        <source>**%@** is the dearest time of day.</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="**%@** of it at cheap hours · bill includes %@ fixed fees" xml:space="preserve">
+        <source>**%1$@** of it at cheap hours · bill includes %2$@ fixed fees</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="12 mo" xml:space="preserve">
+        <source>12 mo</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="12 months" xml:space="preserve">
+        <source>12 months</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="15 min" xml:space="preserve">
+        <source>15 min</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="30 d" xml:space="preserve">
+        <source>30 d</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="30 days" xml:space="preserve">
+        <source>30 days</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="90 days" xml:space="preserve">
+        <source>90 days</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="A petrol car (%@ L/100 km at %@/L) would have cost **%@**. You saved **%@**." xml:space="preserve">
+        <source>A petrol car (%1$@ L/100 km at %2$@/L) would have cost **%3$@**. You saved **%4$@**.</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="About" xml:space="preserve">
+        <source>About</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Add your appliances in Plan to see when to run them." xml:space="preserve">
+        <source>Add your appliances in Plan to see when to run them.</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Add your electric car" xml:space="preserve">
+        <source>Add your electric car</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Average power %@. For a car: energy to add ÷ charger power = time. 40 kWh at 11 kW takes about 3 h 40 min." xml:space="preserve">
+        <source>Average power %@. For a car: energy to add ÷ charger power = time. 40 kWh at 11 kW takes about 3 h 40 min.</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Battery now" xml:space="preserve">
+        <source>Battery now</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Both with VAT, as on your supplier's price page or bill (for Strømlinet: &quot;tillæg&quot; and &quot;abonnement&quot;). Strøm+ adds them to the spot price, your grid tariffs, Energinet's tariffs, elafgift and VAT." xml:space="preserve">
+        <source>Both with VAT, as on your supplier's price page or bill (for Strømlinet: "tillæg" and "abonnement"). Strøm+ adds them to the spot price, your grid tariffs, Energinet's tariffs, elafgift and VAT.</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Car" xml:space="preserve">
+        <source>Car</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Charge to" xml:space="preserve">
+        <source>Charge to</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Charging at the best times would have cost %@: **%@ less**." xml:space="preserve">
+        <source>Charging at the best times would have cost %1$@: **%2$@ less**.</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Cheapest hour in the next 8 hours: **%@** at %@" xml:space="preserve">
+        <source>Cheapest hour in the next 8 hours: **%1$@** at %2$@</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Cooking around dinner isn't counted: it happens when you eat." xml:space="preserve">
+        <source>Cooking around dinner isn't counted: it happens when you eat.</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Data" xml:space="preserve">
+        <source>Data</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Explains this in plain words" xml:space="preserve">
+        <source>Explains this in plain words</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Figures" xml:space="preserve">
+        <source>Figures</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Filled in with typical figures for the model. &quot;Charges at&quot; is the lower of what the car and your home charger can do (11 kW for most cars on a three-phase charger). About 10 % is lost as heat while charging." xml:space="preserve">
+        <source>Filled in with typical figures for the model. "Charges at" is the lower of what the car and your home charger can do (11 kW for most cars on a three-phase charger). About 10 % is lost as heat while charging.</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="For the car: when you leave in the morning. Strøm+ then only looks for slots that finish in time." xml:space="preserve">
+        <source>For the car: when you leave in the morning. Strøm+ then only looks for slots that finish in time.</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="From %@ it would have been %@" xml:space="preserve">
+        <source>From %1$@ it would have been %2$@</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="From %@: %@" xml:space="preserve">
+        <source>From %1$@: %2$@</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="From your grid company and Energinet through Eloverblik, shown with VAT. Past periods use the oldest tariffs Eloverblik returns." xml:space="preserve">
+        <source>From your grid company and Energinet through Eloverblik, shown with VAT. Past periods use the oldest tariffs Eloverblik returns.</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Hour" xml:space="preserve">
+        <source>Hour</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Not enough prices known yet to fit this charge in before %@. Tomorrow's prices come around 13:00." xml:space="preserve">
+        <source>Not enough prices known yet to fit this charge in before %@. Tomorrow's prices come around 13:00.</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Now" xml:space="preserve">
+        <source>Now</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Now %@" xml:space="preserve">
+        <source>Now %@</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Now **%@**" xml:space="preserve">
+        <source>Now **%@**</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Other car" xml:space="preserve">
+        <source>Other car</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Ready by" xml:space="preserve">
+        <source>Ready by</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Run at these times every time: about **%@ a year**." xml:space="preserve">
+        <source>Run at these times every time: about **%@ a year**.</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Sample data. Connect your own meter in Settings." xml:space="preserve">
+        <source>Sample data. Connect your own meter in Settings.</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="See the exact price of every charge and the cheapest time to plug in." xml:space="preserve">
+        <source>See the exact price of every charge and the cheapest time to plug in.</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="See your own usage" xml:space="preserve">
+        <source>See your own usage</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Strøm+ reads your meter from DataHub through Eloverblik, Energinet's official site. You need a token from there; it takes a minute." xml:space="preserve">
+        <source>Strøm+ reads your meter from DataHub through Eloverblik, Energinet's official site. You need a token from there; it takes a minute.</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Tariffs and tax" xml:space="preserve">
+        <source>Tariffs and tax</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="The tips below save **%@** a month, about %@ a year." xml:space="preserve">
+        <source>The tips below save **%1$@** a month, about %2$@ a year.</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="The token and your usage data are removed from this phone. Prices stay." xml:space="preserve">
+        <source>The token and your usage data are removed from this phone. Prices stay.</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Then it's **%@ cheaper**: %@ instead of %@ kr/kWh." xml:space="preserve">
+        <source>Then it's **%1$@ cheaper**: %2$@ instead of %3$@ kr/kWh.</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="To %@ %% by %@" xml:space="preserve">
+        <source>To %1$@ %% by %2$@</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Token" xml:space="preserve">
+        <source>Token</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Tomorrow's prices come around 13:00. Times may move then." xml:space="preserve">
+        <source>Tomorrow's prices come around 13:00. Times may move then.</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Typical figures for this model. Tap Edit to match your car." xml:space="preserve">
+        <source>Typical figures for this model. Tap Edit to match your car.</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Unofficial and open source. Prices: Energi Data Service (Energinet, CC BY 4.0). Usage and tariffs: DataHub through Eloverblik. Nothing leaves your phone except the calls to those two services." xml:space="preserve">
+        <source>Unofficial and open source. Prices: Energi Data Service (Energinet, CC BY 4.0). Usage and tariffs: DataHub through Eloverblik. Nothing leaves your phone except the calls to those two services.</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Update now" xml:space="preserve">
+        <source>Update now</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Usage comes from DataHub through Eloverblik. The token is kept in the Keychain on this phone and only sent to Eloverblik." xml:space="preserve">
+        <source>Usage comes from DataHub through Eloverblik. The token is kept in the Keychain on this phone and only sent to Eloverblik.</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Usage for this period isn't in DataHub yet. It usually arrives the next day." xml:space="preserve">
+        <source>Usage for this period isn't in DataHub yet. It usually arrives the next day.</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Wait until %@ if you can" xml:space="preserve">
+        <source>Wait until %@ if you can</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Well timed" xml:space="preserve">
+        <source>Well timed</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Which meter?" xml:space="preserve">
+        <source>Which meter?</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="With the tips below **%@**" xml:space="preserve">
+        <source>With the tips below **%@**</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Without a token you still get live prices and the planner." xml:space="preserve">
+        <source>Without a token you still get live prices and the planner.</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Your electricity deal" xml:space="preserve">
+        <source>Your electricity deal</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Your meter" xml:space="preserve">
+        <source>Your meter</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="all included" xml:space="preserve">
+        <source>all included</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="cheap" xml:space="preserve">
+        <source>cheap</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="done %@" xml:space="preserve">
+        <source>done %@</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="even 33 %" xml:space="preserve">
+        <source>even 33 %</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="for %@ charges" xml:space="preserve">
+        <source>for %@ charges</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="instead of %@ now" xml:space="preserve">
+        <source>instead of %@ now</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="kr/kWh" xml:space="preserve">
+        <source>kr/kWh</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="kr/month" xml:space="preserve">
+        <source>kr/month</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="save %@" xml:space="preserve">
+        <source>save %@</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="to save" xml:space="preserve">
+        <source>to save</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="øre/kWh" xml:space="preserve">
+        <source>øre/kWh</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="≈ %@ km" xml:space="preserve">
+        <source>≈ %@ km</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="⚡︎ %@ kr · %@" xml:space="preserve">
+        <source>⚡︎ %1$@ kr · %2$@</source>
+        <note/>
+      </trans-unit>
+      <trans-unit id="⚡︎ %@ kr/kWh" xml:space="preserve">
+        <source>⚡︎ %@ kr/kWh</source>
+        <note/>
+      </trans-unit>
+    </body>
+  </file>
+  <file original="StromPlus/en.lproj/InfoPlist.strings" datatype="plaintext" source-language="en" target-language="da">
+    <header>
+      <tool tool-id="com.apple.dt.xcode" tool-name="Xcode" tool-version="27.1" build-num="27A9275"/>
+    </header>
+    <body>
+      <trans-unit id="CFBundleDisplayName" xml:space="preserve">
+        <source>Strøm+</source>
+        <note>Bundle display name</note>
+      </trans-unit>
+      <trans-unit id="CFBundleName" xml:space="preserve">
+        <source>StromPlus</source>
+        <note>Bundle name</note>
+      </trans-unit>
+    </body>
+  </file>
+  <file original="StromPlusWidget/en.lproj/InfoPlist.strings" datatype="plaintext" source-language="en" target-language="da">
+    <header>
+      <tool tool-id="com.apple.dt.xcode" tool-name="Xcode" tool-version="27.1" build-num="27A9275"/>
+    </header>
+    <body>
+      <trans-unit id="CFBundleDisplayName" xml:space="preserve">
+        <source>Strøm+</source>
+        <note>Bundle display name</note>
+      </trans-unit>
+      <trans-unit id="CFBundleName" xml:space="preserve">
+        <source>StromPlusWidget</source>
+        <note>Bundle name</note>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>
