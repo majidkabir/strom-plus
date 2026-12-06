@@ -66,7 +66,6 @@ final class TeslaLink: ObservableObject {
 
     private func run<T: Decodable>(_ type: T.Type, _ work: @escaping @Sendable () -> String) async throws -> T {
         let json = await Task.detached(priority: .userInitiated) { work() }.value
-        struct Answer<D: Decodable>: Decodable { var ok: Bool; var error: String?; var data: D? }
         guard let data = json.data(using: .utf8) else { throw Failure(message: "No answer") }
         let a = try JSONDecoder().decode(Answer<T>.self, from: data)
         guard a.ok, let d = a.data else { throw Failure(message: a.error ?? String(localized: "Tesla sign-in failed.")) }
@@ -193,6 +192,13 @@ final class TeslaLink: ObservableObject {
         for k in ["tesla.client", "tesla.registered", "tesla.expires", "tesla.public"] { defaults.removeObject(forKey: k) }
         clientID = ""; registered = false; signedIn = false; publicKey = nil
     }
+}
+
+/// What every StromTesla function returns.
+private struct Answer<D: Decodable>: Decodable {
+    var ok: Bool
+    var error: String?
+    var data: D?
 }
 
 /// A browser sheet for signing in, returning the URL the sign-in ends on.
