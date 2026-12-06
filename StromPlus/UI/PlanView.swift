@@ -18,33 +18,10 @@ struct PlanView: View {
                         SyncBanner()
                         sectionHeader("Cars", action: garage.cars.isEmpty ? nil : ("Add car", { addingCar = true }))
                         CarsSection(now: context.date)
-                        sectionHeader("Appliances", action: nil)
-                        summary(now: context.date)
-                        ForEach(appliances.filter { garage.cars.isEmpty || $0.symbol != "car.fill" }) { a in
-                            ApplianceCard(appliance: a, plan: Planner.plan(a, store: store, now: context.date),
-                                          reminder: reminders["plan-\(a.id)"],
-                                          edit: { editing = a },
-                                          remind: { plan in
-                                              Task {
-                                                  if await Planner.remind(plan) { Haptics.success() }
-                                                  reminders = await Planner.pendingReminders()
-                                              }
-                                          },
-                                          cancel: {
-                                              Planner.cancel(a)
-                                              Task { reminders = await Planner.pendingReminders() }
-                                          })
-                        }
-                        Button {
+                        sectionHeader("Appliances", action: ("Add", {
                             editing = Appliance(name: "", symbol: "bolt.fill", minutes: 60, kWh: 1)
-                        } label: {
-                            Label("Add appliance", systemImage: "plus.circle.fill")
-                                .font(.headline)
-                                .frame(maxWidth: .infinity)
-                                .padding(.vertical, 6)
-                        }
-                        .buttonStyle(.bordered)
-                        .controlSize(.large)
+                        }))
+                        appliancesCard(now: context.date)
                     }
                     .padding(.top, 8)
                     .page()
@@ -85,144 +62,205 @@ struct PlanView: View {
         .padding(.top, 4)
     }
 
-    /// What following every plan saves, today and over a year.
-    @ViewBuilder private func summary(now: Date) -> some View {
-        let plans = appliances.filter { garage.cars.isEmpty || $0.symbol != "car.fill" }.compactMap { Planner.plan($0, store: store, now: now) }
-        let today = plans.reduce(0) { $0 + $1.saving }
-        let yearly = plans.reduce(0) { $0 + $1.saving * Double($1.appliance.runsPerWeek) * 52 }
-        if !plans.isEmpty {
-            Card {
-                HStack(alignment: .center, spacing: 14) {
-                    Image(systemName: "leaf.fill")
-                        .font(.title2)
-                        .foregroundStyle(.white)
-                        .frame(width: 48, height: 48)
-                        .background(Theme.saving.gradient, in: Circle())
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text(today >= 0.5 ? "Save \(Format.kr(today)) by waiting" : "Now is already a good time")
-                            .font(.headline)
-                        if yearly >= 10 {
-                            Text("Compared with starting everything now. Doing this every time saves about \(Format.krWhole(yearly)) a year.")
-                                .font(.subheadline)
-                                .foregroundStyle(.secondary)
-                        }
+    private var shownAppliances: [Appliance] {
+        appliances.filter { garage.cars.isEmpty || $0.symbol != "car.fill" }
+    }
+
+    /// Every appliance on one shared timeline over the prices, then one compact row each.
+    @ViewBuilder private func appliancesCard(now: Date) -> some View {
+        let list = shownAppliances
+        let plans = list.map { Planner.plan($0, store: store, now: now) }
+        let known = plans.compactMap { $0 }
+        let today = known.reduce(0) { $0 + $1.saving }
+        let yearly = known.reduce(0) { $0 + $1.saving * Double($1.appliance.runsPerWeek) * 52 }
+        Card {
+            if list.isEmpty {
+                EmptyNote(symbol: "washer", title: "No appliances yet",
+                          text: "Add the dishwasher, washer or dryer, and Strøm+ finds the cheapest time to run them.")
+            } else {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(today >= 0.5 ? "Waiting saves \(Format.kr(today)) today" : "Now is already a good time")
+                        .font(.headline)
+                    if yearly >= 10 {
+                        Text("Run at these times every time: about **\(Format.krRound(yearly)) a year**.")
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
                     }
+                }
+                if !known.isEmpty { PlanTimeline(plans: known) }
+                VStack(spacing: 0) {
+                    ForEach(Array(list.enumerated()), id: \.element.id) { i, a in
+                        if i > 0 { Divider().padding(.leading, 48) }
+                        ApplianceRow(appliance: a, plan: plans[i], reminder: reminders["plan-\(a.id)"],
+                                     edit: { editing = a },
+                                     remind: { plan in
+                                         Task {
+                                             if await Planner.remind(plan) { Haptics.success() }
+                                             reminders = await Planner.pendingReminders()
+                                         }
+                                     },
+                                     cancel: {
+                                         Planner.cancel(a)
+                                         Task { reminders = await Planner.pendingReminders() }
+                                     })
+                    }
+                }
+                if known.contains(where: { $0.limited && $0.appliance.readyBy == nil }) {
+                    Text("Tomorrow's prices come around 13:00. Times may move then.")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
                 }
             }
         }
     }
 }
 
-struct ApplianceCard: View {
+/// One appliance: when to start, what it saves, and a reminder. Tap to edit.
+struct ApplianceRow: View {
     let appliance: Appliance
     let plan: Plan?
     let reminder: Date?
     let edit: () -> Void
     let remind: (Plan) -> Void
     let cancel: () -> Void
+
+    var body: some View {
+        HStack(spacing: 12) {
+            Button(action: edit) {
+                HStack(spacing: 12) {
+                    Image(systemName: appliance.symbol)
+                        .font(.body.weight(.semibold))
+                        .frame(width: 36, height: 36)
+                        .background(Color.accentColor.opacity(0.12), in: RoundedRectangle(cornerRadius: 9, style: .continuous))
+                        .foregroundStyle(.tint)
+                    VStack(alignment: .leading, spacing: 1) {
+                        HStack(alignment: .firstTextBaseline, spacing: 6) {
+                            Text(appliance.name).font(.subheadline.weight(.semibold)).lineLimit(1)
+                            Spacer(minLength: 4)
+                            Text(plan.map { $0.startsNow ? "Now" : Format.time($0.start) } ?? "–")
+                                .font(.title3.weight(.bold).monospacedDigit())
+                        }
+                        HStack(alignment: .firstTextBaseline, spacing: 6) {
+                            (Text(detail).foregroundStyle(.secondary) + savingText)
+                                .font(.caption)
+                                .lineLimit(1)
+                                .minimumScaleFactor(0.85)
+                            Spacer(minLength: 4)
+                            if let plan {
+                                Text("done " + Format.time(plan.end))
+                                    .font(.caption.monospacedDigit())
+                                    .foregroundStyle(.secondary)
+                                    .fixedSize()
+                            }
+                        }
+                    }
+                }
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityHint("Edit")
+            bell
+        }
+        .padding(.vertical, 8)
+    }
+
+    private var detail: String {
+        guard let plan else { return "Waiting for prices" }
+        if plan.startsNow { return Format.duration(minutes: appliance.minutes) }
+        return appliance.symbol == "car.fill" ? "Set start time" : "Delay \(plan.delay)"
+    }
+
+    private var savingText: Text {
+        guard let plan, plan.saving >= 0.05 else { return Text("") }
+        return Text(" · save \(Format.kr(plan.saving))").fontWeight(.bold).foregroundColor(Theme.saving)
+    }
+
+    @ViewBuilder private var bell: some View {
+        if let plan, !plan.startsNow {
+            let on = reminder.map { abs($0.timeIntervalSince(Time.date(plan.start))) < 60 } ?? false
+            Button { on ? cancel() : remind(plan) } label: {
+                Image(systemName: on ? "bell.fill" : "bell")
+                    .font(.body.weight(.semibold))
+                    .frame(width: 36, height: 36)
+                    .foregroundStyle(on ? .white : Color.accentColor)
+                    .background(on ? Theme.saving : Color.accentColor.opacity(0.12), in: Circle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(on ? "Cancel reminder" : "Remind me at \(Format.time(plan.start))")
+        } else {
+            Color.clear.frame(width: 36, height: 36)
+        }
+    }
+}
+
+/// Prices from now on as a coloured ribbon, with every planned run drawn on its own lane below.
+struct PlanTimeline: View {
+    let plans: [Plan]
     @EnvironmentObject private var store: DataStore
 
     var body: some View {
-        Card {
-            HStack(spacing: 12) {
-                Image(systemName: appliance.symbol)
-                    .font(.title3)
-                    .frame(width: 44, height: 44)
-                    .background(Color.accentColor.opacity(0.12), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
-                    .foregroundStyle(.tint)
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(appliance.name).font(.headline)
-                    Text(details).font(.caption).foregroundStyle(.secondary)
+        let now = Time.slot(.now)
+        let lastPrice = (store.lastPriceSlot ?? now) + 1
+        let last = max(plans.map(\.end).max() ?? now, min(lastPrice, now + 96))
+        let slots = Array(now..<max(now + 4, last))
+        let prices = slots.map { store.price($0) }
+        let scale = Level.Scale(prices.compactMap { $0 })
+        let span = CGFloat(slots.count)
+        let ticks = slots.filter { Time.quarterOfDay($0) % 12 == 0 }
+        VStack(alignment: .leading, spacing: 5) {
+            GeometryReader { geo in
+                let w = geo.size.width / span
+                HStack(spacing: 0) {
+                    ForEach(slots.indices, id: \.self) { i in
+                        Rectangle().fill(prices[i].map { scale.level($0).color } ?? Color(.tertiarySystemFill))
+                    }
                 }
-                Spacer()
-                Button(action: edit) {
-                    Image(systemName: "slider.horizontal.3").font(.body.weight(.semibold))
+                .clipShape(RoundedRectangle(cornerRadius: 4, style: .continuous))
+                .overlay(alignment: .topLeading) {
+                    ForEach(ticks, id: \.self) { t in
+                        Rectangle().fill(.background.opacity(0.9)).frame(width: 1).offset(x: w * CGFloat(t - now))
+                    }
                 }
-                .buttonStyle(.borderless)
-                .accessibilityLabel("Edit \(appliance.name)")
             }
-            if let plan {
-                planBody(plan)
-            } else {
-                Text("Not enough prices known yet to fit this in. Tomorrow's prices come around 13:00.")
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
-            }
-        }
-    }
-
-    private var details: String {
-        var parts = [Format.duration(minutes: appliance.minutes), Format.kWh(appliance.kWh)]
-        if let r = appliance.readyBy { parts.append(String(format: "ready by %02d:%02d", r / 60, r % 60)) }
-        return parts.joined(separator: " · ")
-    }
-
-    @ViewBuilder private func planBody(_ plan: Plan) -> some View {
-        ViewThatFits(in: .horizontal) {
-            HStack(alignment: .bottom) { startBlock(plan).fixedSize(); Spacer(); costBlock(plan, align: .trailing).fixedSize() }
-            VStack(alignment: .leading, spacing: 10) { startBlock(plan); costBlock(plan, align: .leading) }
-        }
-        PlanStrip(plan: plan)
-        ViewThatFits(in: .horizontal) {
-            HStack(spacing: 10) { delayLabel(plan).fixedSize(); Spacer(); reminderButton(plan) }
-            VStack(alignment: .leading, spacing: 10) { delayLabel(plan); reminderButton(plan) }
-        }
-        .controlSize(.small)
-        if plan.limited && appliance.readyBy == nil {
-            Text("Based on prices known until \(store.lastPriceSlot.map { Format.time($0 + 1) + " " + Time.date($0).relativeDay } ?? "now"). Check again after 13:00.")
-                .font(.caption)
-                .foregroundStyle(.secondary)
-        }
-    }
-
-    private func startBlock(_ plan: Plan) -> some View {
-        VStack(alignment: .leading, spacing: 0) {
-            Text((plan.startsNow ? "Start now" : "Start " + Time.date(plan.start).relativeDay) + " · done " + Format.time(plan.end))
-                .font(.caption.weight(.semibold))
-                .foregroundStyle(.secondary)
-                .textCase(.uppercase)
-            Text(Format.time(plan.start))
-                .font(.system(size: 38, weight: .bold, design: .rounded).monospacedDigit())
-        }
-    }
-
-    private func costBlock(_ plan: Plan, align: HorizontalAlignment) -> some View {
-        VStack(alignment: align, spacing: 4) {
-            if plan.saving >= 0.05 { SavingBadge(amount: plan.saving) }
-            Text(Format.kr(plan.cost)).font(.title3.weight(.semibold).monospacedDigit())
-            if let now = plan.nowCost, plan.saving >= 0.05 {
-                Text("instead of \(Format.kr(now)) now")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-            }
-        }
-    }
-
-    @ViewBuilder private func delayLabel(_ plan: Plan) -> some View {
-        if !plan.startsNow {
-            // Cars are scheduled by clock time; machines usually have a delay-start button.
-            Label(plan.appliance.symbol == "car.fill" ? "Set the car to \(Format.time(plan.start))" : "Delay timer \(plan.delay)",
-                  systemImage: plan.appliance.symbol == "car.fill" ? "clock" : "timer")
-                .font(.subheadline.weight(.medium))
-                .foregroundStyle(.secondary)
-        }
-    }
-
-    @ViewBuilder private func reminderButton(_ plan: Plan) -> some View {
-        if !plan.startsNow {
-            if let reminder, abs(reminder.timeIntervalSince(Time.date(plan.start))) < 60 {
-                Button { cancel() } label: {
-                    Label("Reminder " + Format.time(reminder), systemImage: "bell.fill")
+            .frame(height: 12)
+            ForEach(plans, id: \.appliance.id) { plan in
+                GeometryReader { geo in
+                    let w = geo.size.width / span
+                    let x = w * CGFloat(max(0, plan.start - now))
+                    ZStack(alignment: .leading) {
+                        Capsule().fill(Color(.tertiarySystemFill)).frame(height: 2)
+                        HStack(spacing: 4) {
+                            Image(systemName: plan.appliance.symbol).font(.system(size: 10, weight: .bold))
+                            if w * CGFloat(plan.end - plan.start) > 60 {
+                                Text(Format.time(plan.start)).font(.caption2.weight(.bold).monospacedDigit())
+                            }
+                        }
+                        .foregroundStyle(.white)
+                        .padding(.horizontal, 5)
+                        .frame(width: max(22, w * CGFloat(plan.end - plan.start)), height: 18, alignment: .leading)
+                        .background(Color.accentColor, in: RoundedRectangle(cornerRadius: 5, style: .continuous))
+                        .offset(x: min(x, geo.size.width - 22))
+                    }
                 }
-                .buttonStyle(.bordered)
-                .tint(Theme.saving)
-            } else {
-                Button { remind(plan) } label: {
-                    Label("Remind me", systemImage: "bell")
-                }
-                .buttonStyle(.borderedProminent)
+                .frame(height: 18)
             }
+            GeometryReader { geo in
+                let w = geo.size.width / span
+                ZStack(alignment: .topLeading) {
+                    Text("Now").font(.caption2.weight(.semibold)).foregroundStyle(.secondary)
+                    ForEach(ticks.filter { $0 - now >= 8 && slots.count - ($0 - now) >= 6 }, id: \.self) { t in
+                        Text(Format.tick(Time.date(t), days: true))
+                            .font(.caption2)
+                            .foregroundStyle(.secondary)
+                            .fixedSize()
+                            .offset(x: w * CGFloat(t - now) - 7)
+                    }
+                }
+            }
+            .frame(height: 14)
         }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(plans.map { "\($0.appliance.name) at \(Format.time($0.start))" }.joined(separator: ", "))
     }
 }
 
