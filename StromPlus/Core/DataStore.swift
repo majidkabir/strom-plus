@@ -19,13 +19,17 @@ final class DataStore: ObservableObject {
     @Published private(set) var state: SyncState = .idle
     @Published private(set) var lastSync: Date?
     @Published private(set) var hasToken = false
+    /// Showing sample data instead of your own.
+    @Published private(set) var isDemo = Demo.isOn
     @Published var setup: PriceSetup {
         didSet {
             guard setup != oldValue else { return }
             pricer = Pricer(setup)
+            // Sample data never replaces your own price setup.
+            guard !Demo.isOn else { return }
             SharedState.save(setup)
             WidgetCenter.shared.reloadAllTimelines()
-            if setup.area != oldValue.area, !Demo.isOn {
+            if setup.area != oldValue.area {
                 spot = [:]
                 Task { await sync() }
             }
@@ -46,6 +50,11 @@ final class DataStore: ObservableObject {
             Demo.fill(self)
             return
         }
+        loadSaved()
+    }
+
+    /// Your own data from this phone.
+    private func loadSaved() {
         hasToken = Keychain.read("refresh") != nil
         meter = Cache.load(Eloverblik.MeteringPoint.self, "meter")
         usage = Cache.loadSeries("usage")
@@ -103,6 +112,7 @@ final class DataStore: ObservableObject {
     func connect(token: String) async throws -> [Eloverblik.MeteringPoint] {
         let client = Eloverblik(refreshToken: token)
         let points = try await client.meteringPoints()
+        if isDemo { stopDemo(sync: false) }
         Keychain.write(token.trimmingCharacters(in: .whitespacesAndNewlines), for: "refresh")
         hasToken = true
         return points
@@ -212,6 +222,26 @@ final class DataStore: ObservableObject {
     }
 
     // MARK: - Demo
+
+    /// Fills the app with sample data, so anyone can try it without a meter.
+    func startDemo() {
+        Demo.set(true)
+        isDemo = true
+        state = .idle
+        Demo.fill(self)
+        Garage.shared.startDemo()
+    }
+
+    /// Back to your own data.
+    func stopDemo(sync: Bool = true) {
+        Demo.set(false)
+        isDemo = false
+        setup = SharedState.loadSetup()
+        pricer = Pricer(setup)
+        loadSaved()
+        Garage.shared.stopDemo()
+        if sync { Task { await self.sync(force: true) } }
+    }
 
     func load(demoUsage: [Slot: Double], spot: [Slot: Double], setup: PriceSetup, meter: Eloverblik.MeteringPoint) {
         usage = demoUsage

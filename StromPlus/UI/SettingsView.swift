@@ -26,7 +26,11 @@ struct SettingsView: View {
 
     private var meterSection: some View {
         Section {
-            if let m = store.meter {
+            if store.isDemo {
+                Label("You're looking at sample data", systemImage: "sparkles")
+                Button { connecting = true } label: { Label("Connect my own meter", systemImage: "link") }
+                Button("Leave sample data") { store.stopDemo() }
+            } else if let m = store.meter {
                 LabeledContent("Address", value: [m.address, [m.postcode, m.city].compactMap { $0 }.joined(separator: " ")]
                     .filter { !$0.isEmpty }.joined(separator: ", "))
                 if let s = m.supplier { LabeledContent("Supplier", value: s) }
@@ -37,6 +41,9 @@ struct SettingsView: View {
             } else {
                 Button { connecting = true } label: {
                     Label("Connect Eloverblik", systemImage: "link")
+                }
+                Button { store.startDemo() } label: {
+                    Label("Explore with sample data", systemImage: "sparkles")
                 }
             }
         } header: {
@@ -192,6 +199,18 @@ struct OnboardingView: View {
             Text("See your own usage").font(.largeTitle.weight(.bold))
             Text("Strøm+ reads your meter from DataHub through Eloverblik, Energinet's official site. You need a token from there; it takes a minute.")
                 .foregroundStyle(.secondary)
+            if !store.isDemo {
+                Button {
+                    store.startDemo()
+                    Haptics.success()
+                    dismiss()
+                } label: {
+                    Label("No token yet? Explore with sample data", systemImage: "sparkles")
+                        .font(.subheadline.weight(.semibold))
+                }
+                .buttonStyle(.bordered)
+                .padding(.top, 4)
+            }
         }
     }
 

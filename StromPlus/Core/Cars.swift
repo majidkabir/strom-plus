@@ -124,13 +124,23 @@ final class Garage: ObservableObject {
         assignments = (d.data(forKey: "car.assignments")).flatMap { try? JSONDecoder().decode([Int: UUID].self, from: $0) } ?? [:]
         petrolPrice = d.object(forKey: "petrol.price") as? Double ?? 17
         petrolLitres = d.object(forKey: "petrol.litres") as? Double ?? 6.0
-        if Demo.isOn {
-            var car = Car(from: EVModel.catalog[0])
-            car.name = "Model Y"
-            car.batteryPercent = 42
-            car.batteryUpdated = Date().addingTimeInterval(-3600)
-            cars = [car]
-        }
+        if Demo.isOn { startDemo() }
+    }
+
+    /// A sample car for sample data; your own cars stay saved.
+    func startDemo() {
+        var car = Car(from: EVModel.catalog[0])
+        car.name = "Model Y"
+        car.batteryPercent = 42
+        car.batteryUpdated = Date().addingTimeInterval(-3600)
+        cars = [car]
+        assignments = [:]
+    }
+
+    func stopDemo() {
+        let d = UserDefaults.standard
+        cars = (d.data(forKey: "cars")).flatMap { try? JSONDecoder().decode([Car].self, from: $0) } ?? []
+        assignments = (d.data(forKey: "car.assignments")).flatMap { try? JSONDecoder().decode([Int: UUID].self, from: $0) } ?? [:]
     }
 
     private func save() {

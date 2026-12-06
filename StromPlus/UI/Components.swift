@@ -117,6 +117,17 @@ struct SyncBanner: View {
     @EnvironmentObject private var store: DataStore
 
     var body: some View {
+        if store.isDemo && !Demo.screenshots {
+            HStack(spacing: 8) {
+                Image(systemName: "sparkles").foregroundStyle(.tint)
+                Text("Sample data. Connect your own meter in Settings.")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                Spacer(minLength: 0)
+            }
+            .padding(10)
+            .background(Color.accentColor.opacity(0.08), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+        }
         switch store.state {
         case .idle:
             EmptyView()
