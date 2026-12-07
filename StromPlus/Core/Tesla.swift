@@ -42,7 +42,14 @@ final class TeslaLink: ObservableObject {
     private let defaults = UserDefaults.standard
 
     /// The website that serves the public key, e.g. "name.github.io".
-    @Published var domain: String { didSet { defaults.set(domain, forKey: "tesla.domain") } }
+    @Published var domain: String {
+        didSet {
+            defaults.set(domain, forKey: "tesla.domain")
+            if domain != oldValue { keyOnline = false }
+        }
+    }
+    /// The website showed this phone's public key (kept, so leaving the setup doesn't undo the step).
+    @Published private(set) var keyOnline: Bool { didSet { defaults.set(keyOnline, forKey: "tesla.keyOnline") } }
     @Published private(set) var clientID: String
     @Published private(set) var registered: Bool
     @Published private(set) var signedIn: Bool
@@ -56,6 +63,7 @@ final class TeslaLink: ObservableObject {
 
     private init() {
         domain = defaults.string(forKey: "tesla.domain") ?? ""
+        keyOnline = defaults.bool(forKey: "tesla.keyOnline")
         clientID = defaults.string(forKey: "tesla.client") ?? ""
         registered = defaults.bool(forKey: "tesla.registered")
         signedIn = Keychain.read("tesla.refresh") != nil
@@ -83,6 +91,7 @@ final class TeslaLink: ObservableObject {
         defaults.set(pair.public, forKey: "tesla.public")
         registered = false
         defaults.set(false, forKey: "tesla.registered")
+        keyOnline = false
     }
 
     /// Checks the website shows this phone's public key.
@@ -90,6 +99,7 @@ final class TeslaLink: ObservableObject {
         guard let priv = Keychain.read("tesla.private") else { throw Failure(message: String(localized: "Connect the car first.")) }
         let d = domain
         _ = try await run(Bool.self) { StromteslaKeyOnline(d, priv) }
+        keyOnline = true
     }
 
     /// Step 3: the developer app's client ID and secret; registers the website with Tesla.
@@ -189,8 +199,8 @@ final class TeslaLink: ObservableObject {
     /// Forgets the key, the app details and the sign-in on this phone.
     func disconnect() {
         for k in ["tesla.private", "tesla.secret", "tesla.refresh", "tesla.access"] { Keychain.write(nil, for: k) }
-        for k in ["tesla.client", "tesla.registered", "tesla.expires", "tesla.public"] { defaults.removeObject(forKey: k) }
-        clientID = ""; registered = false; signedIn = false; publicKey = nil
+        for k in ["tesla.client", "tesla.registered", "tesla.expires", "tesla.public", "tesla.keyOnline", "tesla.clientDraft"] { defaults.removeObject(forKey: k) }
+        clientID = ""; registered = false; signedIn = false; publicKey = nil; keyOnline = false
     }
 }
 
