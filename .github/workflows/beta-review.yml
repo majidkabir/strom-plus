@@ -1,0 +1,42 @@
+name: Beta review
+
+# Adds the newest processed build to the external TestFlight group and submits it for Beta App Review.
+# Results show as annotations on the run.
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "status or submit"
+        default: submit
+      whats_new:
+        description: "What to test"
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  review:
+    runs-on: ubuntu-24.04
+    env:
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+      BUNDLE_ID: com.majidkabir.stromplus
+      GROUP: Public
+      WHATS_NEW: ${{ inputs.whats_new }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: API key
+        run: |
+          if printf '%s' "$ASC_KEY_P8" | grep -q "BEGIN PRIVATE KEY"; then
+            printf '%s\n' "$ASC_KEY_P8" > "$RUNNER_TEMP/AuthKey.p8"
+          else
+            echo "$ASC_KEY_P8" | base64 --decode > "$RUNNER_TEMP/AuthKey.p8"
+          fi
+          pip install --quiet pyjwt cryptography
+      - name: ${{ inputs.action }}
+        run: python3 .github/scripts/asc_beta.py "${{ inputs.action }}"
+      - name: Remove key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/AuthKey.p8"
