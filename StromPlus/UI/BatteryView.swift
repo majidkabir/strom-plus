@@ -177,7 +177,7 @@ struct BatteryView: View {
                 }
             }
             .chartXAxis {
-                AxisMarks(values: .stride(by: .month, count: rows.count > 6 ? 2 : 1)) { _ in
+                AxisMarks(values: monthTicks(rows)) { _ in
                     AxisValueLabel(format: .dateTime.month(.abbreviated), centered: true)
                 }
             }
@@ -201,6 +201,12 @@ struct BatteryView: View {
                 }
             }
         }
+    }
+
+    /// Every month, or every other one counted back from the newest so the newest is always labelled.
+    private func monthTicks(_ rows: [BatteryMonth]) -> [Date] {
+        let step = rows.count > 6 ? 2 : 1
+        return rows.reversed().enumerated().filter { $0.offset % step == 0 }.map(\.element.month)
     }
 
     // MARK: - Size
@@ -236,6 +242,7 @@ struct BatteryView: View {
                     }
             }
             .chartXScale(domain: 0...25)
+            .chartYScale(domain: 0...max(1, (points.map(\.1).max() ?? 0) * 1.3))
             .chartXSelection(value: $pickedSize)
             .onChange(of: pickedSize) { _, v in
                 guard let v else { return }
@@ -306,7 +313,7 @@ struct BatteryView: View {
             .chartXAxis(.hidden)
             .chartYAxis {
                 AxisMarks(position: .leading, values: .automatic(desiredCount: 2)) { v in
-                    AxisValueLabel { if let k = v.as(Double.self) { Text(Format.number(k, digits: 1)) } }
+                    AxisValueLabel { if let k = v.as(Double.self), k > 0 { Text(Format.number(k, digits: 1)) } }
                 }
             }
             .frame(height: 56)
@@ -328,7 +335,7 @@ struct BatteryView: View {
             .chartYAxis {
                 AxisMarks(position: .leading, values: .automatic(desiredCount: 3)) { v in
                     AxisGridLine()
-                    AxisValueLabel { if let k = v.as(Double.self) { Text(Format.number(k, digits: k < 10 ? 1 : 0)) } }
+                    AxisValueLabel { if let k = v.as(Double.self), k > 0 { Text(Format.number(k, digits: k < 10 ? 1 : 0)) } }
                 }
             }
             .frame(height: 120)
@@ -419,7 +426,8 @@ struct BatteryView: View {
             HStack {
                 Text("Price installed").font(.subheadline)
                 Spacer()
-                TextField("kr", value: $batteryPrice, format: .number.precision(.fractionLength(0)).locale(Locale(identifier: "da_DK")))
+                TextField("0", value: Binding<Double?>(get: { batteryPrice > 0 ? batteryPrice : nil },
+                                                      set: { batteryPrice = max(0, $0 ?? 0) }), format: .number.precision(.fractionLength(0)).locale(Locale(identifier: "da_DK")))
                     .keyboardType(.numberPad)
                     .multilineTextAlignment(.trailing)
                     .font(.body.monospacedDigit())
