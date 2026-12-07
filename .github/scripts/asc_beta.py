@@ -41,11 +41,17 @@ def note(text):
 
 
 def builds(app):
-    page = call("GET", f"/builds?filter[app]={app}&sort=-uploadedDate&limit=6"
-                       "&include=betaAppReviewSubmission,betaGroups,preReleaseVersion")
-    inc = {(i["type"], i["id"]): i for i in page.get("included", [])}
+    data, inc = [], {}
+    url = f"/builds?filter[app]={app}&limit=200&include=betaAppReviewSubmission,betaGroups,preReleaseVersion"
+    while url:
+        page = call("GET", url)
+        data += page["data"]
+        inc.update({(i["type"], i["id"]): i for i in page.get("included", [])})
+        url = page.get("links", {}).get("next")
+    # Newest first, by build number (the API's own order isn't reliable here).
+    data.sort(key=lambda b: int(b["attributes"]["version"]) if b["attributes"]["version"].isdigit() else 0, reverse=True)
     out = []
-    for b in page["data"]:
+    for b in data[:6]:
         rel = b["relationships"]
         sub = rel.get("betaAppReviewSubmission", {}).get("data")
         review = inc.get(("betaAppReviewSubmissions", sub["id"]), {}).get("attributes", {}).get("betaReviewState") if sub else None
