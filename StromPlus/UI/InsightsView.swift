@@ -7,9 +7,10 @@ struct InsightsView: View {
     @State private var days = 30
     @State private var insights: Insights?
     @State private var showAllLoads = false
+    @State private var path: [String] = Demo.isOn && Demo.screen == "battery" ? ["battery"] : []
 
     var body: some View {
-        NavigationStack {
+        NavigationStack(path: $path) {
             ScrollViewReader { proxy in
                 ScrollView {
                     VStack(spacing: 14) {
@@ -26,6 +27,9 @@ struct InsightsView: View {
                             weekCard(ins).id("hours")
                             loadsCard(ins).id("loads")
                             trendCard(ins).id("days")
+                            NavigationLink(value: "battery") { BatteryTeaser() }
+                                .buttonStyle(.plain)
+                                .id("battery")
                         } else if insights != nil {
                             Card {
                                 EmptyNote(symbol: "lightbulb", title: "Nothing to analyse yet",
@@ -44,6 +48,7 @@ struct InsightsView: View {
                 .modifier(DemoScroll(proxy: proxy))
             }
             .navigationTitle("Insights")
+            .navigationDestination(for: String.self) { _ in BatteryView() }
             .refreshable { await store.sync(force: true) }
             .task(id: "\(days)-\(store.revision)") { insights = Analysis.insights(store, days: days) }
         }
