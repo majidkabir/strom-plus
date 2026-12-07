@@ -10,11 +10,11 @@ struct TeslaConnectView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.openURL) private var openURL
 
-    @State private var clientID = ""
+    /// Kept while the user goes to developer.tesla.com and back (not a secret).
+    @AppStorage("tesla.clientDraft") private var clientID = ""
     @State private var secret = ""
     @State private var busy = false
     @State private var error: String?
-    @State private var keyChecked = false
     @State private var vehicles: [TeslaLink.Vehicle] = []
     @State private var paired: Bool?
 
@@ -22,7 +22,7 @@ struct TeslaConnectView: View {
 
     private var step: Int {
         if link.domain.isEmpty { return 1 }
-        if !link.hasKey || (!link.registered && !keyChecked) { return 2 }
+        if !link.hasKey || (!link.registered && !link.keyOnline) { return 2 }
         if !link.registered { return 3 }
         if !link.signedIn { return 4 }
         if car?.vin == nil { return 5 }
@@ -56,7 +56,7 @@ struct TeslaConnectView: View {
                             ShareLink(item: pem) { Label("Share", systemImage: "square.and.arrow.up") }
                         }
                         .buttonStyle(.borderless)
-                        action("Check the website") { try await link.checkKeyOnline(); keyChecked = true }
+                        action("Check the website") { try await link.checkKeyOnline() }
                     } else {
                         action("Make key") { try await link.makeKey() }
                     }
@@ -116,7 +116,7 @@ struct TeslaConnectView: View {
                         Button("Disconnect Tesla", role: .destructive) {
                             link.disconnect()
                             for var c in garage.cars where c.vin != nil { c.vin = nil; garage.update(c) }
-                            vehicles = []; paired = nil; keyChecked = false
+                            vehicles = []; paired = nil; clientID = ""
                         }
                     } footer: {
                         Text("Removes the key, the app details and the sign-in from this phone. Also remove the key in the car: Controls → Locks.")
@@ -129,6 +129,8 @@ struct TeslaConnectView: View {
             .disabled(busy)
             .overlay { if busy { ProgressView().controlSize(.large) } }
             .task {
+                // Older builds forgot the website check when the screen closed: redo it quietly.
+                if link.hasKey, !link.registered, !link.keyOnline, !link.domain.isEmpty { try? await link.checkKeyOnline() }
                 if link.isConnected { try? await loadVehicles(); if car?.vin != nil { await checkKey() } }
             }
         }
