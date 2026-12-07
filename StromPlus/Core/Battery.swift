@@ -73,6 +73,15 @@ struct BatteryStudy: Sendable {
     var bestDay: [Double: Int] = [:]
 
     func months(_ size: Double) -> [BatteryMonth] { months[size] ?? [] }
+    func has(_ size: Double) -> Bool { months[size] != nil }
+    /// Adds the sizes of another study (same days and battery) to this one.
+    func merged(_ other: BatteryStudy) -> BatteryStudy {
+        var s = self
+        s.months.merge(other.months) { a, _ in a }
+        s.bestDay.merge(other.bestDay) { a, _ in a }
+        return s
+    }
+
 
     /// Average saving per 30.4-day month for a size.
     func perMonth(_ size: Double) -> Double {
@@ -134,28 +143,37 @@ enum Battery {
 
     // MARK: The study
 
-    /// Runs every size over the days. Pure and quick enough for a background task (a year: well under a second).
-    static func study(_ days: [BatteryDayInput], kW: Double, roundTrip: Double) -> BatteryStudy {
-        var months: [Double: [BatteryMonth]] = [:]
-        var best: [Double: Int] = [:]
-        for size in sizes {
-            let spec = BatterySpec(kWh: size, kW: kW, roundTrip: roundTrip)
-            var byMonth: [Date: BatteryMonth] = [:]
-            var top = 0.0
-            for (i, d) in days.enumerated() {
-                let r = simulate(d, spec)
-                if r.saving > top { top = r.saving; best[size] = i }
-                let m = Time.calendar.dateInterval(of: .month, for: d.day)?.start ?? d.day
-                var month = byMonth[m] ?? BatteryMonth(month: m, days: 0, costBefore: 0, costAfter: 0, fromBattery: 0)
-                month.days += 1
-                month.costBefore += r.costBefore
-                month.costAfter += r.costAfter
-                month.fromBattery += r.discharge.reduce(0, +)
-                byMonth[m] = month
-            }
-            months[size] = byMonth.values.sorted { $0.month < $1.month }
+    /// Runs every size over the days, the sizes side by side on all cores. Pure, for a background task.
+    static func study(_ days: [BatteryDayInput], kW: Double, roundTrip: Double, sizes: [Double] = Battery.sizes) -> BatteryStudy {
+        var results = [(months: [BatteryMonth], best: Int?)](repeating: ([], nil), count: sizes.count)
+        let lock = NSLock()
+        DispatchQueue.concurrentPerform(iterations: sizes.count) { i in
+            let r = run(days, BatterySpec(kWh: sizes[i], kW: kW, roundTrip: roundTrip))
+            lock.lock(); results[i] = r; lock.unlock()
+        }
+        var months: [Double: [BatteryMonth]] = [:], best: [Double: Int] = [:]
+        for (i, size) in sizes.enumerated() {
+            months[size] = results[i].months
+            best[size] = results[i].best
         }
         return BatteryStudy(sizes: sizes, kW: kW, roundTrip: roundTrip, months: months, days: days.count, bestDay: best)
+    }
+
+    private static func run(_ days: [BatteryDayInput], _ spec: BatterySpec) -> (months: [BatteryMonth], best: Int?) {
+        var byMonth: [Date: BatteryMonth] = [:]
+        var top = 0.0, best: Int?
+        for (i, d) in days.enumerated() {
+            let r = simulate(d, spec)
+            if r.saving > top { top = r.saving; best = i }
+            let m = Time.calendar.dateInterval(of: .month, for: d.day)?.start ?? d.day
+            var month = byMonth[m] ?? BatteryMonth(month: m, days: 0, costBefore: 0, costAfter: 0, fromBattery: 0)
+            month.days += 1
+            month.costBefore += r.costBefore
+            month.costAfter += r.costAfter
+            month.fromBattery += r.discharge.reduce(0, +)
+            byMonth[m] = month
+        }
+        return (byMonth.values.sorted { $0.month < $1.month }, best)
     }
 
     // MARK: One day

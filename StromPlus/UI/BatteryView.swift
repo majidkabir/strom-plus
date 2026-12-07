@@ -30,13 +30,15 @@ struct BatteryView: View {
                         Text("12 months").tag(12)
                     }
                     .pickerStyle(.segmented)
-                    if let study, study.days > 0 {
+                    if let study, study.days > 0, study.has(size) {
                         heroCard(study)
                         monthsCard(study).id("months")
                         sizeCard(study).id("size")
                         if let day = currentDay { dayCard(day).id("day") }
                         paybackCard(study).id("payback")
                         assumptionsCard.id("assumptions")
+                    } else if (study?.days ?? 0) > 0 {
+                        ProgressView().padding(40)
                     } else if study != nil {
                         Card {
                             EmptyNote(symbol: "battery.100percent.bolt", title: "Nothing to replay yet",
@@ -68,14 +70,19 @@ struct BatteryView: View {
             return
         }
         let days = Battery.inputs(store, from: from)
-        let (kW, roundTrip) = (self.kW, self.roundTrip)
-        let result = await Task.detached(priority: .userInitiated) { Battery.study(days, kW: kW, roundTrip: roundTrip) }.value
+        let (kW, roundTrip, size) = (self.kW, self.roundTrip, self.size)
+        // The chosen size first, so the answer shows at once; then the whole size curve.
+        let first = await Task.detached(priority: .userInitiated) { Battery.study(days, kW: kW, roundTrip: roundTrip, sizes: [size]) }.value
         guard !Task.isCancelled else { return }
         // Stay on the same day when only the battery changed.
         let shown = dayIndex.flatMap { inputs.indices.contains($0) ? inputs[$0].day : nil }
         inputs = days
-        study = result
+        study = first
         dayIndex = shown.flatMap { d in days.firstIndex { $0.day == d } } ?? days.indices.last
+        let rest = Battery.sizes.filter { $0 != size }
+        let all = await Task.detached(priority: .userInitiated) { Battery.study(days, kW: kW, roundTrip: roundTrip, sizes: rest) }.value
+        guard !Task.isCancelled else { return }
+        study = first.merged(all)
     }
 
     private var spec: BatterySpec { BatterySpec(kWh: size, kW: kW, roundTrip: roundTrip) }
@@ -119,7 +126,8 @@ struct BatteryView: View {
             }
             .tint(Theme.saving)
 
-            VStack(spacing: 8) {
+            VStack(alignment: .leading, spacing: 8) {
+                Text("In total over the \(s.months(size).count) months").font(.caption.weight(.semibold)).foregroundStyle(.secondary)
                 CompareBar(label: "Without battery", value: before, max: before, color: Color(.systemGray3))
                 CompareBar(label: "With battery", value: after, max: before, color: Theme.saving)
             }
@@ -198,9 +206,9 @@ struct BatteryView: View {
     // MARK: - Size
 
     private func sizeCard(_ s: BatteryStudy) -> some View {
-        let points = [(0.0, 0.0)] + s.sizes.map { ($0, s.perMonth($0)) }
+        let points = [(0.0, 0.0)] + Battery.sizes.filter(s.has).map { ($0, s.perMonth($0)) }
         let now = s.perMonth(size)
-        let next = s.sizes.first { $0 > size + 0.01 }
+        let next = Battery.sizes.first { $0 > size + 0.01 && s.has($0) }
         return Card {
             CardTitle(title: "Which size?", subtitle: "Saving a month for each battery size. Tap the curve to try a size.", info: Explain.batterySize)
             Chart {

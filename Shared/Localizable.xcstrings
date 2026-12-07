@@ -2433,6 +2433,28 @@
         }
       }
     },
+    "In total over the %@ months": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I alt over de %@ måneder"
+          }
+        }
+      }
+    },
+    "In total over the %lld months": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I alt over de %lld måneder"
+          }
+        }
+      }
+    },
     "Insights": {
       "extractionState": "manual",
       "localizations": {

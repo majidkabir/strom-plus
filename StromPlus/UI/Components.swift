@@ -183,8 +183,11 @@ struct DemoScroll: ViewModifier {
     func body(content: Content) -> some View {
         content.task {
             guard Demo.isOn, let id = Demo.section else { return }
-            try? await Task.sleep(nanoseconds: 900_000_000)
-            proxy.scrollTo(id, anchor: .top)
+            // Again later too, for pages that work out their content first.
+            for wait: UInt64 in [900_000_000, 2_000_000_000, 2_500_000_000] {
+                try? await Task.sleep(nanoseconds: wait)
+                proxy.scrollTo(id, anchor: .top)
+            }
         }
     }
 }
