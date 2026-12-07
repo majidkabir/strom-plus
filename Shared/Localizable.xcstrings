@@ -68,6 +68,17 @@
         }
       }
     },
+    "%@ kWh": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ kWh"
+          }
+        }
+      }
+    },
     "%@ kWh per 100 km": {
       "extractionState": "manual",
       "localizations": {
@@ -255,6 +266,28 @@
         }
       }
     },
+    "%@ → %@ over %@ days": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ → %@ over %@ dage"
+          }
+        }
+      }
+    },
+    "%@ → %@ over %lld days": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ → %@ over %lld dage"
+          }
+        }
+      }
+    },
     "%@/mo": {
       "extractionState": "manual",
       "localizations": {
@@ -409,6 +442,17 @@
         }
       }
     },
+    "25 kWh": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "25 kWh"
+          }
+        }
+      }
+    },
     "30 d": {
       "extractionState": "manual",
       "localizations": {
@@ -431,6 +475,17 @@
         }
       }
     },
+    "6 months": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "6 måneder"
+          }
+        }
+      }
+    },
     "90 days": {
       "extractionState": "manual",
       "localizations": {
@@ -438,6 +493,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "90 dage"
+          }
+        }
+      }
+    },
+    "A day with the battery": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En dag med batteriet"
           }
         }
       }
@@ -695,6 +761,17 @@
         }
       }
     },
+    "At these savings the battery never pays for itself.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Med disse besparelser tjener batteriet sig aldrig hjem."
+          }
+        }
+      }
+    },
     "Average per hour, by weekday. Darker is more.": {
       "extractionState": "manual",
       "localizations": {
@@ -761,6 +838,17 @@
         }
       }
     },
+    "Battery level": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Batteriniveau"
+          }
+        }
+      }
+    },
     "Battery now": {
       "extractionState": "manual",
       "localizations": {
@@ -768,6 +856,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "Batteri nu"
+          }
+        }
+      }
+    },
+    "Battery price": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Batteriets pris"
+          }
+        }
+      }
+    },
+    "Battery size": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Batteriets størrelse"
           }
         }
       }
@@ -860,6 +970,17 @@
         }
       }
     },
+    "Change these to match a battery you're looking at.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ret disse, så de passer til et batteri, du kigger på."
+          }
+        }
+      }
+    },
     "Charge now": {
       "extractionState": "manual",
       "localizations": {
@@ -889,6 +1010,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Oplad til"
+          }
+        }
+      }
+    },
+    "Charged %@ at %@ on average and covered %@ of your use when it cost %@.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ladede %@ til %@ i gennemsnit og dækkede %@ af dit forbrug, da det kostede %@."
           }
         }
       }
@@ -955,6 +1087,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Opladning på de bedste tidspunkter ville have kostet %@: **%@ mindre**."
+          }
+        }
+      }
+    },
+    "Charging from the grid": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opladning fra nettet"
           }
         }
       }
@@ -1080,6 +1223,17 @@
         }
       }
     },
+    "Chosen": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valgt"
+          }
+        }
+      }
+    },
     "Client ID": {
       "extractionState": "manual",
       "localizations": {
@@ -1175,6 +1329,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Forbind Eloverblik i Indstillinger for at se, hvad du bruger, og hvad det koster, hvert kvarter."
+          }
+        }
+      }
+    },
+    "Connect Eloverblik in Settings, and Strøm+ replays your own months with a home battery.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forbind Eloverblik under Indstillinger, så afspiller Strøm+ dine egne måneder med et hjemmebatteri."
           }
         }
       }
@@ -1351,6 +1516,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Opret nøgle"
+          }
+        }
+      }
+    },
+    "Cycles a day": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cyklusser om dagen"
           }
         }
       }
@@ -1571,6 +1747,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hver søjle er den fulde pris for 1 kWh i en time (eller et kvarter). Grønne søjler er den billigste tredjedel, røde den dyreste tredjedel.\n\nDen stiplede linje er nu. Det grønne bånd er den billigste time de næste 8 timer, samme tidspunkt som rådet øverst peger på.\n\nMorgendagens priser offentliggøres omkring kl. 13 hver dag."
+          }
+        }
+      }
+    },
+    "Each bar is what your use cost. The green top is what the battery takes off.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hver søjle er, hvad dit forbrug kostede. Den grønne top er, hvad batteriet sparer."
           }
         }
       }
@@ -1993,6 +2180,17 @@
         }
       }
     },
+    "From the battery a month": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fra batteriet om måneden"
+          }
+        }
+      }
+    },
     "From the car": {
       "extractionState": "manual",
       "localizations": {
@@ -2037,6 +2235,17 @@
         }
       }
     },
+    "Full": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fuld"
+          }
+        }
+      }
+    },
     "Full charge now": {
       "extractionState": "manual",
       "localizations": {
@@ -2055,6 +2264,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Fuld pris pr. kWh"
+          }
+        }
+      }
+    },
+    "Going up to %@ adds %@ a month.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Går du op til %@, sparer du %@ mere om måneden."
           }
         }
       }
@@ -2136,6 +2356,17 @@
         }
       }
     },
+    "Home battery": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hjemmebatteri"
+          }
+        }
+      }
+    },
     "Hour": {
       "extractionState": "manual",
       "localizations": {
@@ -2198,6 +2429,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "Vælg \"Datadeling\" i menuen."
+          }
+        }
+      }
+    },
+    "In total over the %@ months": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I alt over de %@ måneder"
+          }
+        }
+      }
+    },
+    "In total over the %lld months": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I alt over de %lld måneder"
           }
         }
       }
@@ -2275,6 +2528,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Lav"
+          }
+        }
+      }
+    },
+    "Lower bill": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lavere regning"
           }
         }
       }
@@ -2389,6 +2653,17 @@
         }
       }
     },
+    "Month by month": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Måned for måned"
+          }
+        }
+      }
+    },
     "Must be done by": {
       "extractionState": "manual",
       "localizations": {
@@ -2440,6 +2715,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Næste opladning"
+          }
+        }
+      }
+    },
+    "Next day": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Næste dag"
           }
         }
       }
@@ -2532,6 +2818,17 @@
         }
       }
     },
+    "Not counted: the battery wearing out, its own standby use, changing prices, and selling to the grid.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ikke medregnet: at batteriet slides, dets eget standbyforbrug, ændrede priser og salg til nettet."
+          }
+        }
+      }
+    },
     "Not enough prices known yet to fit this charge in before %@. Tomorrow's prices come around 13:00.": {
       "extractionState": "manual",
       "localizations": {
@@ -2561,6 +2858,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Intet at flytte: dine store forbrug starter allerede på gode tidspunkter."
+          }
+        }
+      }
+    },
+    "Nothing to replay yet": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Intet at afspille endnu"
           }
         }
       }
@@ -2697,6 +3005,17 @@
         }
       }
     },
+    "Paid with battery": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Betalt med batteri"
+          }
+        }
+      }
+    },
     "Paste": {
       "extractionState": "manual",
       "localizations": {
@@ -2726,6 +3045,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Indsæt appens ID og hemmelighed"
+          }
+        }
+      }
+    },
+    "Pays for itself after about **%@ years**, if the coming years look like the months above.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tjener sig selv hjem efter cirka **%@ år**, hvis de kommende år ligner månederne ovenfor."
           }
         }
       }
@@ -2796,6 +3126,17 @@
         }
       }
     },
+    "Power": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Effekt"
+          }
+        }
+      }
+    },
     "Power is at its cheapest for the next %@: %@. You save about %@.": {
       "extractionState": "manual",
       "localizations": {
@@ -2862,6 +3203,17 @@
         }
       }
     },
+    "Previous day": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forrige dag"
+          }
+        }
+      }
+    },
     "Price": {
       "extractionState": "manual",
       "localizations": {
@@ -2895,6 +3247,17 @@
         }
       }
     },
+    "Price installed": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pris installeret"
+          }
+        }
+      }
+    },
     "Prices until": {
       "extractionState": "manual",
       "localizations": {
@@ -2902,6 +3265,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Priser indtil"
+          }
+        }
+      }
+    },
+    "Prices were too even this day for the battery to save anything after its losses.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Priserne var for jævne denne dag til, at batteriet kunne spare noget efter sine tab."
           }
         }
       }
@@ -3093,6 +3467,28 @@
         }
       }
     },
+    "Round-trip efficiency": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Virkningsgrad (ind og ud)"
+          }
+        }
+      }
+    },
+    "Round-trip efficiency is how much of each kWh you put in comes back out. Power limits how fast it charges and how much of your use it can cover in an hour.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Virkningsgraden er, hvor meget af hver kWh du lader ind, der kommer ud igen. Effekten begrænser, hvor hurtigt det lader, og hvor meget af dit forbrug det kan dække på en time."
+          }
+        }
+      }
+    },
     "Run at these times every time: about **%@ a year**.": {
       "extractionState": "manual",
       "localizations": {
@@ -3188,6 +3584,39 @@
           "stringUnit": {
             "state": "translated",
             "value": "Spar %@"
+          }
+        }
+      }
+    },
+    "Saved": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sparet"
+          }
+        }
+      }
+    },
+    "Saving": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Besparelse"
+          }
+        }
+      }
+    },
+    "Saving a month for each battery size. Tap the curve to try a size.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Besparelse om måneden for hver batteristørrelse. Tryk på kurven for at prøve en størrelse."
           }
         }
       }
@@ -3467,6 +3896,17 @@
         }
       }
     },
+    "Size": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Størrelse"
+          }
+        }
+      }
+    },
     "Skip": {
       "extractionState": "manual",
       "localizations": {
@@ -3566,6 +4006,17 @@
         }
       }
     },
+    "Stored": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lagret"
+          }
+        }
+      }
+    },
     "Strøm+ %@": {
       "extractionState": "manual",
       "localizations": {
@@ -3639,6 +4090,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Strøm+ læser din måler via Eloverblik. Tilføj dit token i Indstillinger."
+          }
+        }
+      }
+    },
+    "Strøm+ replays your own days, hour by hour, with a battery in the house.\n\nEach day it finds the cheapest way to run the battery: charge from the grid in the cheapest hours, then cover your own use in the dearest hours. It starts and ends each day empty, because tomorrow's prices are only known from about 13:00.\n\nCharging pays the full price of that hour (spot, grid tariff, elafgift, VAT), and the losses are paid too. Nothing is sold back to the grid, and no solar panels are counted.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Strøm+ afspiller dine egne dage, time for time, med et batteri i huset.\n\nHver dag finder den den billigste måde at bruge batteriet på: lad fra nettet i de billigste timer, og dæk dit eget forbrug i de dyreste timer. Batteriet starter og slutter hver dag tomt, fordi morgendagens priser først kendes fra omkring kl. 13.\n\nOpladning betaler timens fulde pris (spotpris, nettarif, elafgift, moms), og tabene betales også. Intet sælges tilbage til nettet, og solceller er ikke regnet med."
           }
         }
       }
@@ -3808,6 +4270,28 @@
         }
       }
     },
+    "The battery": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Batteriet"
+          }
+        }
+      }
+    },
+    "The battery check needs a few full days of usage from DataHub.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Batteritjekket skal bruge et par hele dages forbrug fra DataHub."
+          }
+        }
+      }
+    },
     "The car doesn't have the key yet.": {
       "extractionState": "manual",
       "localizations": {
@@ -3859,6 +4343,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Den samme kørsel, startet på det billigste tidspunkt inden for 12 timer."
+          }
+        }
+      }
+    },
+    "The saving a month for each battery size, at the power and efficiency set below.\n\nA battery only helps when there is a price gap to use. Once it is big enough to cover your evening use, each extra kWh mostly sits empty, so the curve flattens.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Besparelsen om måneden for hver batteristørrelse, med effekten og virkningsgraden nedenfor.\n\nEt batteri hjælper kun, når der er en prisforskel at udnytte. Når det er stort nok til at dække dit forbrug om aftenen, står hver ekstra kWh mest tom, så kurven flader ud."
           }
         }
       }
@@ -4138,6 +4633,17 @@
         }
       }
     },
+    "Type what the battery costs installed. Strøm+ adds up the savings year by year.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skriv, hvad batteriet koster installeret. Strøm+ lægger besparelserne sammen år for år."
+          }
+        }
+      }
+    },
     "Typical figures for this model. Tap Edit to match your car.": {
       "extractionState": "manual",
       "localizations": {
@@ -4244,6 +4750,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "Forbrug fra"
+          }
+        }
+      }
+    },
+    "Use from the battery": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forbrug fra batteriet"
+          }
+        }
+      }
+    },
+    "Use from the grid": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forbrug fra nettet"
           }
         }
       }
@@ -4468,6 +4996,39 @@
         }
       }
     },
+    "Which size?": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hvilken størrelse?"
+          }
+        }
+      }
+    },
+    "With a %@ battery": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Med et batteri på %@"
+          }
+        }
+      }
+    },
+    "With battery": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Med batteri"
+          }
+        }
+      }
+    },
     "With the tips": {
       "extractionState": "manual",
       "localizations": {
@@ -4497,6 +5058,39 @@
           "stringUnit": {
             "state": "translated",
             "value": "Uden token får du stadig aktuelle priser og planlæggeren."
+          }
+        }
+      }
+    },
+    "Without battery": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uden batteri"
+          }
+        }
+      }
+    },
+    "Would a home battery pay?": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kan et hjemmebatteri betale sig?"
+          }
+        }
+      }
+    },
+    "Would it pay off?": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kan det betale sig?"
           }
         }
       }
@@ -4563,6 +5157,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "Din måler"
+          }
+        }
+      }
+    },
+    "Your own months replayed with a battery that charges when power is cheap.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dine egne måneder afspillet med et batteri, der lader, når strømmen er billig."
+          }
+        }
+      }
+    },
+    "Your own use and prices, %@ to %@. The battery only covers your own use; nothing is sold to the grid.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dit eget forbrug og dine priser, %@ til %@. Batteriet dækker kun dit eget forbrug; intet sælges til nettet."
           }
         }
       }
@@ -4732,6 +5348,17 @@
         }
       }
     },
+    "kWh": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "kWh"
+          }
+        }
+      }
+    },
     "kWh/100 km": {
       "extractionState": "manual",
       "localizations": {
@@ -4739,6 +5366,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "kWh/100 km"
+          }
+        }
+      }
+    },
+    "kr": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "kr"
           }
         }
       }
@@ -4772,6 +5410,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "kr/md"
+          }
+        }
+      }
+    },
+    "less a month on your electricity": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "mindre om måneden for din strøm"
           }
         }
       }
@@ -4941,6 +5590,17 @@
         }
       }
     },
+    "years": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "år"
+          }
+        }
+      }
+    },
     "· avg. %@": {
       "extractionState": "manual",
       "localizations": {
@@ -5025,6 +5685,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "▼ Ned fra %@"
+          }
+        }
+      }
+    },
+    "★ Best day": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "★ Bedste dag"
           }
         }
       }

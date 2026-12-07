@@ -126,4 +126,18 @@ enum Explain {
 
     The dashed line is 33 %: what using power evenly gives. Above it, your timing beat the clock.
     """)
+
+    static let battery = String(localized: """
+    Strøm+ replays your own days, hour by hour, with a battery in the house.
+
+    Each day it finds the cheapest way to run the battery: charge from the grid in the cheapest hours, then cover your own use in the dearest hours. It starts and ends each day empty, because tomorrow's prices are only known from about 13:00.
+
+    Charging pays the full price of that hour (spot, grid tariff, elafgift, VAT), and the losses are paid too. Nothing is sold back to the grid, and no solar panels are counted.
+    """)
+
+    static let batterySize = String(localized: """
+    The saving a month for each battery size, at the power and efficiency set below.
+
+    A battery only helps when there is a price gap to use. Once it is big enough to cover your evening use, each extra kWh mostly sits empty, so the curve flattens.
+    """)
 }
