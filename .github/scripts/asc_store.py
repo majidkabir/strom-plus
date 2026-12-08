@@ -142,8 +142,11 @@ def apply():
                     "demoAccountRequired": False, "notes": read("review", "notes.txt")}
     try:
         d = call("GET", f"/appStoreVersions/{v['id']}/appStoreReviewDetail")["data"]
-        call("PATCH", f"/appStoreReviewDetails/{d['id']}", {"data": {"type": "appStoreReviewDetails", "id": d["id"], "attributes": review_attrs}})
     except RuntimeError:
+        d = None
+    if d:
+        call("PATCH", f"/appStoreReviewDetails/{d['id']}", {"data": {"type": "appStoreReviewDetails", "id": d["id"], "attributes": review_attrs}})
+    else:
         call("POST", "/appStoreReviewDetails", {"data": {"type": "appStoreReviewDetails", "attributes": review_attrs,
                                                           "relationships": {"appStoreVersion": {"data": {"type": "appStoreVersions", "id": v["id"]}}}}})
     note("Review details set")
