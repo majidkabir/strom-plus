@@ -266,8 +266,9 @@ struct SolarView: View {
                 }
             }
             .chartXAxis {
-                AxisMarks(values: monthTicks(rows)) { _ in
-                    AxisValueLabel(format: .dateTime.month(.abbreviated), centered: true)
+                // Mid-month, labelled in Danish time: month starts are a UTC day earlier and slip back a month.
+                AxisMarks(values: monthTicks(rows)) { v in
+                    AxisValueLabel { if let d = v.as(Date.self) { Text(Format.monthShort(d)) } }
                 }
             }
             .environment(\.timeZone, Time.zone)
@@ -299,7 +300,7 @@ struct SolarView: View {
 
     private func monthTicks(_ rows: [Solar.Month]) -> [Date] {
         let step = rows.count > 6 ? 2 : 1
-        return rows.reversed().enumerated().filter { $0.offset % step == 0 }.map(\.element.month)
+        return rows.reversed().enumerated().filter { $0.offset % step == 0 }.map { $0.element.month.addingTimeInterval(15 * 86400) }
     }
 
     // MARK: - Which way
