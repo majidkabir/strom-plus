@@ -150,4 +150,12 @@ enum Explain {
 
     The money: since 2024 new Danish solar systems are settled instantly. You only save on power used in the same moment it is made, so Strøm+ checks every 15 minutes against your own use. What you use saves the full price (spot, grid tariff, elafgift, VAT). The rest is sold at the spot price minus the buyer's fee; when that is below zero, the surplus is assumed switched off.
     """)
+
+    static let solarBattery = String(localized: """
+    With panels, a battery has two ways to earn: it keeps surplus sun for later instead of selling it, and it charges from the grid in cheap hours, as on the Home battery page.
+
+    Each day Strøm+ finds the best mix. Storing a kWh of sun costs what it would have sold for; using it later saves the full price of that hour, minus the battery's losses. Surplus that would have sold below zero is free to store.
+
+    The battery starts and ends each day empty, covers only your own use, and sells nothing to the grid.
+    """)
 }

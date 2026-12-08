@@ -8,6 +8,11 @@ struct SolarView: View {
     @EnvironmentObject private var store: DataStore
     @State private var setup = SolarSetup.load()
     @AppStorage("solar.price") private var panelPrice = 0.0
+    /// A battery next to the panels (0 = none); its power and efficiency are the Home battery page's.
+    @AppStorage("solar.battery") private var batterySize = 0.0
+    @AppStorage("battery.kW") private var kW = 5.0
+    @AppStorage("battery.roundTrip") private var roundTrip = 0.9
+    @AppStorage("battery.price") private var batteryPrice = 0.0
 
     @State private var sun: SunData?
     @State private var inputs: [Solar.DayInput] = []
@@ -42,6 +47,7 @@ struct SolarView: View {
                     panelsCard.id("panels")
                     if let study, study.total.days > 0 {
                         monthsCard(study).id("months")
+                        batteryCard(study).id("battery")
                         directionsCard(study).id("directions")
                         if let d = currentDay { dayCard(d).id("day") }
                         paybackCard(study).id("payback")
@@ -60,11 +66,18 @@ struct SolarView: View {
         .navigationBarTitleDisplayMode(.inline)
         .scrollDismissesKeyboard(.interactively)
         .onChange(of: setup) { _, s in s.save() }
+        // Screenshots show the page with a battery.
+        .onAppear { if Demo.screenshots && batterySize == 0 { batterySize = 10 } }
         .task(id: "\(setup.latitude ?? 0)-\(setup.longitude ?? 0)-\(store.revision)") { await loadSun() }
-        .task(id: StudyKey(setup: setup, sunHours: sun?.count ?? 0, days: inputs.count)) { await runStudy() }
+        .task(id: StudyKey(setup: setup, sunHours: sun?.count ?? 0, days: inputs.count, battery: batterySize, kW: kW, roundTrip: roundTrip)) { await runStudy() }
     }
 
-    private struct StudyKey: Equatable { var setup: SolarSetup; var sunHours: Int; var days: Int }
+    private struct StudyKey: Equatable {
+        var setup: SolarSetup; var sunHours: Int; var days: Int
+        var battery: Double; var kW: Double; var roundTrip: Double
+    }
+
+    private var batterySpec: BatterySpec? { batterySize > 0 ? BatterySpec(kWh: batterySize, kW: kW, roundTrip: roundTrip) : nil }
 
     // MARK: - Work
 
@@ -104,8 +117,8 @@ struct SolarView: View {
 
     private func runStudy() async {
         guard let sun, !inputs.isEmpty else { return }
-        let (days, s) = (inputs, setup)
-        let result = await Task.detached(priority: .userInitiated) { Solar.study(days, sun, s) }.value
+        let (days, s, b, kW, rt) = (inputs, setup, batterySpec, kW, roundTrip)
+        let result = await Task.detached(priority: .userInitiated) { Solar.study(days, sun, s, battery: b, kW: kW, roundTrip: rt) }.value
         guard !Task.isCancelled else { return }
         study = result
         if dayIndex == nil || !(inputs.indices.contains(dayIndex!)) { dayIndex = result.sunniest ?? inputs.indices.last }
@@ -113,7 +126,7 @@ struct SolarView: View {
 
     private var currentDay: Solar.Day? {
         guard let sun, let i = dayIndex, inputs.indices.contains(i) else { return nil }
-        return Solar.day(inputs[i], sun, SunGeometryCache.shared.geometry(sun), setup)
+        return Solar.day(inputs[i], sun, SunGeometryCache.shared.geometry(sun), setup, battery: batterySpec)
     }
 
     private var kWpText: String { Format.number(setup.kWp, digits: 1) + "\u{00A0}kWp" }
@@ -122,8 +135,10 @@ struct SolarView: View {
 
     private func heroCard(_ s: Solar.Study) -> some View {
         let t = s.total
-        let perMonth = t.days > 0 ? t.gain / Double(t.days) * 30.4 : 0
+        let perMonth = s.perYear / 365 * 30.4
         let ownShare = t.produced > 0 ? t.selfUsed / t.produced : 0
+        let storedShare = s.battery != nil && s.producedPerYear > 0 ? min(1 - ownShare, s.storedPerYear / s.producedPerYear) : 0
+        let soldShare = max(0, 1 - ownShare - storedShare)
         return Card {
             HStack(alignment: .center, spacing: 16) {
                 PanelGlyph(tilt: setup.tilt)
@@ -132,6 +147,9 @@ struct SolarView: View {
                     Text("\(setup.panels) panels, \(kWpText), facing \(Compass.name(setup.azimuth))")
                         .font(.subheadline).foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
+                    if s.battery != nil {
+                        Text("and a \(batteryText) battery").font(.subheadline.weight(.semibold)).foregroundStyle(Color.teal)
+                    }
                     Text(Format.krRound(perMonth))
                         .font(.system(size: 40, weight: .bold, design: .rounded).monospacedDigit())
                         .foregroundStyle(Theme.saving)
@@ -147,15 +165,23 @@ struct SolarView: View {
                     HStack(spacing: 2) {
                         RoundedRectangle(cornerRadius: 4).fill(Theme.saving.gradient)
                             .frame(width: max(4, geo.size.width * ownShare))
+                        if storedShare > 0.001 {
+                            RoundedRectangle(cornerRadius: 4).fill(Color.teal.gradient)
+                                .frame(width: max(4, geo.size.width * storedShare))
+                        }
                         RoundedRectangle(cornerRadius: 4).fill(Theme.sun.gradient)
                     }
                 }
                 .frame(height: 14)
-                .animation(.snappy, value: ownShare)
+                .animation(.snappy, value: storedShare)
                 HStack {
-                    Legend(color: Theme.saving, text: "Used at home \(Format.percent(ownShare))")
+                    Legend(color: Theme.saving, text: "Used at once \(Format.percent(ownShare))")
+                    if storedShare > 0.001 {
+                        Spacer()
+                        Legend(color: .teal, text: "Stored \(Format.percent(storedShare))")
+                    }
                     Spacer()
-                    Legend(color: Theme.sun, text: "Sold \(Format.percent(1 - ownShare))")
+                    Legend(color: Theme.sun, text: "Sold \(Format.percent(soldShare))")
                 }
             }
 
@@ -164,7 +190,7 @@ struct SolarView: View {
                 Stat(value: Format.krRound(t.days > 0 ? t.saved / Double(t.days) * 365 : 0), label: "Saved a year", tint: Theme.saving)
                 Stat(value: Format.krRound(t.days > 0 ? t.earned / Double(t.days) * 365 : 0), label: "Sold a year")
             }
-            Text("Covers \(Format.percent(t.used > 0 ? t.selfUsed / t.used : 0)) of your own use. Your use and prices, with the sun that shone on your home over the same \(s.months.count) months.")
+            Text("Covers \(Format.percent(t.used > 0 ? min(1, (t.selfUsed + s.fromBatteryPerYear / 365 * Double(t.days)) / t.used) : 0)) of your own use. Your use and prices, with the sun that shone on your home over the same \(s.months.count) months.")
                 .font(.footnote).foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
         }
@@ -298,6 +324,104 @@ struct SolarView: View {
         }
     }
 
+    // MARK: - With a battery
+
+    private var batteryText: String {
+        Format.number(batterySize, digits: batterySize.truncatingRemainder(dividingBy: 1) == 0 ? 0 : 1) + "\u{00A0}kWh"
+    }
+
+    private func batteryCard(_ s: Solar.Study) -> some View {
+        let curve = s.batteryCurve
+        let chosen = curve.first { abs($0.size - batterySize) < 0.01 }
+        return Card {
+            CardTitle(title: "Add a home battery", subtitle: "It keeps surplus sun for the evening instead of selling it cheap, and charges from the grid when that pays.", info: Explain.solarBattery)
+            HStack(alignment: .center, spacing: 16) {
+                BatteryGlyph(fill: batterySize / 15, label: batterySize > 0 ? batteryText : String(localized: "None"), color: .teal)
+                    .frame(width: 92, height: 48)
+                VStack(alignment: .leading, spacing: 2) {
+                    if batterySize > 0 {
+                        Text("+ \(Format.krRound(s.batteryPerYear / 12))")
+                            .font(.system(size: 30, weight: .bold, design: .rounded).monospacedDigit())
+                            .foregroundStyle(Color.teal)
+                            .contentTransition(.numericText(value: s.batteryPerYear))
+                        Text("a month on top of the panels").font(.subheadline.weight(.medium))
+                    } else {
+                        Text("No battery yet").font(.title3.weight(.semibold))
+                        Text("Slide to add one.").font(.subheadline).foregroundStyle(.secondary)
+                    }
+                }
+            }
+            Slider(value: Binding(get: { batterySize }, set: { new in
+                let snapped = (new / 2.5).rounded() * 2.5
+                if snapped != batterySize { batterySize = snapped; Haptics.tap() }
+            }), in: 0...15) {
+                Text("Battery size")
+            } minimumValueLabel: {
+                Text("None").font(.caption2).foregroundStyle(.secondary)
+            } maximumValueLabel: {
+                Text("15 kWh").font(.caption2).foregroundStyle(.secondary)
+            }
+            .tint(.teal)
+
+            if batterySize > 0 {
+                HStack(spacing: 12) {
+                    Stat(value: Format.kWh(s.storedPerYear), label: "Sun stored a year", tint: .teal)
+                    Stat(value: Format.kWh(s.fromBatteryPerYear), label: "Given to your use a year")
+                }
+            }
+
+            Chart {
+                ForEach(curve, id: \.size) { g in
+                    LineMark(x: .value("Size", g.size), y: .value("kr", g.withPanels / 12), series: .value("Kind", "with"))
+                        .foregroundStyle(Color.teal)
+                        .lineStyle(StrokeStyle(lineWidth: 2.5, lineCap: .round))
+                        .interpolationMethod(.monotone)
+                        .symbol(.circle)
+                    LineMark(x: .value("Size", g.size), y: .value("kr", g.alone / 12), series: .value("Kind", "alone"))
+                        .foregroundStyle(Color.secondary)
+                        .lineStyle(StrokeStyle(lineWidth: 1.5, dash: [5, 3]))
+                        .interpolationMethod(.monotone)
+                }
+                if let chosen {
+                    RuleMark(x: .value("Chosen", chosen.size))
+                        .foregroundStyle(Color.teal.opacity(0.35))
+                        .lineStyle(StrokeStyle(lineWidth: 1, dash: [4, 3]))
+                    PointMark(x: .value("Chosen", chosen.size), y: .value("kr", chosen.withPanels / 12))
+                        .symbolSize(140)
+                        .foregroundStyle(Color.teal)
+                }
+            }
+            .chartXScale(domain: 0...15)
+            .chartXAxis {
+                AxisMarks(values: [0, 5, 10, 15]) { v in
+                    AxisGridLine()
+                    AxisValueLabel { if let k = v.as(Double.self) { Text("\(Format.number(k)) kWh") } }
+                }
+            }
+            .chartYAxis {
+                AxisMarks(position: .leading, values: .automatic(desiredCount: 3)) { v in
+                    AxisGridLine()
+                    AxisValueLabel { if let k = v.as(Double.self) { Text(Format.number(k)) } }
+                }
+            }
+            .dynamicTypeSize(...DynamicTypeSize.xxLarge)
+            .frame(height: 150)
+            .overlay(alignment: .topTrailing) { Text("kr a month").font(.caption2).foregroundStyle(.secondary) }
+
+            HStack(spacing: 12) {
+                Legend(color: .teal, text: "Battery with these panels")
+                Legend(color: .secondary, text: "Battery alone")
+            }
+            if let ten = curve.first(where: { $0.size == 10 }) {
+                Text("A 10 kWh battery adds \(Format.krRound(ten.withPanels / 12)) a month next to these panels, against \(Format.krRound(ten.alone / 12)) on its own.")
+                    .font(.footnote).foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            Text("Power \(Format.kW(kW)) and round trip \(Format.percent(roundTrip)), as on the Home battery page.")
+                .font(.caption).foregroundStyle(.secondary)
+        }
+    }
+
     private func monthTicks(_ rows: [Solar.Month]) -> [Date] {
         let step = rows.count > 6 ? 2 : 1
         return rows.reversed().enumerated().filter { $0.offset % step == 0 }.map { $0.element.month.addingTimeInterval(15 * 86400) }
@@ -342,7 +466,11 @@ struct SolarView: View {
 
     private func dayCard(_ d: Solar.Day) -> some View {
         let end = Time.addDays(1, to: d.day)
-        let rows = d.hours.indices.map { DayRow(id: $0, start: d.hours[$0], use: d.use[$0], made: d.produced[$0], own: d.selfUsed[$0], price: d.price[$0], level: d.level[$0]) }
+        let h = d.h, b = d.battery
+        let rows = h.starts.indices.map {
+            DayRow(id: $0, start: h.starts[$0], use: h.use[$0], made: h.produced[$0], own: h.selfUsed[$0], price: h.price[$0], level: h.level[$0],
+                   battery: b?.toHome[$0] ?? 0, gridCharge: b?.fromGrid[$0] ?? 0, stored: b?.stored[$0] ?? 0)
+        }
         return Card {
             HStack {
                 CardTitle(title: "A day with the panels", subtitle: "\(Format.day(d.day).capitalized)")
@@ -378,8 +506,12 @@ struct SolarView: View {
                 ForEach(rows) { h in
                     BarMark(x: .value("Hour", h.start, unit: .hour), y: .value("kWh", h.own))
                         .foregroundStyle(Theme.saving)
-                    BarMark(x: .value("Hour", h.start, unit: .hour), y: .value("kWh", max(0, h.use - h.own)))
+                    BarMark(x: .value("Hour", h.start, unit: .hour), y: .value("kWh", h.battery))
+                        .foregroundStyle(Color.teal)
+                    BarMark(x: .value("Hour", h.start, unit: .hour), y: .value("kWh", max(0, h.use - h.own - h.battery)))
                         .foregroundStyle(Color(.systemGray3))
+                    BarMark(x: .value("Hour", h.start, unit: .hour), y: .value("kWh", h.gridCharge))
+                        .foregroundStyle(Theme.spot)
                 }
                 ForEach(rows) { h in
                     AreaMark(x: .value("Hour", h.start.addingTimeInterval(1800)), y: .value("Made", h.made), series: .value("s", "made"))
@@ -408,13 +540,39 @@ struct SolarView: View {
             .frame(height: 160)
             .overlay(alignment: .topTrailing) { Text("kWh").font(.caption2).foregroundStyle(.secondary) }
 
+            if b != nil {
+                Chart {
+                    ForEach([(d.day, 0.0)] + rows.map { ($0.start.addingTimeInterval(3600), $0.stored) }, id: \.0) { p in
+                        AreaMark(x: .value("Time", p.0), y: .value("Stored", p.1))
+                            .foregroundStyle(.linearGradient(colors: [Color.teal.opacity(0.45), Color.teal.opacity(0.08)], startPoint: .top, endPoint: .bottom))
+                        LineMark(x: .value("Time", p.0), y: .value("Stored", p.1)).foregroundStyle(Color.teal)
+                    }
+                }
+                .chartXScale(domain: d.day...end)
+                .chartYScale(domain: 0...max(batterySize, 0.1))
+                .chartXAxis(.hidden)
+                .chartYAxis {
+                    AxisMarks(position: .leading, values: [0, batterySize]) { v in
+                        AxisGridLine()
+                        AxisValueLabel { if let k = v.as(Double.self) { if k == 0 { Text(verbatim: "0") } else { Text("Full") } } }
+                    }
+                }
+                .frame(height: 56)
+                .overlay(alignment: .topTrailing) { Text("Battery level").font(.caption2).foregroundStyle(.secondary) }
+            }
+
             ViewThatFits {
                 HStack(spacing: 12) { dayLegend }
                 VStack(alignment: .leading, spacing: 4) { dayLegend }
             }
-            Text("Made \(Format.kWh(d.totalProduced)), of which \(Format.kWh(d.totalSelf)) went straight into your own use. Saved \(Format.kr(d.saved)) and sold for \(Format.kr(d.earned)).")
+            Text("Made \(Format.kWh(d.totalProduced)), of which \(Format.kWh(d.totalSelf)) went straight into your own use. Saved \(Format.kr(h.saved)) and sold for \(Format.kr(h.earned)).")
                 .font(.footnote).foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
+            if let b {
+                Text("The battery stored \(Format.kWh(d.stored)) of sun and gave \(Format.kWh(d.fromBattery)) to your use later, adding \(Format.kr(b.gain)).")
+                    .font(.footnote).foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
         }
         .dynamicTypeSize(...DynamicTypeSize.xxLarge)
     }
@@ -422,7 +580,9 @@ struct SolarView: View {
     @ViewBuilder private var dayLegend: some View {
         Legend(color: Theme.sun, text: "Made by the panels")
         Legend(color: Theme.saving, text: "Your use from the panels")
+        if batterySize > 0 { Legend(color: .teal, text: "Your use from the battery") }
         Legend(color: Color(.systemGray3), text: "Your use from the grid")
+        if batterySize > 0 { Legend(color: Theme.spot, text: "Charging from the grid") }
     }
 
     private struct DayRow: Identifiable {
@@ -430,6 +590,7 @@ struct SolarView: View {
         var start: Date
         var use, made, own, price: Double
         var level: Level
+        var battery, gridCharge, stored: Double
     }
 
     private func dayButton(_ symbol: String, step: Int, label: LocalizedStringKey) -> some View {
@@ -449,14 +610,19 @@ struct SolarView: View {
     // MARK: - Payback
 
     /// Screenshots show the payback chart with a sample price.
-    private var price: Double { panelPrice == 0 && Demo.screenshots ? 60_000 : panelPrice }
+    private var price: Double {
+        let panels = panelPrice == 0 && Demo.screenshots ? 60_000 : panelPrice
+        let battery = batterySize > 0 ? (batteryPrice == 0 && Demo.screenshots ? 45_000 : batteryPrice) : 0
+        return panels + battery
+    }
 
     private func paybackCard(_ s: Solar.Study) -> some View {
         let perYear = s.perYear
         let chart = PaybackChart(perYear: perYear, price: price)
         return Card {
             CardTitle(title: "Does it pay?", subtitle: "Type what the panels cost installed. Strøm+ adds up the savings year by year.")
-            KrField(label: "Price installed", value: $panelPrice)
+            KrField(label: "Panels installed", value: $panelPrice)
+            if batterySize > 0 { KrField(label: "Battery installed", value: $batteryPrice) }
             if price > 0 {
                 chart
                 Group {
@@ -468,7 +634,9 @@ struct SolarView: View {
                 }
                 .font(.subheadline)
                 .fixedSize(horizontal: false, vertical: true)
-                Text("Not counted: panels slowly losing power, repairs (an inverter may need replacing), changing prices, and a home battery.")
+                Text(batterySize > 0
+                     ? "Not counted: panels and battery slowly losing capacity, repairs (an inverter may need replacing), and changing prices."
+                     : "Not counted: panels slowly losing power, repairs (an inverter may need replacing), changing prices, and a home battery.")
                     .font(.footnote).foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
             }

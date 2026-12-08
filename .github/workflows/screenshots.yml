@@ -93,6 +93,7 @@ jobs:
             shoot solar "$1-solar-months" months
             shoot solar "$1-solar-directions" directions
             shoot solar "$1-solar-day" day
+            shoot solar "$1-solar-battery" battery
             shoot solar "$1-solar-payback" payback
             shoot settings "$1-settings"
             shoot onboarding "$1-onboarding"

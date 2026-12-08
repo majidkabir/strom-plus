@@ -475,6 +475,7 @@ struct BatteryView: View {
 struct BatteryGlyph: View {
     let fill: Double
     let label: String
+    var color: Color = Theme.saving
 
     var body: some View {
         GeometryReader { geo in
@@ -482,9 +483,9 @@ struct BatteryGlyph: View {
             HStack(spacing: 2) {
                 ZStack(alignment: .leading) {
                     RoundedRectangle(cornerRadius: 9, style: .continuous)
-                        .strokeBorder(Theme.saving, lineWidth: 2.5)
+                        .strokeBorder(color, lineWidth: 2.5)
                     RoundedRectangle(cornerRadius: 6, style: .continuous)
-                        .fill(LinearGradient(colors: [Theme.saving.opacity(0.75), Theme.saving], startPoint: .leading, endPoint: .trailing))
+                        .fill(LinearGradient(colors: [color.opacity(0.75), color], startPoint: .leading, endPoint: .trailing))
                         .frame(width: max(6, (w - 10) * min(1, max(0, fill))))
                         .padding(5)
                     Text(label)
@@ -496,7 +497,7 @@ struct BatteryGlyph: View {
                 }
                 .frame(width: w, height: h)
                 RoundedRectangle(cornerRadius: 2)
-                    .fill(Theme.saving)
+                    .fill(color)
                     .frame(width: 5, height: h * 0.36)
             }
             .animation(.snappy, value: fill)
