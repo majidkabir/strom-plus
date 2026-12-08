@@ -237,6 +237,8 @@ def submit():
 if __name__ == "__main__":
     try:
         {"status": status, "apply": apply, "screenshots": screenshots, "submit": submit}[sys.argv[1]]()
-    except RuntimeError as e:
-        print(f"::error::{e}")
+    except Exception as e:  # noqa: BLE001 - show every failure as an annotation
+        import traceback
+        where = traceback.extract_tb(e.__traceback__)[-1]
+        print(f"::error::{type(e).__name__} at line {where.lineno} ({where.line}): {e}")
         sys.exit(1)
