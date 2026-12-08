@@ -313,7 +313,7 @@ struct SolarView: View {
                 withAnimation(.snappy) { setup.azimuth = az }
                 Haptics.tap()
             }
-            .frame(height: 250)
+            .frame(height: 270)
             if let best, let mine {
                 let gap = best.gain - mine.gain
                 Label {
@@ -527,6 +527,16 @@ enum Compass {
                 String(localized: "south"), String(localized: "south-west"), String(localized: "west"), String(localized: "north-west")][i]
     }
 
+    /// "SE" for −45.
+    static func short(_ azimuth: Double) -> String {
+        let compass = (180 + azimuth).truncatingRemainder(dividingBy: 360)
+        let i = Int(((compass < 0 ? compass + 360 : compass) / 45).rounded()) % 8
+        return [String(localized: "N", comment: "North"), String(localized: "NE", comment: "North-east"),
+                String(localized: "E", comment: "East"), String(localized: "SE", comment: "South-east"),
+                String(localized: "S", comment: "South"), String(localized: "SW", comment: "South-west"),
+                String(localized: "W", comment: "West"), String(localized: "NW", comment: "North-west")][i]
+    }
+
     /// Letters at north, east, south, west.
     static var letters: [String] {
         [String(localized: "N", comment: "North"), String(localized: "E", comment: "East"),
@@ -599,7 +609,7 @@ struct DirectionRose: View {
     var body: some View {
         GeometryReader { geo in
             let c = CGPoint(x: geo.size.width / 2, y: geo.size.height / 2)
-            let outer = min(geo.size.width, geo.size.height) / 2 - 30
+            let outer = min(geo.size.width, geo.size.height) / 2 - 34
             let inner: CGFloat = 26
             let top = max(1, values.map(\.gain).max() ?? 1)
             let low = values.map(\.gain).min() ?? 0
@@ -620,10 +630,12 @@ struct DirectionRose: View {
                         .offset(y: -(inner + len / 2))
                         .rotationEffect(.radians(a))
                         .position(c)
-                    Text(short(v.gain))
-                        .font(.caption2.weight(on ? .bold : .medium).monospacedDigit())
-                        .foregroundStyle(on ? Color.primary : Color.secondary)
-                        .position(x: c.x + sin(a) * (inner + len + 14), y: c.y - cos(a) * (inner + len + 14))
+                    VStack(spacing: 0) {
+                        Text(Compass.short(v.azimuth)).font(.system(size: 9, weight: .heavy)).foregroundStyle(on ? Color.orange : Color.secondary)
+                        Text(short(v.gain)).font(.caption2.weight(on ? .bold : .medium).monospacedDigit())
+                            .foregroundStyle(on ? Color.primary : Color.secondary)
+                    }
+                    .position(x: c.x + sin(a) * (inner + len + 20), y: c.y - cos(a) * (inner + len + 20))
                     // A bigger invisible target for tapping.
                     Circle().fill(Color.clear).contentShape(Circle()).frame(width: 44, height: 44)
                         .position(x: c.x + sin(a) * (inner + len * 0.6), y: c.y - cos(a) * (inner + len * 0.6))
@@ -631,11 +643,6 @@ struct DirectionRose: View {
                         .accessibilityElement()
                         .accessibilityLabel(Text("\(Compass.name(v.azimuth)): \(Format.krRound(v.gain)) a year"))
                         .accessibilityAddTraits(.isButton)
-                }
-                ForEach(0..<4) { k in
-                    let a = Double(k) * .pi / 2
-                    Text(Compass.letters[k]).font(.caption2.weight(.bold)).foregroundStyle(.tertiary)
-                        .position(x: c.x + sin(a) * (outer + 18), y: c.y - cos(a) * (outer + 18))
                 }
             }
         }

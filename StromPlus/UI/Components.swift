@@ -186,7 +186,7 @@ struct DemoScroll: ViewModifier {
         content.task {
             guard Demo.isOn, let id = Demo.section else { return }
             // Again later too, for pages that work out their content first.
-            for wait: UInt64 in [900_000_000, 2_000_000_000, 2_500_000_000] {
+            for wait: UInt64 in [900_000_000, 1_500_000_000, 1_500_000_000, 1_500_000_000, 1_200_000_000] {
                 try? await Task.sleep(nanoseconds: wait)
                 proxy.scrollTo(id, anchor: .top)
             }
