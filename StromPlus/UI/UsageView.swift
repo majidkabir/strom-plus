@@ -205,7 +205,24 @@ struct UsageView: View {
         let noUsage = !data.buckets.contains { $0.hasUsage }
         Card {
             header(data, pick: pick)
+            let ahead = expected(data)
             Chart {
+                // The rest of this month, at your daily average so far.
+                ForEach(ahead.days) { b in
+                    let gap = b.end.timeIntervalSince(b.start) * 0.12
+                    RectangleMark(xStart: .value("From", b.start.addingTimeInterval(gap / 2)), xEnd: .value("To", b.end.addingTimeInterval(-gap / 2)),
+                                  yStart: .value("Low", 0.0), yEnd: .value("High", ahead.perDay))
+                        .foregroundStyle(Color.secondary.opacity(0.13))
+                        .cornerRadius(2)
+                }
+                if let today = ahead.today {
+                    RuleMark(x: .value("Today", today))
+                        .foregroundStyle(.secondary)
+                        .lineStyle(StrokeStyle(lineWidth: 1, dash: [3, 3]))
+                        .annotation(position: .top, alignment: .center, spacing: 2) {
+                            Text("Today").font(.caption2.weight(.bold)).foregroundStyle(.secondary)
+                        }
+                }
                 ForEach(segments(data, pick: pick)) { seg in bar(seg) }
                 if res == .year {
                     ForEach(data.buckets.filter { $0.hasUsage && $0.daysWithUsage < 360 }) { b in
@@ -231,9 +248,11 @@ struct UsageView: View {
                 }
             }
             .chartYAxis {
-                AxisMarks(position: .leading, values: .automatic(desiredCount: 4)) { _ in
+                AxisMarks(position: .leading, values: .automatic(desiredCount: 4)) { v in
                     AxisGridLine()
-                    AxisValueLabel()
+                    AxisValueLabel {
+                        if let k = v.as(Double.self) { Text(Format.number(k, digits: k != 0 && abs(k) < 10 && k != k.rounded() ? 1 : 0)) }
+                    }
                 }
             }
             .chartYAxisLabel(metric == .kWh ? "kWh" : "kr", position: .topLeading)
@@ -251,7 +270,23 @@ struct UsageView: View {
                 }
             }
             LevelLegend(note: "hours of each day")
+            if !ahead.days.isEmpty {
+                Text("Faint bars: the rest of the month at your average so far, \(metric == .kWh ? Format.kWh(ahead.perDay) : Format.kr(ahead.perDay)) a day.")
+                    .font(.caption).foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
         }
+    }
+
+    /// Days of this month still to come, and the daily average they're drawn at. Only for the current month.
+    private func expected(_ data: PageData) -> (days: [Bucket], perDay: Double, today: Date?) {
+        let now = Date()
+        guard res == .day, data.domain.contains(now) else { return ([], 0, nil) }
+        let used = data.buckets.filter { $0.hasUsage }
+        guard let last = used.last else { return ([], 0, nil) }
+        let ahead = data.buckets.filter { !$0.hasUsage && $0.start > last.start }
+        let perDay = used.map(value).reduce(0, +) / Double(used.count)
+        return (ahead, perDay, Time.startOfDay(now).addingTimeInterval(43_200))
     }
 
     /// The selected bar, or the page total, in one compact block.

@@ -146,7 +146,7 @@ struct NowView: View {
                 VStack(alignment: .leading, spacing: 8) { title; picker }
             }
             PriceChart(points: points, now: now,
-                       highlight: window.map { (Time.date($0.start), Time.date($0.end), "Cheapest hour") })
+                       highlight: window.map { (Time.date($0.start), Time.date($0.end), String(localized: "Cheapest")) })
             LevelLegend(note: hourly ? "per hour" : "per 15 min")
             if let window {
                 Label {

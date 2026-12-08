@@ -51,7 +51,19 @@ struct PriceChart: View {
         Chart {
             if let highlight {
                 RectangleMark(xStart: .value("From", highlight.0), xEnd: .value("To", highlight.1))
-                    .foregroundStyle(Theme.saving.opacity(0.16))
+                    .foregroundStyle(Theme.saving.opacity(0.18))
+                    .annotation(position: .top, alignment: .center, spacing: 2,
+                                overflowResolution: .init(x: .fit(to: .chart), y: .disabled)) {
+                        if selectedPoint == nil {
+                            Text(highlight.2)
+                                .font(.caption2.weight(.bold))
+                                .foregroundStyle(.white)
+                                .padding(.horizontal, 6).padding(.vertical, 2)
+                                .background(Theme.saving, in: Capsule())
+                                .lineLimit(1)
+                                .fixedSize()
+                        }
+                    }
             }
             ForEach(points) { p in bar(p) }
             ForEach(midnights, id: \.self) { m in

@@ -32,11 +32,15 @@ struct SolarView: View {
                         heroCard(study)
                     } else if loading || (sun != nil && study == nil && problem == nil) {
                         Card {
-                            HStack(spacing: 12) {
-                                ProgressView()
-                                Text("Getting a year of sunshine for your home…").font(.subheadline).foregroundStyle(.secondary)
+                            VStack(spacing: 10) {
+                                Image(systemName: "sun.max.fill")
+                                    .font(.system(size: 40))
+                                    .foregroundStyle(Theme.sun)
+                                    .symbolEffect(.pulse)
+                                Text(sun == nil ? "Getting a year of sunshine for your home…" : "Working out your year with panels…")
+                                    .font(.subheadline).foregroundStyle(.secondary)
                             }
-                            .frame(maxWidth: .infinity).padding(.vertical, 20)
+                            .frame(maxWidth: .infinity).padding(.vertical, 24)
                         }
                     } else if let problem {
                         Card { EmptyNote(symbol: "sun.max", title: "No sun data yet", text: LocalizedStringKey(problem)) }
@@ -50,7 +54,7 @@ struct SolarView: View {
                     if let study, study.total.days > 0 {
                         monthsCard(study).id("months")
                         batteryCard(study).id("battery")
-                        directionsCard(study).id("directions")
+                        if study.directions.isEmpty { workingCard(title: "Which way should they face?") } else { directionsCard(study).id("directions") }
                         if let d = currentDay { dayCard(d).id("day") }
                         paybackCard(study).id("payback")
                     }
@@ -120,6 +124,14 @@ struct SolarView: View {
     private func runStudy() async {
         guard let sun, !inputs.isEmpty else { return }
         let (days, s, b, kW, rt, focus) = (inputs, setup, batterySpec, kW, roundTrip, group)
+        // The answer first; the compass and the battery curve follow.
+        let quick = await Task.detached(priority: .userInitiated) { Solar.study(days, sun, s, focus: focus, battery: b, kW: kW, roundTrip: rt, full: false) }.value
+        guard !Task.isCancelled else { return }
+        if study == nil || study?.directions.isEmpty == true { study = quick } else {
+            var kept = quick
+            kept.directions = study!.directions; kept.batteryCurve = study!.batteryCurve
+            study = kept
+        }
         let result = await Task.detached(priority: .userInitiated) { Solar.study(days, sun, s, focus: focus, battery: b, kW: kW, roundTrip: rt) }.value
         guard !Task.isCancelled else { return }
         study = result
@@ -396,6 +408,18 @@ struct SolarView: View {
         }
     }
 
+    /// A card that says it's still working, where a slower result will appear.
+    private func workingCard(title: LocalizedStringKey) -> some View {
+        Card {
+            CardTitle(title: title)
+            HStack(spacing: 10) {
+                ProgressView()
+                Text("Trying every direction…").font(.subheadline).foregroundStyle(.secondary)
+            }
+            .frame(maxWidth: .infinity, minHeight: 120)
+        }
+    }
+
     // MARK: - With a battery
 
     private var batteryText: String {
@@ -442,47 +466,55 @@ struct SolarView: View {
                 }
             }
 
-            Text("What each battery size adds, kr a month").font(.caption.weight(.semibold)).foregroundStyle(.secondary)
-            Chart {
-                ForEach(curve, id: \.size) { g in
-                    LineMark(x: .value("Size", g.size), y: .value("kr", g.withPanels / 12), series: .value("Kind", "with"))
-                        .foregroundStyle(Color.teal)
-                        .lineStyle(StrokeStyle(lineWidth: 2.5, lineCap: .round))
-                        .interpolationMethod(.monotone)
-                        .symbol(.circle)
-                    LineMark(x: .value("Size", g.size), y: .value("kr", g.alone / 12), series: .value("Kind", "alone"))
-                        .foregroundStyle(Color.secondary)
-                        .lineStyle(StrokeStyle(lineWidth: 1.5, dash: [5, 3]))
-                        .interpolationMethod(.monotone)
+            if curve.isEmpty {
+                HStack(spacing: 10) {
+                    ProgressView()
+                    Text("Trying every battery size…").font(.subheadline).foregroundStyle(.secondary)
                 }
-                if let chosen {
-                    RuleMark(x: .value("Chosen", chosen.size))
-                        .foregroundStyle(Color.teal.opacity(0.35))
-                        .lineStyle(StrokeStyle(lineWidth: 1, dash: [4, 3]))
-                    PointMark(x: .value("Chosen", chosen.size), y: .value("kr", chosen.withPanels / 12))
-                        .symbolSize(140)
-                        .foregroundStyle(Color.teal)
+                .frame(maxWidth: .infinity, minHeight: 80)
+            } else {
+                Text("What each battery size adds, kr a month").font(.caption.weight(.semibold)).foregroundStyle(.secondary)
+                Chart {
+                    ForEach(curve, id: \.size) { g in
+                        LineMark(x: .value("Size", g.size), y: .value("kr", g.withPanels / 12), series: .value("Kind", "with"))
+                            .foregroundStyle(Color.teal)
+                            .lineStyle(StrokeStyle(lineWidth: 2.5, lineCap: .round))
+                            .interpolationMethod(.monotone)
+                            .symbol(.circle)
+                        LineMark(x: .value("Size", g.size), y: .value("kr", g.alone / 12), series: .value("Kind", "alone"))
+                            .foregroundStyle(Color.secondary)
+                            .lineStyle(StrokeStyle(lineWidth: 1.5, dash: [5, 3]))
+                            .interpolationMethod(.monotone)
+                    }
+                    if let chosen {
+                        RuleMark(x: .value("Chosen", chosen.size))
+                            .foregroundStyle(Color.teal.opacity(0.35))
+                            .lineStyle(StrokeStyle(lineWidth: 1, dash: [4, 3]))
+                        PointMark(x: .value("Chosen", chosen.size), y: .value("kr", chosen.withPanels / 12))
+                            .symbolSize(140)
+                            .foregroundStyle(Color.teal)
+                    }
                 }
-            }
-            .chartXScale(domain: 0...15)
-            .chartXAxis {
-                AxisMarks(values: [0, 5, 10, 15]) { v in
-                    AxisGridLine()
-                    AxisValueLabel { if let k = v.as(Double.self) { Text("\(Format.number(k)) kWh") } }
+                .chartXScale(domain: 0...15)
+                .chartXAxis {
+                    AxisMarks(values: [0, 5, 10, 15]) { v in
+                        AxisGridLine()
+                        AxisValueLabel { if let k = v.as(Double.self) { Text("\(Format.number(k)) kWh") } }
+                    }
                 }
-            }
-            .chartYAxis {
-                AxisMarks(position: .leading, values: .automatic(desiredCount: 3)) { v in
-                    AxisGridLine()
-                    AxisValueLabel { if let k = v.as(Double.self) { Text(Format.number(k)) } }
+                .chartYAxis {
+                    AxisMarks(position: .leading, values: .automatic(desiredCount: 3)) { v in
+                        AxisGridLine()
+                        AxisValueLabel { if let k = v.as(Double.self) { Text(Format.number(k)) } }
+                    }
                 }
-            }
-            .dynamicTypeSize(...DynamicTypeSize.xxLarge)
-            .frame(height: 150)
+                .dynamicTypeSize(...DynamicTypeSize.xxLarge)
+                .frame(height: 150)
 
-            HStack(spacing: 12) {
-                Legend(color: .teal, text: "Battery with these panels")
-                Legend(color: .secondary, text: "Battery alone")
+                HStack(spacing: 12) {
+                    Legend(color: .teal, text: "Battery with these panels")
+                    Legend(color: .secondary, text: "Battery alone")
+                }
             }
             if let ten = curve.first(where: { $0.size == 10 }) {
                 Text("A 10 kWh battery adds \(Format.krRound(ten.withPanels / 12)) a month next to these panels, against \(Format.krRound(ten.alone / 12)) on its own.")
@@ -579,6 +611,7 @@ struct SolarView: View {
             }
             .frame(height: 50)
             .overlay(alignment: .topTrailing) { Text("kr/kWh").font(.caption2).foregroundStyle(.secondary) }
+            .padding(.bottom, 8)
 
             Chart {
                 ForEach(rows) { h in
@@ -651,10 +684,8 @@ struct SolarView: View {
                 .overlay(alignment: .topTrailing) { Text("Battery level").font(.caption2).foregroundStyle(.secondary) }
             }
 
-            ViewThatFits {
-                HStack(spacing: 12) { dayLegend }
-                VStack(alignment: .leading, spacing: 4) { dayLegend }
-            }
+            LazyVGrid(columns: [GridItem(.flexible(), alignment: .leading), GridItem(.flexible(), alignment: .leading)],
+                      alignment: .leading, spacing: 5) { dayLegend }
             Text("Made \(Format.kWh(d.totalProduced)), of which \(Format.kWh(d.totalSelf)) went straight into your own use. Saved \(Format.kr(h.saved)) and sold for \(Format.kr(h.earned)).")
                 .font(.footnote).foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)

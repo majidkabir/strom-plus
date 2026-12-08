@@ -385,7 +385,9 @@ enum Solar {
     static let batterySizes: [Double] = [2.5, 5, 7.5, 10, 12.5, 15]
 
     /// `focus`: the group the direction compass turns.
-    static func study(_ days: [DayInput], _ sun: SunData, _ s: SolarSetup, focus: Int, battery: BatterySpec?, kW: Double, roundTrip: Double) -> Study {
+    /// `full: false` leaves out the direction compass and the battery curve (the slow part), for a quick first answer.
+    static func study(_ days: [DayInput], _ sun: SunData, _ s: SolarSetup, focus: Int, battery: BatterySpec?, kW: Double, roundTrip: Double,
+                      full: Bool = true) -> Study {
         let geo = SunGeometry(sun)
         var byMonth: [Date: Totals] = [:]
         var total = Totals()
@@ -403,7 +405,7 @@ enum Solar {
         func perYear(_ x: Double) -> Double { days365 > 0 ? x / days365 * 365 : 0 }
 
         // Directions, and battery sizes with and without panels, side by side on all cores.
-        let jobs = directionSet.count + batterySizes.count
+        let jobs = full ? directionSet.count + batterySizes.count : 0
         var results = [Double](repeating: 0, count: jobs), alone = [Double](repeating: 0, count: jobs)
         let lock = NSLock()
         DispatchQueue.concurrentPerform(iterations: jobs) { j in
@@ -427,9 +429,11 @@ enum Solar {
             }
         }
         var study = Study(setup: s, months: byMonth.map { Month(month: $0.key, t: $0.value) }.sorted { $0.month < $1.month },
-                          total: total, directions: zip(directionSet, results).map { ($0, $1) }, sunniest: sunniest)
-        study.batteryCurve = batterySizes.enumerated().map { k, size in
-            BatteryGain(size: size, withPanels: results[directionSet.count + k], alone: alone[directionSet.count + k])
+                          total: total, directions: full ? zip(directionSet, results).map { ($0, $1) } : [], sunniest: sunniest)
+        if full {
+            study.batteryCurve = batterySizes.enumerated().map { k, size in
+                BatteryGain(size: size, withPanels: results[directionSet.count + k], alone: alone[directionSet.count + k])
+            }
         }
         if let battery, battery.kWh > 0 {
             var gain = 0.0, stored = 0.0, given = 0.0
