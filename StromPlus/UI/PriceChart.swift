@@ -52,7 +52,9 @@ struct PriceChart: View {
             if let highlight {
                 RectangleMark(xStart: .value("From", highlight.0), xEnd: .value("To", highlight.1))
                     .foregroundStyle(Theme.saving.opacity(0.18))
-                    .annotation(position: .top, alignment: .center, spacing: 2,
+                    // Inside the plot, at the top of the band: cheap bars are short, so there's room, and it
+                    // never meets the "Now" label above the plot.
+                    .annotation(position: .overlay, alignment: .top, spacing: 4,
                                 overflowResolution: .init(x: .fit(to: .chart), y: .disabled)) {
                         if selectedPoint == nil {
                             Text(highlight.2)
