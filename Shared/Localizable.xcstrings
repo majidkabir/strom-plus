@@ -24,6 +24,17 @@
         }
       }
     },
+    "%@ W": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ W"
+          }
+        }
+      }
+    },
     "%@ at %@": {
       "extractionState": "manual",
       "localizations": {
@@ -64,6 +75,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ billigere da"
+          }
+        }
+      }
+    },
+    "%@ is the best way for your home.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ er den bedste retning for dit hjem."
           }
         }
       }
@@ -167,6 +189,17 @@
         }
       }
     },
+    "%@ panels, %@, facing %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ paneler, %@, vendt mod %@"
+          }
+        }
+      }
+    },
     "%@ ran at cheap hours, but the dear hours still cost you **%@ a month** extra.": {
       "extractionState": "manual",
       "localizations": {
@@ -244,6 +277,17 @@
         }
       }
     },
+    "%@ would bring %@ more a year than %@.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ville give %@ mere om året end %@."
+          }
+        }
+      }
+    },
     "%@ · %@ · +%@ km": {
       "extractionState": "manual",
       "localizations": {
@@ -262,6 +306,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ · %@ · +%lld km"
+          }
+        }
+      }
+    },
+    "%@ øre/kWh": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ øre/kWh"
           }
         }
       }
@@ -310,6 +365,17 @@
         }
       }
     },
+    "%@: %@ a year": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@: %@ om året"
+          }
+        }
+      }
+    },
     "%lld %% · about %lld km left": {
       "extractionState": "manual",
       "localizations": {
@@ -339,6 +405,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld af %lld dage · fra din måler"
+          }
+        }
+      }
+    },
+    "%lld panels, %@, facing %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld paneler, %@, vendt mod %@"
           }
         }
       }
@@ -504,6 +581,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "En dag med batteriet"
+          }
+        }
+      }
+    },
+    "A day with the panels": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En dag med solcellerne"
           }
         }
       }
@@ -772,6 +860,17 @@
         }
       }
     },
+    "At these savings the panels never pay for themselves.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Med disse besparelser tjener solcellerne sig aldrig hjem."
+          }
+        }
+      }
+    },
     "Average per hour, by weekday. Darker is more.": {
       "extractionState": "manual",
       "localizations": {
@@ -904,6 +1003,17 @@
         }
       }
     },
+    "Buyer's fee for surplus": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Køberens gebyr for overskud"
+          }
+        }
+      }
+    },
     "Cancel": {
       "extractionState": "manual",
       "localizations": {
@@ -966,6 +1076,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Biler"
+          }
+        }
+      }
+    },
+    "Change these if you know better.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ret disse, hvis du ved bedre."
           }
         }
       }
@@ -1344,6 +1465,17 @@
         }
       }
     },
+    "Connect Eloverblik in Settings, and Strøm+ replays your own year with solar panels.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forbind Eloverblik under Indstillinger, så afspiller Strøm+ dit eget år med solceller."
+          }
+        }
+      }
+    },
     "Connect Eloverblik in Settings, and Strøm+ shows where you can save.": {
       "extractionState": "manual",
       "localizations": {
@@ -1483,6 +1615,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dyre opladninger starter omkring %@."
+          }
+        }
+      }
+    },
+    "Covers %@ of your own use. Your use and prices, with the sun that shone on your home over the same %@ months.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dækker %@ af dit eget forbrug. Dit forbrug og dine priser, med den sol, der skinnede på dit hjem i de samme %@ måneder."
+          }
+        }
+      }
+    },
+    "Covers %@ of your own use. Your use and prices, with the sun that shone on your home over the same %lld months.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dækker %@ af dit eget forbrug. Dit forbrug og dine priser, med den sol, der skinnede på dit hjem i de samme %lld måneder."
           }
         }
       }
@@ -1630,6 +1784,17 @@
         }
       }
     },
+    "Describe the panels you're thinking of. Everything updates as you change it.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beskriv de solceller, du overvejer. Alt opdateres, mens du ændrer det."
+          }
+        }
+      }
+    },
     "Detail": {
       "extractionState": "manual",
       "localizations": {
@@ -1696,6 +1861,17 @@
         }
       }
     },
+    "Does it pay?": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kan det betale sig?"
+          }
+        }
+      }
+    },
     "Done": {
       "extractionState": "manual",
       "localizations": {
@@ -1707,6 +1883,17 @@
         }
       }
     },
+    "Drag the panel around the house.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Træk panelet rundt om huset."
+          }
+        }
+      }
+    },
     "Driving it gives": {
       "extractionState": "manual",
       "localizations": {
@@ -1714,6 +1901,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Det giver kørsel på"
+          }
+        }
+      }
+    },
+    "E": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ø"
           }
         }
       }
@@ -1769,6 +1967,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hver linje er én opladning hjemme: hvornår den kørte, hvor meget energi den tog fra stikkontakten, den gennemsnitlige pris, du betalte, og hvad den kostede.\n\nHvis den samme opladning ville have været billigere med start på et andet tidspunkt inden for 12 timer, ser du det tidspunkt og prisen, den ville have haft.\n\nMed mere end én bil kan du trykke og holde på en opladning for at angive, hvilken bil det var."
+          }
+        }
+      }
+    },
+    "Each panel": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hvert panel"
           }
         }
       }
@@ -2011,6 +2220,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "Udforsk med eksempeldata"
+          }
+        }
+      }
+    },
+    "Facing": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vendt mod"
+          }
+        }
+      }
+    },
+    "Facing %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vendt mod %@"
           }
         }
       }
@@ -2268,6 +2499,17 @@
         }
       }
     },
+    "Getting a year of sunshine for your home…": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Henter et års solskin for dit hjem …"
+          }
+        }
+      }
+    },
     "Going up to %@ adds %@ a month.": {
       "extractionState": "manual",
       "localizations": {
@@ -2352,6 +2594,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Høj"
+          }
+        }
+      }
+    },
+    "Home": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hjem"
           }
         }
       }
@@ -2554,6 +2807,61 @@
         }
       }
     },
+    "Made": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Produceret"
+          }
+        }
+      }
+    },
+    "Made %@, of which %@ went straight into your own use. Saved %@ and sold for %@.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Produceret %@, hvoraf %@ gik direkte til dit eget forbrug. Sparede %@ og solgte for %@."
+          }
+        }
+      }
+    },
+    "Made %@, used %@ of it at home": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Produceret %@, heraf brugt %@ hjemme"
+          }
+        }
+      }
+    },
+    "Made a year": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Produceret om året"
+          }
+        }
+      }
+    },
+    "Made by the panels": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Produceret af solcellerne"
+          }
+        }
+      }
+    },
     "Make": {
       "extractionState": "manual",
       "localizations": {
@@ -2664,6 +2972,17 @@
         }
       }
     },
+    "Most Danish roofs are 25–45°. 0° is flat, 90° is a wall.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De fleste danske tage hælder 25–45°. 0° er fladt, 90° er en væg."
+          }
+        }
+      }
+    },
     "Must be done by": {
       "extractionState": "manual",
       "localizations": {
@@ -2671,6 +2990,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Skal være færdig kl."
+          }
+        }
+      }
+    },
+    "N": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "N"
           }
         }
       }
@@ -2785,6 +3115,17 @@
         }
       }
     },
+    "No sun data yet": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ingen soldata endnu"
+          }
+        }
+      }
+    },
     "No token yet? Explore with sample data": {
       "extractionState": "manual",
       "localizations": {
@@ -2807,6 +3148,17 @@
         }
       }
     },
+    "No weather data for these days.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ingen vejrdata for disse dage."
+          }
+        }
+      }
+    },
     "Normal": {
       "extractionState": "manual",
       "localizations": {
@@ -2814,6 +3166,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Normal"
+          }
+        }
+      }
+    },
+    "Not counted: panels slowly losing power, repairs (an inverter may need replacing), changing prices, and a home battery.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ikke medregnet: at panelerne langsomt mister effekt, reparationer (en inverter kan skulle skiftes), ændrede priser og et hjemmebatteri."
           }
         }
       }
@@ -3016,6 +3379,17 @@
         }
       }
     },
+    "Panels": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paneler"
+          }
+        }
+      }
+    },
     "Paste": {
       "extractionState": "manual",
       "localizations": {
@@ -3045,6 +3419,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "Indsæt appens ID og hemmelighed"
+          }
+        }
+      }
+    },
+    "Pays for itself after about **%@ years**, if the coming years look like the last %@ months.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tjener sig selv hjem efter cirka **%@ år**, hvis de kommende år ligner de seneste %@ måneder."
+          }
+        }
+      }
+    },
+    "Pays for itself after about **%@ years**, if the coming years look like the last %lld months.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tjener sig selv hjem efter cirka **%@ år**, hvis de kommende år ligner de seneste %lld måneder."
           }
         }
       }
@@ -3533,6 +3929,17 @@
         }
       }
     },
+    "S": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "S"
+          }
+        }
+      }
+    },
     "Same power, three ways. Fixed fees not included.": {
       "extractionState": "manual",
       "localizations": {
@@ -3595,6 +4002,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sparet"
+          }
+        }
+      }
+    },
+    "Saved a year": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sparet om året"
           }
         }
       }
@@ -3918,6 +4336,50 @@
         }
       }
     },
+    "Solar panels": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solceller"
+          }
+        }
+      }
+    },
+    "Sold": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solgt"
+          }
+        }
+      }
+    },
+    "Sold %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solgt %@"
+          }
+        }
+      }
+    },
+    "Sold a year": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solgt om året"
+          }
+        }
+      }
+    },
     "Source code on GitHub": {
       "extractionState": "manual",
       "localizations": {
@@ -4050,6 +4512,17 @@
         }
       }
     },
+    "Strøm+ couldn't find your home on the map. Tap the map to place it.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Strøm+ kunne ikke finde dit hjem på kortet. Tryk på kortet for at placere det."
+          }
+        }
+      }
+    },
     "Strøm+ finds the big runs in your meter data (car charging, washer, dryer, dishwasher) and works out what each would have cost if it had started at the cheapest time within 12 hours.\n\nThe difference, per month, is what you could save without using less power. Cooking around dinner is left out, because it happens when you eat.\n\n\"Always on\" is shown separately: it only saves money if you find something to switch off.": {
       "extractionState": "manual",
       "localizations": {
@@ -4090,6 +4563,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Strøm+ læser din måler via Eloverblik. Tilføj dit token i Indstillinger."
+          }
+        }
+      }
+    },
+    "Strøm+ replays the last 12 months with panels on your roof.\n\nThe sun: hour by hour, how much sunlight really reached your home (Open-Meteo's weather archive). From the sun's position, Strøm+ works out how much of it falls on panels facing your way at your tilt: direct sun, light from the sky and a little reflected from the ground.\n\nThe panels: their peak power, minus the system losses, and a little less when the cells are hot.\n\nThe money: since 2024 new Danish solar systems are settled instantly. You only save on power used in the same moment it is made, so Strøm+ checks every 15 minutes against your own use. What you use saves the full price (spot, grid tariff, elafgift, VAT). The rest is sold at the spot price minus the buyer's fee; when that is below zero, the surplus is assumed switched off.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Strøm+ afspiller de seneste 12 måneder med solceller på dit tag.\n\nSolen: time for time, hvor meget sollys der faktisk ramte dit hjem (Open-Meteos vejrarkiv). Ud fra solens position regner Strøm+ ud, hvor meget af det der rammer paneler vendt din vej med din hældning: direkte sol, lys fra himlen og lidt reflekteret fra jorden.\n\nSolcellerne: deres maksimale effekt minus systemtabet, og lidt mindre når cellerne er varme.\n\nPengene: siden 2024 afregnes nye danske solcelleanlæg med øjebliksafregning. Du sparer kun på strøm, der bruges i samme øjeblik, den produceres, så Strøm+ tjekker hvert kvarter mod dit eget forbrug. Det, du selv bruger, sparer den fulde pris (spotpris, nettarif, elafgift, moms). Resten sælges til spotprisen minus køberens gebyr; når det er under nul, antages overskuddet slukket."
           }
         }
       }
@@ -4167,6 +4651,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "Symbol"
+          }
+        }
+      }
+    },
+    "System losses": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Systemtab"
+          }
+        }
+      }
+    },
+    "System losses cover cables, the inverter, dirt and shade; 14 % is the usual starting point. Surplus is paid the spot price minus the fee of whoever buys it.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Systemtab dækker kabler, inverter, snavs og skygge; 14 % er det sædvanlige udgangspunkt. Overskud betales med spotprisen minus køberens gebyr."
           }
         }
       }
@@ -4314,6 +4820,17 @@
         }
       }
     },
+    "The fine print": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Det med småt"
+          }
+        }
+      }
+    },
     "The full price right now, and the cheapest time to use power.": {
       "extractionState": "manual",
       "localizations": {
@@ -4391,6 +4908,17 @@
         }
       }
     },
+    "The weather archive answered %@.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vejrarkivet svarede %@."
+          }
+        }
+      }
+    },
     "Then it's **%@ cheaper**: %@ instead of %@ kr/kWh.": {
       "extractionState": "manual",
       "localizations": {
@@ -4431,6 +4959,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Torsdage"
+          }
+        }
+      }
+    },
+    "Tilt": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hældning"
           }
         }
       }
@@ -4519,6 +5058,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "I dag og i morgen"
+          }
+        }
+      }
+    },
+    "Together %@. The watt figure is on the panel's data sheet (often 400–450 W).": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tilsammen %@. Wattallet står på panelets datablad (ofte 400–450 W)."
           }
         }
       }
@@ -4644,6 +5194,17 @@
         }
       }
     },
+    "Type what the panels cost installed. Strøm+ adds up the savings year by year.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skriv, hvad solcellerne koster installeret. Strøm+ lægger besparelserne sammen år for år."
+          }
+        }
+      }
+    },
     "Typical figures for this model. Tap Edit to match your car.": {
       "extractionState": "manual",
       "localizations": {
@@ -4754,6 +5315,17 @@
         }
       }
     },
+    "Use": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forbrug"
+          }
+        }
+      }
+    },
     "Use from the battery": {
       "extractionState": "manual",
       "localizations": {
@@ -4787,6 +5359,28 @@
         }
       }
     },
+    "Used at home": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brugt hjemme"
+          }
+        }
+      }
+    },
+    "Used at home %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brugt hjemme %@"
+          }
+        }
+      }
+    },
     "Used so far": {
       "extractionState": "manual",
       "localizations": {
@@ -4816,6 +5410,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Version"
+          }
+        }
+      }
+    },
+    "W": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "V"
           }
         }
       }
@@ -4908,6 +5513,17 @@
         }
       }
     },
+    "Weather data by Open-Meteo.com (CC BY 4.0).": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vejrdata fra Open-Meteo.com (CC BY 4.0)."
+          }
+        }
+      }
+    },
     "Wednesdays": {
       "extractionState": "manual",
       "localizations": {
@@ -4952,6 +5568,39 @@
         }
       }
     },
+    "What the panels made: green you used at once, yellow was sold. The dots are your own use.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hvad solcellerne producerede: grønt brugte du med det samme, gult blev solgt. Prikkerne er dit eget forbrug."
+          }
+        }
+      }
+    },
+    "What the same panels would bring in a year, facing each way at %@°. Tap a direction to try it.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hvad de samme solceller ville give om året, vendt hver vej ved %@°. Tryk på en retning for at prøve den."
+          }
+        }
+      }
+    },
+    "What the same panels would bring in a year, facing each way at %lld°. Tap a direction to try it.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hvad de samme solceller ville give om året, vendt hver vej ved %lld°. Tryk på en retning for at prøve den."
+          }
+        }
+      }
+    },
     "When": {
       "extractionState": "manual",
       "localizations": {
@@ -4985,6 +5634,17 @@
         }
       }
     },
+    "Where the power goes": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hvor strømmen går hen"
+          }
+        }
+      }
+    },
     "Which meter?": {
       "extractionState": "manual",
       "localizations": {
@@ -5003,6 +5663,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hvilken størrelse?"
+          }
+        }
+      }
+    },
+    "Which way should they face?": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hvilken vej skal de vende?"
           }
         }
       }
@@ -5095,6 +5766,17 @@
         }
       }
     },
+    "Would solar panels pay?": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kan solceller betale sig?"
+          }
+        }
+      }
+    },
     "Year": {
       "extractionState": "manual",
       "localizations": {
@@ -5150,6 +5832,17 @@
         }
       }
     },
+    "Your home, from the meter's address. Tap the map if the pin is wrong: the sun data comes from this spot.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dit hjem, ud fra målerens adresse. Tryk på kortet, hvis nålen står forkert: soldata hentes for dette sted."
+          }
+        }
+      }
+    },
     "Your meter": {
       "extractionState": "manual",
       "localizations": {
@@ -5183,6 +5876,28 @@
         }
       }
     },
+    "Your own year replayed with panels on your roof and the sun that really shone there.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dit eget år afspillet med solceller på taget og den sol, der faktisk skinnede der."
+          }
+        }
+      }
+    },
+    "Your panels": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dine solceller"
+          }
+        }
+      }
+    },
     "Your power bill a month": {
       "extractionState": "manual",
       "localizations": {
@@ -5190,6 +5905,39 @@
           "stringUnit": {
             "state": "translated",
             "value": "Din elregning pr. måned"
+          }
+        }
+      }
+    },
+    "Your use": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dit forbrug"
+          }
+        }
+      }
+    },
+    "Your use from the grid": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dit forbrug fra nettet"
+          }
+        }
+      }
+    },
+    "Your use from the panels": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dit forbrug fra solcellerne"
           }
         }
       }
@@ -5278,6 +6026,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "færdig %@"
+          }
+        }
+      }
+    },
+    "east": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "øst"
           }
         }
       }
@@ -5436,6 +6195,39 @@
         }
       }
     },
+    "north": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "nord"
+          }
+        }
+      }
+    },
+    "north-east": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "nordøst"
+          }
+        }
+      }
+    },
+    "north-west": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "nordvest"
+          }
+        }
+      }
+    },
     "per 15 min": {
       "extractionState": "manual",
       "localizations": {
@@ -5465,6 +6257,39 @@
           "stringUnit": {
             "state": "translated",
             "value": "spar %@"
+          }
+        }
+      }
+    },
+    "south": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "syd"
+          }
+        }
+      }
+    },
+    "south-east": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "sydøst"
+          }
+        }
+      }
+    },
+    "south-west": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "sydvest"
           }
         }
       }
@@ -5590,6 +6415,17 @@
         }
       }
     },
+    "west": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "vest"
+          }
+        }
+      }
+    },
     "years": {
       "extractionState": "manual",
       "localizations": {
@@ -5696,6 +6532,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "★ Bedste dag"
+          }
+        }
+      }
+    },
+    "★ Sunniest day": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "★ Mest solrige dag"
           }
         }
       }

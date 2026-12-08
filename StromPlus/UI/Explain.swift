@@ -140,4 +140,14 @@ enum Explain {
 
     A battery only helps when there is a price gap to use. Once it is big enough to cover your evening use, each extra kWh mostly sits empty, so the curve flattens.
     """)
+
+    static let solar = String(localized: """
+    Strøm+ replays the last 12 months with panels on your roof.
+
+    The sun: hour by hour, how much sunlight really reached your home (Open-Meteo's weather archive). From the sun's position, Strøm+ works out how much of it falls on panels facing your way at your tilt: direct sun, light from the sky and a little reflected from the ground.
+
+    The panels: their peak power, minus the system losses, and a little less when the cells are hot.
+
+    The money: since 2024 new Danish solar systems are settled instantly. You only save on power used in the same moment it is made, so Strøm+ checks every 15 minutes against your own use. What you use saves the full price (spot, grid tariff, elafgift, VAT). The rest is sold at the spot price minus the buyer's fee; when that is below zero, the surplus is assumed switched off.
+    """)
 }

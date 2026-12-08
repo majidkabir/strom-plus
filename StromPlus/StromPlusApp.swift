@@ -26,7 +26,7 @@ struct RootView: View {
         switch Demo.screen {
         case "plan", "car", "cars": start = 1
         case let s where s.hasPrefix("usage"): start = 2
-        case "insights", "battery": start = 3
+        case "insights", "battery", "solar": start = 3
         case "settings", "onboarding": start = 4
         default: start = 0
         }
