@@ -79,6 +79,17 @@
         }
       }
     },
+    "%@ facing %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ mod %@"
+          }
+        }
+      }
+    },
     "%@ is the best way for your home.": {
       "extractionState": "manual",
       "localizations": {
@@ -185,6 +196,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ af din strøm blev brugt i billige timer. Det sparer dig **%@ om måneden**."
+          }
+        }
+      }
+    },
+    "%@ panels facing %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ paneler vendt mod %@"
           }
         }
       }
@@ -310,6 +332,17 @@
         }
       }
     },
+    "%@ × %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ × %@"
+          }
+        }
+      }
+    },
     "%@ øre/kWh": {
       "extractionState": "manual",
       "localizations": {
@@ -387,6 +420,17 @@
         }
       }
     },
+    "%lld facing %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld mod %@"
+          }
+        }
+      }
+    },
     "%lld mo": {
       "extractionState": "manual",
       "localizations": {
@@ -409,6 +453,17 @@
         }
       }
     },
+    "%lld panels facing %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld paneler vendt mod %@"
+          }
+        }
+      }
+    },
     "%lld panels, %@, facing %@": {
       "extractionState": "manual",
       "localizations": {
@@ -416,6 +471,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld paneler, %@, vendt mod %@"
+          }
+        }
+      }
+    },
+    "%lld × %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld × %@"
           }
         }
       }
@@ -845,6 +911,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Allerede på %lld %%. Intet at oplade."
+          }
+        }
+      }
+    },
+    "Another direction": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anden retning"
           }
         }
       }
@@ -3995,6 +4072,17 @@
         }
       }
     },
+    "Remove these panels": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fjern disse paneler"
+          }
+        }
+      }
+    },
     "Removes the key, the app details and the sign-in from Strøm+'s server. Also remove the key in the car: Controls → Locks.": {
       "extractionState": "manual",
       "localizations": {
@@ -5326,6 +5414,17 @@
         }
       }
     },
+    "Together %@ panels, %@. The watt figure is on the panel's data sheet (often 400–450 W).": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tilsammen %@ paneler, %@. Wattallet står på panelets datablad (ofte 400–450 W)."
+          }
+        }
+      }
+    },
     "Together %@. The watt figure is on the panel's data sheet (often 400–450 W).": {
       "extractionState": "manual",
       "localizations": {
@@ -5333,6 +5432,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tilsammen %@. Wattallet står på panelets datablad (ofte 400–450 W)."
+          }
+        }
+      }
+    },
+    "Together %lld panels, %@. The watt figure is on the panel's data sheet (often 400–450 W).": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tilsammen %lld paneler, %@. Wattallet står på panelets datablad (ofte 400–450 W)."
           }
         }
       }
@@ -5839,6 +5949,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hvad en måneds strøm koster dig, på tre måder (faste gebyrer er ikke med):\n\n• Dig nu: hvad du faktisk betalte.\n• Jævnt fordelt: de samme kWh fordelt jævnt over hver dags timer.\n• Med tipsene: hvis bilen og maskinerne herunder var startet på det billigste tidspunkt inden for 12 timer.\n\nForskellen mellem første og sidste søjle er summen af tipsene."
+          }
+        }
+      }
+    },
+    "What all your panels would bring in a year if the %@ panels now facing %@ faced each way. Tap a direction to try it.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hvad alle dine solceller ville give om året, hvis de %@ paneler, der nu vender mod %@, vendte hver vej. Tryk på en retning for at prøve den."
+          }
+        }
+      }
+    },
+    "What all your panels would bring in a year if the %lld panels now facing %@ faced each way. Tap a direction to try it.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hvad alle dine solceller ville give om året, hvis de %lld paneler, der nu vender mod %@, vendte hver vej. Tryk på en retning for at prøve den."
           }
         }
       }
