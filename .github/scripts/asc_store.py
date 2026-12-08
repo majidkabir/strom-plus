@@ -184,11 +184,15 @@ def apply():
                     call("PATCH", f"/territoryAvailabilities/{t['id']}", {"data": {"type": "territoryAvailabilities", "id": t["id"],
                                                                                   "attributes": {"available": on}}})
         except RuntimeError:
+            # Every territory has to be listed: Denmark on, the rest off.
+            territories = [t["id"] for t in get_all("/territories?limit=200")]
+            refs = [{"type": "territoryAvailabilities", "id": f"${{{t}}}"} for t in territories]
+            included = [{"type": "territoryAvailabilities", "id": f"${{{t}}}", "attributes": {"available": t == "DNK"},
+                         "relationships": {"territory": {"data": {"type": "territories", "id": t}}}} for t in territories]
             call("POST", f"{V2}/appAvailabilities", {"data": {"type": "appAvailabilities", "attributes": {"availableInNewTerritories": False},
                 "relationships": {"app": {"data": {"type": "apps", "id": a["id"]}},
-                                  "territoryAvailabilities": {"data": [{"type": "territoryAvailabilities", "id": "${dk}"}]}}},
-                "included": [{"type": "territoryAvailabilities", "id": "${dk}", "attributes": {"available": True},
-                              "relationships": {"territory": {"data": {"type": "territories", "id": "DNK"}}}}]})
+                                  "territoryAvailabilities": {"data": refs}}},
+                "included": included})
         note("Available in Denmark only")
     except RuntimeError as e:
         print(f"::warning::Availability not set: {e}")
