@@ -1,0 +1,45 @@
+name: App Store
+
+# The App Store listing (texts, screenshots, review details, availability) from store/.
+# Results show as annotations; `status` pushes store-out/status.json to the store-out branch.
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "status, apply, screenshots or submit"
+        default: status
+
+permissions:
+  contents: write
+
+jobs:
+  store:
+    runs-on: ubuntu-24.04
+    env:
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: API key
+        run: |
+          if printf '%s' "$ASC_KEY_P8" | grep -q "BEGIN PRIVATE KEY"; then
+            printf '%s\n' "$ASC_KEY_P8" > "$RUNNER_TEMP/AuthKey.p8"
+          else
+            echo "$ASC_KEY_P8" | base64 --decode > "$RUNNER_TEMP/AuthKey.p8"
+          fi
+          pip install --quiet pyjwt cryptography
+      - name: ${{ inputs.action }}
+        run: python3 .github/scripts/asc_store.py "${{ inputs.action }}"
+      - name: Publish status
+        if: always() && inputs.action == 'status'
+        run: |
+          [ -d store-out ] || exit 0
+          cd store-out
+          git init -q -b store-out
+          git config user.name "github-actions"; git config user.email "github-actions@users.noreply.github.com"
+          git add -A && git commit -qm "App Store status"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" store-out
+      - name: Remove key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/AuthKey.p8"
