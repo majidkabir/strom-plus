@@ -465,8 +465,9 @@ enum Solar {
         let day = DateFormatter()
         day.calendar = Calendar(identifier: .gregorian); day.timeZone = TimeZone(identifier: "UTC"); day.dateFormat = "yyyy-MM-dd"
         c.queryItems = [
-            .init(name: "latitude", value: String(format: "%.4f", lat)),
-            .init(name: "longitude", value: String(format: "%.4f", lon)),
+            // Rounded to about a kilometre: the weather is the same, and the exact home stays on the phone.
+            .init(name: "latitude", value: String(format: "%.2f", lat)),
+            .init(name: "longitude", value: String(format: "%.2f", lon)),
             .init(name: "start_date", value: day.string(from: from.addingTimeInterval(-86400))),
             .init(name: "end_date", value: day.string(from: to.addingTimeInterval(86400))),
             .init(name: "hourly", value: "shortwave_radiation,diffuse_radiation,direct_normal_irradiance,temperature_2m"),

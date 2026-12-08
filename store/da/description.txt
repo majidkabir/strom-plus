@@ -1,0 +1,19 @@
+Strøm+ viser, hvornår strømmen er billigst, og hvad dit eget forbrug koster.
+
+Priserne er de aktuelle priser for dit område med nettarif, elafgift og moms, så tallet på skærmen er det, du betaler.
+
+Det kan du:
+• Se prisen nu og resten af døgnet
+• Få at vide, hvornår vaskemaskine, opvaskemaskine og tørretumbler er billigst at starte
+• Planlægge opladning af elbilen i de billigste timer
+• Se dit forbrug fra Eloverblik pr. time, dag og måned, og hvad det kostede
+• Se, hvor meget du kunne spare ved at flytte forbruget til billigere timer
+• Regne på et hjemmebatteri med dine egne måneder
+• Regne på solceller med den sol, der faktisk har skinnet på dit hus, også med paneler mod flere sider og med batteri
+• Følge prisen på hjemmeskærmen med en widget
+
+Du kan prøve det hele med eksempeldata, før du forbinder din måler.
+
+Dine data bliver på telefonen. Der er ingen konto, ingen reklamer og ingen sporing. Forbruget hentes direkte fra Eloverblik med din egen nøgle, og priserne fra Energi Data Service.
+
+Strøm+ er ikke lavet af Energinet, dit netselskab eller dit elselskab. Koden er åben på GitHub.

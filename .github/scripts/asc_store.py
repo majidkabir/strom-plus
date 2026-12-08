@@ -135,9 +135,10 @@ def apply():
     call("PATCH", f"/appStoreVersions/{v['id']}", {"data": {"type": "appStoreVersions", "id": v["id"], "attributes": {
         "copyright": cfg["copyright"], "releaseType": cfg.get("releaseType", "MANUAL")}}})
 
-    review = cfg["review"]
-    review_attrs = {"contactFirstName": review["firstName"], "contactLastName": review["lastName"],
-                    "contactEmail": review["email"], "contactPhone": review["phone"],
+    # Contact details: the same as TestFlight's (kept in App Store Connect, not in this public repo).
+    beta = call("GET", f"/apps/{a['id']}/betaAppReviewDetail")["data"]["attributes"]
+    review_attrs = {"contactFirstName": beta.get("contactFirstName"), "contactLastName": beta.get("contactLastName"),
+                    "contactEmail": beta.get("contactEmail"), "contactPhone": beta.get("contactPhone"),
                     "demoAccountRequired": False, "notes": read("review", "notes.txt")}
     try:
         d = call("GET", f"/appStoreVersions/{v['id']}/appStoreReviewDetail")["data"]

@@ -1,0 +1,1 @@
+electricity,price,spot,denmark,eloverblik,solar,battery,EV,charging,energy,usage,tariff

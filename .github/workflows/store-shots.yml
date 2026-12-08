@@ -1,0 +1,86 @@
+name: Store screenshots
+
+# Pushing to a store/* branch takes the App Store screenshots: largest iPhone (6.9"),
+# demo data, Danish and English, full size, to the `store-shots` branch.
+
+on:
+  push:
+    branches: ['store/**']
+  workflow_dispatch:
+
+concurrency:
+  group: store-shots-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  shots:
+    runs-on: xcode-27
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.24'
+          cache-dependency-path: mobile/tesla/go.mod
+      - name: Build the Tesla library
+        run: mobile/tesla/build-ios.sh
+      - run: brew install xcodegen && xcodegen generate
+      - name: Pick and boot the largest iPhone
+        id: sim
+        run: |
+          UDID=$(xcrun simctl list devices available -j | python3 -c "
+          import json,sys
+          d=json.load(sys.stdin)['devices']
+          c=[x for k,v in sorted(d.items(),reverse=True) if 'iOS' in k for x in v if x['name'].startswith('iPhone') and 'Pro Max' in x['name']]
+          print(c[0]['udid']); print(c[0]['name'], file=sys.stderr)")
+          echo "udid=$UDID" >> "$GITHUB_OUTPUT"
+          xcrun simctl boot "$UDID"
+          xcrun simctl bootstatus "$UDID" -b
+          xcrun simctl status_bar "$UDID" override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3
+          xcrun simctl ui "$UDID" appearance light
+      - name: Build
+        run: |
+          set -o pipefail
+          xcodebuild build -project StromPlus.xcodeproj -scheme StromPlus -configuration Release \
+            -destination "id=${{ steps.sim.outputs.udid }}" -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO | tee build.log | grep -E "error:|\*\* BUILD" || true
+          test -d build/Build/Products/Release-iphonesimulator/StromPlus.app
+      - name: Capture
+        run: |
+          UDID=${{ steps.sim.outputs.udid }}
+          BUNDLE=com.majidkabir.stromplus
+          xcrun simctl install "$UDID" build/Build/Products/Release-iphonesimulator/StromPlus.app
+          xcrun simctl privacy "$UDID" grant notifications $BUNDLE 2>/dev/null || true
+          mkdir -p shots
+          shoot() {
+            xcrun simctl terminate "$UDID" $BUNDLE 2>/dev/null || true
+            xcrun simctl launch "$UDID" $BUNDLE -demo YES -screen "$1" ${3:+-section "$3"} $LANG_ARGS
+            sleep 10
+            xcrun simctl io "$UDID" screenshot "shots/$2.png"
+          }
+          set_shots() {
+            shoot now "$1-1-now"
+            shoot plan "$1-2-plan"
+            shoot car "$1-3-car"
+            shoot usage-hour "$1-4-usage"
+            shoot insights "$1-5-insights"
+            shoot battery "$1-6-battery"
+            shoot solar "$1-7-solar"
+            shoot solar "$1-8-solar-directions" directions
+          }
+          LANG_ARGS='-AppleLanguages (da) -AppleLocale da_DK'
+          set_shots da
+          LANG_ARGS='-AppleLanguages (en-GB) -AppleLocale en_DK'
+          set_shots en
+          ls -la shots; sips -g pixelWidth -g pixelHeight shots/da-1-now.png
+      - name: Publish to store-shots branch
+        run: |
+          mkdir /tmp/pub && cp shots/*.png /tmp/pub/
+          cd /tmp/pub
+          git init -q -b store-shots
+          git config user.name "github-actions"; git config user.email "github-actions@users.noreply.github.com"
+          git add -A && git commit -qm "Store screenshots for ${GITHUB_SHA::7}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" store-shots
