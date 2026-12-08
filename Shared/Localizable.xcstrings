@@ -1421,6 +1421,17 @@
         }
       }
     },
+    "Cheapest": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Billigst"
+          }
+        }
+      }
+    },
     "Cheapest hour": {
       "extractionState": "manual",
       "localizations": {
@@ -2407,6 +2418,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Vendt mod %@"
+          }
+        }
+      }
+    },
+    "Faint bars: the rest of the month at your average so far, %@ a day.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Svage søjler: resten af måneden med dit gennemsnit indtil nu, %@ om dagen."
           }
         }
       }
@@ -5546,6 +5568,28 @@
         }
       }
     },
+    "Trying every battery size…": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prøver alle batteristørrelser …"
+          }
+        }
+      }
+    },
+    "Trying every direction…": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prøver alle retninger …"
+          }
+        }
+      }
+    },
     "Tuesdays": {
       "extractionState": "manual",
       "localizations": {
@@ -6191,6 +6235,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Uden batteri"
+          }
+        }
+      }
+    },
+    "Working out your year with panels…": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Regner dit år med solceller ud …"
           }
         }
       }

@@ -320,6 +320,7 @@ struct BatteryView: View {
             .overlay(alignment: .topTrailing) {
                 Text("kr/kWh").font(.caption2).foregroundStyle(.secondary)
             }
+            .padding(.bottom, 8)
 
             // Energy
             Chart(rows) { h in
