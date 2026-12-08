@@ -18,6 +18,15 @@
     "violenceRealistic": "NONE",
     "violenceRealisticProlongedGraphicOrSadistic": "NONE",
     "gambling": false,
-    "unrestrictedWebAccess": false
+    "unrestrictedWebAccess": false,
+    "lootBox": false,
+    "socialMedia": false,
+    "gunsOrOtherWeapons": "NONE",
+    "userGeneratedContent": false,
+    "healthOrWellnessTopics": false,
+    "parentalControls": false,
+    "advertising": false,
+    "messagingAndChat": false,
+    "ageAssurance": false
   }
 }
