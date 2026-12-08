@@ -19,6 +19,8 @@ BUNDLE = os.environ.get("BUNDLE_ID", "com.majidkabir.stromplus")
 OUT = os.environ.get("OUT", "store-out")
 STORE = os.environ.get("STORE", "store")
 VERSION = os.environ.get("VERSION", "1.0")
+# Availability lives in API v2.
+V2 = "https://api.appstoreconnect.apple.com/v2"
 
 
 def note(t):
@@ -175,14 +177,14 @@ def apply():
         try:
             av = call("GET", f"/apps/{a['id']}/appAvailabilityV2")["data"]
             # Turn every territory off but Denmark.
-            for t in get_all(f"/appAvailabilities/{av['id']}/territoryAvailabilities?include=territory&limit=200"):
+            for t in get_all(f"{V2}/appAvailabilities/{av['id']}/territoryAvailabilities?include=territory&limit=200"):
                 tid = t["relationships"]["territory"]["data"]["id"]
                 on = tid == "DNK"
                 if t["attributes"].get("available") != on:
                     call("PATCH", f"/territoryAvailabilities/{t['id']}", {"data": {"type": "territoryAvailabilities", "id": t["id"],
                                                                                   "attributes": {"available": on}}})
         except RuntimeError:
-            call("POST", "/appAvailabilities", {"data": {"type": "appAvailabilities", "attributes": {"availableInNewTerritories": False},
+            call("POST", f"{V2}/appAvailabilities", {"data": {"type": "appAvailabilities", "attributes": {"availableInNewTerritories": False},
                 "relationships": {"app": {"data": {"type": "apps", "id": a["id"]}},
                                   "territoryAvailabilities": {"data": [{"type": "territoryAvailabilities", "id": "${dk}"}]}}},
                 "included": [{"type": "territoryAvailabilities", "id": "${dk}", "attributes": {"available": True},
