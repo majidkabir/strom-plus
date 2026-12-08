@@ -464,6 +464,17 @@
         }
       }
     },
+    "+ %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "+ %@"
+          }
+        }
+      }
+    },
     "+%@ km": {
       "extractionState": "manual",
       "localizations": {
@@ -504,6 +515,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "12 måneder"
+          }
+        }
+      }
+    },
+    "15 kWh": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "15 kWh"
           }
         }
       }
@@ -570,6 +592,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "90 dage"
+          }
+        }
+      }
+    },
+    "A 10 kWh battery adds %@ a month next to these panels, against %@ on its own.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Et batteri på 10 kWh giver %@ om måneden sammen med disse solceller, mod %@ alene."
           }
         }
       }
@@ -658,6 +691,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tilføj en bil"
+          }
+        }
+      }
+    },
+    "Add a home battery": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tilføj et hjemmebatteri"
           }
         }
       }
@@ -937,6 +981,39 @@
         }
       }
     },
+    "Battery a year": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Batteri om året"
+          }
+        }
+      }
+    },
+    "Battery alone": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Batteri alene"
+          }
+        }
+      }
+    },
+    "Battery installed": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Batteri installeret"
+          }
+        }
+      }
+    },
     "Battery level": {
       "extractionState": "manual",
       "localizations": {
@@ -977,6 +1054,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Batteriets størrelse"
+          }
+        }
+      }
+    },
+    "Battery with these panels": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Batteri med disse solceller"
           }
         }
       }
@@ -2510,6 +2598,17 @@
         }
       }
     },
+    "Given to your use a year": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Givet til dit forbrug om året"
+          }
+        }
+      }
+    },
     "Going up to %@ adds %@ a month.": {
       "extractionState": "manual",
       "localizations": {
@@ -2726,6 +2825,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Indsigt kræver nogle hele dages forbrug fra DataHub."
+          }
+        }
+      }
+    },
+    "It keeps surplus sun for the evening instead of selling it cheap, and charges from the grid when that pays.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Det gemmer overskudssol til aftenen i stedet for at sælge den billigt, og lader fra nettet, når det betaler sig."
           }
         }
       }
@@ -3093,6 +3203,17 @@
         }
       }
     },
+    "No battery yet": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Intet batteri endnu"
+          }
+        }
+      }
+    },
     "No data yet": {
       "extractionState": "manual",
       "localizations": {
@@ -3181,6 +3302,17 @@
         }
       }
     },
+    "None": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Intet"
+          }
+        }
+      }
+    },
     "Normal": {
       "extractionState": "manual",
       "localizations": {
@@ -3188,6 +3320,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Normal"
+          }
+        }
+      }
+    },
+    "Not counted: panels and battery slowly losing capacity, repairs (an inverter may need replacing), and changing prices.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ikke medregnet: at solceller og batteri langsomt mister kapacitet, reparationer (en inverter kan skulle skiftes) og ændrede priser."
           }
         }
       }
@@ -3412,6 +3555,28 @@
         }
       }
     },
+    "Panels a year": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solceller om året"
+          }
+        }
+      }
+    },
+    "Panels installed": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solceller installeret"
+          }
+        }
+      }
+    },
     "Paste": {
       "extractionState": "manual",
       "localizations": {
@@ -3551,6 +3716,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Effekt"
+          }
+        }
+      }
+    },
+    "Power %@ and round trip %@, as on the Home battery page.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Effekt %@ og virkningsgrad %@, som på siden Hjemmebatteri."
           }
         }
       }
@@ -4380,6 +4556,17 @@
         }
       }
     },
+    "Slide to add one.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Træk for at tilføje et."
+          }
+        }
+      }
+    },
     "Solar panels": {
       "extractionState": "manual",
       "localizations": {
@@ -4523,6 +4710,17 @@
         }
       }
     },
+    "Stored %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gemt %@"
+          }
+        }
+      }
+    },
     "Strøm+ %@": {
       "extractionState": "manual",
       "localizations": {
@@ -4640,6 +4838,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Abonnementer"
+          }
+        }
+      }
+    },
+    "Sun stored a year": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sol gemt om året"
           }
         }
       }
@@ -4838,6 +5047,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Batteritjekket skal bruge et par hele dages forbrug fra DataHub."
+          }
+        }
+      }
+    },
+    "The battery stored %@ of sun and gave %@ to your use later, adding %@.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Batteriet gemte %@ sol og gav %@ til dit forbrug senere, hvilket gav %@."
           }
         }
       }
@@ -5425,6 +5645,17 @@
         }
       }
     },
+    "Used at once %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brugt med det samme %@"
+          }
+        }
+      }
+    },
     "Used so far": {
       "extractionState": "manual",
       "localizations": {
@@ -5612,6 +5843,17 @@
         }
       }
     },
+    "What each battery size adds, kr a month": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hvad hver batteristørrelse giver, kr om måneden"
+          }
+        }
+      }
+    },
     "What the panels made: green you used at once, yellow was sold. The dots are your own use.": {
       "extractionState": "manual",
       "localizations": {
@@ -5740,6 +5982,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Med batteri"
+          }
+        }
+      }
+    },
+    "With panels, a battery has two ways to earn: it keeps surplus sun for later instead of selling it, and it charges from the grid in cheap hours, as on the Home battery page.\n\nEach day Strøm+ finds the best mix. Storing a kWh of sun costs what it would have sold for; using it later saves the full price of that hour, minus the battery's losses. Surplus that would have sold below zero is free to store.\n\nThe battery starts and ends each day empty, covers only your own use, and sells nothing to the grid.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Med solceller kan et batteri tjene på to måder: det gemmer overskudssol til senere i stedet for at sælge den, og det lader fra nettet i billige timer, som på siden Hjemmebatteri.\n\nHver dag finder Strøm+ den bedste blanding. At gemme en kWh sol koster det, den ville være solgt for; at bruge den senere sparer timens fulde pris minus batteriets tab. Overskud, der ville være solgt under nul, er gratis at gemme.\n\nBatteriet starter og slutter hver dag tomt, dækker kun dit eget forbrug og sælger intet til nettet."
           }
         }
       }
@@ -5964,6 +6217,17 @@
         }
       }
     },
+    "Your use from the battery": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dit forbrug fra batteriet"
+          }
+        }
+      }
+    },
     "Your use from the grid": {
       "extractionState": "manual",
       "localizations": {
@@ -6019,6 +6283,17 @@
         }
       }
     },
+    "a month on top of the panels": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "om måneden oven i solcellerne"
+          }
+        }
+      }
+    },
     "add-on": {
       "extractionState": "manual",
       "localizations": {
@@ -6037,6 +6312,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "alt inkl."
+          }
+        }
+      }
+    },
+    "and a %@ battery": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "og et batteri på %@"
           }
         }
       }
@@ -6180,6 +6466,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "kr"
+          }
+        }
+      }
+    },
+    "kr a month": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "kr om måneden"
           }
         }
       }

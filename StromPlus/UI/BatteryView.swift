@@ -14,7 +14,7 @@ struct BatteryView: View {
     @State private var inputs: [BatteryDayInput] = []
     @State private var study: BatteryStudy?
     @State private var dayIndex: Int?
-    @State private var pickedMonth: Date?
+    @State private var pickedMonth: String?
     @State private var pickedSize: Double?
 
     /// Screenshots show the payback chart with a sample price.
@@ -149,14 +149,14 @@ struct BatteryView: View {
 
     private func monthsCard(_ s: BatteryStudy) -> some View {
         let rows = s.months(size)
-        let picked = rows.first { Time.calendar.isDate($0.month, equalTo: pickedMonth ?? .distantPast, toGranularity: .month) } ?? rows.last
+        let picked = rows.first { Format.monthKey($0.month) == pickedMonth } ?? rows.last
         return Card {
             CardTitle(title: "Month by month", subtitle: "Each bar is what your use cost. The green top is what the battery takes off.")
             Chart {
                 ForEach(rows) { m in
-                    BarMark(x: .value("Month", m.month, unit: .month), y: .value("With battery", m.costAfter))
+                    BarMark(x: .value("Month", Format.monthKey(m.month)), y: .value("With battery", m.costAfter))
                         .foregroundStyle(Theme.spot.opacity(picked?.month == m.month ? 0.9 : 0.55))
-                    BarMark(x: .value("Month", m.month, unit: .month), y: .value("Saved", m.saving))
+                    BarMark(x: .value("Month", Format.monthKey(m.month)), y: .value("Saved", m.saving))
                         .foregroundStyle(Theme.saving.opacity(picked?.month == m.month ? 1 : 0.75))
                         .cornerRadius(4)
                         .annotation(position: .top, spacing: 2) {
@@ -176,9 +176,9 @@ struct BatteryView: View {
                 }
             }
             .chartXAxis {
-                // Mid-month, labelled in Danish time: month starts are a UTC day earlier and slip back a month.
+                // One category per month: a date axis groups months in UTC and slips a month.
                 AxisMarks(values: monthTicks(rows)) { v in
-                    AxisValueLabel { if let d = v.as(Date.self) { Text(Format.monthShort(d)) } }
+                    AxisValueLabel { if let k = v.as(String.self), let m = rows.first(where: { Format.monthKey($0.month) == k }) { Text(Format.monthShort(m.month)) } }
                 }
             }
             .environment(\.timeZone, Time.zone)
@@ -204,9 +204,9 @@ struct BatteryView: View {
     }
 
     /// Every month, or every other one counted back from the newest so the newest is always labelled.
-    private func monthTicks(_ rows: [BatteryMonth]) -> [Date] {
+    private func monthTicks(_ rows: [BatteryMonth]) -> [String] {
         let step = rows.count > 6 ? 2 : 1
-        return rows.reversed().enumerated().filter { $0.offset % step == 0 }.map { $0.element.month.addingTimeInterval(15 * 86400) }
+        return rows.reversed().enumerated().filter { $0.offset % step == 0 }.map { Format.monthKey($0.element.month) }
     }
 
     // MARK: - Size
@@ -475,6 +475,7 @@ struct BatteryView: View {
 struct BatteryGlyph: View {
     let fill: Double
     let label: String
+    var color: Color = Theme.saving
 
     var body: some View {
         GeometryReader { geo in
@@ -482,9 +483,9 @@ struct BatteryGlyph: View {
             HStack(spacing: 2) {
                 ZStack(alignment: .leading) {
                     RoundedRectangle(cornerRadius: 9, style: .continuous)
-                        .strokeBorder(Theme.saving, lineWidth: 2.5)
+                        .strokeBorder(color, lineWidth: 2.5)
                     RoundedRectangle(cornerRadius: 6, style: .continuous)
-                        .fill(LinearGradient(colors: [Theme.saving.opacity(0.75), Theme.saving], startPoint: .leading, endPoint: .trailing))
+                        .fill(LinearGradient(colors: [color.opacity(0.75), color], startPoint: .leading, endPoint: .trailing))
                         .frame(width: max(6, (w - 10) * min(1, max(0, fill))))
                         .padding(5)
                     Text(label)
@@ -496,7 +497,7 @@ struct BatteryGlyph: View {
                 }
                 .frame(width: w, height: h)
                 RoundedRectangle(cornerRadius: 2)
-                    .fill(Theme.saving)
+                    .fill(color)
                     .frame(width: 5, height: h * 0.36)
             }
             .animation(.snappy, value: fill)

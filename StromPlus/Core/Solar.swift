@@ -178,23 +178,6 @@ enum Solar {
         return out
     }
 
-    /// A day with panels, hour by hour for the chart.
-    struct Day: Sendable, Identifiable {
-        var day: Date
-        var hours: [Date]
-        var use: [Double]
-        var produced: [Double]
-        var selfUsed: [Double]
-        var price: [Double]
-        var level: [Level]
-        var saved: Double
-        var earned: Double
-        var id: Date { day }
-        var totalProduced: Double { produced.reduce(0, +) }
-        var totalSelf: Double { selfUsed.reduce(0, +) }
-        var gain: Double { saved + earned }
-    }
-
     struct Totals: Sendable, Hashable {
         var days = 0
         var used = 0.0
@@ -241,67 +224,153 @@ enum Solar {
         return t
     }
 
-    static func day(_ d: DayInput, _ sun: SunData, _ geo: SunGeometry, _ s: SolarSetup) -> Day? {
-        var hours: [Date] = [], use: [Double] = [], prod: [Double] = [], own: [Double] = [], price: [Double] = [], level: [Level] = []
-        var saved = 0.0, earned = 0.0
+    /// A day hour by hour: what the panels cover at once (checked per quarter), what's left, and the surplus.
+    struct Hours: Sendable {
+        var starts: [Date] = []
+        var use: [Double] = []
+        var produced: [Double] = []
+        var selfUsed: [Double] = []
+        var price: [Double] = []
+        var level: [Level] = []
+        var energy: [EnergyHour] = []
+        var saved = 0.0
+        var earned = 0.0
+    }
+
+    static func hours(_ d: DayInput, _ sun: SunData, _ geo: SunGeometry, _ s: SolarSetup) -> Hours? {
+        var h = Hours()
         var q = 0
         while q < d.use.count {
             let start = Time.date(d.first + q)
             guard let i = sun.index(hourStarting: start) else { return nil }
             let pv = energy(sun, geo, i, s) / 4
-            var u = 0.0, p = 0.0, o = 0.0, pr = 0.0, n = 0
+            var u = 0.0, own = 0.0, cost = 0.0, plain = 0.0, left = 0.0
+            var paid = 0.0, paidValue = 0.0, free = 0.0, n = 0
             for k in q..<min(q + 4, d.use.count) {
-                let ok = min(d.use[k], pv)
-                u += d.use[k]; p += pv; o += ok; pr += d.price[k]; n += 1
-                saved += ok * d.price[k]
+                let o = min(d.use[k], pv), surplus = pv - o
+                u += d.use[k]; own += o; left += d.use[k] - o
+                cost += (d.use[k] - o) * d.price[k]; plain += d.price[k]; n += 1
+                h.saved += o * d.price[k]
                 let sale = d.spot[k] - s.saleFeeOre / 100
-                if sale > 0 { earned += (pv - ok) * sale }
+                if sale > 0 { paid += surplus; paidValue += surplus * sale; h.earned += surplus * sale } else { free += surplus }
             }
-            hours.append(start); use.append(u); prod.append(p); own.append(o)
-            price.append(pr / Double(n)); level.append(d.level[q])
+            // The price a battery would save: weighted by the use still left, as that is what it covers.
+            let price = left > 0.0001 ? cost / left : plain / Double(n)
+            h.starts.append(start); h.use.append(u); h.produced.append(pv * Double(n)); h.selfUsed.append(own)
+            h.price.append(price); h.level.append(d.level[q])
+            h.energy.append(EnergyHour(load: left, price: price, paidSurplus: paid, sale: paid > 0 ? paidValue / paid : 0, freeSurplus: free))
             q += 4
         }
-        return Day(day: d.day, hours: hours, use: use, produced: prod, selfUsed: own, price: price, level: level, saved: saved, earned: earned)
+        return h
+    }
+
+    /// A day with panels (and a battery, if any), for the chart.
+    struct Day: Sendable, Identifiable {
+        var day: Date
+        var h: Hours
+        var battery: BatteryPlan?
+        var id: Date { day }
+        var totalProduced: Double { h.produced.reduce(0, +) }
+        var totalSelf: Double { h.selfUsed.reduce(0, +) }
+        var fromBattery: Double { battery?.toHome.reduce(0, +) ?? 0 }
+        var stored: Double { battery?.fromSun.reduce(0, +) ?? 0 }
+        var gain: Double { h.saved + h.earned + (battery?.gain ?? 0) }
+    }
+
+    static func day(_ d: DayInput, _ sun: SunData, _ geo: SunGeometry, _ s: SolarSetup, battery: BatterySpec?) -> Day? {
+        guard let h = hours(d, sun, geo, s) else { return nil }
+        return Day(day: d.day, h: h, battery: battery.map { Battery.plan(h.energy, $0) })
     }
 
     // MARK: The study
+
+    /// What a battery adds a year, for one size: next to the panels, and on its own (grid charging only).
+    struct BatteryGain: Sendable, Hashable {
+        var size: Double
+        var withPanels: Double
+        var alone: Double
+    }
 
     struct Study: Sendable {
         var setup: SolarSetup
         var months: [Month]
         var total: Totals
-        /// Gain a year for panels facing each way, at the chosen tilt (azimuth → kr).
+        /// Gain a year for panels facing each way, at the chosen tilt.
         var directions: [(azimuth: Double, gain: Double)]
         /// The day the panels made the most.
         var sunniest: Int?
-        var perYear: Double { total.days > 0 ? total.gain / Double(total.days) * 365 : 0 }
+        /// The chosen battery next to the panels: kr a year, kWh a year stored from the sun and given to the home.
+        var battery: BatterySpec?
+        var batteryPerYear = 0.0
+        var storedPerYear = 0.0
+        var fromBatteryPerYear = 0.0
+        var batteryCurve: [BatteryGain] = []
+
+        var panelsPerYear: Double { total.days > 0 ? total.gain / Double(total.days) * 365 : 0 }
+        var perYear: Double { panelsPerYear + batteryPerYear }
         var producedPerYear: Double { total.days > 0 ? total.produced / Double(total.days) * 365 : 0 }
     }
 
     static let directionSet: [Double] = [-180, -135, -90, -45, 0, 45, 90, 135]
+    static let batterySizes: [Double] = [2.5, 5, 7.5, 10, 12.5, 15]
 
-    static func study(_ days: [DayInput], _ sun: SunData, _ s: SolarSetup) -> Study {
+    static func study(_ days: [DayInput], _ sun: SunData, _ s: SolarSetup, battery: BatterySpec?, kW: Double, roundTrip: Double) -> Study {
         let geo = SunGeometry(sun)
         var byMonth: [Date: Totals] = [:]
         var total = Totals()
         var best = 0.0, sunniest: Int?
+        var hourly: [Hours] = []
         for (k, d) in days.enumerated() {
-            guard let t = run(d, sun, geo, s) else { continue }
+            guard let t = run(d, sun, geo, s), let h = hours(d, sun, geo, s) else { continue }
             let m = Time.calendar.dateInterval(of: .month, for: d.day)?.start ?? d.day
             byMonth[m] = (byMonth[m] ?? Totals()) + t
             total = total + t
+            hourly.append(h)
             if t.produced > best { best = t.produced; sunniest = k }
         }
-        var gains = [Double](repeating: 0, count: directionSet.count)
+        let days365 = Double(total.days)
+        func perYear(_ x: Double) -> Double { days365 > 0 ? x / days365 * 365 : 0 }
+
+        // Directions, and battery sizes with and without panels, side by side on all cores.
+        let jobs = directionSet.count + batterySizes.count
+        var results = [Double](repeating: 0, count: jobs), alone = [Double](repeating: 0, count: jobs)
         let lock = NSLock()
-        DispatchQueue.concurrentPerform(iterations: directionSet.count) { j in
-            var g = Totals()
-            for d in days { if let t = run(d, sun, geo, s, azimuth: directionSet[j]) { g = g + t } }
-            let v = g.days > 0 ? g.gain / Double(g.days) * 365 : 0
-            lock.lock(); gains[j] = v; lock.unlock()
+        DispatchQueue.concurrentPerform(iterations: jobs) { j in
+            if j < directionSet.count {
+                var g = Totals()
+                for d in days { if let t = run(d, sun, geo, s, azimuth: directionSet[j]) { g = g + t } }
+                let v = g.days > 0 ? g.gain / Double(g.days) * 365 : 0
+                lock.lock(); results[j] = v; lock.unlock()
+            } else {
+                let spec = BatterySpec(kWh: batterySizes[j - directionSet.count], kW: kW, roundTrip: roundTrip)
+                var with = 0.0, without = 0.0
+                for h in hourly {
+                    with += Battery.plan(h.energy, spec).gain
+                    // Without panels all use is load and nothing is left over.
+                    let plain = zip(h.use, h.energy).map { EnergyHour(load: $0, price: $1.price, paidSurplus: 0, sale: 0, freeSurplus: 0) }
+                    without += Battery.plan(plain, spec).gain
+                }
+                let (w, a) = (days365 > 0 ? with / days365 * 365 : 0, days365 > 0 ? without / days365 * 365 : 0)
+                lock.lock(); results[j] = w; alone[j] = a; lock.unlock()
+            }
         }
-        return Study(setup: s, months: byMonth.map { Month(month: $0.key, t: $0.value) }.sorted { $0.month < $1.month },
-                     total: total, directions: zip(directionSet, gains).map { ($0, $1) }, sunniest: sunniest)
+        var study = Study(setup: s, months: byMonth.map { Month(month: $0.key, t: $0.value) }.sorted { $0.month < $1.month },
+                          total: total, directions: zip(directionSet, results).map { ($0, $1) }, sunniest: sunniest)
+        study.batteryCurve = batterySizes.enumerated().map { k, size in
+            BatteryGain(size: size, withPanels: results[directionSet.count + k], alone: alone[directionSet.count + k])
+        }
+        if let battery, battery.kWh > 0 {
+            var gain = 0.0, stored = 0.0, given = 0.0
+            for h in hourly {
+                let p = Battery.plan(h.energy, battery)
+                gain += p.gain; stored += p.fromSun.reduce(0, +); given += p.toHome.reduce(0, +)
+            }
+            study.battery = battery
+            study.batteryPerYear = perYear(gain)
+            study.storedPerYear = perYear(stored)
+            study.fromBatteryPerYear = perYear(given)
+        }
+        return study
     }
 
     // MARK: Fetching the sun

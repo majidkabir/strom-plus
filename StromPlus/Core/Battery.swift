@@ -184,7 +184,7 @@ enum Battery {
     static func simulate(_ d: BatteryDayInput, _ spec: BatterySpec) -> BatteryDay {
         let n = d.use.count
         let eta = spec.stepEfficiency
-        var g = Flow(nodes: n + 2)
+        var g = CostFlow(nodes: n + 2)
         let source = n, sink = n + 1
         var chargeEdge = [Int](), dischargeEdge = [Int](), keepEdge = [Int]()
         for h in 0..<n {
@@ -215,9 +215,77 @@ enum Battery {
     }
 }
 
+// MARK: - With solar panels
+
+/// An hour of a day with panels: what's still needed from the grid after the panels, and the surplus.
+struct EnergyHour: Sendable {
+    /// kWh of use the panels didn't cover.
+    var load: Double
+    /// Full price of a kWh this hour.
+    var price: Double
+    /// Surplus that would have been sold, and what a kWh of it earns.
+    var paidSurplus: Double
+    var sale: Double
+    /// Surplus that earns nothing (sale price at or below zero).
+    var freeSurplus: Double
+}
+
+/// What a battery does on a day with panels.
+struct BatteryPlan: Sendable {
+    /// kWh into the battery from the grid and from the panels, per hour.
+    var fromGrid: [Double]
+    var fromSun: [Double]
+    /// kWh the battery gave to the home, per hour.
+    var toHome: [Double]
+    /// kWh in the battery at the end of each hour.
+    var stored: [Double]
+    /// kr the battery adds on this day: use it covers, minus grid charging and sales given up.
+    var gain: Double
+
+    static func none(_ n: Int) -> BatteryPlan {
+        let z = [Double](repeating: 0, count: n)
+        return BatteryPlan(fromGrid: z, fromSun: z, toHome: z, stored: z, gain: 0)
+    }
+}
+
+extension Battery {
+    /// The best use of a battery next to panels on one day (starting and ending empty): it can store surplus
+    /// sun (giving up its sale) or charge from the grid, and covers use the panels didn't.
+    /// A minimum-cost flow, checked against an LP solver.
+    static func plan(_ hours: [EnergyHour], _ spec: BatterySpec) -> BatteryPlan {
+        let n = hours.count
+        guard n > 0, spec.kWh > 0 else { return .none(n) }
+        let eta = spec.stepEfficiency
+        var g = CostFlow(nodes: 2 * n + 2)
+        let source = 2 * n, sink = 2 * n + 1
+        var grid = [Int](), paid = [Int](), free = [Int](), out = [Int](), keep = [Int]()
+        for (h, x) in hours.enumerated() {
+            let into = n + h
+            grid.append(g.add(source, into, cap: spec.kW * eta, cost: x.price / eta))
+            paid.append(g.add(source, into, cap: x.paidSurplus * eta, cost: max(0, x.sale) / eta))
+            free.append(g.add(source, into, cap: x.freeSurplus * eta, cost: 0))
+            _ = g.add(into, h, cap: spec.kW * eta, cost: 0)
+            out.append(g.add(h, sink, cap: min(spec.kW, x.load) / eta, cost: -x.price * eta))
+            if h + 1 < n { keep.append(g.add(h, h + 1, cap: spec.kWh, cost: 0)) }
+        }
+        g.run(source, sink)
+        var p = BatteryPlan.none(n)
+        for h in 0..<n {
+            p.fromGrid[h] = g.flow(grid[h]) / eta
+            p.fromSun[h] = (g.flow(paid[h]) + g.flow(free[h])) / eta
+            p.toHome[h] = g.flow(out[h]) * eta
+            p.stored[h] = h + 1 < n ? g.flow(keep[h]) : 0
+            let x = hours[h]
+            p.gain += p.toHome[h] * x.price - p.fromGrid[h] * x.price - g.flow(paid[h]) / eta * max(0, x.sale)
+        }
+        if p.gain < 0 { return .none(n) }
+        return p
+    }
+}
+
 /// A small minimum-cost flow (successive shortest paths with a queue-based Bellman-Ford), for a day's
 /// 23-25 hours. It only sends flow while a path still lowers the cost.
-private struct Flow {
+struct CostFlow {
     private var to: [Int] = [], cap: [Double] = [], cost: [Double] = [], start: [Double] = []
     private var edges: [[Int]]
 

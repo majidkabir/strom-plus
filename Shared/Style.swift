@@ -103,6 +103,9 @@ enum Format {
     private static let monthAbbr = formatter("MMM")
     /// "Jan", in Danish time (chart axes).
     static func monthShort(_ date: Date) -> String { monthAbbr.string(from: date) }
+    private static let monthKeyFormat = formatter("yyyy-MM")
+    /// "2026-03", in Danish time: a month as a chart category.
+    static func monthKey(_ date: Date) -> String { monthKeyFormat.string(from: date) }
     /// "December"
     static func monthName(_ date: Date) -> String { monthOnly.string(from: date) }
 }
