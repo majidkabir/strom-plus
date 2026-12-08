@@ -3951,6 +3951,17 @@
         }
       }
     },
+    "Privacy policy": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privatlivspolitik"
+          }
+        }
+      }
+    },
     "Production": {
       "extractionState": "manual",
       "localizations": {
@@ -5586,6 +5597,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Typiske tal for modellen. Tryk på Rediger for at tilpasse til din bil."
+          }
+        }
+      }
+    },
+    "Unofficial and open source, with no account, ads or tracking. Prices: Energi Data Service (Energinet, CC BY 4.0). Usage and tariffs: DataHub through Eloverblik. Solar: weather from Open-Meteo for your area. Your data stays on your phone.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uofficiel og open source, uden konto, reklamer eller sporing. Priser: Energi Data Service (Energinet, CC BY 4.0). Forbrug og tariffer: DataHub via Eloverblik. Solceller: vejr fra Open-Meteo for dit område. Dine data bliver på din telefon."
           }
         }
       }

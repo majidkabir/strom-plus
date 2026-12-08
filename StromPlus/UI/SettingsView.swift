@@ -153,11 +153,14 @@ struct SettingsView: View {
             Link(destination: URL(string: "https://eloverblik.dk")!) {
                 Label("eloverblik.dk", systemImage: "safari")
             }
+            Link(destination: URL(string: "https://majidkabir.github.io/strom/privacy.html")!) {
+                Label("Privacy policy", systemImage: "hand.raised")
+            }
             LabeledContent("Version", value: Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "")
         } header: {
             Text("About")
         } footer: {
-            Text("Unofficial and open source. Prices: Energi Data Service (Energinet, CC BY 4.0). Usage and tariffs: DataHub through Eloverblik. Nothing leaves your phone except the calls to those two services.")
+            Text("Unofficial and open source, with no account, ads or tracking. Prices: Energi Data Service (Energinet, CC BY 4.0). Usage and tariffs: DataHub through Eloverblik. Solar: weather from Open-Meteo for your area. Your data stays on your phone.")
         }
     }
 }

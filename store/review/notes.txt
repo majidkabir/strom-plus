@@ -1,0 +1,7 @@
+No account or login is needed.
+
+To see the app with data, open Settings and tap "Explore with sample data". Every screen then shows a year of sample prices and usage; "Leave sample data" switches back.
+
+With real data, the app reads the user's own electricity use from Eloverblik (Denmark's official meter data service) using a token the user creates on eloverblik.dk. Prices come from Energi Data Service (Energinet, open data). The solar page fetches past weather for the home's area from Open-Meteo. There is no server of our own: everything is stored on the device.
+
+The app is for Danish households only and is offered in Denmark only.

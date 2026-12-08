@@ -1,0 +1,19 @@
+Strøm+ shows when electricity is cheapest in Denmark and what your own use costs.
+
+Prices are the current prices for your area with grid tariff, electricity tax and VAT, so the number on screen is what you pay.
+
+What you can do:
+• See the price now and for the rest of the day
+• Find the cheapest time to start the washing machine, dishwasher or dryer
+• Plan charging your electric car in the cheapest hours
+• See your use from Eloverblik by hour, day and month, and what it cost
+• See how much you could save by moving use to cheaper hours
+• Work out whether a home battery would pay, from your own months
+• Work out solar panels with the sun that really shone on your house, with panels facing several ways and with a battery
+• Follow the price on your home screen with a widget
+
+You can try everything with sample data before connecting your meter.
+
+Your data stays on your phone. There is no account, no ads and no tracking. Your use comes straight from Eloverblik with your own key, and prices from Energi Data Service.
+
+Strøm+ is not made by Energinet, your grid company or your electricity supplier. The code is open on GitHub.
