@@ -981,6 +981,17 @@
         }
       }
     },
+    "Battery a year": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Batteri om året"
+          }
+        }
+      }
+    },
     "Battery alone": {
       "extractionState": "manual",
       "localizations": {
@@ -3544,6 +3555,17 @@
         }
       }
     },
+    "Panels a year": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solceller om året"
+          }
+        }
+      }
+    },
     "Panels installed": {
       "extractionState": "manual",
       "localizations": {
@@ -5817,6 +5839,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hvad en måneds strøm koster dig, på tre måder (faste gebyrer er ikke med):\n\n• Dig nu: hvad du faktisk betalte.\n• Jævnt fordelt: de samme kWh fordelt jævnt over hver dags timer.\n• Med tipsene: hvis bilen og maskinerne herunder var startet på det billigste tidspunkt inden for 12 timer.\n\nForskellen mellem første og sidste søjle er summen af tipsene."
+          }
+        }
+      }
+    },
+    "What each battery size adds, kr a month": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hvad hver batteristørrelse giver, kr om måneden"
           }
         }
       }

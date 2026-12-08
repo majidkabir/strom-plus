@@ -154,9 +154,9 @@ struct BatteryView: View {
             CardTitle(title: "Month by month", subtitle: "Each bar is what your use cost. The green top is what the battery takes off.")
             Chart {
                 ForEach(rows) { m in
-                    BarMark(x: .value("Month", m.month, unit: .month), y: .value("With battery", m.costAfter))
+                    BarMark(x: .value("Month", m.month.addingTimeInterval(15 * 86400), unit: .month), y: .value("With battery", m.costAfter))
                         .foregroundStyle(Theme.spot.opacity(picked?.month == m.month ? 0.9 : 0.55))
-                    BarMark(x: .value("Month", m.month, unit: .month), y: .value("Saved", m.saving))
+                    BarMark(x: .value("Month", m.month.addingTimeInterval(15 * 86400), unit: .month), y: .value("Saved", m.saving))
                         .foregroundStyle(Theme.saving.opacity(picked?.month == m.month ? 1 : 0.75))
                         .cornerRadius(4)
                         .annotation(position: .top, spacing: 2) {

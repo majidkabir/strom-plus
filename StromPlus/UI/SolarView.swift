@@ -187,8 +187,13 @@ struct SolarView: View {
 
             HStack(spacing: 12) {
                 Stat(value: Format.kWh(s.producedPerYear), label: "Made a year")
-                Stat(value: Format.krRound(t.days > 0 ? t.saved / Double(t.days) * 365 : 0), label: "Saved a year", tint: Theme.saving)
-                Stat(value: Format.krRound(t.days > 0 ? t.earned / Double(t.days) * 365 : 0), label: "Sold a year")
+                if s.battery != nil {
+                    Stat(value: Format.krRound(s.panelsPerYear), label: "Panels a year", tint: Theme.saving)
+                    Stat(value: Format.krRound(s.batteryPerYear), label: "Battery a year", tint: .teal)
+                } else {
+                    Stat(value: Format.krRound(t.days > 0 ? t.saved / Double(t.days) * 365 : 0), label: "Saved a year", tint: Theme.saving)
+                    Stat(value: Format.krRound(t.days > 0 ? t.earned / Double(t.days) * 365 : 0), label: "Sold a year")
+                }
             }
             Text("Covers \(Format.percent(t.used > 0 ? min(1, (t.selfUsed + s.fromBatteryPerYear / 365 * Double(t.days)) / t.used) : 0)) of your own use. Your use and prices, with the sun that shone on your home over the same \(s.months.count) months.")
                 .font(.footnote).foregroundStyle(.secondary)
@@ -274,12 +279,12 @@ struct SolarView: View {
             CardTitle(title: "Month by month", subtitle: "What the panels made: green you used at once, yellow was sold. The dots are your own use.")
             Chart {
                 ForEach(rows) { m in
-                    BarMark(x: .value("Month", m.month, unit: .month), y: .value("kWh", m.t.selfUsed))
+                    BarMark(x: .value("Month", m.month.addingTimeInterval(15 * 86400), unit: .month), y: .value("kWh", m.t.selfUsed))
                         .foregroundStyle(Theme.saving.opacity(picked?.month == m.month ? 1 : 0.8))
-                    BarMark(x: .value("Month", m.month, unit: .month), y: .value("kWh", m.t.produced - m.t.selfUsed))
+                    BarMark(x: .value("Month", m.month.addingTimeInterval(15 * 86400), unit: .month), y: .value("kWh", m.t.produced - m.t.selfUsed))
                         .foregroundStyle(Theme.sun.opacity(picked?.month == m.month ? 1 : 0.75))
                         .cornerRadius(4)
-                    PointMark(x: .value("Month", m.month, unit: .month), y: .value("Use", m.t.used))
+                    PointMark(x: .value("Month", m.month.addingTimeInterval(15 * 86400), unit: .month), y: .value("Use", m.t.used))
                         .foregroundStyle(Color.secondary)
                         .symbolSize(28)
                 }
@@ -370,6 +375,7 @@ struct SolarView: View {
                 }
             }
 
+            Text("What each battery size adds, kr a month").font(.caption.weight(.semibold)).foregroundStyle(.secondary)
             Chart {
                 ForEach(curve, id: \.size) { g in
                     LineMark(x: .value("Size", g.size), y: .value("kr", g.withPanels / 12), series: .value("Kind", "with"))
@@ -406,7 +412,6 @@ struct SolarView: View {
             }
             .dynamicTypeSize(...DynamicTypeSize.xxLarge)
             .frame(height: 150)
-            .overlay(alignment: .topTrailing) { Text("kr a month").font(.caption2).foregroundStyle(.secondary) }
 
             HStack(spacing: 12) {
                 Legend(color: .teal, text: "Battery with these panels")
