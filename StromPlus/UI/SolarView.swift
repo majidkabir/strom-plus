@@ -6,7 +6,7 @@ import MapKit
 /// your home and the panels you describe.
 struct SolarView: View {
     @EnvironmentObject private var store: DataStore
-    @State private var setup = SolarSetup.load()
+    @State private var setup = Demo.isOn ? SolarSetup.demo : SolarSetup.load()
     @AppStorage("solar.price") private var panelPrice = 0.0
     /// A battery next to the panels (0 = none); its power and efficiency are the Home battery page's.
     @AppStorage("solar.battery") private var batterySize = 0.0
@@ -18,6 +18,8 @@ struct SolarView: View {
     @State private var inputs: [Solar.DayInput] = []
     @State private var study: Solar.Study?
     @State private var dayIndex: Int?
+    /// The panel group being edited (and turned by the direction compass).
+    @State private var selected = 0
     @State private var pickedMonth: String?
     @State private var problem: String?
     @State private var loading = false
@@ -69,11 +71,11 @@ struct SolarView: View {
         // Screenshots show the page with a battery.
         .onAppear { if Demo.screenshots && batterySize == 0 { batterySize = 10 } }
         .task(id: "\(setup.latitude ?? 0)-\(setup.longitude ?? 0)-\(store.revision)") { await loadSun() }
-        .task(id: StudyKey(setup: setup, sunHours: sun?.count ?? 0, days: inputs.count, battery: batterySize, kW: kW, roundTrip: roundTrip)) { await runStudy() }
+        .task(id: StudyKey(setup: setup, sunHours: sun?.count ?? 0, days: inputs.count, focus: group, battery: batterySize, kW: kW, roundTrip: roundTrip)) { await runStudy() }
     }
 
     private struct StudyKey: Equatable {
-        var setup: SolarSetup; var sunHours: Int; var days: Int
+        var setup: SolarSetup; var sunHours: Int; var days: Int; var focus: Int
         var battery: Double; var kW: Double; var roundTrip: Double
     }
 
@@ -117,8 +119,8 @@ struct SolarView: View {
 
     private func runStudy() async {
         guard let sun, !inputs.isEmpty else { return }
-        let (days, s, b, kW, rt) = (inputs, setup, batterySpec, kW, roundTrip)
-        let result = await Task.detached(priority: .userInitiated) { Solar.study(days, sun, s, battery: b, kW: kW, roundTrip: rt) }.value
+        let (days, s, b, kW, rt, focus) = (inputs, setup, batterySpec, kW, roundTrip, group)
+        let result = await Task.detached(priority: .userInitiated) { Solar.study(days, sun, s, focus: focus, battery: b, kW: kW, roundTrip: rt) }.value
         guard !Task.isCancelled else { return }
         study = result
         if dayIndex == nil || !(inputs.indices.contains(dayIndex!)) { dayIndex = result.sunniest ?? inputs.indices.last }
@@ -127,6 +129,17 @@ struct SolarView: View {
     private var currentDay: Solar.Day? {
         guard let sun, let i = dayIndex, inputs.indices.contains(i) else { return nil }
         return Solar.day(inputs[i], sun, SunGeometryCache.shared.geometry(sun), setup, battery: batterySpec)
+    }
+
+    /// The chosen group, always a valid index.
+    private var group: Int { min(selected, setup.groups.count - 1) }
+    private var current: Binding<PanelGroup> { $setup.groups[group] }
+
+    /// "south and west" for the hero line.
+    private var facingText: String {
+        var names: [String] = []
+        for g in setup.groups { let n = Compass.name(g.azimuth); if !names.contains(n) { names.append(n) } }
+        return ListFormatter.localizedString(byJoining: names)
     }
 
     private var kWpText: String { Format.number(setup.kWp, digits: 1) + "\u{00A0}kWp" }
@@ -141,10 +154,10 @@ struct SolarView: View {
         let soldShare = max(0, 1 - ownShare - storedShare)
         return Card {
             HStack(alignment: .center, spacing: 16) {
-                PanelGlyph(tilt: setup.tilt)
+                PanelGlyph(tilt: setup.groups[0].tilt)
                     .frame(width: 84, height: 64)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("\(setup.panels) panels, \(kWpText), facing \(Compass.name(setup.azimuth))")
+                    Text("\(setup.panels) panels, \(kWpText), facing \(facingText)")
                         .font(.subheadline).foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
                     if s.battery != nil {
@@ -206,30 +219,31 @@ struct SolarView: View {
     private var panelsCard: some View {
         Card {
             CardTitle(title: "Your panels", subtitle: "Describe the panels you're thinking of. Everything updates as you change it.", info: Explain.solar)
-            Stepper(value: $setup.panels, in: 1...80) {
+            groupPicker
+            Stepper(value: current.panels, in: 1...80) {
                 HStack {
                     Text("Panels")
                     Spacer()
-                    Text("\(setup.panels)").monospacedDigit().foregroundStyle(.secondary)
+                    Text("\(setup.groups[group].panels)").monospacedDigit().foregroundStyle(.secondary)
                 }
             }
-            Stepper(value: $setup.wattPeak, in: 200...700, step: 10) {
+            Stepper(value: current.wattPeak, in: 200...700, step: 10) {
                 HStack {
                     Text("Each panel")
                     Spacer()
-                    Text("\(Format.number(setup.wattPeak)) W").monospacedDigit().foregroundStyle(.secondary)
+                    Text("\(Format.number(setup.groups[group].wattPeak)) W").monospacedDigit().foregroundStyle(.secondary)
                 }
             }
-            Text("Together \(kWpText). The watt figure is on the panel's data sheet (often 400–450 W).")
+            Text("Together \(setup.panels) panels, \(kWpText). The watt figure is on the panel's data sheet (often 400–450 W).")
                 .font(.footnote).foregroundStyle(.secondary)
 
             Divider()
             HStack(alignment: .center, spacing: 18) {
-                DirectionDial(azimuth: $setup.azimuth)
+                DirectionDial(groups: setup.groups, selected: group, azimuth: current.azimuth)
                     .frame(width: 150, height: 150)
                 VStack(alignment: .leading, spacing: 6) {
                     Text("Facing").font(.caption).foregroundStyle(.secondary)
-                    Text(Compass.name(setup.azimuth).capitalized).font(.title3.weight(.semibold))
+                    Text(Compass.name(setup.groups[group].azimuth).capitalized).font(.title3.weight(.semibold))
                     Text("Drag the panel around the house.").font(.footnote).foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
                 }
@@ -238,23 +252,33 @@ struct SolarView: View {
 
             Divider()
             HStack(spacing: 14) {
-                PanelGlyph(tilt: setup.tilt)
+                PanelGlyph(tilt: setup.groups[group].tilt)
                     .frame(width: 70, height: 50)
                 VStack(alignment: .leading, spacing: 2) {
                     HStack {
                         Text("Tilt")
                         Spacer()
-                        Text("\(Int(setup.tilt))°").monospacedDigit().foregroundStyle(.secondary)
+                        Text("\(Int(setup.groups[group].tilt))°").monospacedDigit().foregroundStyle(.secondary)
                     }
-                    Slider(value: Binding(get: { setup.tilt }, set: { v in
+                    Slider(value: Binding(get: { setup.groups[group].tilt }, set: { v in
                         let snapped = (v / 5).rounded() * 5
-                        if snapped != setup.tilt { setup.tilt = snapped; Haptics.tap() }
+                        if snapped != setup.groups[group].tilt { setup.groups[group].tilt = snapped; Haptics.tap() }
                     }), in: 0...90)
                     .tint(Theme.sun)
                 }
             }
             Text("Most Danish roofs are 25–45°. 0° is flat, 90° is a wall.")
                 .font(.footnote).foregroundStyle(.secondary)
+            if setup.groups.count > 1 {
+                Button(role: .destructive) {
+                    withAnimation(.snappy) {
+                        setup.groups.remove(at: group)
+                        selected = max(0, group - 1)
+                    }
+                } label: {
+                    Label("Remove these panels", systemImage: "trash").font(.footnote)
+                }
+            }
 
             if let lat = setup.latitude, let lon = setup.longitude {
                 Divider()
@@ -266,6 +290,49 @@ struct SolarView: View {
                 Text("Your home, from the meter's address. Tap the map if the pin is wrong: the sun data comes from this spot.")
                     .font(.footnote).foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+    }
+
+    /// One chip per group, plus one to add a group.
+    private var groupPicker: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 8) {
+                ForEach(Array(setup.groups.enumerated()), id: \.element.id) { k, g in
+                    Button {
+                        withAnimation(.snappy) { selected = k }
+                        Haptics.tap()
+                    } label: {
+                        HStack(spacing: 6) {
+                            Circle().fill(PanelGroup.color(k)).frame(width: 9, height: 9)
+                            Text("\(g.panels) × \(Compass.short(g.azimuth))").font(.subheadline.weight(.semibold).monospacedDigit())
+                        }
+                        .padding(.horizontal, 12).padding(.vertical, 7)
+                        .background(k == group ? PanelGroup.color(k).opacity(0.22) : Color(.tertiarySystemFill), in: Capsule())
+                        .overlay(Capsule().stroke(k == group ? PanelGroup.color(k) : .clear, lineWidth: 1.5))
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel(Text("\(g.panels) panels facing \(Compass.name(g.azimuth))"))
+                }
+                if setup.groups.count < 4 {
+                    Button {
+                        var g = setup.groups[group]
+                        g.id = UUID()
+                        g.panels = max(1, g.panels / 2)
+                        g.azimuth = g.azimuth + 90 > 180 ? g.azimuth - 90 : g.azimuth + 90
+                        withAnimation(.snappy) {
+                            setup.groups.append(g)
+                            selected = setup.groups.count - 1
+                        }
+                        Haptics.tap()
+                    } label: {
+                        Label("Panels facing another way", systemImage: "plus")
+                            .font(.subheadline.weight(.medium))
+                            .padding(.horizontal, 12).padding(.vertical, 7)
+                            .background(Color(.tertiarySystemFill), in: Capsule())
+                    }
+                    .buttonStyle(.plain)
+                }
             }
         }
     }
@@ -436,11 +503,17 @@ struct SolarView: View {
 
     private func directionsCard(_ s: Solar.Study) -> some View {
         let best = s.directions.max { $0.gain < $1.gain }
-        let mine = s.directions.min { abs(angleGap($0.azimuth, setup.azimuth)) < abs(angleGap($1.azimuth, setup.azimuth)) }
+        let focus = min(group, setup.groups.count - 1)
+        let az = setup.groups[focus].azimuth
+        let mine = s.directions.min { abs(angleGap($0.azimuth, az)) < abs(angleGap($1.azimuth, az)) }
         return Card {
-            CardTitle(title: "Which way should they face?", subtitle: "What the same panels would bring in a year, facing each way at \(Int(setup.tilt))°. Tap a direction to try it.")
-            DirectionRose(values: s.directions, chosen: setup.azimuth) { az in
-                withAnimation(.snappy) { setup.azimuth = az }
+            if setup.groups.count > 1 {
+                CardTitle(title: "Which way should they face?", subtitle: "What all your panels would bring in a year if the \(setup.groups[focus].panels) panels now facing \(Compass.name(az)) faced each way. Tap a direction to try it.")
+            } else {
+                CardTitle(title: "Which way should they face?", subtitle: "What the same panels would bring in a year, facing each way at \(Int(setup.groups[focus].tilt))°. Tap a direction to try it.")
+            }
+            DirectionRose(values: s.directions, chosen: az) { new in
+                withAnimation(.snappy) { setup.groups[focus].azimuth = new }
                 Haptics.tap()
             }
             .frame(height: 270)
@@ -527,6 +600,18 @@ struct SolarView: View {
                         .lineStyle(StrokeStyle(lineWidth: 2.5))
                         .interpolationMethod(.monotone)
                 }
+                // Each group's own curve: south peaks at noon, west in the afternoon.
+                if h.producedBy.count > 1 {
+                    ForEach(h.producedBy.indices, id: \.self) { k in
+                        ForEach(rows) { row in
+                            LineMark(x: .value("Hour", row.start.addingTimeInterval(1800)), y: .value("Made", h.producedBy[k][row.id]),
+                                     series: .value("s", "group \(k)"))
+                                .foregroundStyle(PanelGroup.color(k))
+                                .lineStyle(StrokeStyle(lineWidth: 1.5, dash: [4, 3]))
+                                .interpolationMethod(.monotone)
+                        }
+                    }
+                }
             }
             .chartXScale(domain: d.day...end)
             .chartYAxis {
@@ -584,6 +669,11 @@ struct SolarView: View {
 
     @ViewBuilder private var dayLegend: some View {
         Legend(color: Theme.sun, text: "Made by the panels")
+        if setup.groups.count > 1 {
+            ForEach(Array(setup.groups.enumerated()), id: \.element.id) { k, g in
+                Legend(color: PanelGroup.color(k), text: "\(g.panels) facing \(Compass.name(g.azimuth))")
+            }
+        }
         Legend(color: Theme.saving, text: "Your use from the panels")
         if batterySize > 0 { Legend(color: .teal, text: "Your use from the battery") }
         Legend(color: Color(.systemGray3), text: "Your use from the grid")
@@ -718,8 +808,17 @@ enum Compass {
     }
 }
 
-/// A house seen from above with the panel on a ring around it; drag the panel to turn it.
+extension PanelGroup {
+    /// A colour per group, so the dial, chips and day chart match.
+    static func color(_ k: Int) -> Color {
+        [Theme.sun, Color(red: 0.93, green: 0.45, blue: 0.15), Color(red: 0.84, green: 0.30, blue: 0.56), Color(red: 0.20, green: 0.70, blue: 0.62)][k % 4]
+    }
+}
+
+/// A house seen from above with every panel group on a ring around it; drag the chosen one to turn it.
 struct DirectionDial: View {
+    var groups: [PanelGroup] = []
+    var selected = 0
     @Binding var azimuth: Double
 
     var body: some View {
@@ -738,18 +837,24 @@ struct DirectionDial: View {
                 }
                 Image(systemName: "house.fill").font(.system(size: 30)).foregroundStyle(Color(.secondaryLabel))
                     .position(c)
+                // The other groups, faint.
+                ForEach(Array(groups.enumerated()), id: \.element.id) { k, g in
+                    if k != selected {
+                        let a = (180 + g.azimuth) * .pi / 180
+                        panel(PanelGroup.color(k)).opacity(0.45)
+                            .rotationEffect(.radians(a))
+                            .position(x: c.x + sin(a) * r, y: c.y - cos(a) * r)
+                    }
+                }
                 Path { p in
                     p.move(to: c)
                     p.addLine(to: CGPoint(x: c.x + sin(angle) * r, y: c.y - cos(angle) * r))
                 }
-                .stroke(Theme.sun.opacity(0.6), style: StrokeStyle(lineWidth: 2, dash: [4, 3]))
-                RoundedRectangle(cornerRadius: 4, style: .continuous)
-                    .fill(LinearGradient(colors: [Color(red: 0.15, green: 0.25, blue: 0.55), Color(red: 0.25, green: 0.40, blue: 0.75)], startPoint: .top, endPoint: .bottom))
-                    .overlay(RoundedRectangle(cornerRadius: 4).stroke(Theme.sun, lineWidth: 2))
-                    .frame(width: 34, height: 22)
+                .stroke(PanelGroup.color(selected).opacity(0.6), style: StrokeStyle(lineWidth: 2, dash: [4, 3]))
+                panel(PanelGroup.color(selected))
                     .rotationEffect(.radians(angle))
                     .position(x: c.x + sin(angle) * r, y: c.y - cos(angle) * r)
-                    .shadow(color: Theme.sun.opacity(0.5), radius: 6)
+                    .shadow(color: PanelGroup.color(selected).opacity(0.5), radius: 6)
             }
             .contentShape(Rectangle())
             .gesture(DragGesture(minimumDistance: 0).onChanged { v in
@@ -771,6 +876,13 @@ struct DirectionDial: View {
             if azimuth > 180 { azimuth -= 360 }
             if azimuth <= -180 { azimuth += 360 }
         }
+    }
+
+    private func panel(_ color: Color) -> some View {
+        RoundedRectangle(cornerRadius: 4, style: .continuous)
+            .fill(LinearGradient(colors: [Color(red: 0.15, green: 0.25, blue: 0.55), Color(red: 0.25, green: 0.40, blue: 0.75)], startPoint: .top, endPoint: .bottom))
+            .overlay(RoundedRectangle(cornerRadius: 4).stroke(color, lineWidth: 2))
+            .frame(width: 34, height: 22)
     }
 }
 

@@ -8,7 +8,9 @@ import CoreLocation
 /// Danish rules since 1 January 2024 (instant settlement, "øjebliksafregning"): you only save on power used in
 /// the same moment it is made. Strøm+ checks every 15 minutes. Surplus is paid the spot price minus the buyer's
 /// fee; when that is below zero the surplus is assumed switched off (it neither earns nor costs).
-struct SolarSetup: Codable, Equatable, Sendable {
+/// Panels that face the same way at the same tilt (one roof side, say).
+struct PanelGroup: Codable, Equatable, Sendable, Identifiable {
+    var id = UUID()
     var panels = 12
     /// Peak power of one panel, in watts.
     var wattPeak = 420.0
@@ -16,6 +18,13 @@ struct SolarSetup: Codable, Equatable, Sendable {
     var azimuth = 0.0
     /// 0 flat, 90 upright.
     var tilt = 35.0
+
+    var kWp: Double { Double(panels) * wattPeak / 1000 }
+}
+
+struct SolarSetup: Codable, Equatable, Sendable {
+    /// One group per way the panels face; at least one.
+    var groups = [PanelGroup()]
     /// Cables, inverter, dirt, mismatch: the part of the DC power that never reaches the house.
     var losses = 0.14
     /// What the buyer of your surplus keeps per kWh, in øre.
@@ -23,10 +32,55 @@ struct SolarSetup: Codable, Equatable, Sendable {
     var latitude: Double?
     var longitude: Double?
 
-    var kWp: Double { Double(panels) * wattPeak / 1000 }
+    var kWp: Double { groups.reduce(0) { $0 + $1.kWp } }
+    var panels: Int { groups.reduce(0) { $0 + $1.panels } }
     var hasPlace: Bool { latitude != nil && longitude != nil }
 
+    init() {}
+
+    private enum Keys: String, CodingKey {
+        case groups, losses, saleFeeOre, latitude, longitude
+        // Before groups: one way only.
+        case panels, wattPeak, azimuth, tilt
+    }
+
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: Keys.self)
+        if let g = try c.decodeIfPresent([PanelGroup].self, forKey: .groups), !g.isEmpty {
+            groups = g
+        } else {
+            var g = PanelGroup()
+            g.panels = try c.decodeIfPresent(Int.self, forKey: .panels) ?? g.panels
+            g.wattPeak = try c.decodeIfPresent(Double.self, forKey: .wattPeak) ?? g.wattPeak
+            g.azimuth = try c.decodeIfPresent(Double.self, forKey: .azimuth) ?? g.azimuth
+            g.tilt = try c.decodeIfPresent(Double.self, forKey: .tilt) ?? g.tilt
+            groups = [g]
+        }
+        losses = try c.decodeIfPresent(Double.self, forKey: .losses) ?? losses
+        saleFeeOre = try c.decodeIfPresent(Double.self, forKey: .saleFeeOre) ?? saleFeeOre
+        latitude = try c.decodeIfPresent(Double.self, forKey: .latitude)
+        longitude = try c.decodeIfPresent(Double.self, forKey: .longitude)
+    }
+
+    func encode(to encoder: Encoder) throws {
+        var c = encoder.container(keyedBy: Keys.self)
+        try c.encode(groups, forKey: .groups)
+        try c.encode(losses, forKey: .losses)
+        try c.encode(saleFeeOre, forKey: .saleFeeOre)
+        try c.encodeIfPresent(latitude, forKey: .latitude)
+        try c.encodeIfPresent(longitude, forKey: .longitude)
+    }
+
     private static let key = "solar.setup"
+
+    /// Demo mode: 8 panels south and 6 west, like many Danish houses.
+    static var demo: SolarSetup {
+        var s = SolarSetup()
+        var west = PanelGroup(); west.panels = 6; west.azimuth = 90; west.tilt = 30
+        s.groups[0].panels = 8
+        s.groups.append(west)
+        return s
+    }
 
     static func load() -> SolarSetup {
         guard let data = UserDefaults.standard.data(forKey: key),
@@ -134,14 +188,25 @@ enum Solar {
         return beam + sun.dhi[i] * (1 + cos(b)) / 2 + sun.ghi[i] * albedo * (1 - cos(b)) / 2
     }
 
-    /// kWh the panels deliver to the house in hour `i`.
-    static func energy(_ sun: SunData, _ geo: SunGeometry, _ i: Int, _ s: SolarSetup, azimuth: Double? = nil, tilt: Double? = nil) -> Double {
-        let g = onPanel(sun, geo, i, tilt: tilt ?? s.tilt, azimuth: azimuth ?? s.azimuth)
-        guard g > 0 else { return 0 }
+    /// Turns one group to another direction (for "which way should they face?").
+    struct Move: Sendable { var group: Int; var azimuth: Double }
+
+    /// kWh each group delivers to the house in hour `i`.
+    static func groupEnergy(_ sun: SunData, _ geo: SunGeometry, _ i: Int, _ s: SolarSetup, move: Move? = nil) -> [Double] {
         let t = sun.temp[i] > SunData.missing + 1 ? sun.temp[i] : 10
-        let cell = t + g * (noct - 20) / 800
-        let warm = max(0.5, 1 + tempCoefficient * (cell - 25))
-        return s.kWp * g / 1000 * warm * (1 - s.losses)
+        return s.groups.enumerated().map { k, p in
+            let az = move?.group == k ? move!.azimuth : p.azimuth
+            let g = onPanel(sun, geo, i, tilt: p.tilt, azimuth: az)
+            guard g > 0 else { return 0 }
+            let cell = t + g * (noct - 20) / 800
+            let warm = max(0.5, 1 + tempCoefficient * (cell - 25))
+            return p.kWp * g / 1000 * warm * (1 - s.losses)
+        }
+    }
+
+    /// kWh all the panels deliver to the house in hour `i`.
+    static func energy(_ sun: SunData, _ geo: SunGeometry, _ i: Int, _ s: SolarSetup, move: Move? = nil) -> Double {
+        groupEnergy(sun, geo, i, s, move: move).reduce(0, +)
     }
 
     // MARK: Your days
@@ -203,7 +268,7 @@ enum Solar {
 
     /// One day's totals; with `hourly`, also its hours for the chart.
     static func run(_ d: DayInput, _ sun: SunData, _ geo: SunGeometry, _ s: SolarSetup,
-                    azimuth: Double? = nil, tilt: Double? = nil) -> Totals? {
+                    move: Move? = nil) -> Totals? {
         var t = Totals(days: 1)
         var hourEnergy: [Int: Double] = [:]
         for (q, u) in d.use.enumerated() {
@@ -211,7 +276,7 @@ enum Solar {
             guard let i = sun.index(hourStarting: start) else { return nil }
             let e: Double
             if let cached = hourEnergy[i] { e = cached } else {
-                e = energy(sun, geo, i, s, azimuth: azimuth, tilt: tilt); hourEnergy[i] = e
+                e = energy(sun, geo, i, s, move: move); hourEnergy[i] = e
             }
             let pv = e / 4
             let own = min(u, pv), surplus = pv - own
@@ -229,6 +294,8 @@ enum Solar {
         var starts: [Date] = []
         var use: [Double] = []
         var produced: [Double] = []
+        /// What each group made, per hour.
+        var producedBy: [[Double]] = []
         var selfUsed: [Double] = []
         var price: [Double] = []
         var level: [Level] = []
@@ -239,11 +306,13 @@ enum Solar {
 
     static func hours(_ d: DayInput, _ sun: SunData, _ geo: SunGeometry, _ s: SolarSetup) -> Hours? {
         var h = Hours()
+        h.producedBy = Array(repeating: [], count: s.groups.count)
         var q = 0
         while q < d.use.count {
             let start = Time.date(d.first + q)
             guard let i = sun.index(hourStarting: start) else { return nil }
-            let pv = energy(sun, geo, i, s) / 4
+            let by = groupEnergy(sun, geo, i, s)
+            let pv = by.reduce(0, +) / 4
             var u = 0.0, own = 0.0, cost = 0.0, plain = 0.0, left = 0.0
             var paid = 0.0, paidValue = 0.0, free = 0.0, n = 0
             for k in q..<min(q + 4, d.use.count) {
@@ -257,6 +326,7 @@ enum Solar {
             // The price a battery would save: weighted by the use still left, as that is what it covers.
             let price = left > 0.0001 ? cost / left : plain / Double(n)
             h.starts.append(start); h.use.append(u); h.produced.append(pv * Double(n)); h.selfUsed.append(own)
+            for k in by.indices { h.producedBy[k].append(by[k] / 4 * Double(n)) }
             h.price.append(price); h.level.append(d.level[q])
             h.energy.append(EnergyHour(load: left, price: price, paidSurplus: paid, sale: paid > 0 ? paidValue / paid : 0, freeSurplus: free))
             q += 4
@@ -314,7 +384,8 @@ enum Solar {
     static let directionSet: [Double] = [-180, -135, -90, -45, 0, 45, 90, 135]
     static let batterySizes: [Double] = [2.5, 5, 7.5, 10, 12.5, 15]
 
-    static func study(_ days: [DayInput], _ sun: SunData, _ s: SolarSetup, battery: BatterySpec?, kW: Double, roundTrip: Double) -> Study {
+    /// `focus`: the group the direction compass turns.
+    static func study(_ days: [DayInput], _ sun: SunData, _ s: SolarSetup, focus: Int, battery: BatterySpec?, kW: Double, roundTrip: Double) -> Study {
         let geo = SunGeometry(sun)
         var byMonth: [Date: Totals] = [:]
         var total = Totals()
@@ -338,7 +409,8 @@ enum Solar {
         DispatchQueue.concurrentPerform(iterations: jobs) { j in
             if j < directionSet.count {
                 var g = Totals()
-                for d in days { if let t = run(d, sun, geo, s, azimuth: directionSet[j]) { g = g + t } }
+                let move = Move(group: min(focus, s.groups.count - 1), azimuth: directionSet[j])
+                for d in days { if let t = run(d, sun, geo, s, move: move) { g = g + t } }
                 let v = g.days > 0 ? g.gain / Double(g.days) * 365 : 0
                 lock.lock(); results[j] = v; lock.unlock()
             } else {
