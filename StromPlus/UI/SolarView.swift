@@ -326,7 +326,7 @@ struct SolarView: View {
                         }
                         Haptics.tap()
                     } label: {
-                        Label("Panels facing another way", systemImage: "plus")
+                        Label("Another direction", systemImage: "plus")
                             .font(.subheadline.weight(.medium))
                             .padding(.horizontal, 12).padding(.vertical, 7)
                             .background(Color(.tertiarySystemFill), in: Capsule())
@@ -824,7 +824,7 @@ struct DirectionDial: View {
     var body: some View {
         GeometryReader { geo in
             let size = min(geo.size.width, geo.size.height)
-            let r = size / 2 - 16
+            let r = size / 2 - 24
             let c = CGPoint(x: geo.size.width / 2, y: geo.size.height / 2)
             let angle = (180 + azimuth) * .pi / 180
             ZStack {
@@ -833,7 +833,7 @@ struct DirectionDial: View {
                 ForEach(0..<4) { k in
                     let a = Double(k) * .pi / 2
                     Text(Compass.letters[k]).font(.caption2.weight(.bold)).foregroundStyle(.secondary)
-                        .position(x: c.x + sin(a) * (r + 11), y: c.y - cos(a) * (r + 11))
+                        .position(x: c.x + sin(a) * (r + 20), y: c.y - cos(a) * (r + 20))
                 }
                 Image(systemName: "house.fill").font(.system(size: 30)).foregroundStyle(Color(.secondaryLabel))
                     .position(c)

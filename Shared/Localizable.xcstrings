@@ -915,6 +915,17 @@
         }
       }
     },
+    "Another direction": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anden retning"
+          }
+        }
+      }
+    },
     "Appliance": {
       "extractionState": "manual",
       "localizations": {
@@ -3628,17 +3639,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Solceller om året"
-          }
-        }
-      }
-    },
-    "Panels facing another way": {
-      "extractionState": "manual",
-      "localizations": {
-        "da": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Paneler vendt en anden vej"
           }
         }
       }
