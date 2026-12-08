@@ -18,7 +18,7 @@ struct SolarView: View {
     @State private var inputs: [Solar.DayInput] = []
     @State private var study: Solar.Study?
     @State private var dayIndex: Int?
-    @State private var pickedMonth: Date?
+    @State private var pickedMonth: String?
     @State private var problem: String?
     @State private var loading = false
 
@@ -28,7 +28,7 @@ struct SolarView: View {
                 VStack(spacing: 14) {
                     if let study, study.total.days > 0 {
                         heroCard(study)
-                    } else if loading {
+                    } else if loading || (sun != nil && study == nil && problem == nil) {
                         Card {
                             HStack(spacing: 12) {
                                 ProgressView()
@@ -274,17 +274,17 @@ struct SolarView: View {
 
     private func monthsCard(_ s: Solar.Study) -> some View {
         let rows = s.months
-        let picked = rows.first { Time.calendar.isDate($0.month, equalTo: pickedMonth ?? .distantPast, toGranularity: .month) } ?? rows.last
+        let picked = rows.first { Format.monthKey($0.month) == pickedMonth } ?? rows.last
         return Card {
             CardTitle(title: "Month by month", subtitle: "What the panels made: green you used at once, yellow was sold. The dots are your own use.")
             Chart {
                 ForEach(rows) { m in
-                    BarMark(x: .value("Month", m.month.addingTimeInterval(15 * 86400), unit: .month), y: .value("kWh", m.t.selfUsed))
+                    BarMark(x: .value("Month", Format.monthKey(m.month)), y: .value("kWh", m.t.selfUsed))
                         .foregroundStyle(Theme.saving.opacity(picked?.month == m.month ? 1 : 0.8))
-                    BarMark(x: .value("Month", m.month.addingTimeInterval(15 * 86400), unit: .month), y: .value("kWh", m.t.produced - m.t.selfUsed))
+                    BarMark(x: .value("Month", Format.monthKey(m.month)), y: .value("kWh", m.t.produced - m.t.selfUsed))
                         .foregroundStyle(Theme.sun.opacity(picked?.month == m.month ? 1 : 0.75))
                         .cornerRadius(4)
-                    PointMark(x: .value("Month", m.month.addingTimeInterval(15 * 86400), unit: .month), y: .value("Use", m.t.used))
+                    PointMark(x: .value("Month", Format.monthKey(m.month)), y: .value("Use", m.t.used))
                         .foregroundStyle(Color.secondary)
                         .symbolSize(28)
                 }
@@ -297,9 +297,9 @@ struct SolarView: View {
                 }
             }
             .chartXAxis {
-                // Mid-month, labelled in Danish time: month starts are a UTC day earlier and slip back a month.
+                // One category per month: a date axis groups months in UTC and slips a month.
                 AxisMarks(values: monthTicks(rows)) { v in
-                    AxisValueLabel { if let d = v.as(Date.self) { Text(Format.monthShort(d)) } }
+                    AxisValueLabel { if let k = v.as(String.self), let m = rows.first(where: { Format.monthKey($0.month) == k }) { Text(Format.monthShort(m.month)) } }
                 }
             }
             .environment(\.timeZone, Time.zone)
@@ -427,9 +427,9 @@ struct SolarView: View {
         }
     }
 
-    private func monthTicks(_ rows: [Solar.Month]) -> [Date] {
+    private func monthTicks(_ rows: [Solar.Month]) -> [String] {
         let step = rows.count > 6 ? 2 : 1
-        return rows.reversed().enumerated().filter { $0.offset % step == 0 }.map { $0.element.month.addingTimeInterval(15 * 86400) }
+        return rows.reversed().enumerated().filter { $0.offset % step == 0 }.map { Format.monthKey($0.element.month) }
     }
 
     // MARK: - Which way
