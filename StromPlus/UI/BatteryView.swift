@@ -16,7 +16,6 @@ struct BatteryView: View {
     @State private var dayIndex: Int?
     @State private var pickedMonth: Date?
     @State private var pickedSize: Double?
-    @FocusState private var priceFocused: Bool
 
     /// Screenshots show the payback chart with a sample price.
     private var price: Double { batteryPrice == 0 && Demo.screenshots ? 50_000 : batteryPrice }
@@ -420,67 +419,12 @@ struct BatteryView: View {
     private func paybackCard(_ s: BatteryStudy) -> some View {
         let perYear = s.perMonth(size) * 12
         let years = price > 0 && perYear > 1 ? price / perYear : nil
-        let span = Double(max(10, Int((years ?? 8).rounded(.up)) + 3))
         return Card {
             CardTitle(title: "Would it pay off?", subtitle: "Type what the battery costs installed. Strøm+ adds up the savings year by year.")
-            HStack {
-                Text("Price installed").font(.subheadline)
-                Spacer()
-                TextField("0", value: Binding<Double?>(get: { batteryPrice > 0 ? batteryPrice : nil },
-                                                      set: { batteryPrice = max(0, $0 ?? 0) }), format: .number.precision(.fractionLength(0)).locale(Locale(identifier: "da_DK")))
-                    .keyboardType(.numberPad)
-                    .multilineTextAlignment(.trailing)
-                    .font(.body.monospacedDigit())
-                    .focused($priceFocused)
-                    .frame(maxWidth: 140)
-                Text("kr").foregroundStyle(.secondary)
-            }
-            .padding(10)
-            .background(Color(.tertiarySystemFill), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
-            .toolbar {
-                ToolbarItemGroup(placement: .keyboard) {
-                    Spacer()
-                    Button("Done") { priceFocused = false }
-                }
-            }
+            KrField(label: "Price installed", value: $batteryPrice)
 
             if price > 0 {
-                Chart {
-                    ForEach(Array(stride(from: 0.0, through: span, by: 1)), id: \.self) { y in
-                        AreaMark(x: .value("Year", y), y: .value("Saved", perYear * y))
-                            .foregroundStyle(.linearGradient(colors: [Theme.saving.opacity(0.3), Theme.saving.opacity(0.02)], startPoint: .top, endPoint: .bottom))
-                        LineMark(x: .value("Year", y), y: .value("Saved", perYear * y))
-                            .foregroundStyle(Theme.saving)
-                            .lineStyle(StrokeStyle(lineWidth: 2.5))
-                    }
-                    RuleMark(y: .value("Price", price))
-                        .foregroundStyle(Color.orange)
-                        .lineStyle(StrokeStyle(lineWidth: 1.5, dash: [5, 3]))
-                        .annotation(position: .top, alignment: .leading, spacing: 2) {
-                            Text("Battery price").font(.caption2.weight(.semibold)).foregroundStyle(.orange)
-                        }
-                    if let years, years <= span {
-                        PointMark(x: .value("Year", years), y: .value("Saved", price))
-                            .symbolSize(120)
-                            .foregroundStyle(Color.orange)
-                    }
-                }
-                .chartXScale(domain: 0...span)
-                .chartYAxis {
-                    AxisMarks(position: .leading, values: .automatic(desiredCount: 3)) { v in
-                        AxisGridLine()
-                        AxisValueLabel { if let k = v.as(Double.self) { Text(Format.number(k / 1000, digits: 0) + "k") } }
-                    }
-                }
-                .chartXAxis {
-                    AxisMarks(values: .automatic(desiredCount: 5)) { v in
-                        AxisGridLine()
-                        AxisValueLabel { if let k = v.as(Double.self) { Text("\(Int(k))") } }
-                    }
-                }
-                .dynamicTypeSize(...DynamicTypeSize.xxLarge)
-                .frame(height: 150)
-                .overlay(alignment: .bottomTrailing) { Text("years").font(.caption2).foregroundStyle(.secondary).offset(y: 2) }
+                PaybackChart(perYear: perYear, price: price)
 
                 Group {
                     if let years {
@@ -588,7 +532,7 @@ private struct CompareBar: View {
     }
 }
 
-private struct Legend: View {
+struct Legend: View {
     let color: Color
     let text: LocalizedStringKey
     var body: some View {

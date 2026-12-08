@@ -88,6 +88,12 @@ jobs:
             shoot battery "$1-battery-size" size
             shoot battery "$1-battery-day" day
             shoot battery "$1-battery-payback" payback
+            shoot solar "$1-solar"
+            shoot solar "$1-solar-panels" panels
+            shoot solar "$1-solar-months" months
+            shoot solar "$1-solar-directions" directions
+            shoot solar "$1-solar-day" day
+            shoot solar "$1-solar-payback" payback
             shoot settings "$1-settings"
             shoot onboarding "$1-onboarding"
           }
@@ -111,6 +117,8 @@ jobs:
           shoot insights da-insights-days days
           shoot battery da-battery
           shoot battery da-battery-day day
+          shoot solar da-solar
+          shoot solar da-solar-directions directions
           shoot settings da-settings
           shoot onboarding da-onboarding
           LANG_ARGS=''

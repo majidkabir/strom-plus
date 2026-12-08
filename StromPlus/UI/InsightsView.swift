@@ -7,7 +7,7 @@ struct InsightsView: View {
     @State private var days = 30
     @State private var insights: Insights?
     @State private var showAllLoads = false
-    @State private var path: [String] = Demo.isOn && Demo.screen == "battery" ? ["battery"] : []
+    @State private var path: [String] = Demo.isOn && ["battery", "solar"].contains(Demo.screen) ? [Demo.screen] : []
 
     var body: some View {
         NavigationStack(path: $path) {
@@ -30,6 +30,8 @@ struct InsightsView: View {
                             NavigationLink(value: "battery") { BatteryTeaser() }
                                 .buttonStyle(.plain)
                                 .id("battery")
+                            NavigationLink(value: "solar") { SolarTeaser() }
+                                .buttonStyle(.plain)
                         } else if insights != nil {
                             Card {
                                 EmptyNote(symbol: "lightbulb", title: "Nothing to analyse yet",
@@ -48,7 +50,9 @@ struct InsightsView: View {
                 .modifier(DemoScroll(proxy: proxy))
             }
             .navigationTitle("Insights")
-            .navigationDestination(for: String.self) { _ in BatteryView() }
+            .navigationDestination(for: String.self) { page in
+                if page == "solar" { SolarView() } else { BatteryView() }
+            }
             .refreshable { await store.sync(force: true) }
             .task(id: "\(days)-\(store.revision)") { insights = Analysis.insights(store, days: days) }
         }

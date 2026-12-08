@@ -1,0 +1,405 @@
+import Foundation
+import CoreLocation
+
+/// "What would solar panels have saved me?" Your own past year, quarter by quarter, with panels on your roof:
+/// the sun that really shone on your home (Open-Meteo's archive), turned into power by the panels you describe,
+/// used at once where it meets your use, and the rest sold.
+///
+/// Danish rules since 1 January 2024 (instant settlement, "øjebliksafregning"): you only save on power used in
+/// the same moment it is made. Strøm+ checks every 15 minutes. Surplus is paid the spot price minus the buyer's
+/// fee; when that is below zero the surplus is assumed switched off (it neither earns nor costs).
+struct SolarSetup: Codable, Equatable, Sendable {
+    var panels = 12
+    /// Peak power of one panel, in watts.
+    var wattPeak = 420.0
+    /// Degrees from south: −90 east, 0 south, 90 west, ±180 north.
+    var azimuth = 0.0
+    /// 0 flat, 90 upright.
+    var tilt = 35.0
+    /// Cables, inverter, dirt, mismatch: the part of the DC power that never reaches the house.
+    var losses = 0.14
+    /// What the buyer of your surplus keeps per kWh, in øre.
+    var saleFeeOre = 0.0
+    var latitude: Double?
+    var longitude: Double?
+
+    var kWp: Double { Double(panels) * wattPeak / 1000 }
+    var hasPlace: Bool { latitude != nil && longitude != nil }
+
+    private static let key = "solar.setup"
+
+    static func load() -> SolarSetup {
+        guard let data = UserDefaults.standard.data(forKey: key),
+              let s = try? JSONDecoder().decode(SolarSetup.self, from: data) else { return SolarSetup() }
+        return s
+    }
+
+    func save() {
+        guard !Demo.isOn, let data = try? JSONEncoder().encode(self) else { return }
+        UserDefaults.standard.set(data, forKey: Self.key)
+    }
+}
+
+// MARK: - The sun
+
+/// Hourly sunshine at one place, averaged over each hour (Open-Meteo's convention).
+struct SunData: Codable, Sendable {
+    var latitude: Double
+    var longitude: Double
+    /// Hours since 1970 UTC at which the first hour starts.
+    var firstHour: Int
+    /// W/m²: global horizontal, diffuse horizontal, direct normal. °C: air at 2 m. `missing` where unknown
+    /// (not NaN: JSON can't hold it).
+    var ghi: [Double]
+    var dhi: [Double]
+    var dni: [Double]
+    var temp: [Double]
+
+    static let missing = -999.0
+    var count: Int { ghi.count }
+    func index(hourStarting date: Date) -> Int? {
+        let i = Int(floor(date.timeIntervalSince1970 / 3600)) - firstHour
+        return i >= 0 && i < count && ghi[i] > Self.missing + 1 ? i : nil
+    }
+    func covers(_ from: Date, _ to: Date) -> Bool {
+        guard let a = index(hourStarting: from) else { return false }
+        let last = Int(floor(to.timeIntervalSince1970 / 3600)) - 1 - firstHour
+        return a >= 0 && last < count && last >= 0 && ghi[last] > Self.missing + 1
+    }
+    func samePlace(_ lat: Double, _ lon: Double) -> Bool {
+        abs(latitude - lat) < 0.01 && abs(longitude - lon) < 0.01
+    }
+}
+
+/// Where the sun stands: the NOAA solar position equations.
+enum SunPosition {
+    /// Zenith angle and azimuth (radians; azimuth from south, west positive) at a moment and place.
+    static func at(_ t: Date, lat: Double, lon: Double) -> (zenith: Double, azimuth: Double) {
+        let rad = Double.pi / 180
+        let jd = t.timeIntervalSince1970 / 86400 + 2440587.5
+        let T = (jd - 2451545) / 36525
+        let L0 = (280.46646 + T * (36000.76983 + T * 0.0003032)).truncatingRemainder(dividingBy: 360)
+        let M = 357.52911 + T * (35999.05029 - 0.0001537 * T)
+        let e = 0.016708634 - T * (0.000042037 + 0.0000001267 * T)
+        let C = sin(M * rad) * (1.914602 - T * (0.004817 + 0.000014 * T)) + sin(2 * M * rad) * (0.019993 - 0.000101 * T)
+            + sin(3 * M * rad) * 0.000289
+        let omega = 125.04 - 1934.136 * T
+        let lambda = L0 + C - 0.00569 - 0.00478 * sin(omega * rad)
+        let eps0 = 23 + (26 + (21.448 - T * (46.815 + T * (0.00059 - T * 0.001813))) / 60) / 60
+        let eps = eps0 + 0.00256 * cos(omega * rad)
+        let dec = asin(sin(eps * rad) * sin(lambda * rad))
+        let y = pow(tan(eps * rad / 2), 2)
+        let eot = 4 / rad * (y * sin(2 * L0 * rad) - 2 * e * sin(M * rad) + 4 * e * y * sin(M * rad) * cos(2 * L0 * rad)
+            - 0.5 * y * y * sin(4 * L0 * rad) - 1.25 * e * e * sin(2 * M * rad))
+        let seconds = t.timeIntervalSince1970.truncatingRemainder(dividingBy: 86400)
+        let minutes = (seconds < 0 ? seconds + 86400 : seconds) / 60
+        let ha = ((minutes + eot + 4 * lon) / 4 - 180) * rad
+        let cz = sin(lat * rad) * sin(dec) + cos(lat * rad) * cos(dec) * cos(ha)
+        let zenith = acos(max(-1, min(1, cz)))
+        let azimuth = atan2(sin(ha), cos(ha) * sin(lat * rad) - tan(dec) * cos(lat * rad))
+        return (zenith, azimuth)
+    }
+}
+
+/// The sun's place in the middle of each hour of a SunData, worked out once and shared by every panel direction.
+struct SunGeometry: Sendable {
+    var cosZenith: [Double]
+    var sinZenith: [Double]
+    var azimuth: [Double]
+
+    init(_ sun: SunData) {
+        let n = sun.count
+        cosZenith = .init(repeating: 0, count: n); sinZenith = cosZenith; azimuth = cosZenith
+        for i in 0..<n {
+            let mid = Date(timeIntervalSince1970: TimeInterval(sun.firstHour + i) * 3600 + 1800)
+            let p = SunPosition.at(mid, lat: sun.latitude, lon: sun.longitude)
+            cosZenith[i] = cos(p.zenith); sinZenith[i] = sin(p.zenith); azimuth[i] = p.azimuth
+        }
+    }
+}
+
+enum Solar {
+    /// Ground reflection, as Open-Meteo assumes.
+    static let albedo = 0.2
+    /// Crystalline silicon: power drops 0.4 % per °C above 25 °C in the cell; the cell runs NOCT 45 °C at 800 W/m².
+    static let tempCoefficient = -0.004
+    static let noct = 45.0
+
+    /// Sunlight on the panel's face (W/m²): direct beam at its angle, diffuse sky (isotropic) and ground reflection.
+    static func onPanel(_ sun: SunData, _ geo: SunGeometry, _ i: Int, tilt: Double, azimuth: Double) -> Double {
+        let b = tilt * .pi / 180, g = azimuth * .pi / 180
+        let cz = geo.cosZenith[i]
+        let cosI = cz * cos(b) + geo.sinZenith[i] * sin(b) * cos(geo.azimuth[i] - g)
+        let beam = cz > 0 ? sun.dni[i] * max(0, cosI) : 0
+        return beam + sun.dhi[i] * (1 + cos(b)) / 2 + sun.ghi[i] * albedo * (1 - cos(b)) / 2
+    }
+
+    /// kWh the panels deliver to the house in hour `i`.
+    static func energy(_ sun: SunData, _ geo: SunGeometry, _ i: Int, _ s: SolarSetup, azimuth: Double? = nil, tilt: Double? = nil) -> Double {
+        let g = onPanel(sun, geo, i, tilt: tilt ?? s.tilt, azimuth: azimuth ?? s.azimuth)
+        guard g > 0 else { return 0 }
+        let t = sun.temp[i] > SunData.missing + 1 ? sun.temp[i] : 10
+        let cell = t + g * (noct - 20) / 800
+        let warm = max(0.5, 1 + tempCoefficient * (cell - 25))
+        return s.kWp * g / 1000 * warm * (1 - s.losses)
+    }
+
+    // MARK: Your days
+
+    /// One past day, quarter by quarter.
+    struct DayInput: Sendable {
+        var day: Date
+        var first: Slot
+        var use: [Double]
+        /// Full price of a kWh (what using your own power saves).
+        var price: [Double]
+        /// Spot price in kr/kWh without VAT (what a sold kWh earns before the buyer's fee).
+        var spot: [Double]
+        var level: [Level]
+    }
+
+    @MainActor
+    static func inputs(_ store: DataStore, from: Date, to: Date) -> [DayInput] {
+        var out: [DayInput] = []
+        var day = Time.startOfDay(from)
+        while day < to {
+            let next = Time.addDays(1, to: day)
+            let slots = Array(Time.slots(day, next))
+            defer { day = next }
+            guard slots.count >= 92, let scale = store.day(slots[0])?.scale else { continue }
+            var use: [Double] = [], price: [Double] = [], spot: [Double] = [], level: [Level] = []
+            var complete = true
+            for s in slots {
+                guard let u = store.usage[s], let p = store.price(s), let sp = store.spot[s] else { complete = false; break }
+                use.append(u); price.append(p); spot.append(sp / 1000); level.append(scale.level(p))
+            }
+            if complete { out.append(DayInput(day: day, first: slots[0], use: use, price: price, spot: spot, level: level)) }
+        }
+        return out
+    }
+
+    /// A day with panels, hour by hour for the chart.
+    struct Day: Sendable, Identifiable {
+        var day: Date
+        var hours: [Date]
+        var use: [Double]
+        var produced: [Double]
+        var selfUsed: [Double]
+        var price: [Double]
+        var level: [Level]
+        var saved: Double
+        var earned: Double
+        var id: Date { day }
+        var totalProduced: Double { produced.reduce(0, +) }
+        var totalSelf: Double { selfUsed.reduce(0, +) }
+        var gain: Double { saved + earned }
+    }
+
+    struct Totals: Sendable, Hashable {
+        var days = 0
+        var used = 0.0
+        var produced = 0.0
+        var selfUsed = 0.0
+        var sold = 0.0
+        var costBefore = 0.0
+        var saved = 0.0
+        var earned = 0.0
+        var gain: Double { saved + earned }
+        static func + (a: Totals, b: Totals) -> Totals {
+            Totals(days: a.days + b.days, used: a.used + b.used, produced: a.produced + b.produced,
+                   selfUsed: a.selfUsed + b.selfUsed, sold: a.sold + b.sold, costBefore: a.costBefore + b.costBefore,
+                   saved: a.saved + b.saved, earned: a.earned + b.earned)
+        }
+    }
+
+    struct Month: Sendable, Identifiable, Hashable {
+        var month: Date
+        var t: Totals
+        var id: Date { month }
+    }
+
+    /// One day's totals; with `hourly`, also its hours for the chart.
+    static func run(_ d: DayInput, _ sun: SunData, _ geo: SunGeometry, _ s: SolarSetup,
+                    azimuth: Double? = nil, tilt: Double? = nil) -> Totals? {
+        var t = Totals(days: 1)
+        var hourEnergy: [Int: Double] = [:]
+        for (q, u) in d.use.enumerated() {
+            let start = Time.date(d.first + q)
+            guard let i = sun.index(hourStarting: start) else { return nil }
+            let e: Double
+            if let cached = hourEnergy[i] { e = cached } else {
+                e = energy(sun, geo, i, s, azimuth: azimuth, tilt: tilt); hourEnergy[i] = e
+            }
+            let pv = e / 4
+            let own = min(u, pv), surplus = pv - own
+            let sale = d.spot[q] - s.saleFeeOre / 100
+            t.used += u; t.produced += pv; t.selfUsed += own
+            t.costBefore += u * d.price[q]
+            t.saved += own * d.price[q]
+            if sale > 0 { t.sold += surplus; t.earned += surplus * sale }
+        }
+        return t
+    }
+
+    static func day(_ d: DayInput, _ sun: SunData, _ geo: SunGeometry, _ s: SolarSetup) -> Day? {
+        var hours: [Date] = [], use: [Double] = [], prod: [Double] = [], own: [Double] = [], price: [Double] = [], level: [Level] = []
+        var saved = 0.0, earned = 0.0
+        var q = 0
+        while q < d.use.count {
+            let start = Time.date(d.first + q)
+            guard let i = sun.index(hourStarting: start) else { return nil }
+            let pv = energy(sun, geo, i, s) / 4
+            var u = 0.0, p = 0.0, o = 0.0, pr = 0.0, n = 0
+            for k in q..<min(q + 4, d.use.count) {
+                let ok = min(d.use[k], pv)
+                u += d.use[k]; p += pv; o += ok; pr += d.price[k]; n += 1
+                saved += ok * d.price[k]
+                let sale = d.spot[k] - s.saleFeeOre / 100
+                if sale > 0 { earned += (pv - ok) * sale }
+            }
+            hours.append(start); use.append(u); prod.append(p); own.append(o)
+            price.append(pr / Double(n)); level.append(d.level[q])
+            q += 4
+        }
+        return Day(day: d.day, hours: hours, use: use, produced: prod, selfUsed: own, price: price, level: level, saved: saved, earned: earned)
+    }
+
+    // MARK: The study
+
+    struct Study: Sendable {
+        var setup: SolarSetup
+        var months: [Month]
+        var total: Totals
+        /// Gain a year for panels facing each way, at the chosen tilt (azimuth → kr).
+        var directions: [(azimuth: Double, gain: Double)]
+        /// The day the panels made the most.
+        var sunniest: Int?
+        var perYear: Double { total.days > 0 ? total.gain / Double(total.days) * 365 : 0 }
+        var producedPerYear: Double { total.days > 0 ? total.produced / Double(total.days) * 365 : 0 }
+    }
+
+    static let directionSet: [Double] = [-180, -135, -90, -45, 0, 45, 90, 135]
+
+    static func study(_ days: [DayInput], _ sun: SunData, _ s: SolarSetup) -> Study {
+        let geo = SunGeometry(sun)
+        var byMonth: [Date: Totals] = [:]
+        var total = Totals()
+        var best = 0.0, sunniest: Int?
+        for (k, d) in days.enumerated() {
+            guard let t = run(d, sun, geo, s) else { continue }
+            let m = Time.calendar.dateInterval(of: .month, for: d.day)?.start ?? d.day
+            byMonth[m] = (byMonth[m] ?? Totals()) + t
+            total = total + t
+            if t.produced > best { best = t.produced; sunniest = k }
+        }
+        var gains = [Double](repeating: 0, count: directionSet.count)
+        let lock = NSLock()
+        DispatchQueue.concurrentPerform(iterations: directionSet.count) { j in
+            var g = Totals()
+            for d in days { if let t = run(d, sun, geo, s, azimuth: directionSet[j]) { g = g + t } }
+            let v = g.days > 0 ? g.gain / Double(g.days) * 365 : 0
+            lock.lock(); gains[j] = v; lock.unlock()
+        }
+        return Study(setup: s, months: byMonth.map { Month(month: $0.key, t: $0.value) }.sorted { $0.month < $1.month },
+                     total: total, directions: zip(directionSet, gains).map { ($0, $1) }, sunniest: sunniest)
+    }
+
+    // MARK: Fetching the sun
+
+    enum Failure: LocalizedError {
+        case noPlace, network(String)
+        var errorDescription: String? {
+            switch self {
+            case .noPlace: String(localized: "Strøm+ couldn't find your home on the map. Tap the map to place it.")
+            case .network(let m): m
+            }
+        }
+    }
+
+    /// Hourly sunshine for the place and days, from Open-Meteo's historical forecast archive, kept on the phone.
+    static func sunshine(lat: Double, lon: Double, from: Date, to: Date) async throws -> SunData {
+        if Demo.isOn { return demoSun(lat: lat, lon: lon, from: from, to: to) }
+        if let cached = Cache.load(SunData.self, "sun"), cached.samePlace(lat, lon), cached.covers(from, to) { return cached }
+        var c = URLComponents(string: "https://historical-forecast-api.open-meteo.com/v1/forecast")!
+        let day = DateFormatter()
+        day.calendar = Calendar(identifier: .gregorian); day.timeZone = TimeZone(identifier: "UTC"); day.dateFormat = "yyyy-MM-dd"
+        c.queryItems = [
+            .init(name: "latitude", value: String(format: "%.4f", lat)),
+            .init(name: "longitude", value: String(format: "%.4f", lon)),
+            .init(name: "start_date", value: day.string(from: from.addingTimeInterval(-86400))),
+            .init(name: "end_date", value: day.string(from: to.addingTimeInterval(86400))),
+            .init(name: "hourly", value: "shortwave_radiation,diffuse_radiation,direct_normal_irradiance,temperature_2m"),
+            .init(name: "timezone", value: "GMT"),
+        ]
+        var req = URLRequest(url: c.url!)
+        req.timeoutInterval = 90
+        let (data, resp) = try await URLSession.shared.data(for: req)
+        let status = (resp as? HTTPURLResponse)?.statusCode ?? 0
+        guard status == 200 else {
+            throw Failure.network(String(localized: "The weather archive answered \(String(status))."))
+        }
+        struct Answer: Decodable {
+            struct Hourly: Decodable {
+                var time: [String]
+                var shortwave_radiation: [Double?]
+                var diffuse_radiation: [Double?]
+                var direct_normal_irradiance: [Double?]
+                var temperature_2m: [Double?]
+            }
+            var hourly: Hourly
+        }
+        let a = try JSONDecoder().decode(Answer.self, from: data)
+        let iso = DateFormatter()
+        iso.calendar = Calendar(identifier: .gregorian); iso.timeZone = TimeZone(identifier: "UTC"); iso.dateFormat = "yyyy-MM-dd'T'HH:mm"
+        guard let firstTime = a.hourly.time.first.flatMap(iso.date(from:)) else { throw Failure.network(String(localized: "No weather data for these days.")) }
+        // Each value is the average over the hour *before* its time.
+        let first = Int(firstTime.timeIntervalSince1970 / 3600) - 1
+        let nan = SunData.missing
+        let sun = SunData(latitude: lat, longitude: lon, firstHour: first,
+                          ghi: a.hourly.shortwave_radiation.map { $0 ?? nan },
+                          dhi: a.hourly.diffuse_radiation.map { $0 ?? nan },
+                          dni: a.hourly.direct_normal_irradiance.map { $0 ?? nan },
+                          temp: a.hourly.temperature_2m.map { $0 ?? nan })
+        Cache.save(sun, "sun")
+        return sun
+    }
+
+    /// Sample sunshine for demo mode: clear-sky days dimmed by made-up clouds.
+    static func demoSun(lat: Double, lon: Double, from: Date, to: Date) -> SunData {
+        let first = Int(floor(from.timeIntervalSince1970 / 3600)) - 24
+        let n = Int(ceil(to.timeIntervalSince1970 / 3600)) + 24 - first
+        var ghi = [Double](), dhi = [Double](), dni = [Double](), temp = [Double]()
+        var seed: UInt64 = 7
+        func rnd() -> Double { seed = seed &* 6364136223846793005 &+ 1442695040888963407; return Double(seed >> 11) / Double(1 << 53) }
+        var clear = 0.6
+        for i in 0..<n {
+            let mid = Date(timeIntervalSince1970: TimeInterval(first + i) * 3600 + 1800)
+            if i % 24 == 0 { clear = 0.15 + rnd() * 0.75 }
+            let p = SunPosition.at(mid, lat: lat, lon: lon)
+            let cz = cos(p.zenith)
+            let dayOfYear = Double(Time.calendar.ordinality(of: .day, in: .year, for: mid) ?? 1)
+            temp.append(8 - 8 * cos((dayOfYear - 20) / 365 * 2 * .pi) + 4 * max(0, cz))
+            guard cz > 0.01 else { ghi.append(0); dhi.append(0); dni.append(0); continue }
+            let clearSky = 1098 * cz * exp(-0.057 / cz)
+            let k = clear * (0.85 + rnd() * 0.3)
+            let g = clearSky * min(1, k)
+            let diffuseShare = min(1, max(0.15, 1.1 - k))
+            ghi.append(g); dhi.append(g * diffuseShare); dni.append(g * (1 - diffuseShare) / cz)
+        }
+        return SunData(latitude: lat, longitude: lon, firstHour: first, ghi: ghi, dhi: dhi, dni: dni, temp: temp)
+    }
+
+    /// Finds the home from the meter's address (Apple's geocoder, no permission needed).
+    @MainActor
+    static func locate(_ meter: Eloverblik.MeteringPoint?) async -> CLLocationCoordinate2D? {
+        if Demo.isOn { return CLLocationCoordinate2D(latitude: 55.64, longitude: 12.47) }
+        guard let m = meter else { return nil }
+        let text = [m.address, [m.postcode, m.city].compactMap { $0 }.joined(separator: " "), "Denmark"]
+            .filter { !$0.isEmpty }.joined(separator: ", ")
+        let found = try? await CLGeocoder().geocodeAddressString(text)
+        if let c = found?.first?.location?.coordinate { return c }
+        // The postcode alone still gives the right weather.
+        if let pc = m.postcode, let c = try? await CLGeocoder().geocodeAddressString("\(pc), Denmark").first?.location?.coordinate { return c }
+        return nil
+    }
+}

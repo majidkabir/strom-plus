@@ -1,4 +1,5 @@
 import SwiftUI
+import Charts
 
 enum Theme {
     static let corner: CGFloat = 20
@@ -8,6 +9,7 @@ enum Theme {
     static let grid = Color(red: 0.55, green: 0.40, blue: 0.90)
     static let supplier = Color(red: 0.98, green: 0.62, blue: 0.20)
     static let usage = Color.accentColor
+    static let sun = Color(red: 0.98, green: 0.72, blue: 0.10)
 }
 
 /// The rounded panel every section sits on.
@@ -184,7 +186,7 @@ struct DemoScroll: ViewModifier {
         content.task {
             guard Demo.isOn, let id = Demo.section else { return }
             // Again later too, for pages that work out their content first.
-            for wait: UInt64 in [900_000_000, 2_000_000_000, 2_500_000_000] {
+            for wait: UInt64 in [900_000_000, 1_500_000_000, 1_500_000_000, 1_500_000_000, 1_200_000_000] {
                 try? await Task.sleep(nanoseconds: wait)
                 proxy.scrollTo(id, anchor: .top)
             }
@@ -217,6 +219,86 @@ struct InfoButton: View {
             .padding(18)
             .frame(width: 320, alignment: .leading)
             .presentationCompactAdaptation(.popover)
+        }
+    }
+}
+
+/// Savings added up year by year against what something costs, with the year it pays for itself.
+struct PaybackChart: View {
+    let perYear: Double
+    let price: Double
+
+    var years: Double? { price > 0 && perYear > 1 ? price / perYear : nil }
+
+    var body: some View {
+        let span = Double(max(10, Int((years ?? 8).rounded(.up)) + 3))
+        Chart {
+            ForEach(Array(stride(from: 0.0, through: span, by: 1)), id: \.self) { y in
+                AreaMark(x: .value("Year", y), y: .value("Saved", perYear * y))
+                    .foregroundStyle(.linearGradient(colors: [Theme.saving.opacity(0.3), Theme.saving.opacity(0.02)], startPoint: .top, endPoint: .bottom))
+                LineMark(x: .value("Year", y), y: .value("Saved", perYear * y))
+                    .foregroundStyle(Theme.saving)
+                    .lineStyle(StrokeStyle(lineWidth: 2.5))
+            }
+            RuleMark(y: .value("Price", price))
+                .foregroundStyle(Color.orange)
+                .lineStyle(StrokeStyle(lineWidth: 1.5, dash: [5, 3]))
+                .annotation(position: .top, alignment: .leading, spacing: 2) {
+                    Text("Price").font(.caption2.weight(.semibold)).foregroundStyle(.orange)
+                }
+            if let years, years <= span {
+                PointMark(x: .value("Year", years), y: .value("Saved", price))
+                    .symbolSize(120)
+                    .foregroundStyle(Color.orange)
+            }
+        }
+        .chartXScale(domain: 0...span)
+        .chartYAxis {
+            AxisMarks(position: .leading, values: .automatic(desiredCount: 3)) { v in
+                AxisGridLine()
+                AxisValueLabel { if let k = v.as(Double.self) { Text(Format.number(k / 1000, digits: 0) + "k") } }
+            }
+        }
+        .chartXAxis {
+            AxisMarks(values: .automatic(desiredCount: 5)) { v in
+                AxisGridLine()
+                AxisValueLabel { if let k = v.as(Double.self) { Text("\(Int(k))") } }
+            }
+        }
+        .dynamicTypeSize(...DynamicTypeSize.xxLarge)
+        .frame(height: 150)
+        .overlay(alignment: .bottomTrailing) { Text("years").font(.caption2).foregroundStyle(.secondary).offset(y: 2) }
+    }
+}
+
+/// A number field for an amount in kr that stays empty until something is typed.
+struct KrField: View {
+    let label: LocalizedStringKey
+    @Binding var value: Double
+    @FocusState private var focused: Bool
+
+    var body: some View {
+        HStack {
+            Text(label).font(.subheadline)
+            Spacer()
+            TextField("0", value: Binding<Double?>(get: { value > 0 ? value : nil }, set: { value = max(0, $0 ?? 0) }),
+                      format: .number.precision(.fractionLength(0)).locale(Locale(identifier: "da_DK")))
+                .keyboardType(.numberPad)
+                .multilineTextAlignment(.trailing)
+                .font(.body.monospacedDigit())
+                .focused($focused)
+                .frame(maxWidth: 140)
+            Text("kr").foregroundStyle(.secondary)
+        }
+        .padding(10)
+        .background(Color(.tertiarySystemFill), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+        .toolbar {
+            if focused {
+                ToolbarItemGroup(placement: .keyboard) {
+                    Spacer()
+                    Button("Done") { focused = false }
+                }
+            }
         }
     }
 }
