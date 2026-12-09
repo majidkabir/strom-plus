@@ -120,7 +120,7 @@ struct NowView: View {
             priceClock(now: now, slot: slot, bars: bars, parts: shown?.1 ?? parts,
                        level: shown.map { scale.level($0.1.total) } ?? level, shown: shown?.0,
                        highlight: wait.map { (start: Time.date($0.start), end: Time.date($0.end)) })
-            Text("The next 24 hours. The longer the ray, the dearer the power.")
+            Text("The next 24 hours. Longer rays cost more.")
                 .font(.caption)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)

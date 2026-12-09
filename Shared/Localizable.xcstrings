@@ -2873,13 +2873,13 @@
         }
       }
     },
-    "How much of your power you used in the cheapest third of each day's hours.\n\nUsed evenly around the clock, that would be 33 %.\n\nThe words above it (\"Good timing\", \"Room to improve\") are about money: what your power cost compared with spreading the same power evenly over each day. The dearest hours can cost three times the cheapest, so a little power at the wrong time can outweigh a lot at the right time.\n\nThe goal is what you would reach if the runs below started at their cheapest time.": {
+    "How much of your power you used in the cheapest third of each day's hours.\n\nUsed evenly around the clock, that would be 33 %.\n\nThe clock is your average day, noon at the top: a ray for each hour, as long as the power you use in it, in the colour of what that hour usually costs. Long red rays are where the money goes.\n\nThe words above it (\"Good timing\", \"Room to improve\") are about money: what your power cost compared with spreading the same power evenly over each day. The dearest hours can cost three times the cheapest, so a little power at the wrong time can outweigh a lot at the right time.\n\nThe goal is what you would reach if the runs below started at their cheapest time.": {
       "extractionState": "manual",
       "localizations": {
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hvor meget af din strøm du brugte i den billigste tredjedel af hver dags timer.\n\nBrugt jævnt døgnet rundt ville det være 33 %.\n\nOrdene over (\"God timing\", \"Plads til forbedring\") handler om penge: hvad din strøm kostede sammenlignet med at fordele den samme strøm jævnt over hver dag. De dyreste timer kan koste tre gange så meget som de billigste, så lidt strøm på det forkerte tidspunkt kan veje tungere end meget på det rigtige.\n\nMålet er, hvad du ville nå, hvis kørslerne herunder startede på deres billigste tidspunkt."
+            "value": "Hvor meget af din strøm du brugte i den billigste tredjedel af hver dags timer.\n\nBrugt jævnt døgnet rundt ville det være 33 %.\n\nUret er dit gennemsnitlige døgn med middag øverst: en stråle for hver time, så lang som den strøm du bruger i den, i farven for hvad den time plejer at koste. Lange røde stråler er der, hvor pengene går hen.\n\nOrdene over (\"God timing\", \"Plads til forbedring\") handler om penge: hvad din strøm kostede sammenlignet med at fordele den samme strøm jævnt over hver dag. De dyreste timer kan koste tre gange så meget som de billigste, så lidt strøm på det forkerte tidspunkt kan veje tungere end meget på det rigtige.\n\nMålet er, hvad du ville nå, hvis kørslerne herunder startede på deres billigste tidspunkt."
           }
         }
       }
@@ -5370,13 +5370,13 @@
         }
       }
     },
-    "The next 24 hours. The longer the ray, the dearer the power.": {
+    "The next 24 hours. Longer rays cost more.": {
       "extractionState": "manual",
       "localizations": {
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "De næste 24 timer. Jo længere stråle, jo dyrere strøm."
+            "value": "De næste 24 timer. Længere stråler koster mere."
           }
         }
       }
@@ -5414,13 +5414,13 @@
         }
       }
     },
-    "The ring is a 24-hour clock of the coming day: noon at the top and midnight at the bottom, the way the sun goes. Each ray is 15 minutes. The longer it is, the more a kWh costs then.\n\nThe hand points at now. The yellow arc is daylight and the blue arc is night. The green wedge marks the cheapest hour in the next 8 hours. Short grey stubs are hours whose prices aren't published yet.\n\nTouch a ray, or hold and slide round the ring, to read the price at another time.": {
+    "The ring is a 24-hour clock of the coming day: noon at the top and midnight at the bottom, the way the sun goes. Each ray is 15 minutes. Its length is the price of a kWh then, measured from zero: twice the price, twice the ray.\n\nThe hand points at now. The yellow arc is daylight and the blue arc is night. The green wedge marks the cheapest hour in the next 8 hours. Short grey stubs are hours whose prices aren't published yet.\n\nTouch a ray, or hold and slide round the ring, to read the price at another time.": {
       "extractionState": "manual",
       "localizations": {
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ringen er et 24-timers ur over det kommende døgn: middag øverst og midnat nederst, som solens gang. Hver stråle er et kvarter. Jo længere den er, jo mere koster en kWh på det tidspunkt.\n\nViseren peger på nu. Den gule bue er dagslys, og den blå bue er nat. Den grønne kile markerer den billigste time de næste 8 timer. Korte grå streger er timer, hvor priserne ikke er offentliggjort endnu.\n\nTryk på en stråle, eller hold og træk rundt i ringen, for at se prisen på et andet tidspunkt."
+            "value": "Ringen er et 24-timers ur over det kommende døgn: middag øverst og midnat nederst, som solens gang. Hver stråle er et kvarter. Dens længde er prisen for en kWh på det tidspunkt, målt fra nul: dobbelt pris, dobbelt stråle.\n\nViseren peger på nu. Den gule bue er dagslys, og den blå bue er nat. Den grønne kile markerer den billigste time de næste 8 timer. Korte grå streger er timer, hvor priserne ikke er offentliggjort endnu.\n\nTryk på en stråle, eller hold og træk rundt i ringen, for at se prisen på et andet tidspunkt."
           }
         }
       }

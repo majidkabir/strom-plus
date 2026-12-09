@@ -129,6 +129,8 @@ struct PriceDialFace: View {
     var compact = false
     /// Lock screen: one colour, the length alone tells the price.
     var monochrome = false
+    /// A clock of an average day rather than of the coming one: no hand, no daylight.
+    var plain = false
     var selected: DialBar? = nil
     /// 0...1: how far the rays have grown out.
     var progress: Double = 1
@@ -144,8 +146,10 @@ struct PriceDialFace: View {
         return (day < 0 ? day + 86_400 : day) / 3600
     }
 
-    static func length(_ price: Double, _ low: Double, _ high: Double) -> Double {
-        high > low ? 0.22 + 0.78 * (price - low) / (high - low) : 0.6
+    /// A ray is as long as its price is high, measured from zero: twice the price, twice the ray.
+    /// On a day when prices hardly move, the ring is even.
+    static func length(_ price: Double, _ high: Double) -> Double {
+        high > 0 ? max(0.06, min(1, price / high)) : 0.5
     }
 
     var body: some View {
@@ -156,7 +160,7 @@ struct PriceDialFace: View {
                 track(g)
                 rays(g)
                 if !compact { labels(g) }
-                hand(g)
+                if !plain { hand(g) }
             }
         }
         .aspectRatio(1, contentMode: .fit)
@@ -190,6 +194,8 @@ struct PriceDialFace: View {
         let width: CGFloat = compact ? 1.5 : 3
         if monochrome {
             g.arc(radius: g.track, from: 0, to: 24).stroke(Color.primary.opacity(0.4), lineWidth: 1)
+        } else if plain {
+            g.arc(radius: g.track, from: 0, to: 24).stroke(Color.secondary.opacity(0.3), lineWidth: width)
         } else {
             g.arc(radius: g.track, from: sun.set, to: sun.rise + 24)
                 .stroke(Self.nightColor.opacity(scheme == .dark ? 0.85 : 0.55), style: StrokeStyle(lineWidth: width, lineCap: .round))
@@ -208,20 +214,18 @@ struct PriceDialFace: View {
         }
     }
 
-    private func rayList(_ level: Level, _ low: Double, _ high: Double) -> [DialRay] {
+    private func rayList(_ level: Level, _ high: Double) -> [DialRay] {
         var out: [DialRay] = []
         let n = Double(max(1, bars.count))
         for (i, b) in bars.enumerated() {
             guard let p = b.price, b.level == level else { continue }
-            out.append(DialRay(hour: b.position, length: Self.length(p, low, high), order: Double(i) / n))
+            out.append(DialRay(hour: b.position, length: Self.length(p, high), order: Double(i) / n))
         }
         return out
     }
 
     @ViewBuilder private func rays(_ g: DialGeometry) -> some View {
-        let known = bars.compactMap(\.price)
-        let low = known.min() ?? 0
-        let high = known.max() ?? 1
+        let high = bars.compactMap(\.price).max() ?? 1
         let span = bars.first?.span ?? 1
         let slot = 2 * CGFloat.pi * g.inner / CGFloat(24 / max(0.01, span))
         let width = slot * (span < 1 ? 0.56 : 0.46)
@@ -230,12 +234,12 @@ struct PriceDialFace: View {
         DialRays(g: g, rays: unknown, width: width, progress: 1)
             .stroke(Color.secondary.opacity(0.3), style: round)
         ForEach([Level.cheap, .normal, .expensive], id: \.self) { level in
-            DialRays(g: g, rays: rayList(level, low, high), width: width, progress: progress)
+            DialRays(g: g, rays: rayList(level, high), width: width, progress: progress)
                 .stroke(monochrome ? Color.primary : level.color, style: round)
                 .opacity(selected == nil ? 1 : 0.4)
         }
         if let s = selected, let p = s.price {
-            let one = [DialRay(hour: s.position, length: Self.length(p, low, high), order: 0)]
+            let one = [DialRay(hour: s.position, length: Self.length(p, high), order: 0)]
             DialRays(g: g, rays: one, width: width, progress: 1)
                 .stroke(Color.primary, style: StrokeStyle(lineWidth: width + 3, lineCap: .round))
             DialRays(g: g, rays: one, width: width, progress: 1)
@@ -281,20 +285,18 @@ struct PriceDialFace: View {
 
     private func hand(_ g: DialGeometry) -> some View {
         let h = selected?.position ?? Self.hour(now)
-        // On the lock screen the hand stays out of the middle, where the price is.
-        let a = g.point(monochrome ? g.inner - 1 : g.track, h)
+        // At widget size the hand stays out of the middle, where the price is.
+        let a = g.point(compact ? g.inner - 1 : g.track, h)
         let b = g.point(g.outer + (compact ? 2 : 3), h)
-        let knob: CGFloat = compact ? 3 : 6
+        let knob: CGFloat = 6
         return ZStack {
             Path { p in
                 p.move(to: a)
                 p.addLine(to: b)
             }
             .stroke(Color.primary, style: StrokeStyle(lineWidth: compact ? 1.5 : 2, lineCap: .round))
-            if !monochrome {
-                Circle().fill(Color.primary).frame(width: knob * 2, height: knob * 2).position(a)
-            }
             if !compact {
+                Circle().fill(Color.primary).frame(width: knob * 2, height: knob * 2).position(a)
                 Circle().fill(Color(.secondarySystemGroupedBackground)).frame(width: knob * 0.9, height: knob * 0.9).position(a)
             }
         }
