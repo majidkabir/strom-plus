@@ -8,3 +8,4 @@ StromPlus/Info.plist
 StromPlusWidget/Info.plist
 *.entitlements
 Frameworks/
+__pycache__/
