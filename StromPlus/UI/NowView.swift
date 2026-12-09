@@ -129,6 +129,17 @@ struct NowView: View {
             extremes(bars)
             PriceBreakdown(parts: shown?.1 ?? parts)
         }
+        .task {
+            // A preview recording touches the cheapest and the dearest quarter, then goes back to now.
+            guard Demo.video else { return }
+            let known = bars.filter { $0.price != nil }
+            guard let low = known.min(by: { ($0.price ?? 0) < ($1.price ?? 0) }),
+                  let high = known.max(by: { ($0.price ?? 0) < ($1.price ?? 0) }) else { return }
+            for (wait, bar) in [(2.6, Optional(low)), (2.4, Optional(high)), (2.4, nil)] {
+                try? await Task.sleep(for: .seconds(wait))
+                withAnimation(.snappy) { picked = bar.map { Time.slot($0.start) } }
+            }
+        }
         .task(id: picked) {
             // A picked time goes back to now by itself.
             guard picked != nil else { return }
@@ -138,7 +149,7 @@ struct NowView: View {
             } catch {}
         }
         .onAppear {
-            if reduceMotion || Demo.screenshots { grown = 1 } else if grown == 0 {
+            if reduceMotion || (Demo.screenshots && !Demo.video) { grown = 1 } else if grown == 0 {
                 withAnimation(.easeOut(duration: 1.2)) { grown = 1 }
             }
         }

@@ -112,7 +112,7 @@ struct EnergyScene: View {
     private static let sunFlow = Theme.sun
     private static let gridFlow = Color(red: 0.43, green: 0.66, blue: 1.0)
 
-    private var still: Bool { reduceMotion || Demo.screenshots }
+    private var still: Bool { reduceMotion || (Demo.screenshots && !Demo.video) }
     private var last: Double { max(1, Double(day.hours.count)) - 0.01 }
 
     private var clock: String {
@@ -152,6 +152,12 @@ struct EnergyScene: View {
                     .font(.subheadline.weight(.semibold).monospacedDigit())
                     .frame(minWidth: 46, alignment: .trailing)
             }
+        }
+        .task {
+            // A preview recording plays the day by itself once the page has settled.
+            guard Demo.video, !playing else { return }
+            try? await Task.sleep(for: .seconds(3))
+            playing = true
         }
         .task(id: playing) {
             guard playing else { return }

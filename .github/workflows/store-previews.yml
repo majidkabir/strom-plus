@@ -1,0 +1,89 @@
+name: Store previews
+
+# Pushing to a preview/* branch records the raw clips for the App Store previews: largest iPhone
+# (6.9"), demo data, Danish and English, to the `previews-out` branch. store/preview/make.py cuts
+# them into the finished previews.
+
+on:
+  push:
+    branches: ['preview/**']
+  workflow_dispatch:
+
+concurrency:
+  group: store-previews-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  shots:
+    runs-on: xcode-27
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.24'
+          cache-dependency-path: mobile/tesla/go.mod
+      - name: Build the Tesla library
+        run: mobile/tesla/build-ios.sh
+      - run: brew install xcodegen && xcodegen generate
+      - name: Pick and boot the largest iPhone
+        id: sim
+        run: |
+          UDID=$(xcrun simctl list devices available -j | python3 -c "
+          import json,sys
+          d=json.load(sys.stdin)['devices']
+          c=[x for k,v in sorted(d.items(),reverse=True) if 'iOS' in k for x in v if x['name'].startswith('iPhone') and 'Pro Max' in x['name']]
+          print(c[0]['udid']); print(c[0]['name'], file=sys.stderr)")
+          echo "udid=$UDID" >> "$GITHUB_OUTPUT"
+          xcrun simctl boot "$UDID"
+          xcrun simctl bootstatus "$UDID" -b
+          xcrun simctl status_bar "$UDID" override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3
+          xcrun simctl ui "$UDID" appearance light
+      - name: Build
+        run: |
+          set -o pipefail
+          xcodebuild build -project StromPlus.xcodeproj -scheme StromPlus -configuration Release \
+            -destination "id=${{ steps.sim.outputs.udid }}" -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO | tee build.log | grep -E "error:|\*\* BUILD" || true
+          test -d build/Build/Products/Release-iphonesimulator/StromPlus.app
+      - name: Record
+        run: |
+          UDID=${{ steps.sim.outputs.udid }}
+          BUNDLE=com.majidkabir.stromplus
+          xcrun simctl install "$UDID" build/Build/Products/Release-iphonesimulator/StromPlus.app
+          xcrun simctl privacy "$UDID" grant notifications $BUNDLE 2>/dev/null || true
+          mkdir -p clips
+          # rec <file> <seconds> <screen> [launch arguments...]: records from just before launch
+          rec() {
+            out=$1; secs=$2; screen=$3; shift 3
+            xcrun simctl terminate "$UDID" $BUNDLE 2>/dev/null || true
+            sleep 1
+            xcrun simctl io "$UDID" recordVideo --codec=h264 --force "clips/$out.mp4" &
+            pid=$!
+            sleep 1.5
+            xcrun simctl launch "$UDID" $BUNDLE -demo YES -video YES -screen "$screen" "$@" $LANG_ARGS
+            sleep "$secs"
+            kill -INT $pid; wait $pid || true
+          }
+          set_clips() {
+            rec "$1-now" 12 now -clock 18.25
+            rec "$1-solar" 20 solar -section day -hour 5
+            rec "$1-battery" 18 battery -section day -hour 0.5
+            rec "$1-insights" 7 insights
+          }
+          LANG_ARGS='-AppleLanguages (da) -AppleLocale da_DK'
+          set_clips da
+          LANG_ARGS='-AppleLanguages (en-GB) -AppleLocale en_DK'
+          set_clips en
+          ls -la clips
+      - name: Publish to previews-out branch
+        run: |
+          mkdir /tmp/pub && cp clips/*.mp4 /tmp/pub/
+          cd /tmp/pub
+          git init -q -b previews-out
+          git config user.name "github-actions"; git config user.email "github-actions@users.noreply.github.com"
+          git add -A && git commit -qm "Preview clips for ${GITHUB_SHA::7}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" previews-out
