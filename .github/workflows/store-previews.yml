@@ -32,16 +32,22 @@ jobs:
       - name: Pick and boot the largest iPhone
         id: sim
         run: |
+          set +e
           UDID=$(xcrun simctl list devices available -j | python3 -c "
           import json,sys
           d=json.load(sys.stdin)['devices']
           c=[x for k,v in sorted(d.items(),reverse=True) if 'iOS' in k for x in v if x['name'].startswith('iPhone') and 'Pro Max' in x['name']]
           print(c[0]['udid']); print(c[0]['name'], file=sys.stderr)")
+          echo "::notice::device $UDID $(xcrun simctl list devices | grep "$UDID" | head -1)"
           echo "udid=$UDID" >> "$GITHUB_OUTPUT"
-          xcrun simctl boot "$UDID"
-          xcrun simctl bootstatus "$UDID" -b
-          xcrun simctl status_bar "$UDID" override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3
-          xcrun simctl ui "$UDID" appearance light
+          xcrun simctl boot "$UDID"; echo "::notice::boot exit $?"
+          xcrun simctl bootstatus "$UDID" -b; echo "::notice::bootstatus exit $?"
+          for i in 1 2 3 4 5; do
+            xcrun simctl status_bar "$UDID" override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3 && break
+            echo "::notice::status_bar attempt $i exit $?"; sleep 10
+          done
+          xcrun simctl ui "$UDID" appearance light; echo "::notice::appearance exit $?"
+          exit 0
       - name: Build
         run: |
           set -o pipefail
