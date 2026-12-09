@@ -39,6 +39,10 @@ jobs:
           echo "udid=$UDID" >> "$GITHUB_OUTPUT"
           xcrun simctl boot "$UDID"
           xcrun simctl bootstatus "$UDID" -b
+          # A 24-hour clock on the status bar, as phones in Denmark show it.
+          xcrun simctl spawn "$UDID" defaults write "Apple Global Domain" AppleICUForce24HourTime -bool YES || true
+          xcrun simctl spawn "$UDID" launchctl stop com.apple.SpringBoard || true
+          sleep 8
           xcrun simctl status_bar "$UDID" override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3
           xcrun simctl ui "$UDID" appearance light
       - name: Build
@@ -55,14 +59,17 @@ jobs:
           xcrun simctl install "$UDID" build/Build/Products/Release-iphonesimulator/StromPlus.app
           xcrun simctl privacy "$UDID" grant notifications $BUNDLE 2>/dev/null || true
           mkdir -p shots
+          # shoot <screen> <file> [section] [clock on the status bar] [more launch arguments]
           shoot() {
             xcrun simctl terminate "$UDID" $BUNDLE 2>/dev/null || true
-            xcrun simctl launch "$UDID" $BUNDLE -demo YES -screen "$1" ${3:+-section "$3"} $LANG_ARGS
-            sleep 10
+            xcrun simctl status_bar "$UDID" override --time "${4:-9:41}" --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3
+            xcrun simctl launch "$UDID" $BUNDLE -demo YES -screen "$1" ${3:+-section "$3"} ${5:-} $LANG_ARGS
+            sleep 15
             xcrun simctl io "$UDID" screenshot "shots/$2.png"
           }
           set_shots() {
-            shoot now "$1-1-now"
+            # The price clock early in the evening: dear now, a cheap hour to wait for.
+            shoot now "$1-1-now" "" 18:15 "-clock 18.25"
             shoot plan "$1-2-plan"
             shoot car "$1-3-car"
             shoot usage-hour "$1-4-usage"
@@ -70,6 +77,8 @@ jobs:
             shoot battery "$1-6-battery"
             shoot solar "$1-7-solar"
             shoot solar "$1-8-solar-directions" directions
+            shoot solar "$1-9-solar-day" day
+            shoot widgets "$1-10-widgets" "" 18:15 "-clock 18.25"
           }
           LANG_ARGS='-AppleLanguages (da) -AppleLocale da_DK'
           set_shots da

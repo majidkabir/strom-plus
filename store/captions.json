@@ -1,0 +1,82 @@
+{
+  "order": [
+    "1-now",
+    "2-plan",
+    "9-solar-day",
+    "4-usage",
+    "5-insights",
+    "6-battery",
+    "7-solar",
+    "8-solar-directions"
+  ],
+  "en-GB": {
+    "raw": "en",
+    "1-now": [
+      "See when power is cheapest",
+      "The next 24 hours as a price clock"
+    ],
+    "2-plan": [
+      "Run your machines in the cheap hours",
+      "Dishwasher, washer, dryer and car"
+    ],
+    "9-solar-day": [
+      "Watch a day with solar and battery",
+      "Your use, your prices, your weather"
+    ],
+    "4-usage": [
+      "Your use and what it cost",
+      "Straight from Eloverblik"
+    ],
+    "5-insights": [
+      "See where you can save",
+      "Tips from your own use"
+    ],
+    "6-battery": [
+      "Would a home battery pay?",
+      "Worked out from your own months"
+    ],
+    "7-solar": [
+      "Solar with your own sunshine",
+      "The weather your home really had"
+    ],
+    "8-solar-directions": [
+      "Which way should panels face?",
+      "Also with panels facing several ways"
+    ]
+  },
+  "da": {
+    "raw": "da",
+    "1-now": [
+      "Se, når strømmen er billigst",
+      "De næste 24 timer som et prisur"
+    ],
+    "2-plan": [
+      "Start maskinerne i de billige timer",
+      "Opvask, vask, tørretumbler og elbil"
+    ],
+    "9-solar-day": [
+      "Se en dag med solceller og batteri",
+      "Dit forbrug, dine priser, dit vejr"
+    ],
+    "4-usage": [
+      "Dit forbrug og hvad det kostede",
+      "Direkte fra Eloverblik"
+    ],
+    "5-insights": [
+      "Se, hvor du kan spare",
+      "Konkrete tips ud fra dit forbrug"
+    ],
+    "6-battery": [
+      "Kan et hjemmebatteri betale sig?",
+      "Regnet på dine egne måneder"
+    ],
+    "7-solar": [
+      "Solceller med din egen sol",
+      "Det vejr, der faktisk var hos dig"
+    ],
+    "8-solar-directions": [
+      "Hvilken vej skal panelerne vende?",
+      "Også med paneler mod flere sider"
+    ]
+  }
+}
