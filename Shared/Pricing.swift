@@ -131,6 +131,14 @@ struct TariffSchedule {
     }
 
     var isEmpty: Bool { pieces.allSatisfy { $0.quarters.allSatisfy { $0 == 0 } } }
+
+    /// The summed tariffs in force at `now`, then each later change: (from, 96 values without VAT).
+    func pieces(from now: Date) -> [(from: Date, quarters: [Double])] {
+        let current = max(0, pieces.lastIndex { $0.from <= now } ?? 0)
+        var out: [(from: Date, quarters: [Double])] = [(pieces[current].from, pieces[current].quarters)]
+        for p in pieces.dropFirst(current + 1) where p.quarters != out.last!.quarters { out.append((p.from, p.quarters)) }
+        return out
+    }
 }
 
 /// What one kWh costs in a slot, split into its parts, all in kr with VAT.

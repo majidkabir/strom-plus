@@ -7360,6 +7360,919 @@
           }
         }
       }
+    },
+    "Smart home": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Smart home"
+          }
+        }
+      }
+    },
+    "Home Assistant & evcc": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Assistant og evcc"
+          }
+        }
+      }
+    },
+    "Only if you already run them at home. Strøm+ plans and checks, they switch things on.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kun hvis du allerede har dem derhjemme. Strøm+ planlægger og tjekker, de tænder for tingene."
+          }
+        }
+      }
+    },
+    "Not connected": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ikke forbundet"
+          }
+        }
+      }
+    },
+    "Strøm+ talks to them only on your own Wi-Fi. Nothing is sent anywhere else.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Strøm+ taler kun med dem på dit eget wi-fi. Intet sendes andre steder hen."
+          }
+        }
+      }
+    },
+    "Charges your car at the cheapest time. Strøm+ sends it your plan and your exact price, and reads back each charge.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lader din bil, når det er billigst. Strøm+ sender den din plan og din præcise pris og læser hver opladning tilbage."
+          }
+        }
+      }
+    },
+    "Can't reach %@ right now.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kan ikke få fat i %@ lige nu."
+          }
+        }
+      }
+    },
+    "Charger": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ladeboks"
+          }
+        }
+      }
+    },
+    "No car": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ingen bil"
+          }
+        }
+      }
+    },
+    "evcc has no grid price for the coming hours.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "evcc har ingen elpris for de kommende timer."
+          }
+        }
+      }
+    },
+    "evcc uses your exact price.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "evcc bruger din præcise pris."
+          }
+        }
+      }
+    },
+    "evcc's price is %@ higher than yours.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "evccs pris er %@ højere end din."
+          }
+        }
+      }
+    },
+    "evcc's price is %@ lower than yours.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "evccs pris er %@ lavere end din."
+          }
+        }
+      }
+    },
+    "Show the settings": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vis indstillingerne"
+          }
+        }
+      }
+    },
+    "Set up your price in evcc": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sæt din pris op i evcc"
+          }
+        }
+      }
+    },
+    "Link a car to evcc in the car's settings on the Plan page.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forbind en bil med evcc i bilens indstillinger på siden Plan."
+          }
+        }
+      }
+    },
+    "Your price in evcc": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Din pris i evcc"
+          }
+        }
+      }
+    },
+    "Connect Eloverblik first. The price needs your own tariffs.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forbind Eloverblik først. Prisen skal bruge dine egne tariffer."
+          }
+        }
+      }
+    },
+    "evcc then plans with the same price as Strøm+: spot price, your grid company's tariffs, elafgift, VAT and your supplier's add-on, for every quarter.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Så planlægger evcc med samme pris som Strøm+: spotpris, dit netselskabs tariffer, elafgift, moms og dit elselskabs tillæg, for hvert kvarter."
+          }
+        }
+      }
+    },
+    "In evcc, open **Configuration › Tariffs & forecasts** and add a grid import tariff.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I evcc: åbn **Opsætning › Tariffer og prognoser**, og tilføj en elnet import tarif."
+          }
+        }
+      }
+    },
+    "Choose the provider **Energinet** and region **%@**.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vælg udbyderen **Energinet** og region **%@**."
+          }
+        }
+      }
+    },
+    "Tap **Show advanced settings**, paste the formula into **Formula** and save.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tryk **Vis avancerede indstillinger**, indsæt formlen i **Formula**, og gem."
+          }
+        }
+      }
+    },
+    "Make sure evcc's currency is **DKK**.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sørg for, at evccs valuta er **DKK**."
+          }
+        }
+      }
+    },
+    "Copy the formula": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopiér formlen"
+          }
+        }
+      }
+    },
+    "Copy for evcc.yaml": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopiér til evcc.yaml"
+          }
+        }
+      }
+    },
+    "Good until %@, when your tariffs change. Strøm+ tells you here.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gælder til %@, hvor dine tariffer skifter. Strøm+ siger til her."
+          }
+        }
+      }
+    },
+    "Strøm+ checks evcc's price against its own each time you open the app.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Strøm+ tjekker evccs pris mod sin egen, hver gang du åbner appen."
+          }
+        }
+      }
+    },
+    "Starts appliances at the cheapest time, and shows today's use from your meter reader.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Starter apparater, når det er billigst, og viser dagens forbrug fra din måleraflæser."
+          }
+        }
+      }
+    },
+    "Home Assistant has signed Strøm+ out.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Assistant har logget Strøm+ ud."
+          }
+        }
+      }
+    },
+    "Sign in again": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Log ind igen"
+          }
+        }
+      }
+    },
+    "Meter reader": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Måleraflæser"
+          }
+        }
+      }
+    },
+    "Power now": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Effekt nu"
+          }
+        }
+      }
+    },
+    "The meter reader's kWh counter gives today's use on the Now page, before Eloverblik has it.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Måleraflæserens kWh-tæller giver dagens forbrug på siden Nu, før Eloverblik har det."
+          }
+        }
+      }
+    },
+    "To start appliances by themselves, pick what starts each one in its settings on the Plan page (%lld to choose from).": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "For at starte apparater af sig selv: vælg, hvad der starter hvert apparat, i dets indstillinger på siden Plan (%lld at vælge mellem)."
+          }
+        }
+      }
+    },
+    "%@ is in your Home Assistant.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ findes i din Home Assistant."
+          }
+        }
+      }
+    },
+    "%@ shows the same price as Strøm+.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ viser samme pris som Strøm+."
+          }
+        }
+      }
+    },
+    "%@ shows %@ more than Strøm+.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ viser %@ mere end Strøm+."
+          }
+        }
+      }
+    },
+    "%@ shows %@ less than Strøm+.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ viser %@ mindre end Strøm+."
+          }
+        }
+      }
+    },
+    "Energi Data Service add-on": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Energi Data Service-tilføjelsen"
+          }
+        }
+      }
+    },
+    "The add-on adds the spot price, tariffs and VAT itself. What it can't know is your supplier's add-on.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tilføjelsen lægger selv spotpris, tariffer og moms sammen. Det, den ikke kan vide, er dit elselskabs tillæg."
+          }
+        }
+      }
+    },
+    "In Home Assistant, open **Settings › Devices & services › Energi Data Service › Configure**.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I Home Assistant: åbn **Indstillinger › Enheder og tjenester › Energi Data Service › Konfigurer**."
+          }
+        }
+      }
+    },
+    "Turn on tariffs and choose your grid company: **%@**.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Slå tariffer til, og vælg dit netselskab: **%@**."
+          }
+        }
+      }
+    },
+    "Turn on VAT.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Slå moms til."
+          }
+        }
+      }
+    },
+    "Put **%@** in the template for additional costs.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skriv **%@** i skabelonen for ekstra omkostninger."
+          }
+        }
+      }
+    },
+    "Copy the template": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopiér skabelonen"
+          }
+        }
+      }
+    },
+    "Couldn't connect. Check the address, and that the phone is on the same Wi-Fi.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kunne ikke forbinde. Tjek adressen, og at telefonen er på samme wi-fi."
+          }
+        }
+      }
+    },
+    "Not found on this Wi-Fi. Type the address instead.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ikke fundet på dette wi-fi. Skriv adressen i stedet."
+          }
+        }
+      }
+    },
+    "Long-lived access token": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Langtids-adgangstoken"
+          }
+        }
+      }
+    },
+    "Sign in": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Log ind"
+          }
+        }
+      }
+    },
+    "Sign in instead": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Log ind i stedet"
+          }
+        }
+      }
+    },
+    "Use a token instead": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brug et token i stedet"
+          }
+        }
+      }
+    },
+    "Find evcc on my Wi-Fi": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Find evcc på mit wi-fi"
+          }
+        }
+      }
+    },
+    "Find Home Assistant on my Wi-Fi": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Find Home Assistant på mit wi-fi"
+          }
+        }
+      }
+    },
+    "Type the address": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skriv adressen"
+          }
+        }
+      }
+    },
+    "Copied": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopieret"
+          }
+        }
+      }
+    },
+    "Charges with evcc": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lader med evcc"
+          }
+        }
+      }
+    },
+    "Not with evcc": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ikke med evcc"
+          }
+        }
+      }
+    },
+    "%@ (any car)": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ (enhver bil)"
+          }
+        }
+      }
+    },
+    "Send to evcc: %lld %% by %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Send til evcc: %lld %% kl. %@"
+          }
+        }
+      }
+    },
+    "Sent to evcc: %lld %% by %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sendt til evcc: %lld %% kl. %@"
+          }
+        }
+      }
+    },
+    "evcc picks the cheapest quarters itself and starts the charger.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "evcc vælger selv de billigste kvarterer og starter ladeboksen."
+          }
+        }
+      }
+    },
+    "evcc will charge %@–%@: %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "evcc lader %@–%@: %@"
+          }
+        }
+      }
+    },
+    "That's %@ more than Strøm+'s plan. Set up your price in evcc under Settings.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Det er %@ mere end Strøm+s plan. Sæt din pris op i evcc under Indstillinger."
+          }
+        }
+      }
+    },
+    "evcc is set to %@, so it won't wait for the plan. Switch it to Solar or Min+Solar.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "evcc står på %@, så den venter ikke på planen. Skift til Sol eller Min+Sol."
+          }
+        }
+      }
+    },
+    "From evcc": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fra evcc"
+          }
+        }
+      }
+    },
+    "From evcc, %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fra evcc, %@"
+          }
+        }
+      }
+    },
+    "Measured by the charger": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Målt af ladeboksen"
+          }
+        }
+      }
+    },
+    "Start with Home Assistant": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start med Home Assistant"
+          }
+        }
+      }
+    },
+    "Not automatic": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ikke automatisk"
+          }
+        }
+      }
+    },
+    "Start by itself at %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start af sig selv kl. %@"
+          }
+        }
+      }
+    },
+    "Starts by itself at %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Starter af sig selv kl. %@"
+          }
+        }
+      }
+    },
+    "Started by Home Assistant at %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Startet af Home Assistant kl. %@"
+          }
+        }
+      }
+    },
+    "Home Assistant didn't take it: %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Assistant tog ikke imod det: %@"
+          }
+        }
+      }
+    },
+    "It must be ready to start, for example loaded and set to remote start.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Det skal være klar til at starte, fx fyldt og sat til fjernstart."
+          }
+        }
+      }
+    },
+    "Today so far": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I dag indtil nu"
+          }
+        }
+      }
+    },
+    "From your meter reader": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fra din måleraflæser"
+          }
+        }
+      }
+    },
+    "Used": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brugt"
+          }
+        }
+      }
+    },
+    "Cost": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kostet"
+          }
+        }
+      }
+    },
+    "Using %@ now: %@ an hour": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bruger %@ nu: %@ i timen"
+          }
+        }
+      }
+    },
+    "Fast": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hurtig"
+          }
+        }
+      }
+    },
+    "Off": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fra"
+          }
+        }
+      }
+    },
+    "**%@** of it at cheap hours": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**%@** af det i billige timer"
+          }
+        }
+      }
+    },
+    "Using **%@** now: **%@** an hour": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bruger **%@** nu: **%@** i timen"
+          }
+        }
+      }
     }
   }
 }

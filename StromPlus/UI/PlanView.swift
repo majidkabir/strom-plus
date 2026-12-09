@@ -123,6 +123,13 @@ struct ApplianceRow: View {
     let edit: () -> Void
     let remind: (Plan) -> Void
     let cancel: () -> Void
+    @ObservedObject private var links = LinkStore.shared
+    @State private var autoFailed: String?
+
+    /// Home Assistant starts this appliance (it has a starter and Home Assistant is connected).
+    private var auto: Bool { appliance.starter != nil && links.ha != nil }
+    private var autoAt: Date? { links.ha?.autoStarts[appliance.id.uuidString].flatMap { $0 > Date().addingTimeInterval(-60) ? $0 : nil } }
+    private var started: Date? { links.ha?.started[appliance.id.uuidString].flatMap { Time.calendar.isDateInToday($0) ? $0 : nil } }
 
     var body: some View {
         HStack(spacing: 12) {
@@ -159,13 +166,18 @@ struct ApplianceRow: View {
             }
             .buttonStyle(.plain)
             .accessibilityHint("Edit")
-            bell
+            if auto { autoButton } else { bell }
         }
         .padding(.vertical, 8)
+        .alert("Home Assistant didn't take it: \(autoFailed ?? "")", isPresented: Binding(get: { autoFailed != nil }, set: { if !$0 { autoFailed = nil } })) {
+            Button("OK") {}
+        }
     }
 
     private var detail: String {
-        guard let plan else { return "Waiting for prices" }
+        if auto, let at = autoAt { return String(localized: "Starts by itself at \(Format.time(at))") }
+        if auto, let s = started { return String(localized: "Started by Home Assistant at \(Format.time(s))") }
+        guard let plan else { return String(localized: "Waiting for prices") }
         if plan.startsNow { return Format.duration(minutes: appliance.minutes) }
         return appliance.symbol == "car.fill" ? String(localized: "Set start time") : String(localized: "Delay \(plan.delay)")
     }
@@ -173,6 +185,31 @@ struct ApplianceRow: View {
     private var savingText: Text {
         guard let plan, plan.saving >= 0.05 else { return Text("") }
         return Text(verbatim: " · ") + Text("save \(Format.kr(plan.saving))").fontWeight(.bold).foregroundColor(Theme.saving)
+    }
+
+    /// Same round button as the bell, with a play mark: Home Assistant starts it at the planned minute.
+    @ViewBuilder private var autoButton: some View {
+        if autoAt != nil || (plan.map { !$0.startsNow } ?? false) {
+            let on = autoAt != nil
+            Button {
+                Task {
+                    if on || plan == nil { await links.cancelAutoStart(appliance) }
+                    else if let plan {
+                        do { try await links.autoStart(appliance, plan: plan); Haptics.success() } catch { autoFailed = error.localizedDescription }
+                    }
+                }
+            } label: {
+                Image(systemName: on ? "checkmark" : "play.fill")
+                    .font(.body.weight(.semibold))
+                    .frame(width: 36, height: 36)
+                    .foregroundStyle(on ? .white : Color.accentColor)
+                    .background(on ? Theme.saving : Color.accentColor.opacity(0.12), in: Circle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(on ? String(localized: "Starts by itself at \(Format.time(autoAt!))") : String(localized: "Start by itself at \(Format.time(plan!.start))"))
+        } else {
+            Color.clear.frame(width: 36, height: 36)
+        }
     }
 
     @ViewBuilder private var bell: some View {
@@ -315,6 +352,7 @@ struct PlanStrip: View {
 struct ApplianceEditor: View {
     @State var appliance: Appliance
     let isNew: Bool
+    @ObservedObject private var links = LinkStore.shared
     /// Nil means delete.
     let done: (Appliance?) -> Void
     @Environment(\.dismiss) private var dismiss
@@ -364,6 +402,16 @@ struct ApplianceEditor: View {
                     }
                 } footer: {
                     Text("For the car: when you leave in the morning. Strøm+ then only looks for slots that finish in time.")
+                }
+                if let ha = links.ha {
+                    Section {
+                        Picker("Start with Home Assistant", selection: $appliance.starter) {
+                            Text("Not automatic").tag(String?.none)
+                            ForEach(ha.starters) { e in Text(e.name).tag(String?.some(e.id)) }
+                        }
+                    } footer: {
+                        Text("It must be ready to start, for example loaded and set to remote start.")
+                    }
                 }
                 if !isNew {
                     Section {
