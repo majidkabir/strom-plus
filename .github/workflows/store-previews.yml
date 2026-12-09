@@ -80,10 +80,16 @@ jobs:
             rec "$1-battery" 24 battery -section day -hour 13
             rec "$1-insights" 14 insights
           }
-          LANG_ARGS='-AppleLanguages (da) -AppleLocale da_DK'
-          set_clips da
+          # A first launch on a fresh simulator is slow and stutters: warm up on each screen first.
+          LANG_ARGS=''
+          for screen in now solar battery insights; do
+            xcrun simctl launch "$UDID" $BUNDLE -demo YES -screen $screen; sleep 20
+            xcrun simctl terminate "$UDID" $BUNDLE 2>/dev/null || true
+          done
           LANG_ARGS='-AppleLanguages (en-GB) -AppleLocale en_DK'
           set_clips en
+          LANG_ARGS='-AppleLanguages (da) -AppleLocale da_DK'
+          set_clips da
           ls -la clips
       - name: Publish to previews-out branch
         run: |
