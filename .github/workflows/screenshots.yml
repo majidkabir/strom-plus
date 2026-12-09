@@ -18,7 +18,7 @@ permissions:
 jobs:
   shots:
     runs-on: xcode-27
-    timeout-minutes: 40
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
@@ -68,7 +68,9 @@ jobs:
           }
           all() {
             shoot now "$1-now"
+            shoot now "$1-now-chart" chart
             shoot now "$1-now-plans" plans
+            shoot widgets "$1-widgets"
             shoot plan "$1-plan"
             shoot car "$1-car"
             shoot car "$1-car-cost" cost
@@ -124,6 +126,7 @@ jobs:
           LANG_ARGS='-AppleLanguages (da) -AppleLocale da_DK'
           shoot now da-now
           shoot now da-now-plans plans
+          shoot widgets da-widgets
           shoot plan da-plan
           shoot car da-car
           shoot car da-car-cost cost

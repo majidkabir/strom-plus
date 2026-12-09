@@ -160,7 +160,8 @@ struct PriceDialFace: View {
                 track(g)
                 rays(g)
                 if !compact { labels(g) }
-                if !plain { hand(g) }
+                // At widget size there is no room for a hand: the ray of this hour is ringed instead.
+                if !plain && (!compact || monochrome) { hand(g) }
             }
         }
         .aspectRatio(1, contentMode: .fit)
@@ -214,6 +215,12 @@ struct PriceDialFace: View {
         }
     }
 
+    /// The bar the present moment falls in.
+    private var currentBar: DialBar? {
+        let h = Self.hour(now)
+        return bars.first(where: { $0.price != nil && Self.gap($0.position, h) <= $0.span / 2 + 0.01 })
+    }
+
     private func rayList(_ level: Level, _ high: Double) -> [DialRay] {
         var out: [DialRay] = []
         let n = Double(max(1, bars.count))
@@ -238,10 +245,11 @@ struct PriceDialFace: View {
                 .stroke(monochrome ? Color.primary : level.color, style: round)
                 .opacity(selected == nil ? 1 : 0.4)
         }
-        if let s = selected, let p = s.price {
+        let current: DialBar? = compact && !monochrome && !plain ? currentBar : nil
+        if let s = selected ?? current, let p = s.price {
             let one = [DialRay(hour: s.position, length: Self.length(p, high), order: 0)]
             DialRays(g: g, rays: one, width: width, progress: 1)
-                .stroke(Color.primary, style: StrokeStyle(lineWidth: width + 3, lineCap: .round))
+                .stroke(Color.primary, style: StrokeStyle(lineWidth: width + (compact ? 2.5 : 3), lineCap: .round))
             DialRays(g: g, rays: one, width: width, progress: 1)
                 .stroke(s.level.color, style: round)
         }
@@ -252,12 +260,16 @@ struct PriceDialFace: View {
         return hour < 10 ? "0\(hour)" : "\(hour)"
     }
 
-    /// Whether an hour on the dial is close to the marked one, the short way round.
+    /// Hours between two places on the dial, the short way round.
+    static func gap(_ a: Double, _ b: Double) -> Double {
+        let d = abs(a - b).truncatingRemainder(dividingBy: 24)
+        return d > 12 ? 24 - d : d
+    }
+
+    /// Whether an hour on the dial is close to the marked one.
     private static func near(_ marked: Double?, _ hour: Double) -> Bool {
         guard let marked else { return false }
-        var d = abs(marked - hour).truncatingRemainder(dividingBy: 24)
-        if d > 12 { d = 24 - d }
-        return d < 1.8
+        return gap(marked, hour) < 1.8
     }
 
     @ViewBuilder private func labels(_ g: DialGeometry) -> some View {
