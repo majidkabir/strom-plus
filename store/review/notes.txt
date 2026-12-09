@@ -1,7 +1,30 @@
-No account or login is needed.
+Answers to App Review's questions (Guideline 2.1, Information Needed)
 
-To see the app with data, open Settings and tap "Explore with sample data". Every screen then shows a year of sample prices and usage; "Leave sample data" switches back.
+1. SCREEN RECORDING
+Attached to our reply in App Store Connect. Recorded on an iPhone, from launching the app.
 
-With real data, the app reads the user's own electricity use from Eloverblik (Denmark's official meter data service) using a token the user creates on eloverblik.dk. Prices come from Energi Data Service (Energinet, open data). The solar page fetches past weather for the home's area from Open-Meteo. There is no server of our own: everything is stored on the device.
+2. PURPOSE AND AUDIENCE
+Strøm+ is a free utility for households in Denmark. Electricity prices in Denmark change every 15 minutes, and what a household really pays also includes grid tariffs, state tax and VAT. The app shows the full price now and for the coming day, says when it is cheapest to run the dishwasher, washing machine or dryer or to charge an electric car, shows the user's own consumption and what it cost, and works out from the user's own history whether a home battery or solar panels would pay.
 
-The app is for Danish households only and is offered in Denmark only.
+3. HOW TO REACH EVERY FEATURE
+There is no account, registration or login in the app. Prices and the planner work straight after launch.
+To see every screen with data: open Settings and tap "Explore with sample data". Now, Plan, Usage and Insights (with Home battery and Solar panels at the bottom of Insights) then show a year of sample data. "Leave sample data" switches back.
+A real user can paste a personal data-access token that they create themselves on eloverblik.dk, Denmark's official meter data portal. Creating one needs MitID, the Danish national eID, so App Review cannot create one: please use the sample data. The token is kept in the device Keychain and sent only to Eloverblik.
+Optional: a Tesla owner can connect their own car with their own Tesla developer credentials, to read the battery level and set a charging time. Nothing else depends on it.
+
+4. EXTERNAL SERVICES
+- Energi Data Service (api.energidataservice.dk), open data from Energinet, the Danish transmission system operator: electricity spot prices. No key and no personal data.
+- Eloverblik (api.eloverblik.dk), Energinet's DataHub: the user's own meter readings and grid tariffs, only with the user's own token.
+- Open-Meteo (historical-forecast-api.open-meteo.com): past hourly sunshine for the Solar panels page. The position sent is rounded to about 1 km.
+- Apple's geocoder (CoreLocation): turns the meter's address into that position. The app does not ask for location permission.
+- Tesla Fleet API: only if the user connects a car (optional).
+There is no server of our own, no analytics, no advertising and no tracking. Data is stored on the device.
+
+5. REGIONS
+The app is offered in Denmark only and works the same everywhere in Denmark. The user's price area (DK1 West, DK2 East) is a setting. Languages: Danish and English.
+
+6. REGULATED INDUSTRY OR THIRD-PARTY MATERIAL
+None. The app is information only: it does not sell electricity, handle payments or give financial services. Prices and meter data come from Energinet's public services. The app is not affiliated with Energinet, grid companies or electricity suppliers, and says so in its description.
+
+7. IN-APP PURCHASE
+None. The app is free, with no purchases, subscriptions or ads.
