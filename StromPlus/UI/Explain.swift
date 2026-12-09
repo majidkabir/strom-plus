@@ -12,6 +12,16 @@ enum Explain {
     the cheapest third is green, the dearest third is red.
     """)
 
+    static let priceClock = String(localized: """
+    The ring is a 24-hour clock of the coming day: noon at the top and midnight at the bottom, the way the sun goes. \
+    Each ray is 15 minutes. Its length is the price of a kWh then, measured from zero: twice the price, twice the ray.
+
+    The hand points at now. The yellow arc is daylight and the blue arc is night. The green wedge marks the cheapest hour \
+    in the next 8 hours. Short grey stubs are hours whose prices aren't published yet.
+
+    Touch a ray, or hold and slide round the ring, to read the price at another time.
+    """)
+
     static let priceChart = String(localized: """
     Each bar is the full price of 1 kWh for one hour (or 15 minutes). Green bars are the cheapest third, red the dearest third.
 
@@ -56,6 +66,9 @@ enum Explain {
     How much of your power you used in the cheapest third of each day's hours.
 
     Used evenly around the clock, that would be 33 %.
+
+    The clock is your average day, noon at the top: a ray for each hour, as long as the power you use in it, \
+    in the colour of what that hour usually costs. Long red rays are where the money goes.
 
     The words above it ("Good timing", "Room to improve") are about money: what your power cost compared with \
     spreading the same power evenly over each day. The dearest hours can cost three times the cheapest, \

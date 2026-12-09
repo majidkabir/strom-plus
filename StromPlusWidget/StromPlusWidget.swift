@@ -1,6 +1,5 @@
 import SwiftUI
 import WidgetKit
-import Charts
 
 struct PriceEntry: TimelineEntry {
     var date: Date
@@ -8,15 +7,8 @@ struct PriceEntry: TimelineEntry {
     var level: Level = .normal
     /// The cheapest hour in the next 8 hours, same as the app's advice.
     var best: Window?
-    /// Hourly prices from this hour on, for the chart.
-    var hours: [HourPrice] = []
-}
-
-struct HourPrice: Identifiable {
-    var start: Date
-    var price: Double
-    var level: Level
-    var id: Date { start }
+    /// The next 24 hours for the price clock, from this hour on; no price yet = nil.
+    var bars: [DialBar] = []
 }
 
 struct PriceProvider: TimelineProvider {
@@ -61,17 +53,18 @@ struct PriceProvider: TimelineProvider {
             var s = slot
             while let v = price(s) { ahead.append(v); s += 1 }
             let scale = Level.Scale(ahead)
-            var hours: [HourPrice] = []
-            var h = slot - Time.quarterOfDay(slot) % 4
-            while hours.count < 12 {
+            var bars: [DialBar] = []
+            let thisHour = slot - Time.quarterOfDay(slot) % 4
+            for k in 0..<24 {
+                let h = thisHour + k * 4
                 let values = (h..<(h + 4)).compactMap(price)
-                if values.isEmpty { break }
-                let avg = values.reduce(0, +) / Double(values.count)
-                hours.append(HourPrice(start: Time.date(h), price: avg, level: scale.level(avg)))
-                h += 4
+                let avg = values.isEmpty ? nil : values.reduce(0, +) / Double(values.count)
+                let start = Time.date(h)
+                bars.append(DialBar(start: start, position: PriceDialFace.hour(start) + 0.5, span: 1, price: avg,
+                                    level: avg.map { scale.level($0) } ?? .normal))
             }
             out.append(PriceEntry(date: i == 0 ? now : Time.date(slot), price: p, level: scale.level(p),
-                                  best: Windows.cheapest(Array(ahead.prefix(32)), first: slot, length: 4), hours: hours))
+                                  best: Windows.cheapest(Array(ahead.prefix(32)), first: slot, length: 4), bars: bars))
         }
         return out
     }
@@ -81,11 +74,15 @@ extension PriceEntry {
     static var sample: PriceEntry {
         let now = Date()
         let start = Time.date(Time.slot(now) - Time.quarterOfDay(Time.slot(now)) % 4)
-        let values: [Double] = [2.4, 2.9, 3.1, 2.6, 2.1, 1.8, 1.5, 1.2, 0.9, 0.8, 0.9, 1.1]
+        let values: [Double] = [2.4, 2.9, 3.1, 2.6, 2.1, 1.8, 1.5, 1.2, 0.9, 0.8, 0.9, 1.1,
+                                1.4, 1.9, 2.2, 1.7, 1.3, 1.1, 1.0, 1.2, 1.6, 2.0, 2.3, 2.5]
         let scale = Level.Scale(values)
+        let bars = values.enumerated().map { item -> DialBar in
+            let t = start.addingTimeInterval(Double(item.offset) * 3600)
+            return DialBar(start: t, position: PriceDialFace.hour(t) + 0.5, span: 1, price: item.element, level: scale.level(item.element))
+        }
         return PriceEntry(date: now, price: 2.41, level: .expensive,
-                          best: Window(start: Time.slot(now) + 20, length: 4, average: 1.21),
-                          hours: values.enumerated().map { HourPrice(start: start.addingTimeInterval(Double($0.offset) * 3600), price: $0.element, level: scale.level($0.element)) })
+                          best: Window(start: Time.slot(now) + 20, length: 4, average: 1.21), bars: bars)
     }
 }
 
@@ -98,6 +95,7 @@ struct PriceWidgetView: View {
             switch family {
             case .accessoryRectangular: rectangular
             case .accessoryInline: inline
+            case .accessoryCircular: circular
             case .systemMedium: medium
             default: small
             }
@@ -130,70 +128,26 @@ struct PriceWidgetView: View {
 
     private var bestText: String? { entry.price == nil ? nil : adviceText }
 
-    @ViewBuilder private var advice: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            Label(adviceText, systemImage: wait == nil ? (entry.level == .expensive ? "hourglass" : "checkmark.circle.fill") : "clock.fill")
-                .font(.caption.weight(.bold))
-                .foregroundStyle(wait != nil || entry.level != .expensive ? Level.cheap.color : .secondary)
-                .lineLimit(1)
-                .minimumScaleFactor(0.75)
-            if wait != nil {
-                Text("\(Format.percent(drop)) cheaper then")
-                    .font(.caption2)
-                    .foregroundStyle(.secondary)
-            }
-        }
+    private var highlight: (start: Date, end: Date)? {
+        wait.map { (start: Time.date($0.start), end: Time.date($0.end)) }
     }
 
+    /// Good news is green: a cheaper hour to wait for, or a fine time now.
+    private var good: Bool { wait != nil || entry.level != .expensive }
+
     private var small: some View {
-        VStack(alignment: .leading, spacing: 4) {
-            HStack(spacing: 4) {
-                Image(systemName: "bolt.fill")
-                Text("Now")
-                Spacer()
-                Image(systemName: entry.level.symbol).foregroundStyle(entry.level.color)
-            }
-            .font(.caption.weight(.semibold))
-            .foregroundStyle(.secondary)
-            Spacer(minLength: 0)
-            Text(priceText)
-                .font(.system(size: 40, weight: .bold, design: .rounded).monospacedDigit())
-                .foregroundStyle(entry.level.color)
-                .minimumScaleFactor(0.6)
-                .lineLimit(1)
-            Text("kr/kWh · \(entry.level.label)").font(.caption).foregroundStyle(.secondary)
-            Spacer(minLength: 0)
-            if entry.price != nil { advice }
-        }
+        DialSmall(bars: entry.bars, now: entry.date, price: priceText, level: entry.level, highlight: highlight,
+                  advice: bestText, good: good)
     }
 
     private var medium: some View {
-        HStack(spacing: 14) {
-            small.frame(maxWidth: 130)
-            Chart {
-                if let w = wait {
-                    RectangleMark(xStart: .value("From", Time.date(w.start)), xEnd: .value("To", Time.date(w.end)))
-                        .foregroundStyle(Level.cheap.color.opacity(0.18))
-                }
-                ForEach(entry.hours) { h in
-                    BarMark(x: .value("Hour", h.start, unit: .hour), y: .value("kr", h.price))
-                        .foregroundStyle(h.level.color.gradient)
-                        .cornerRadius(2)
-                }
-            }
-            .chartXAxis {
-                AxisMarks(values: .stride(by: .hour, count: 3)) { _ in
-                    AxisValueLabel(format: .dateTime.hour(.twoDigits(amPM: .omitted)))
-                }
-            }
-            .chartYAxis {
-                AxisMarks(position: .trailing, values: .automatic(desiredCount: 3)) { _ in
-                    AxisGridLine()
-                    AxisValueLabel()
-                }
-            }
-            .environment(\.timeZone, Time.zone)
-        }
+        DialWide(bars: entry.bars, now: entry.date, price: priceText, level: entry.level, highlight: highlight,
+                 advice: bestText, detail: wait == nil ? nil : String(localized: "\(Format.percent(drop)) cheaper then"), good: good)
+    }
+
+    private var circular: some View {
+        DialTile(bars: entry.bars, now: entry.date, price: priceText, level: entry.level, monochrome: true)
+            .widgetAccentable()
     }
 
     private var rectangular: some View {
@@ -216,6 +170,6 @@ struct StromPlusWidget: Widget {
         }
         .configurationDisplayName("Electricity price")
         .description("The full price right now, and the cheapest time to use power.")
-        .supportedFamilies([.systemSmall, .systemMedium, .accessoryRectangular, .accessoryInline])
+        .supportedFamilies([.systemSmall, .systemMedium, .accessoryCircular, .accessoryRectangular, .accessoryInline])
     }
 }

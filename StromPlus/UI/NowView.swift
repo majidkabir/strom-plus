@@ -25,6 +25,12 @@ struct NowView: View {
     @Binding var tab: Int
     @AppStorage("chart.hourly") private var hourly = true
     @State private var appliances = Planner.load()
+    /// The quarter picked on the price clock; nil = now.
+    @State private var picked: Slot?
+    /// 0...1: how far the clock's rays have grown out.
+    @State private var grown = 0.0
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.colorScheme) private var scheme
 
     var body: some View {
         NavigationStack {
@@ -33,7 +39,7 @@ struct NowView: View {
                     ScrollView {
                         VStack(spacing: 14) {
                             SyncBanner()
-                            content(now: context.date)
+                            content(now: Demo.now(context.date))
                         }
                         .padding(.top, 8)
                         .page()
@@ -55,7 +61,7 @@ struct NowView: View {
         if let parts = store.parts(nowSlot) {
             let ahead = (nowSlot..<end).compactMap { store.price($0) }
             let scale = Level.Scale(ahead)
-            hero(now: now, slot: nowSlot, parts: parts, level: scale.level(parts.total), end: end)
+            hero(now: now, slot: nowSlot, parts: parts, scale: scale, end: end)
             chartCard(from: today, to: end, nowSlot: nowSlot, now: now).id("chart")
             plansCard(now: now).id("plans")
             usageCard
@@ -72,19 +78,22 @@ struct NowView: View {
 
     // MARK: - Hero
 
-    /// The answer first (use it now, or wait until when), then the price that backs it up.
-    private func hero(now: Date, slot: Slot, parts: KWhPrice, level: Level, end: Slot) -> some View {
+    /// The answer first (use it now, or wait until when), then the price clock that shows why.
+    private func hero(now: Date, slot: Slot, parts: KWhPrice, scale: Level.Scale, end: Slot) -> some View {
+        let level = scale.level(parts.total)
         // Advice is about the next few hours: nobody waits 17 hours to boil water.
         let prices = (slot..<min(end, slot + 32)).map { store.price($0) ?? 1000 }
         let best = Windows.cheapest(prices, first: slot, length: 4)
         let drop = best.map { parts.total > 0 ? (parts.total - $0.average) / parts.total : 0 } ?? 0
         let wait = best.flatMap { $0.start > slot && drop >= 0.08 ? $0 : nil }
+        let bars = dialBars(from: slot, scale: scale)
+        let shown = picked.flatMap { s in store.parts(s).map { (s, $0) } }
         return Card {
             let time = HStack(spacing: 0) {
                 Text("Now \(Format.span(slot, slot + 1))")
                     .font(.subheadline.weight(.medium).monospacedDigit())
                     .foregroundStyle(.secondary)
-                InfoButton(title: "The price right now", text: Explain.priceNow)
+                InfoButton(title: "The price clock", text: Explain.priceNow + "\n\n" + Explain.priceClock)
             }
             ViewThatFits(in: .horizontal) {
                 HStack(alignment: .center) { LevelChip(level: level).fixedSize(); Spacer(); time.fixedSize() }
@@ -108,19 +117,153 @@ struct NowView: View {
                 }
             }
             .fixedSize(horizontal: false, vertical: true)
-            HStack(alignment: .firstTextBaseline, spacing: 6) {
-                Text(Format.number(parts.total, digits: 2))
-                    .font(.system(size: 44, weight: .bold, design: .rounded).monospacedDigit())
-                    .foregroundStyle(level.color)
-                    .contentTransition(.numericText())
+            priceClock(now: now, slot: slot, bars: bars, parts: shown?.1 ?? parts,
+                       level: shown.map { scale.level($0.1.total) } ?? level, shown: shown?.0,
+                       highlight: wait.map { (start: Time.date($0.start), end: Time.date($0.end)) })
+            Text("The next 24 hours. Longer rays cost more.")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .multilineTextAlignment(.center)
+                .frame(maxWidth: .infinity)
+                .fixedSize(horizontal: false, vertical: true)
+            extremes(bars)
+            PriceBreakdown(parts: shown?.1 ?? parts)
+        }
+        .task(id: picked) {
+            // A picked time goes back to now by itself.
+            guard picked != nil else { return }
+            do {
+                try await Task.sleep(for: .seconds(8))
+                withAnimation(.snappy) { picked = nil }
+            } catch {}
+        }
+        .onAppear {
+            if reduceMotion || Demo.screenshots { grown = 1 } else if grown == 0 {
+                withAnimation(.easeOut(duration: 1.2)) { grown = 1 }
+            }
+        }
+    }
+
+    /// The lowest and the highest quarter on the clock. Touching one shows it on the clock.
+    @ViewBuilder private func extremes(_ bars: [DialBar]) -> some View {
+        let known = bars.filter { $0.price != nil }
+        if let low = known.min(by: { ($0.price ?? 0) < ($1.price ?? 0) }),
+           let high = known.max(by: { ($0.price ?? 0) < ($1.price ?? 0) }) {
+            HStack(alignment: .top, spacing: 12) {
+                extreme(low, "arrow.down", Text("Lowest, at \(Format.time(low.start))"), Level.cheap.color)
+                Spacer(minLength: 0)
+                extreme(high, "arrow.up", Text("Highest, at \(Format.time(high.start))"), Level.expensive.color)
+            }
+        }
+    }
+
+    private func extreme(_ bar: DialBar, _ symbol: String, _ caption: Text, _ color: Color) -> some View {
+        Button {
+            withAnimation(.snappy) { picked = Time.slot(bar.start) }
+        } label: {
+            HStack(alignment: .center, spacing: 8) {
+                Image(systemName: symbol)
+                    .font(.footnote.weight(.heavy))
+                    .foregroundStyle(color)
+                    .frame(width: 26, height: 26)
+                    .background(color.opacity(0.14), in: Circle())
                 VStack(alignment: .leading, spacing: 0) {
-                    Text("kr/kWh").font(.headline).foregroundStyle(.secondary)
-                    Text("all included").font(.caption).foregroundStyle(.tertiary)
+                    Text(verbatim: Format.number(bar.price ?? 0, digits: 2) + " kr")
+                        .font(.subheadline.weight(.semibold).monospacedDigit())
+                        .foregroundStyle(.primary)
+                    caption
+                        .font(.caption.monospacedDigit())
+                        .foregroundStyle(.secondary)
                 }
             }
-            .accessibilityElement(children: .combine)
-            PriceBreakdown(parts: parts)
         }
+        .buttonStyle(.plain)
+    }
+
+    /// One ray per quarter for the next 24 hours; no price yet = a stub.
+    private func dialBars(from slot: Slot, scale: Level.Scale) -> [DialBar] {
+        (slot..<(slot + 96)).map { s in
+            let start = Time.date(s)
+            let price = store.price(s)
+            return DialBar(start: start, position: PriceDialFace.hour(start) + 0.125, span: 0.25, price: price,
+                           level: price.map { scale.level($0) } ?? .normal)
+        }
+    }
+
+    /// The clock with the price in its middle. Touch a ray, or hold and slide, to read another time.
+    private func priceClock(now: Date, slot: Slot, bars: [DialBar], parts: KWhPrice, level: Level, shown: Slot?,
+                            highlight: (start: Date, end: Date)?) -> some View {
+        let selected = shown.flatMap { s in bars.first { Time.slot($0.start) == s } }
+        let glow = RadialGradient(colors: [level.color.opacity(scheme == .dark ? 0.30 : 0.16), level.color.opacity(0)],
+                                  center: .center, startRadius: 10, endRadius: 150)
+        let middle = VStack(spacing: -2) {
+            Group {
+                if let shown { Text(verbatim: Format.span(shown, shown + 1)) } else { Text("Now") }
+            }
+            .font(.caption.weight(.semibold).monospacedDigit())
+            .foregroundStyle(.secondary)
+            Text(Format.number(parts.total, digits: 2))
+                .font(.system(size: 44, weight: .bold, design: .rounded).monospacedDigit())
+                .foregroundStyle(level.color)
+                .contentTransition(.numericText())
+                .lineLimit(1)
+                .minimumScaleFactor(0.6)
+            Text("kr/kWh")
+                .font(.footnote.weight(.medium))
+                .foregroundStyle(.secondary)
+        }
+        .frame(maxWidth: 100)
+        .dynamicTypeSize(...DynamicTypeSize.large)
+        return PriceDialFace(bars: bars, now: now, highlight: highlight, selected: selected, progress: grown)
+            .background { Circle().fill(glow).padding(18) }
+            .overlay { middle }
+            .frame(maxWidth: 340)
+            .frame(maxWidth: .infinity)
+        .overlay {
+            GeometryReader { geo in
+                Color.clear
+                    .contentShape(Rectangle())
+                    .gesture(
+                        LongPressGesture(minimumDuration: 0.15)
+                            .sequenced(before: DragGesture(minimumDistance: 0))
+                            .onChanged { value in
+                                if case .second(true, let drag?) = value, let s = pick(drag.location, geo.size, bars), s != picked {
+                                    picked = s
+                                }
+                            }
+                    )
+                    .simultaneousGesture(
+                        SpatialTapGesture().onEnded { tap in
+                            let s = pick(tap.location, geo.size, bars)
+                            withAnimation(.snappy) { picked = s == picked || s == slot ? nil : s }
+                        }
+                    )
+            }
+        }
+        .sensoryFeedback(.selection, trigger: picked)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text("Price clock"))
+        .accessibilityValue(Text("Now \(Format.perKWh(parts.total)), \(level.label)"))
+    }
+
+    /// The quarter under a touch on the clock; nil in the middle or where no price is known.
+    private func pick(_ p: CGPoint, _ size: CGSize, _ bars: [DialBar]) -> Slot? {
+        let side = min(size.width, 340)
+        let frame = CGSize(width: side, height: side)
+        let origin = CGPoint(x: (size.width - side) / 2, y: (size.height - side) / 2)
+        let g = DialGeometry(size: frame, compact: false)
+        let q = CGPoint(x: p.x - origin.x, y: p.y - origin.y)
+        let reach = hypot(q.x - g.center.x, q.y - g.center.y)
+        guard reach > g.track - 6 else { return nil }
+        let hour = g.hour(at: q)
+        var best: DialBar?
+        var gap = 0.4
+        for b in bars where b.price != nil {
+            var d = abs(b.position - hour).truncatingRemainder(dividingBy: 24)
+            if d > 12 { d = 24 - d }
+            if d < gap { gap = d; best = b }
+        }
+        return best.map { Time.slot($0.start) }
     }
 
     // MARK: - Chart

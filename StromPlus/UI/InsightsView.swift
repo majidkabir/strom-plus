@@ -68,8 +68,8 @@ struct InsightsView: View {
         let streak = self.streak(ins)
         return Card {
             layout {
-                ShareRing(split: ins.split)
-                    .frame(width: 104, height: 104)
+                UsageClock(ins: ins)
+                    .frame(width: 128, height: 128)
                 VStack(alignment: .leading, spacing: 6) {
                     HStack(spacing: 2) {
                         Text(ins.grade).font(.title3.weight(.bold))
@@ -268,38 +268,33 @@ struct Chip: View {
     }
 }
 
-/// A donut of the three shares with the cheap share in the middle.
-struct ShareRing: View {
-    let split: LevelSplit
+/// Your average day as a clock: a ray per hour, as long as the power you use in it, in the colour of what
+/// that hour usually costs. Noon at the top, like the price clock. The cheap share stands in the middle.
+struct UsageClock: View {
+    let ins: Insights
 
     var body: some View {
-        let cheap = split.share(.cheap), normal = split.share(.normal)
-        ZStack {
-            Circle().stroke(Color(.tertiarySystemFill), lineWidth: 12)
-            arc(from: 0, to: cheap, color: Level.cheap.color)
-            arc(from: cheap, to: cheap + normal, color: Level.normal.color)
-            arc(from: cheap + normal, to: 1, color: Level.expensive.color)
-            VStack(spacing: 0) {
-                Text(Format.percent(cheap))
-                    .font(.system(size: 28, weight: .bold, design: .rounded).monospacedDigit())
-                    .foregroundStyle(Level.cheap.color)
-                    .minimumScaleFactor(0.7)
-                Text("cheap").font(.caption).foregroundStyle(.secondary)
-            }
-            .dynamicTypeSize(...DynamicTypeSize.large)
+        let scale = Level.Scale(ins.hours.compactMap(\.price))
+        let bars = ins.hours.map { h in
+            DialBar(start: Date(timeIntervalSince1970: Double(h.hour) * 3600), position: Double(h.hour) + 0.5, span: 1,
+                    price: h.kWh, level: h.price.map { scale.level($0) } ?? .normal)
         }
-        .padding(6)
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel("\(Format.percent(cheap)) of your power at cheap hours")
-    }
-
-    private func arc(from a: Double, to b: Double, color: Color) -> some View {
-        // A small gap between the parts keeps them apart.
-        let gap = b - a > 0.02 ? 0.006 : 0
-        return Circle()
-            .trim(from: a + gap, to: max(a + gap, b - gap))
-            .stroke(color, style: StrokeStyle(lineWidth: 12, lineCap: .butt))
-            .rotationEffect(.degrees(-90))
+        let cheap = ins.split.share(.cheap)
+        PriceDialFace(bars: bars, now: .now, compact: true, plain: true)
+            .overlay {
+                VStack(spacing: -1) {
+                    Text(Format.percent(cheap))
+                        .font(.system(size: 21, weight: .bold, design: .rounded).monospacedDigit())
+                        .foregroundStyle(Level.cheap.color)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.7)
+                    Text("cheap").font(.caption2).foregroundStyle(.secondary)
+                }
+                .frame(maxWidth: 58)
+                .dynamicTypeSize(...DynamicTypeSize.large)
+            }
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel("\(Format.percent(cheap)) of your power at cheap hours")
     }
 }
 

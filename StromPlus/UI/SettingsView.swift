@@ -228,7 +228,7 @@ struct OnboardingView: View {
         .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: Theme.corner, style: .continuous))
     }
 
-    private func step(_ n: Int, _ title: String, _ text: String, link: URL? = nil) -> some View {
+    private func step(_ n: Int, _ title: LocalizedStringKey, _ text: LocalizedStringKey, link: URL? = nil) -> some View {
         HStack(alignment: .top, spacing: 12) {
             Text("\(n)")
                 .font(.subheadline.weight(.bold))

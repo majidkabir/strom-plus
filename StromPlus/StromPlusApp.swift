@@ -7,9 +7,13 @@ struct StromPlusApp: App {
 
     var body: some Scene {
         WindowGroup {
-            RootView()
-                .environmentObject(store)
-                .environmentObject(garage)
+            if Demo.screenshots && Demo.screen == "widgets" {
+                WidgetGallery().environmentObject(store)
+            } else {
+                RootView()
+                    .environmentObject(store)
+                    .environmentObject(garage)
+            }
         }
     }
 }
