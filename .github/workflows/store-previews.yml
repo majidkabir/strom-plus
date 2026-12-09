@@ -77,7 +77,7 @@ jobs:
           set_clips() {
             rec "$1-now" 22 now -clock 18.25
             rec "$1-solar" 26 solar -section day -hour 5
-            rec "$1-battery" 24 battery -section day -hour 0.5
+            rec "$1-battery" 24 battery -section day -hour 13
             rec "$1-insights" 14 insights
           }
           LANG_ARGS='-AppleLanguages (da) -AppleLocale da_DK'
