@@ -156,7 +156,7 @@ struct EnergyScene: View {
         .task {
             // A preview recording plays the day by itself once the page has settled.
             guard Demo.video, !playing else { return }
-            try? await Task.sleep(for: .seconds(3))
+            try? await Task.sleep(for: .seconds(1.5))
             playing = true
         }
         .task(id: playing) {
@@ -482,7 +482,7 @@ struct DayStage<Content: View>: View {
     var body: some View {
         let shown = hour ?? day.bestHour
         VStack(alignment: .leading, spacing: 12) {
-            EnergyScene(day: day, hour: Binding(get: { shown }, set: { hour = $0 }), batteryTint: batteryTint)
+            EnergyScene(day: day, hour: Binding(get: { hour ?? day.bestHour }, set: { hour = $0 }), batteryTint: batteryTint)
             EnergySceneLegend(panels: day.hasPanels, battery: day.battery != nil, batteryTint: batteryTint)
             content(day.day.addingTimeInterval(shown * 3600))
         }
