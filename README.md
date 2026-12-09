@@ -22,6 +22,7 @@ Screenshots use built-in sample data.
 - **Insights:** a timing score, what you could save a month, your big loads (EV, dryer, dishwasher) and what each would have cost at the best time, your usage by hour of day against price, and always-on use
 - **Home battery and solar panels:** your own past year replayed with a battery or with panels you describe (several directions, real weather for your area), with a moving picture of each day: sun, panels, battery and grid
 - **Widgets:** the price clock on the home screen and the lock screen, with the cheapest hour to wait for
+- **Home Assistant and evcc** (only if you already run them): sends evcc the car's charging goal and your exact price (a formula built from your own tariffs, checked against evcc's own price), prices each charge evcc records, lets Home Assistant start an appliance at its cheapest minute, and shows today's use from your meter reader before Eloverblik has it. Found on the Wi-Fi with Bonjour; Home Assistant sign-in on its own page
 - Works without an Eloverblik token too: live prices and the planner
 
 ## Where the data comes from
@@ -33,7 +34,7 @@ Screenshots use built-in sample data.
 | Grid tariffs, Energinet tariffs, elafgift, subscriptions | Eloverblik `getcharges` for your meter |
 | Supplier add-on and subscription | You enter them in Settings |
 
-The app talks only to those two services. The token stays in the Keychain, data is cached on the phone.
+The app talks only to those two services, and to your own Home Assistant and evcc on your home network if you connect them. Tokens stay in the Keychain, data is cached on the phone.
 
 ## Build and run
 
