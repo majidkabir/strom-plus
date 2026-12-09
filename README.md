@@ -6,7 +6,7 @@
 An unofficial, open-source iOS app for Danish households: the full electricity price every 15 minutes, your own usage from DataHub, and plain advice on when to run the dishwasher, the washing machine or charge the car. Built with SwiftUI and Swift Charts.
 
 <p>
-  <img src="docs/screenshots/now.png" width="200" alt="Price now and today's prices">
+  <img src="docs/screenshots/now.png" width="200" alt="The price clock: the next 24 hours around the price now">
   <img src="docs/screenshots/plan.png" width="200" alt="Cheapest time to run each appliance">
   <img src="docs/screenshots/usage.png" width="200" alt="Usage per hour coloured by price">
   <img src="docs/screenshots/insights.png" width="200" alt="Timing score and savings">
@@ -16,11 +16,12 @@ Screenshots use built-in sample data.
 
 ## Features
 
-- **Now:** the full price of a kWh right now (spot, your grid tariffs, Energinet, elafgift, your supplier's add-on and VAT), today and tomorrow in 15-minute or hourly bars, and how long to wait for a cheaper hour
+- **Now:** a 24-hour price clock of the coming day (a ray per quarter, noon at the top, daylight and night on an inner ring, the cheapest hour marked) with the full price of a kWh in the middle (spot, your grid tariffs, Energinet, elafgift, your supplier's add-on and VAT), how long to wait for a cheaper hour, and today and tomorrow in 15-minute or hourly bars
 - **Plan:** the cheapest start for each appliance, with "ready by" for the car, the delay to dial into a delay-start timer, what you save, and a reminder when it's time
 - **Usage:** your meter data per 15 minutes, hour, day, month and year, coloured by the price you paid, with the price line above
 - **Insights:** a timing score, what you could save a month, your big loads (EV, dryer, dishwasher) and what each would have cost at the best time, your usage by hour of day against price, and always-on use
-- **Widget:** price now and the cheapest 3 hours on the home screen and lock screen
+- **Home battery and solar panels:** your own past year replayed with a battery or with panels you describe (several directions, real weather for your area), with a moving picture of each day: sun, panels, battery and grid
+- **Widgets:** the price clock on the home screen and the lock screen, with the cheapest hour to wait for
 - Works without an Eloverblik token too: live prices and the planner
 
 ## Where the data comes from
