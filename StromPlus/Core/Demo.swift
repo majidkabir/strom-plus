@@ -16,6 +16,8 @@ enum Demo {
         guard screenshots, let clock else { return real }
         return Time.startOfDay(real).addingTimeInterval(clock * 3600)
     }
+    /// Recording an App Store preview (`-video YES`): things move and play by themselves.
+    static var video: Bool { screenshots && UserDefaults.standard.bool(forKey: "video") }
     /// The time of day a day's picture opens on (hours since midnight), for screenshots.
     static let hour = UserDefaults.standard.string(forKey: "hour").flatMap { Double($0) }
 

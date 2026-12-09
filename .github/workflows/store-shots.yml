@@ -39,7 +39,11 @@ jobs:
           echo "udid=$UDID" >> "$GITHUB_OUTPUT"
           xcrun simctl boot "$UDID"
           xcrun simctl bootstatus "$UDID" -b
-          xcrun simctl status_bar "$UDID" override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3
+          # Right after boot the status bar override can fail once: try again.
+          for i in 1 2 3 4 5; do
+            xcrun simctl status_bar "$UDID" override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3 && break
+            sleep 10
+          done
           xcrun simctl ui "$UDID" appearance light
       - name: Build
         run: |

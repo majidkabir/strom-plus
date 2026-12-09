@@ -4,6 +4,7 @@
   asc_store.py apply        → applies store/ (texts per locale, category, age rating, review details,
                               price free, Denmark only) to the app and its 1.0 version, attaches the newest build
   asc_store.py screenshots  → replaces the version's iPhone 6.9" screenshots with store/<locale>/screenshots/*.png
+  asc_store.py previews     → replaces the version's iPhone 6.9" app previews with store/<locale>/previews/*.mp4
   asc_store.py submit       → submits the version for App Review (only when asked)
 """
 import hashlib
@@ -230,6 +231,43 @@ def screenshots():
         note(f"{loc}: {len(files)} screenshots")
 
 
+def previews():
+    """App previews: up to three videos per locale, in file name order; the poster frame from a .txt next to each
+    (timecode like 00:00:05:00) when there is one."""
+    a = app()
+    v = version(a)
+    locs = {l["attributes"]["locale"]: l["id"] for l in get_all(f"/appStoreVersions/{v['id']}/appStoreVersionLocalizations")}
+    for loc in locales():
+        folder = os.path.join(STORE, loc, "previews")
+        if loc not in locs or not os.path.isdir(folder):
+            continue
+        files = sorted(f for f in os.listdir(folder) if f.endswith(".mp4"))[:3]
+        sets = get_all(f"/appStoreVersionLocalizations/{locs[loc]}/appPreviewSets")
+        s = next((x for x in sets if x["attributes"]["previewType"] == "IPHONE_67"), None)
+        if s:
+            for old in get_all(f"/appPreviewSets/{s['id']}/appPreviews"):
+                call("DELETE", f"/appPreviews/{old['id']}")
+        else:
+            s = call("POST", "/appPreviewSets", {"data": {"type": "appPreviewSets", "attributes": {"previewType": "IPHONE_67"},
+                                                           "relationships": {"appStoreVersionLocalization": {"data": {"type": "appStoreVersionLocalizations", "id": locs[loc]}}}}})["data"]
+        for f in files:
+            data = open(os.path.join(folder, f), "rb").read()
+            attrs = {"fileName": f, "fileSize": len(data), "mimeType": "video/mp4"}
+            poster = os.path.join(folder, f[:-4] + ".txt")
+            if os.path.exists(poster):
+                attrs["previewFrameTimeCode"] = open(poster).read().strip()
+            p = call("POST", "/appPreviews", {"data": {"type": "appPreviews", "attributes": attrs,
+                                                         "relationships": {"appPreviewSet": {"data": {"type": "appPreviewSets", "id": s["id"]}}}}})["data"]
+            for op in p["attributes"]["uploadOperations"]:
+                chunk = data[op["offset"]:op["offset"] + op["length"]]
+                req = urllib.request.Request(op["url"], data=chunk, method=op["method"],
+                                             headers={h["name"]: h["value"] for h in op["requestHeaders"]})
+                urllib.request.urlopen(req).read()
+            call("PATCH", f"/appPreviews/{p['id']}", {"data": {"type": "appPreviews", "id": p["id"], "attributes": {
+                "uploaded": True, "sourceFileChecksum": hashlib.md5(data).hexdigest()}}})
+        note(f"{loc}: {len(files)} previews")
+
+
 def submit():
     a = app()
     v = version(a)
@@ -245,7 +283,8 @@ def submit():
 
 if __name__ == "__main__":
     try:
-        {"status": status, "apply": apply, "screenshots": screenshots, "submit": submit}[sys.argv[1]]()
+        {"status": status, "apply": apply, "screenshots": screenshots, "previews": previews,
+         "submit": submit}[sys.argv[1]]()
     except Exception as e:  # noqa: BLE001 - show every failure as an annotation
         import traceback
         where = traceback.extract_tb(e.__traceback__)[-1]

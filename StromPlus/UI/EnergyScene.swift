@@ -112,7 +112,7 @@ struct EnergyScene: View {
     private static let sunFlow = Theme.sun
     private static let gridFlow = Color(red: 0.43, green: 0.66, blue: 1.0)
 
-    private var still: Bool { reduceMotion || Demo.screenshots }
+    private var still: Bool { reduceMotion || (Demo.screenshots && !Demo.video) }
     private var last: Double { max(1, Double(day.hours.count)) - 0.01 }
 
     private var clock: String {
@@ -152,6 +152,12 @@ struct EnergyScene: View {
                     .font(.subheadline.weight(.semibold).monospacedDigit())
                     .frame(minWidth: 46, alignment: .trailing)
             }
+        }
+        .task {
+            // A preview recording plays the day by itself once the page has settled.
+            guard Demo.video, !playing else { return }
+            try? await Task.sleep(for: .seconds(1.5))
+            playing = true
         }
         .task(id: playing) {
             guard playing else { return }
@@ -228,7 +234,8 @@ struct EnergyScene: View {
 
     private func sunDisc(_ c: inout GraphicsContext, elevation: Double, azimuth: Double, cloud: Double) {
         let x = CGFloat(min(326, max(14, 170 + azimuth / 2.3 * 150)))
-        let y = Self.ground - 6 - CGFloat(sin(max(0, elevation))) * 118
+        // A raised arc (square root), so even a low winter sun passes above the roof and the battery.
+        let y = Self.ground - 6 - CGFloat(sqrt(sin(max(0, elevation)))) * 136
         let p = CGPoint(x: x, y: max(26, y))
         let bright = 1 - cloud * 0.55
         let warm = RGB(255, 170, 60).mix(RGB(255, 214, 70), min(1, elevation * 4))
@@ -476,7 +483,7 @@ struct DayStage<Content: View>: View {
     var body: some View {
         let shown = hour ?? day.bestHour
         VStack(alignment: .leading, spacing: 12) {
-            EnergyScene(day: day, hour: Binding(get: { shown }, set: { hour = $0 }), batteryTint: batteryTint)
+            EnergyScene(day: day, hour: Binding(get: { hour ?? day.bestHour }, set: { hour = $0 }), batteryTint: batteryTint)
             EnergySceneLegend(panels: day.hasPanels, battery: day.battery != nil, batteryTint: batteryTint)
             content(day.day.addingTimeInterval(shown * 3600))
         }
