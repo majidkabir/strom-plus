@@ -1,0 +1,7 @@
+smarthome smarthome - -smart YES
+smarthome smarthome-prices - -smart YES -sheet prices
+smarthome smarthome-empty -
+settings settings-smart - -smart YES
+now now-today today -smart YES
+plan plan-auto - -smart YES
+car car-evcc - -smart YES
