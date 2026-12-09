@@ -1,6 +1,7 @@
 """Frames raw 6.9" screenshots (1320x2868) with a caption for the App Store.
 
   frame.py all <folder with the raw screenshots>   → every screenshot in captions.json, both languages
+  (run statusbar.py <raw>/{en,da}-1-now.png 18:15 first: the simulator writes the clock in 12-hour form)
   frame.py <raw.png> <out.png> <title> <subtitle>  → one
 """
 import sys, os

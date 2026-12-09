@@ -74,7 +74,7 @@ def make(clips, store, loc, short):
             "-c:v", "libx264", "-pix_fmt", "yuv420p", "-profile:v", "high", "-level", "4.0", "-preset", "slow", "-crf", "18",
             "-r", "30", "-c:a", "aac", "-b:a", "256k", "-shortest", "-movflags", "+faststart", out])
     subprocess.run(cmd, check=True)
-    open(os.path.join(out_dir, "1-tour.txt"), "w").write("00:00:05:00\n")
+    open(os.path.join(out_dir, "1-tour.txt"), "w").write("00:00:01:10\n")
     print(loc, out, f"{total:.1f} s")
 
 
