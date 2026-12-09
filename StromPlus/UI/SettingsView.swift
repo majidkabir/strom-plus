@@ -4,6 +4,8 @@ struct SettingsView: View {
     @EnvironmentObject private var store: DataStore
     @State private var connecting = false
     @State private var confirmDisconnect = false
+    /// Screenshots of the Home Assistant & evcc page open on it.
+    @State private var smartHome = Demo.isOn && Demo.screen == "smarthome"
 
     var body: some View {
         NavigationStack {
@@ -11,10 +13,18 @@ struct SettingsView: View {
                 meterSection
                 priceSection
                 tariffSection
+                Section {
+                    SmartHomeRow()
+                } header: {
+                    Text("Smart home")
+                } footer: {
+                    Text("Only if you already run them at home. Strøm+ plans and checks, they switch things on.")
+                }
                 dataSection
                 aboutSection
             }
             .navigationTitle("Settings")
+            .navigationDestination(isPresented: $smartHome) { SmartHomeView() }
             .sheet(isPresented: $connecting) { OnboardingView() }
             .confirmationDialog("Disconnect Eloverblik?", isPresented: $confirmDisconnect, titleVisibility: .visible) {
                 Button("Disconnect and delete usage", role: .destructive) { store.disconnect() }

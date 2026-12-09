@@ -175,6 +175,7 @@ final class DataStore: ObservableObject {
         }
         SharedState.saveRecent(area: setup.area, spot: spot)
         WidgetCenter.shared.reloadAllTimelines()
+        await LinkStore.shared.refresh(store: self)
     }
 
     private func syncPrices() async throws {

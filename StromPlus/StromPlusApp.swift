@@ -31,7 +31,7 @@ struct RootView: View {
         case "plan", "car", "cars": start = 1
         case let s where s.hasPrefix("usage"): start = 2
         case "insights", "battery", "solar": start = 3
-        case "settings", "onboarding": start = 4
+        case "settings", "onboarding", "smarthome": start = 4
         default: start = 0
         }
         _tab = State(initialValue: Demo.isOn ? start : 0)
@@ -59,6 +59,7 @@ struct RootView: View {
         .task {
             if Demo.isOn {
                 onboarding = Demo.screen == "onboarding"
+                LinkStore.shared.startSample(store: store, now: Demo.now(.now))
                 return
             }
             if !store.hasToken && !onboarded {

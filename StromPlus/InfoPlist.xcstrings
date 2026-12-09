@@ -1,0 +1,24 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "NSLocalNetworkUsageDescription": {
+      "comment": "Asked the first time Strøm+ looks for Home Assistant or evcc",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Strøm+ finds and talks to your Home Assistant and evcc on your own Wi-Fi, if you connect them."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Strøm+ finder og taler med din Home Assistant og evcc på dit eget wi-fi, hvis du forbinder dem."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

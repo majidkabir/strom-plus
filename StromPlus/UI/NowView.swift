@@ -64,6 +64,7 @@ struct NowView: View {
             hero(now: now, slot: nowSlot, parts: parts, scale: scale, end: end)
             chartCard(from: today, to: end, nowSlot: nowSlot, now: now).id("chart")
             plansCard(now: now).id("plans")
+            TodayCard(now: now).id("today")
             usageCard
         } else if store.state.isWorking {
             Card { ProgressView("Fetching prices…").frame(maxWidth: .infinity).padding(.vertical, 40) }
@@ -390,6 +391,50 @@ struct NowView: View {
                 EmptyNote(symbol: "house", title: "See your own usage",
                           text: "Connect Eloverblik in Settings to see what you use and what it costs, every 15 minutes.",
                           action: ("Open Settings", { tab = 4 }))
+            }
+        }
+    }
+}
+
+/// Today so far from your own meter reader (Home Assistant), and what the power you use right now costs.
+struct TodayCard: View {
+    let now: Date
+    @EnvironmentObject private var store: DataStore
+    @ObservedObject private var links = LinkStore.shared
+
+    var body: some View {
+        if let ha = links.ha, ha.meter != nil || ha.power != nil, !store.isDemo || links.sample {
+            Card {
+                CardTitle(title: "Today so far", subtitle: "From your meter reader", symbol: "gauge.with.dots.needle.bottom.50percent")
+                if let t = ha.today, t.kWh > 0.01 {
+                    HStack(alignment: .firstTextBaseline) {
+                        Stat(value: Format.kWh(t.kWh), label: "Used")
+                        Stat(value: Format.kr(t.cost), label: "Cost")
+                        if let avg = t.averagePrice { Stat(value: Format.perKWh(avg), label: "Average price") }
+                    }
+                    let split = t.perSlot.reduce(into: LevelSplit()) { acc, e in if let l = store.dayLevel(e.key) { acc.add(l, kWh: e.value) } }
+                    if split.totalKWh > 0 {
+                        VStack(alignment: .leading, spacing: 6) {
+                            ShareBar(split: split, height: 8)
+                            Text("**\(Format.percent(split.cheapShare))** of it at cheap hours").font(.caption).foregroundStyle(.secondary)
+                        }
+                    }
+                }
+                if let kW = ha.powerKW, let price = store.price(Time.slot(now)) {
+                    Label {
+                        Text("Using **\(Format.kW(kW))** now: **\(Format.kr(kW * price))** an hour")
+                    } icon: {
+                        Image(systemName: "bolt.fill").foregroundStyle(.tint)
+                    }
+                    .font(.subheadline)
+                }
+            }
+            .task(id: ha.power) {
+                guard ha.power != nil, !links.sample else { return }
+                while !Task.isCancelled {
+                    await links.refreshPower()
+                    try? await Task.sleep(for: .seconds(30))
+                }
             }
         }
     }

@@ -47,6 +47,7 @@ struct CarsSection: View {
 struct CarCard: View {
     let car: Car
     let plan: Plan?
+    @ObservedObject private var links = LinkStore.shared
 
     var body: some View {
         Card {
@@ -72,7 +73,9 @@ struct CarCard: View {
                             .font(.caption.weight(.semibold))
                             .foregroundStyle(.secondary)
                             .textCase(.uppercase)
-                        Text(plan.startsNow ? "Charge now" : "Plug in, start \(Format.time(plan.start))")
+                        Text(plan.startsNow ? "Charge now"
+                             : car.evcc != nil && links.evcc != nil ? "Plug in, evcc starts \(Format.time(plan.start))"
+                             : "Plug in, start \(Format.time(plan.start))")
                             .font(.title3.weight(.bold).monospacedDigit())
                     }
                     Spacer()
@@ -134,6 +137,9 @@ struct CarDetailView: View {
     let carID: UUID
     @EnvironmentObject private var store: DataStore
     @EnvironmentObject private var garage: Garage
+    @ObservedObject private var links = LinkStore.shared
+    @State private var evccPlan: EvccPlan?
+    @State private var evccError: String?
     @State private var days = 30
     @State private var stats: CarStats?
     @State private var editing = false
@@ -173,8 +179,12 @@ struct CarDetailView: View {
                 guard car.vin != nil, !Demo.isOn else { return }
                 carMessage = await CarSync.readBattery(car, garage: garage)
             }
-            .task(id: "\(days)-\(store.revision)-\(garage.assignments.count)-\(car.chargingEfficiency)-\(car.kWhPer100km)") {
-                stats = Analysis.stats(store, garage: garage, car: car, days: days)
+            .task(id: "\(days)-\(store.revision)-\(garage.assignments.count)-\(car.chargingEfficiency)-\(car.kWhPer100km)-\(links.evcc?.sessions.count ?? 0)") {
+                let exact = (links.evcc?.sessions ?? []).compactMap { EvccCharges.session($0, usage: { store.usage[$0] }, price: { store.price($0) }) }
+                stats = Analysis.stats(store, garage: garage, car: car, days: days, exact: exact)
+            }
+            .task(id: car.sentStart) {
+                if car.evcc != nil, car.sentStart != nil { evccPlan = await links.plan(for: car, store: store, now: Demo.now(.now)) }
             }
             .task { reminder = await Planner.pendingReminders()["plan-\(car.id)"] }
         } else {
@@ -209,7 +219,12 @@ struct CarDetailView: View {
                 }
             }
             BatteryBar(percent: car.batteryPercent, target: car.targetPercent, color: car.color)
-            if car.vin != nil {
+            if let lp = links.loadpoint(for: car), car.evcc?.hasPrefix("loadpoint:") == false, (lp.vehicleSoc ?? 0) > 0 {
+                Label(car.batteryUpdated.map { String(localized: "From evcc, \($0.formatted(.relative(presentation: .named)))") } ?? String(localized: "From evcc"),
+                      systemImage: "ev.charger")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            } else if car.vin != nil {
                 HStack {
                     Button { connecting = true } label: {
                         Label(car.batteryUpdated.map { String(localized: "From the car, \($0.formatted(.relative(presentation: .named)))") }
@@ -293,7 +308,9 @@ struct CarDetailView: View {
                         }
                     }
                     PlanStrip(plan: plan)
-                    if let vin = car.vin {
+                    if car.evcc != nil, links.evcc != nil {
+                        evccButton(car, plan: plan, now: now)
+                    } else if let vin = car.vin {
                         sendButton(car, vin: vin, plan: plan)
                     } else {
                     Text(instructions(car, plan))
@@ -307,7 +324,7 @@ struct CarDetailView: View {
                         .buttonStyle(.bordered)
                     }
                     }
-                    if car.vin == nil, !plan.startsNow {
+                    if car.vin == nil, car.evcc == nil || links.evcc == nil, !plan.startsNow {
                         if let reminder, abs(reminder.timeIntervalSince(Time.date(plan.start))) < 60 {
                             Button { Planner.cancel(car.charge); self.reminder = nil } label: {
                                 Label("Reminder at \(Format.time(reminder))", systemImage: "bell.fill").frame(maxWidth: .infinity)
@@ -332,6 +349,51 @@ struct CarDetailView: View {
                         .foregroundStyle(.secondary)
                 }
             }
+        }
+    }
+
+    /// Sends the goal to evcc (charge to the target by the ready time). evcc picks the quarters with the price it has;
+    /// Strøm+ reads its plan back and prices it, so a plan made with the wrong price shows.
+    @ViewBuilder private func evccButton(_ car: Car, plan: Plan, now: Date) -> some View {
+        let deadline = Planner.deadline(readyBy: car.readyBy, minutes: car.charge.minutes, now: now)
+        let sent = car.sentStart.map { abs($0.timeIntervalSince(deadline)) < 60 } ?? false
+        let target = Int(car.targetPercent)
+        VStack(alignment: .leading, spacing: 6) {
+            Button {
+                Task {
+                    sending = true; evccError = nil
+                    do {
+                        try await links.send(car, readyBy: deadline)
+                        var c = car
+                        c.sentStart = deadline
+                        garage.update(c)
+                        evccPlan = await links.plan(for: c, store: store, now: now)
+                        Haptics.success()
+                    } catch { evccError = error.localizedDescription }
+                    sending = false
+                }
+            } label: {
+                Label(sent ? "Sent to evcc: \(target) % by \(Format.time(deadline))" : "Send to evcc: \(target) % by \(Format.time(deadline))",
+                      systemImage: sent ? "checkmark.circle.fill" : "paperplane.fill")
+                    .frame(maxWidth: .infinity)
+            }
+            .buttonStyle(.borderedProminent)
+            .tint(sent ? Theme.saving : .accentColor)
+            .disabled(sending)
+            .overlay { if sending { ProgressView() } }
+            if sent, let p = evccPlan, let s = p.start, let e = p.end, let cost = p.cost(kWh: car.charge.kWh, kW: car.chargeKW, price: { store.price($0) }) {
+                Text("evcc will charge \(Format.time(s))–\(Format.time(e)): \(Format.kr(cost))").font(.caption).foregroundStyle(.secondary)
+                if cost - plan.cost >= 0.5 {
+                    Text("That's \(Format.kr(cost - plan.cost)) more than Strøm+'s plan. Set up your price in evcc under Settings.").font(.caption).foregroundStyle(.orange)
+                }
+            } else {
+                Text("evcc picks the cheapest quarters itself and starts the charger.").font(.caption).foregroundStyle(.secondary)
+            }
+            if let mode = links.loadpoint(for: car)?.mode, mode == "now" || mode == "off" {
+                Text("evcc is set to \(mode == "now" ? String(localized: "Fast") : String(localized: "Off")), so it won't wait for the plan. Switch it to Solar or Min+Solar.")
+                    .font(.caption).foregroundStyle(.orange)
+            }
+            if let evccError { Text(evccError).font(.caption).foregroundStyle(.orange) }
         }
     }
 
@@ -499,8 +561,13 @@ struct SessionRow: View {
     var body: some View {
         HStack(alignment: .center, spacing: 12) {
             VStack(alignment: .leading, spacing: 2) {
-                Text("\(Format.shortDay(Time.date(session.start))) · \(Format.span(session.start, session.end))")
-                    .font(.subheadline.weight(.semibold).monospacedDigit())
+                HStack(spacing: 6) {
+                    Text("\(Format.shortDay(Time.date(session.start))) · \(Format.span(session.start, session.end))")
+                        .font(.subheadline.weight(.semibold).monospacedDigit())
+                    if session.exact {
+                        Image(systemName: "ev.charger").font(.caption).foregroundStyle(.secondary).accessibilityLabel("Measured by the charger")
+                    }
+                }
                 Text("\(Format.kWh(session.kWh)) · \(Format.perKWh(session.price)) · +\(Int(car.km(fromGridKWh: session.kWh))) km")
                     .font(.caption.monospacedDigit())
                     .foregroundStyle(.secondary)
@@ -531,6 +598,7 @@ struct SessionRow: View {
 struct CarEditor: View {
     let car: Car?
     @EnvironmentObject private var garage: Garage
+    @ObservedObject private var links = LinkStore.shared
     @Environment(\.dismiss) private var dismiss
     @State private var draft = Car(from: EVModel.catalog[0])
     @State private var modelID = EVModel.catalog[0].id
@@ -569,6 +637,17 @@ struct CarEditor: View {
                     .padding(.vertical, 4)
                 } header: {
                     Text("Car")
+                }
+                if let state = links.evcc?.state {
+                    Section {
+                        Picker("Charges with evcc", selection: $draft.evcc) {
+                            Text("Not with evcc").tag(String?.none)
+                            ForEach(state.vehicles, id: \.name) { v in Text(v.title).tag(String?.some(v.name)) }
+                            ForEach(state.loadpoints, id: \.id) { lp in
+                                Text("\(lp.title.isEmpty ? String(localized: "Charger") : lp.title) (any car)").tag(String?.some("loadpoint:\(lp.id)"))
+                            }
+                        }
+                    }
                 }
                 Section {
                     if modelID == "custom" {

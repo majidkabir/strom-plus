@@ -59,8 +59,10 @@ struct Car: Codable, Identifiable, Hashable {
     var readyBy: Int = 7 * 60
     /// Set when the car is connected through Tesla's API: battery read from the car, plans sent to it.
     var vin: String?
-    /// The start of the last charging time sent to the car.
+    /// The start of the last charging time sent to the car (for evcc: the ready-by time sent).
     var sentStart: Date?
+    /// The car's name in evcc, or "loadpoint:N" for a charger without a known car. Plans go to evcc.
+    var evcc: String?
 
     static let colors: [Color] = [
         Color(red: 0.85, green: 0.16, blue: 0.20), Color(red: 0.20, green: 0.42, blue: 0.85),
@@ -137,6 +139,11 @@ final class Garage: ObservableObject {
         car.name = "Model Y"
         car.batteryPercent = 42
         car.batteryUpdated = Date().addingTimeInterval(-3600)
+        if Demo.smart {
+            // Pictures of evcc: the sample car charges with evcc and its plan has been sent.
+            car.evcc = "model_y"
+            car.sentStart = Planner.deadline(readyBy: car.readyBy, minutes: car.charge.minutes, now: Demo.now(.now))
+        }
         cars = [car]
         assignments = [:]
     }
@@ -163,8 +170,12 @@ final class Garage: ObservableObject {
         assignments = assignments.filter { $0.value != car.id }
     }
 
-    /// The car a charge belongs to: the one it was assigned to, else the first car.
+    /// The car a charge belongs to: evcc's car for a charge evcc recorded, else the one it was assigned to, else the first car.
     func car(for session: ChargeSession) -> Car? {
+        if session.exact, let c = cars.first(where: { c in
+            guard let link = c.evcc else { return false }
+            return link == session.vehicle || (session.vehicle == nil && link.hasPrefix("loadpoint:"))
+        }) { return c }
         if let id = assignments[session.start], let car = cars.first(where: { $0.id == id }) { return car }
         return cars.first
     }
@@ -180,6 +191,10 @@ struct ChargeSession: Identifiable, Hashable {
     /// Same charge at the cheapest start within 12 hours.
     var bestStart: Slot
     var bestCost: Double
+    /// The car's name in evcc, when evcc recorded this charge.
+    var vehicle: String? = nil
+    /// True when the kWh come from the charger itself (evcc), not worked out from the meter.
+    var exact = false
     var id: Slot { start }
     var price: Double { kWh > 0 ? cost / kWh : 0 }
     var saving: Double { max(0, cost - bestCost) }
@@ -227,13 +242,16 @@ extension Analysis {
         return out
     }
 
-    static func stats(_ store: DataStore, garage: Garage, car: Car, days: Int) -> CarStats {
-        let end = store.latestUsageDay.map { Time.addDays(1, to: $0) } ?? Time.startOfDay(.now)
+    /// `exact` are charges a charger recorded (evcc); they replace what the meter shows at the same time.
+    static func stats(_ store: DataStore, garage: Garage, car: Car, days: Int, exact: [ChargeSession] = []) -> CarStats {
+        let meterEnd = store.latestUsageDay.map { Time.addDays(1, to: $0) } ?? Time.startOfDay(.now)
+        // The charger knows today's charges before the meter data arrives.
+        let end = exact.isEmpty ? meterEnd : max(meterEnd, .now)
         let start = Time.addDays(-days, to: end)
+        let inRange = exact.filter { $0.start >= Time.slot(start) && $0.start < Time.slot(end) }
         var s = CarStats()
-        s.sessions = chargeSessions(store, from: start, to: end)
+        s.sessions = EvccCharges.merge(chargeSessions(store, from: start, to: meterEnd), inRange)
             .filter { garage.car(for: $0)?.id == car.id }
-            .sorted { $0.start > $1.start }
         for x in s.sessions {
             s.kWh += x.kWh
             s.cost += x.cost

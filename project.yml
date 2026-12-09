@@ -43,6 +43,16 @@ targets:
           - UIInterfaceOrientationLandscapeLeft
           - UIInterfaceOrientationLandscapeRight
         ITSAppUsesNonExemptEncryption: false
+        # Home Assistant and evcc on the Wi-Fi: found with Bonjour, reached over plain http inside the home.
+        NSLocalNetworkUsageDescription: Strøm+ finds and talks to your Home Assistant and evcc on your own Wi-Fi, if you connect them.
+        NSBonjourServices: [_home-assistant._tcp, _http._tcp]
+        # .local names are covered by NSAllowsLocalNetworking; addresses like 192.168.1.20 need the private ranges.
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+          NSExceptionDomains:
+            10.0.0.0/8: {NSExceptionAllowsInsecureHTTPLoads: true}
+            172.16.0.0/12: {NSExceptionAllowsInsecureHTTPLoads: true}
+            192.168.0.0/16: {NSExceptionAllowsInsecureHTTPLoads: true}
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.majidkabir.stromplus

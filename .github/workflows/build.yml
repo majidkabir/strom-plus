@@ -23,6 +23,12 @@ jobs:
           cache-dependency-path: mobile/tesla/go.mod
       - name: Build the Tesla library
         run: mobile/tesla/build-ios.sh
+      - name: Smart home logic matches the Android app
+        run: |
+          swiftc -parse-as-library Shared/Pricing.swift StromPlus/Core/SmartHome.swift tools/smarthome-check/Check.swift -o /tmp/smarthome-check 2>&1 | tee check.log
+          /tmp/smarthome-check > /tmp/smarthome-out.txt
+          diff tools/smarthome-check/golden.txt /tmp/smarthome-out.txt | head -20 | sed 's/^/::error::golden /'
+          diff -q tools/smarthome-check/golden.txt /tmp/smarthome-out.txt
       - name: Install XcodeGen
         run: brew install xcodegen
       - name: Generate project

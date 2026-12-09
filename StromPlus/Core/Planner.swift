@@ -11,6 +11,8 @@ struct Appliance: Codable, Identifiable, Hashable {
     /// Latest time it must be done, as minutes after midnight (e.g. 7:00 for the car). Nil means "any time".
     var readyBy: Int?
     var runsPerWeek: Int = 3
+    /// A Home Assistant entity that starts it (a switch, script or button), for Auto-start.
+    var starter: String?
 
     var slots: Int { max(1, Int((Double(minutes) / 15).rounded(.up))) }
     var kW: Double { minutes > 0 ? kWh / (Double(minutes) / 60) : 0 }
@@ -55,6 +57,10 @@ enum Planner {
     private static let key = "appliances"
 
     static func load() -> [Appliance] {
+        if Demo.smart {
+            // Pictures of Home Assistant's auto-start: the dishwasher is started by a switch.
+            return Appliance.presets.map { var a = $0; if a.symbol == "dishwasher.fill" { a.starter = "switch.dishwasher" }; return a }
+        }
         guard let data = UserDefaults.standard.data(forKey: key),
               let list = try? JSONDecoder().decode([Appliance].self, from: data) else { return Appliance.presets }
         return list
@@ -64,6 +70,13 @@ enum Planner {
         if let data = try? JSONEncoder().encode(list) { UserDefaults.standard.set(data, forKey: key) }
     }
 
+    /// The next time the clock shows `readyBy` (minutes after midnight), at least `minutes` from now.
+    static func deadline(readyBy: Int, minutes: Int, now: Date = .now) -> Date {
+        var deadline = Time.calendar.date(byAdding: .minute, value: readyBy, to: Time.startOfDay(now)) ?? now
+        while deadline.timeIntervalSince(now) < Double(minutes) * 60 { deadline = Time.addDays(1, to: deadline) }
+        return deadline
+    }
+
     /// Cheapest start from now, finishing before the deadline if there is one.
     static func plan(_ a: Appliance, store: DataStore, now: Date = .now) -> Plan? {
         let first = Time.slot(now)
@@ -71,10 +84,7 @@ enum Planner {
         var limit = last + 1
         var limited = false
         if let readyBy = a.readyBy {
-            // The next time the clock shows `readyBy`, at least the run's length from now.
-            var deadline = Time.calendar.date(byAdding: .minute, value: readyBy, to: Time.startOfDay(now)) ?? now
-            while deadline.timeIntervalSince(now) < Double(a.minutes) * 60 { deadline = Time.addDays(1, to: deadline) }
-            let d = Time.slot(deadline)
+            let d = Time.slot(deadline(readyBy: readyBy, minutes: a.minutes, now: now))
             if d < limit { limit = d } else { limited = true }
         }
         let n = limit - first

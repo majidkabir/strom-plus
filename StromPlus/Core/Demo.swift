@@ -16,6 +16,8 @@ enum Demo {
         guard screenshots, let clock else { return real }
         return Time.startOfDay(real).addingTimeInterval(clock * 3600)
     }
+    /// Pictures of the Home Assistant and evcc features (`-smart YES`): sample devices, nothing contacted.
+    static var smart: Bool { screenshots && UserDefaults.standard.bool(forKey: "smart") }
     /// Recording an App Store preview (`-video YES`): things move and play by themselves.
     static var video: Bool { screenshots && UserDefaults.standard.bool(forKey: "video") }
     /// The time of day a day's picture opens on (hours since midnight), for screenshots.
