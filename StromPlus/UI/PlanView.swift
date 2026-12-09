@@ -175,7 +175,7 @@ struct ApplianceRow: View {
     }
 
     private var detail: String {
-        if auto, let at = autoAt { return String(localized: "Starts by itself at \(Format.time(at))") }
+        if auto, autoAt != nil { return String(localized: "Starts by itself") }
         if auto, let s = started { return String(localized: "Started by Home Assistant at \(Format.time(s))") }
         guard let plan else { return String(localized: "Waiting for prices") }
         if plan.startsNow { return Format.duration(minutes: appliance.minutes) }

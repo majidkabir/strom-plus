@@ -51,6 +51,10 @@ struct SmartHomeView: View {
         .navigationTitle("Home Assistant & evcc")
         .navigationBarTitleDisplayMode(.inline)
         .task { await links.refresh(store: store) }
+        .onAppear {
+            // Pictures of the setup sheets: -sheet prices | eds
+            if Demo.screenshots { evccSheet = UserDefaults.standard.string(forKey: "sheet") == "prices"; edsSheet = UserDefaults.standard.string(forKey: "sheet") == "eds" }
+        }
         .refreshable { await links.refresh(store: store) }
         .sheet(isPresented: $evccSheet) { EvccPricesSheet(setup: store.setup) }
         .sheet(isPresented: $edsSheet) { EdsSheet(setup: store.setup, grid: store.meter?.gridOperator) }

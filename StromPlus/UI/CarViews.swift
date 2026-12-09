@@ -47,6 +47,7 @@ struct CarsSection: View {
 struct CarCard: View {
     let car: Car
     let plan: Plan?
+    @ObservedObject private var links = LinkStore.shared
 
     var body: some View {
         Card {
@@ -72,7 +73,9 @@ struct CarCard: View {
                             .font(.caption.weight(.semibold))
                             .foregroundStyle(.secondary)
                             .textCase(.uppercase)
-                        Text(plan.startsNow ? "Charge now" : "Plug in, start \(Format.time(plan.start))")
+                        Text(plan.startsNow ? "Charge now"
+                             : car.evcc != nil && links.evcc != nil ? "Plug in, evcc starts \(Format.time(plan.start))"
+                             : "Plug in, start \(Format.time(plan.start))")
                             .font(.title3.weight(.bold).monospacedDigit())
                     }
                     Spacer()

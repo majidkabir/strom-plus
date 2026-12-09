@@ -8273,6 +8273,28 @@
           }
         }
       }
+    },
+    "Plug in, evcc starts %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sæt i, evcc starter %@"
+          }
+        }
+      }
+    },
+    "Starts by itself": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Starter af sig selv"
+          }
+        }
+      }
     }
   }
 }
