@@ -234,7 +234,8 @@ struct EnergyScene: View {
 
     private func sunDisc(_ c: inout GraphicsContext, elevation: Double, azimuth: Double, cloud: Double) {
         let x = CGFloat(min(326, max(14, 170 + azimuth / 2.3 * 150)))
-        let y = Self.ground - 6 - CGFloat(sin(max(0, elevation))) * 118
+        // A raised arc (square root), so even a low winter sun passes above the roof and the battery.
+        let y = Self.ground - 6 - CGFloat(sqrt(sin(max(0, elevation)))) * 136
         let p = CGPoint(x: x, y: max(26, y))
         let bright = 1 - cloud * 0.55
         let warm = RGB(255, 170, 60).mix(RGB(255, 214, 70), min(1, elevation * 4))
