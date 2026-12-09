@@ -133,7 +133,9 @@ def apply():
         upsert("appStoreVersionLocalizations", "appStoreVersions", v["id"], existing, loc,
                {"description": read(loc, "description.txt"), "keywords": read(loc, "keywords.txt"),
                 "promotionalText": read(loc, "promotional_text.txt"), "supportUrl": read(loc, "support_url.txt"),
-                "marketingUrl": read(loc, "marketing_url.txt")})
+                "marketingUrl": read(loc, "marketing_url.txt"),
+                # A first version has no "What's New".
+                "whatsNew": read(loc, "whats_new.txt") if VERSION != "1.0" else None})
         note(f"Version texts {loc}")
     call("PATCH", f"/appStoreVersions/{v['id']}", {"data": {"type": "appStoreVersions", "id": v["id"], "attributes": {
         "copyright": cfg["copyright"], "releaseType": cfg.get("releaseType", "MANUAL")}}})
