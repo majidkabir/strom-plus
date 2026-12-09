@@ -8,7 +8,7 @@ Strøm+ is a free utility for households in Denmark. Electricity prices in Denma
 
 3. HOW TO REACH EVERY FEATURE
 There is no account, registration or login in the app. Prices and the planner work straight after launch.
-To see every screen with data: open Settings and tap "Explore with sample data". Now, Plan, Usage and Insights (with Home battery and Solar panels at the bottom of Insights) then show a year of sample data. "Leave sample data" switches back.
+To see every screen with data: on first launch a welcome sheet appears; tap "No token yet? Explore with sample data" on it. The same choice is in Settings ("Explore with sample data"). Now, Plan, Usage and Insights (with Home battery and Solar panels at the bottom of Insights) then show a year of sample data. "Leave sample data" switches back.
 A real user can paste a personal data-access token that they create themselves on eloverblik.dk, Denmark's official meter data portal. Creating one needs MitID, the Danish national eID, so App Review cannot create one: please use the sample data. The token is kept in the device Keychain and sent only to Eloverblik.
 Optional: a Tesla owner can connect their own car with their own Tesla developer credentials, to read the battery level and set a charging time. Nothing else depends on it.
 

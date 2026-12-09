@@ -1,4 +1,8 @@
-"""Frames raw 6.9" screenshots (1320x2868) with a caption for the App Store."""
+"""Frames raw 6.9" screenshots (1320x2868) with a caption for the App Store.
+
+  frame.py all <folder with the raw screenshots>   → every screenshot in captions.json, both languages
+  frame.py <raw.png> <out.png> <title> <subtitle>  → one
+"""
 import sys, os
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
@@ -48,5 +52,24 @@ def frame(src, out, title, sub, top=(232, 247, 238), bottom=(250, 252, 250)):
     bg.paste(shot, (x, top_y), mask)
     bg.save(out, optimize=True)
 
+def frame_all(raw):
+    """Frames every screenshot in captions.json from the raw ones (the `store-shots` branch) into store/<locale>/screenshots."""
+    import json
+    here = os.path.dirname(os.path.abspath(__file__))
+    cfg = json.load(open(os.path.join(here, "captions.json"), encoding="utf-8"))
+    for loc in [k for k in cfg if k != "order"]:
+        folder = os.path.join(here, loc, "screenshots")
+        os.makedirs(folder, exist_ok=True)
+        for old in os.listdir(folder):
+            if old.endswith(".png"): os.remove(os.path.join(folder, old))
+        for i, name in enumerate(cfg["order"], 1):
+            title, sub = cfg[loc][name]
+            frame(os.path.join(raw, f"{cfg[loc]['raw']}-{name}.png"), os.path.join(folder, f"{i}-{name.split('-', 1)[1]}.png"), title, sub)
+            print(loc, i, name)
+
+
 if __name__ == "__main__":
-    frame(*sys.argv[1:5])
+    if sys.argv[1] == "all":
+        frame_all(sys.argv[2])
+    else:
+        frame(*sys.argv[1:5])
