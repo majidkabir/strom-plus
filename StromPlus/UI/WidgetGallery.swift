@@ -53,18 +53,19 @@ struct WidgetGallery: View {
                 LinearGradient(colors: [Color(red: 0.16, green: 0.20, blue: 0.42), Color(red: 0.10, green: 0.42, blue: 0.47)],
                                startPoint: .topLeading, endPoint: .bottomTrailing)
                     .ignoresSafeArea()
-                if let m = model(context.date) {
+                let now = Demo.now(context.date)
+                if let m = model(now) {
                     VStack(spacing: 26) {
-                        DialTile(bars: m.bars, now: context.date, price: m.price, level: m.level, monochrome: true)
+                        DialTile(bars: m.bars, now: now, price: m.price, level: m.level, monochrome: true)
                             .frame(width: 76, height: 76)
                             .background(Color.white.opacity(0.16), in: Circle())
                             .environment(\.colorScheme, .dark)
-                        DialSmall(bars: m.bars, now: context.date, price: m.price, level: m.level, highlight: m.highlight,
+                        DialSmall(bars: m.bars, now: now, price: m.price, level: m.level, highlight: m.highlight,
                                   advice: m.advice, good: m.good)
                             .padding(14)
                             .frame(width: 158, height: 158)
                             .background(Color(.systemBackground), in: RoundedRectangle(cornerRadius: 24, style: .continuous))
-                        DialWide(bars: m.bars, now: context.date, price: m.price, level: m.level, highlight: m.highlight,
+                        DialWide(bars: m.bars, now: now, price: m.price, level: m.level, highlight: m.highlight,
                                  advice: m.advice, detail: m.detail, good: m.good)
                             .padding(14)
                             .frame(width: 338, height: 158)

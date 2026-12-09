@@ -10,6 +10,12 @@ enum Demo {
     static let screen = UserDefaults.standard.string(forKey: "screen") ?? "now"
     /// A card id to scroll to, for screenshots of long pages.
     static let section = UserDefaults.standard.string(forKey: "section")
+    /// A pretend time for screenshots, in hours since today's midnight (30.5 = tomorrow 06:30).
+    static let clock = UserDefaults.standard.string(forKey: "clock").flatMap { Double($0) }
+    static func now(_ real: Date) -> Date {
+        guard screenshots, let clock else { return real }
+        return Time.startOfDay(real).addingTimeInterval(clock * 3600)
+    }
     /// The time of day a day's picture opens on (hours since midnight), for screenshots.
     static let hour = UserDefaults.standard.string(forKey: "hour").flatMap { Double($0) }
 

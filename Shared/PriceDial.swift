@@ -55,7 +55,7 @@ struct DialGeometry {
         let side = min(size.width, size.height)
         center = CGPoint(x: size.width / 2, y: size.height / 2)
         outer = side / 2 - (compact ? 3 : 26)
-        inner = outer * (compact ? 0.70 : 0.60)
+        inner = outer * (compact ? 0.66 : 0.60)
         track = inner - (compact ? 4 : 10)
     }
 
@@ -281,8 +281,9 @@ struct PriceDialFace: View {
 
     private func hand(_ g: DialGeometry) -> some View {
         let h = selected?.position ?? Self.hour(now)
-        let a = g.point(g.track, h)
-        let b = g.point(g.outer + (compact ? 2 : 8), h)
+        // On the lock screen the hand stays out of the middle, where the price is.
+        let a = g.point(monochrome ? g.inner - 1 : g.track, h)
+        let b = g.point(g.outer + (compact ? 2 : 3), h)
         let knob: CGFloat = compact ? 3 : 6
         return ZStack {
             Path { p in
@@ -290,7 +291,9 @@ struct PriceDialFace: View {
                 p.addLine(to: b)
             }
             .stroke(Color.primary, style: StrokeStyle(lineWidth: compact ? 1.5 : 2, lineCap: .round))
-            Circle().fill(Color.primary).frame(width: knob * 2, height: knob * 2).position(a)
+            if !monochrome {
+                Circle().fill(Color.primary).frame(width: knob * 2, height: knob * 2).position(a)
+            }
             if !compact {
                 Circle().fill(Color(.secondarySystemGroupedBackground)).frame(width: knob * 0.9, height: knob * 0.9).position(a)
             }

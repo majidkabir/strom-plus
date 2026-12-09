@@ -39,7 +39,7 @@ struct NowView: View {
                     ScrollView {
                         VStack(spacing: 14) {
                             SyncBanner()
-                            content(now: context.date)
+                            content(now: Demo.now(context.date))
                         }
                         .padding(.top, 8)
                         .page()
@@ -120,12 +120,13 @@ struct NowView: View {
             priceClock(now: now, slot: slot, bars: bars, parts: shown?.1 ?? parts,
                        level: shown.map { scale.level($0.1.total) } ?? level, shown: shown?.0,
                        highlight: wait.map { (start: Time.date($0.start), end: Time.date($0.end)) })
-            Text("The next 24 hours, noon at the top. The longer the ray, the dearer the power. Touch a ray to read it.")
+            Text("The next 24 hours. The longer the ray, the dearer the power.")
                 .font(.caption)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
                 .frame(maxWidth: .infinity)
                 .fixedSize(horizontal: false, vertical: true)
+            extremes(bars)
             PriceBreakdown(parts: shown?.1 ?? parts)
         }
         .task(id: picked) {
@@ -141,6 +142,42 @@ struct NowView: View {
                 withAnimation(.easeOut(duration: 1.2)) { grown = 1 }
             }
         }
+    }
+
+    /// The lowest and the highest quarter on the clock. Touching one shows it on the clock.
+    @ViewBuilder private func extremes(_ bars: [DialBar]) -> some View {
+        let known = bars.filter { $0.price != nil }
+        if let low = known.min(by: { ($0.price ?? 0) < ($1.price ?? 0) }),
+           let high = known.max(by: { ($0.price ?? 0) < ($1.price ?? 0) }) {
+            HStack(alignment: .top, spacing: 12) {
+                extreme(low, "arrow.down", Text("Lowest, at \(Format.time(low.start))"), Level.cheap.color)
+                Spacer(minLength: 0)
+                extreme(high, "arrow.up", Text("Highest, at \(Format.time(high.start))"), Level.expensive.color)
+            }
+        }
+    }
+
+    private func extreme(_ bar: DialBar, _ symbol: String, _ caption: Text, _ color: Color) -> some View {
+        Button {
+            withAnimation(.snappy) { picked = Time.slot(bar.start) }
+        } label: {
+            HStack(alignment: .center, spacing: 8) {
+                Image(systemName: symbol)
+                    .font(.footnote.weight(.heavy))
+                    .foregroundStyle(color)
+                    .frame(width: 26, height: 26)
+                    .background(color.opacity(0.14), in: Circle())
+                VStack(alignment: .leading, spacing: 0) {
+                    Text(verbatim: Format.number(bar.price ?? 0, digits: 2) + " kr")
+                        .font(.subheadline.weight(.semibold).monospacedDigit())
+                        .foregroundStyle(.primary)
+                    caption
+                        .font(.caption.monospacedDigit())
+                        .foregroundStyle(.secondary)
+                }
+            }
+        }
+        .buttonStyle(.plain)
     }
 
     /// One ray per quarter for the next 24 hours; no price yet = a stub.
