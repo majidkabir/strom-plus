@@ -430,7 +430,7 @@ struct TodayCard: View {
                 }
             }
             .task(id: ha.power) {
-                guard ha.power != nil else { return }
+                guard ha.power != nil, !links.sample else { return }
                 while !Task.isCancelled {
                     await links.refreshPower()
                     try? await Task.sleep(for: .seconds(30))
