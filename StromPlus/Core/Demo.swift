@@ -10,6 +10,8 @@ enum Demo {
     static let screen = UserDefaults.standard.string(forKey: "screen") ?? "now"
     /// A card id to scroll to, for screenshots of long pages.
     static let section = UserDefaults.standard.string(forKey: "section")
+    /// The time of day a day's picture opens on (hours since midnight), for screenshots.
+    static let hour = UserDefaults.standard.string(forKey: "hour").flatMap { Double($0) }
 
     /// Same numbers on every run.
     private struct Random {

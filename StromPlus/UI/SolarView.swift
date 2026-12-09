@@ -581,6 +581,7 @@ struct SolarView: View {
             DayRow(id: $0, start: h.starts[$0], use: h.use[$0], made: h.produced[$0], own: h.selfUsed[$0], price: h.price[$0], level: h.level[$0],
                    battery: b?.toHome[$0] ?? 0, gridCharge: b?.fromGrid[$0] ?? 0, stored: b?.stored[$0] ?? 0)
         }
+        let scene = energyDay(d)
         return Card {
             HStack {
                 CardTitle(title: "A day with the panels", subtitle: "\(Format.day(d.day).capitalized)")
@@ -597,92 +598,98 @@ struct SolarView: View {
                 }
             }
 
-            Chart(rows) { h in
-                BarMark(x: .value("Hour", h.start, unit: .hour), y: .value("Price", h.price))
-                    .foregroundStyle(h.level.color.gradient)
-                    .cornerRadius(2)
-            }
-            .chartXScale(domain: d.day...end)
-            .chartXAxis(.hidden)
-            .chartYAxis {
-                AxisMarks(position: .leading, values: .automatic(desiredCount: 2)) { v in
-                    AxisValueLabel { if let k = v.as(Double.self), k > 0 { Text(Format.number(k, digits: 1)) } }
+            DayStage(day: scene) { moment in
+                Chart(rows) { h in
+                    BarMark(x: .value("Hour", h.start, unit: .hour), y: .value("Price", h.price))
+                        .foregroundStyle(h.level.color.gradient)
+                        .cornerRadius(2)
                 }
-            }
-            .frame(height: 50)
-            .overlay(alignment: .topTrailing) { Text("kr/kWh").font(.caption2).foregroundStyle(.secondary) }
-            .padding(.bottom, 8)
+                .chartXScale(domain: d.day...end)
+                .chartXAxis(.hidden)
+                .chartYAxis {
+                    AxisMarks(position: .leading, values: .automatic(desiredCount: 2)) { v in
+                        AxisValueLabel { if let k = v.as(Double.self), k > 0 { Text(Format.number(k, digits: 1)) } }
+                    }
+                }
+                .frame(height: 50)
+                .timeMarker(moment)
+                .overlay(alignment: .topTrailing) { Text("kr/kWh").font(.caption2).foregroundStyle(.secondary) }
+                .padding(.bottom, 8)
 
-            Chart {
-                ForEach(rows) { h in
-                    BarMark(x: .value("Hour", h.start, unit: .hour), y: .value("kWh", h.own))
-                        .foregroundStyle(Theme.saving)
-                    BarMark(x: .value("Hour", h.start, unit: .hour), y: .value("kWh", h.battery))
-                        .foregroundStyle(Color.teal)
-                    BarMark(x: .value("Hour", h.start, unit: .hour), y: .value("kWh", max(0, h.use - h.own - h.battery)))
-                        .foregroundStyle(Color(.systemGray3))
-                    BarMark(x: .value("Hour", h.start, unit: .hour), y: .value("kWh", h.gridCharge))
-                        .foregroundStyle(Theme.spot)
-                }
-                ForEach(rows) { h in
-                    AreaMark(x: .value("Hour", h.start.addingTimeInterval(1800)), y: .value("Made", h.made), series: .value("s", "made"))
-                        .foregroundStyle(.linearGradient(colors: [Theme.sun.opacity(0.45), Theme.sun.opacity(0.05)], startPoint: .top, endPoint: .bottom))
-                        .interpolationMethod(.monotone)
-                    LineMark(x: .value("Hour", h.start.addingTimeInterval(1800)), y: .value("Made", h.made), series: .value("s", "made"))
-                        .foregroundStyle(Theme.sun)
-                        .lineStyle(StrokeStyle(lineWidth: 2.5))
-                        .interpolationMethod(.monotone)
-                }
-                // Each group's own curve: south peaks at noon, west in the afternoon.
-                if h.producedBy.count > 1 {
-                    ForEach(h.producedBy.indices, id: \.self) { k in
-                        ForEach(rows) { row in
-                            LineMark(x: .value("Hour", row.start.addingTimeInterval(1800)), y: .value("Made", h.producedBy[k][row.id]),
-                                     series: .value("s", "group \(k)"))
-                                .foregroundStyle(PanelGroup.color(k))
-                                .lineStyle(StrokeStyle(lineWidth: 1.5, dash: [4, 3]))
-                                .interpolationMethod(.monotone)
+                Chart {
+                    ForEach(rows) { h in
+                        BarMark(x: .value("Hour", h.start, unit: .hour), y: .value("kWh", h.own))
+                            .foregroundStyle(Theme.saving)
+                        BarMark(x: .value("Hour", h.start, unit: .hour), y: .value("kWh", h.battery))
+                            .foregroundStyle(Color.teal)
+                        BarMark(x: .value("Hour", h.start, unit: .hour), y: .value("kWh", max(0, h.use - h.own - h.battery)))
+                            .foregroundStyle(Color(.systemGray3))
+                        BarMark(x: .value("Hour", h.start, unit: .hour), y: .value("kWh", h.gridCharge))
+                            .foregroundStyle(Theme.spot)
+                    }
+                    ForEach(rows) { h in
+                        AreaMark(x: .value("Hour", h.start.addingTimeInterval(1800)), y: .value("Made", h.made), series: .value("s", "made"))
+                            .foregroundStyle(.linearGradient(colors: [Theme.sun.opacity(0.45), Theme.sun.opacity(0.05)], startPoint: .top, endPoint: .bottom))
+                            .interpolationMethod(.monotone)
+                        LineMark(x: .value("Hour", h.start.addingTimeInterval(1800)), y: .value("Made", h.made), series: .value("s", "made"))
+                            .foregroundStyle(Theme.sun)
+                            .lineStyle(StrokeStyle(lineWidth: 2.5))
+                            .interpolationMethod(.monotone)
+                    }
+                    // Each group's own curve: south peaks at noon, west in the afternoon.
+                    if h.producedBy.count > 1 {
+                        ForEach(h.producedBy.indices, id: \.self) { k in
+                            ForEach(rows) { row in
+                                LineMark(x: .value("Hour", row.start.addingTimeInterval(1800)), y: .value("Made", h.producedBy[k][row.id]),
+                                         series: .value("s", "group \(k)"))
+                                    .foregroundStyle(PanelGroup.color(k))
+                                    .lineStyle(StrokeStyle(lineWidth: 1.5, dash: [4, 3]))
+                                    .interpolationMethod(.monotone)
+                            }
                         }
                     }
                 }
-            }
-            .chartXScale(domain: d.day...end)
-            .chartYAxis {
-                AxisMarks(position: .leading, values: .automatic(desiredCount: 3)) { v in
-                    AxisGridLine()
-                    AxisValueLabel { if let k = v.as(Double.self), k > 0 { Text(Format.number(k, digits: k < 10 ? 1 : 0)) } }
-                }
-            }
-            .chartXAxis {
-                AxisMarks(values: Time.ticks(d.day, end, every: 6)) { v in
-                    AxisGridLine()
-                    AxisValueLabel { if let t = v.as(Date.self) { Text(Format.tick(t, days: false)) } }
-                }
-            }
-            .environment(\.timeZone, Time.zone)
-            .frame(height: 160)
-            .overlay(alignment: .topTrailing) { Text("kWh").font(.caption2).foregroundStyle(.secondary) }
-
-            if b != nil {
-                Chart {
-                    ForEach([(d.day, 0.0)] + rows.map { ($0.start.addingTimeInterval(3600), $0.stored) }, id: \.0) { p in
-                        AreaMark(x: .value("Time", p.0), y: .value("Stored", p.1))
-                            .foregroundStyle(.linearGradient(colors: [Color.teal.opacity(0.45), Color.teal.opacity(0.08)], startPoint: .top, endPoint: .bottom))
-                        LineMark(x: .value("Time", p.0), y: .value("Stored", p.1)).foregroundStyle(Color.teal)
-                    }
-                }
                 .chartXScale(domain: d.day...end)
-                .chartYScale(domain: 0...max(batterySize, 0.1))
-                .chartXAxis(.hidden)
                 .chartYAxis {
-                    AxisMarks(position: .leading, values: [0, batterySize]) { v in
+                    AxisMarks(position: .leading, values: .automatic(desiredCount: 3)) { v in
                         AxisGridLine()
-                        AxisValueLabel { if let k = v.as(Double.self) { if k == 0 { Text(verbatim: "0") } else { Text("Full") } } }
+                        AxisValueLabel { if let k = v.as(Double.self), k > 0 { Text(Format.number(k, digits: k < 10 ? 1 : 0)) } }
                     }
                 }
-                .frame(height: 56)
-                .overlay(alignment: .topTrailing) { Text("Battery level").font(.caption2).foregroundStyle(.secondary) }
+                .chartXAxis {
+                    AxisMarks(values: Time.ticks(d.day, end, every: 6)) { v in
+                        AxisGridLine()
+                        AxisValueLabel { if let t = v.as(Date.self) { Text(Format.tick(t, days: false)) } }
+                    }
+                }
+                .environment(\.timeZone, Time.zone)
+                .frame(height: 160)
+                .timeMarker(moment)
+                .overlay(alignment: .topTrailing) { Text("kWh").font(.caption2).foregroundStyle(.secondary) }
+
+                if b != nil {
+                    Chart {
+                        ForEach([(d.day, 0.0)] + rows.map { ($0.start.addingTimeInterval(3600), $0.stored) }, id: \.0) { p in
+                            AreaMark(x: .value("Time", p.0), y: .value("Stored", p.1))
+                                .foregroundStyle(.linearGradient(colors: [Color.teal.opacity(0.45), Color.teal.opacity(0.08)], startPoint: .top, endPoint: .bottom))
+                            LineMark(x: .value("Time", p.0), y: .value("Stored", p.1)).foregroundStyle(Color.teal)
+                        }
+                    }
+                    .chartXScale(domain: d.day...end)
+                    .chartYScale(domain: 0...max(batterySize, 0.1))
+                    .chartXAxis(.hidden)
+                    .chartYAxis {
+                        AxisMarks(position: .leading, values: [0, batterySize]) { v in
+                            AxisGridLine()
+                            AxisValueLabel { if let k = v.as(Double.self) { if k == 0 { Text(verbatim: "0") } else { Text("Full") } } }
+                        }
+                    }
+                    .frame(height: 56)
+                    .timeMarker(moment)
+                    .overlay(alignment: .topTrailing) { Text("Battery level").font(.caption2).foregroundStyle(.secondary) }
+                }
             }
+            .id(d.day)
 
             LazyVGrid(columns: [GridItem(.flexible(), alignment: .leading), GridItem(.flexible(), alignment: .leading)],
                       alignment: .leading, spacing: 5) { dayLegend }
@@ -696,6 +703,38 @@ struct SolarView: View {
             }
         }
         .dynamicTypeSize(...DynamicTypeSize.xxLarge)
+    }
+
+    /// The day as the picture wants it: where the sun's power and the grid's power go, hour by hour.
+    private func energyDay(_ d: Solar.Day) -> EnergyDay {
+        let h = d.h, b = d.battery
+        var hours: [EnergyFlows] = []
+        for i in h.starts.indices {
+            var f = EnergyFlows()
+            f.solar = h.produced[i]
+            f.use = h.use[i]
+            f.sunToHome = h.selfUsed[i]
+            f.sunToBattery = b?.fromSun[i] ?? 0
+            f.batteryToHome = b?.toHome[i] ?? 0
+            f.gridToBattery = b?.fromGrid[i] ?? 0
+            f.sunToGrid = max(0, f.solar - f.sunToHome - f.sunToBattery)
+            f.gridToHome = max(0, f.use - f.sunToHome - f.batteryToHome)
+            f.stored = b?.stored[i] ?? 0
+            f.cloud = sun.map { cloud(h.starts[i], $0) } ?? 0
+            hours.append(f)
+        }
+        return EnergyDay(day: d.day, hours: hours, hasPanels: true, battery: b == nil ? nil : batterySize,
+                         latitude: sun?.latitude ?? 56, longitude: sun?.longitude ?? 10.5)
+    }
+
+    /// 0...1: how much of a clear sky's sun the clouds took in the hour starting at `start` (Haurwitz clear sky).
+    private func cloud(_ start: Date, _ sun: SunData) -> Double {
+        guard let i = sun.index(hourStarting: start) else { return 0 }
+        let zenith = SunPosition.at(start.addingTimeInterval(1800), lat: sun.latitude, lon: sun.longitude).zenith
+        let c = cos(zenith)
+        guard c > 0.1 else { return 0 }
+        let clear = 1098 * c * exp(-0.057 / c)
+        return min(1, max(0, 1 - sun.ghi[i] / clear))
     }
 
     @ViewBuilder private var dayLegend: some View {

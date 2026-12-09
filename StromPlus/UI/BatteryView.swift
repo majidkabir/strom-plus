@@ -288,6 +288,7 @@ struct BatteryView: View {
         let chargePrice = charged > 0.01 ? zip(d.charge, d.price).map { $0 * $1 }.reduce(0, +) / charged : 0
         let givePrice = given > 0.01 ? zip(d.discharge, d.price).map { $0 * $1 }.reduce(0, +) / given : 0
         let best = study?.bestDay[size]
+        let scene = energyDay(d)
         return Card {
             HStack {
                 CardTitle(title: "A day with the battery", subtitle: "\(Format.day(d.day).capitalized)")
@@ -303,71 +304,77 @@ struct BatteryView: View {
                 }
             }
 
-            // Price
-            Chart(rows) { h in
-                BarMark(x: .value("Hour", h.start, unit: .hour), y: .value("Price", h.price))
-                    .foregroundStyle(h.level.color.gradient)
-                    .cornerRadius(2)
-            }
-            .chartXScale(domain: d.day...end)
-            .chartXAxis(.hidden)
-            .chartYAxis {
-                AxisMarks(position: .leading, values: .automatic(desiredCount: 2)) { v in
-                    AxisValueLabel { if let k = v.as(Double.self), k > 0 { Text(Format.number(k, digits: 1)) } }
+            DayStage(day: scene, batteryTint: Theme.saving) { moment in
+                // Price
+                Chart(rows) { h in
+                    BarMark(x: .value("Hour", h.start, unit: .hour), y: .value("Price", h.price))
+                        .foregroundStyle(h.level.color.gradient)
+                        .cornerRadius(2)
                 }
-            }
-            .frame(height: 56)
-            .overlay(alignment: .topTrailing) {
-                Text("kr/kWh").font(.caption2).foregroundStyle(.secondary)
-            }
-            .padding(.bottom, 8)
-
-            // Energy
-            Chart(rows) { h in
-                BarMark(x: .value("Hour", h.start, unit: .hour), y: .value("kWh", h.discharge))
-                    .foregroundStyle(Theme.saving)
-                BarMark(x: .value("Hour", h.start, unit: .hour), y: .value("kWh", max(0, h.use - h.discharge)))
-                    .foregroundStyle(Color(.systemGray3))
-                BarMark(x: .value("Hour", h.start, unit: .hour), y: .value("kWh", h.charge))
-                    .foregroundStyle(Theme.spot)
-            }
-            .chartXScale(domain: d.day...end)
-            .chartXAxis(.hidden)
-            .chartYAxis {
-                AxisMarks(position: .leading, values: .automatic(desiredCount: 3)) { v in
-                    AxisGridLine()
-                    AxisValueLabel { if let k = v.as(Double.self), k > 0 { Text(Format.number(k, digits: k < 10 ? 1 : 0)) } }
+                .chartXScale(domain: d.day...end)
+                .chartXAxis(.hidden)
+                .chartYAxis {
+                    AxisMarks(position: .leading, values: .automatic(desiredCount: 2)) { v in
+                        AxisValueLabel { if let k = v.as(Double.self), k > 0 { Text(Format.number(k, digits: 1)) } }
+                    }
                 }
-            }
-            .frame(height: 120)
-            .overlay(alignment: .topTrailing) { Text("kWh").font(.caption2).foregroundStyle(.secondary) }
+                .frame(height: 56)
+                .timeMarker(moment)
+                .overlay(alignment: .topTrailing) {
+                    Text("kr/kWh").font(.caption2).foregroundStyle(.secondary)
+                }
+                .padding(.bottom, 8)
 
-            // Battery level
-            Chart {
-                ForEach(levelPoints(d), id: \.0) { p in
-                    AreaMark(x: .value("Time", p.0), y: .value("Stored", p.1))
-                        .foregroundStyle(.linearGradient(colors: [Theme.saving.opacity(0.45), Theme.saving.opacity(0.08)], startPoint: .top, endPoint: .bottom))
-                    LineMark(x: .value("Time", p.0), y: .value("Stored", p.1))
+                // Energy
+                Chart(rows) { h in
+                    BarMark(x: .value("Hour", h.start, unit: .hour), y: .value("kWh", h.discharge))
                         .foregroundStyle(Theme.saving)
+                    BarMark(x: .value("Hour", h.start, unit: .hour), y: .value("kWh", max(0, h.use - h.discharge)))
+                        .foregroundStyle(Color(.systemGray3))
+                    BarMark(x: .value("Hour", h.start, unit: .hour), y: .value("kWh", h.charge))
+                        .foregroundStyle(Theme.spot)
                 }
-            }
-            .chartXScale(domain: d.day...end)
-            .chartYScale(domain: 0...max(size, 0.1))
-            .chartYAxis {
-                AxisMarks(position: .leading, values: [0, size]) { v in
-                    AxisGridLine()
-                    AxisValueLabel { if let k = v.as(Double.self) { if k == 0 { Text(verbatim: "0") } else { Text("Full") } } }
+                .chartXScale(domain: d.day...end)
+                .chartXAxis(.hidden)
+                .chartYAxis {
+                    AxisMarks(position: .leading, values: .automatic(desiredCount: 3)) { v in
+                        AxisGridLine()
+                        AxisValueLabel { if let k = v.as(Double.self), k > 0 { Text(Format.number(k, digits: k < 10 ? 1 : 0)) } }
+                    }
                 }
-            }
-            .chartXAxis {
-                AxisMarks(values: Time.ticks(d.day, end, every: 6)) { v in
-                    AxisGridLine()
-                    AxisValueLabel { if let t = v.as(Date.self) { Text(Format.tick(t, days: false)) } }
+                .frame(height: 120)
+                .timeMarker(moment)
+                .overlay(alignment: .topTrailing) { Text("kWh").font(.caption2).foregroundStyle(.secondary) }
+
+                // Battery level
+                Chart {
+                    ForEach(levelPoints(d), id: \.0) { p in
+                        AreaMark(x: .value("Time", p.0), y: .value("Stored", p.1))
+                            .foregroundStyle(.linearGradient(colors: [Theme.saving.opacity(0.45), Theme.saving.opacity(0.08)], startPoint: .top, endPoint: .bottom))
+                        LineMark(x: .value("Time", p.0), y: .value("Stored", p.1))
+                            .foregroundStyle(Theme.saving)
+                    }
                 }
+                .chartXScale(domain: d.day...end)
+                .chartYScale(domain: 0...max(size, 0.1))
+                .chartYAxis {
+                    AxisMarks(position: .leading, values: [0, size]) { v in
+                        AxisGridLine()
+                        AxisValueLabel { if let k = v.as(Double.self) { if k == 0 { Text(verbatim: "0") } else { Text("Full") } } }
+                    }
+                }
+                .chartXAxis {
+                    AxisMarks(values: Time.ticks(d.day, end, every: 6)) { v in
+                        AxisGridLine()
+                        AxisValueLabel { if let t = v.as(Date.self) { Text(Format.tick(t, days: false)) } }
+                    }
+                }
+                .environment(\.timeZone, Time.zone)
+                .frame(height: 70)
+                .timeMarker(moment)
+                .overlay(alignment: .topTrailing) { Text("Battery level").font(.caption2).foregroundStyle(.secondary) }
             }
-            .environment(\.timeZone, Time.zone)
-            .frame(height: 70)
-            .overlay(alignment: .topTrailing) { Text("Battery level").font(.caption2).foregroundStyle(.secondary) }
+            .id(d.day)
 
             FlowLegend()
 
@@ -382,6 +389,21 @@ struct BatteryView: View {
             .fixedSize(horizontal: false, vertical: true)
         }
         .dynamicTypeSize(...DynamicTypeSize.xxLarge)
+    }
+
+    /// The day as the picture wants it: who gives power to whom, hour by hour.
+    private func energyDay(_ d: BatteryDay) -> EnergyDay {
+        var hours: [EnergyFlows] = []
+        for i in d.use.indices {
+            var f = EnergyFlows()
+            f.use = d.use[i]
+            f.gridToBattery = d.charge[i]
+            f.batteryToHome = d.discharge[i]
+            f.gridToHome = max(0, d.use[i] - d.discharge[i])
+            f.stored = d.stored[i]
+            hours.append(f)
+        }
+        return EnergyDay(day: d.day, hours: hours, hasPanels: false, battery: size)
     }
 
     private func dayButton(_ symbol: String, step: Int, label: LocalizedStringKey) -> some View {

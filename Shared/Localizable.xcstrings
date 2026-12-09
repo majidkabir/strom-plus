@@ -79,6 +79,17 @@
         }
       }
     },
+    "%@ comes from the grid": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ kommer fra nettet"
+          }
+        }
+      }
+    },
     "%@ facing %@": {
       "extractionState": "manual",
       "localizations": {
@@ -86,6 +97,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ mod %@"
+          }
+        }
+      }
+    },
+    "%@ is sold": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ sælges"
           }
         }
       }
@@ -2763,6 +2785,17 @@
         }
       }
     },
+    "Grid": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Net"
+          }
+        }
+      }
+    },
     "Grid & tax": {
       "extractionState": "manual",
       "localizations": {
@@ -3522,6 +3555,17 @@
         }
       }
     },
+    "Now %@, %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nu %@, %@"
+          }
+        }
+      }
+    },
     "Now **%@**": {
       "extractionState": "manual",
       "localizations": {
@@ -3709,6 +3753,17 @@
         }
       }
     },
+    "Pause": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pause"
+          }
+        }
+      }
+    },
     "Pays for itself after about **%@ years**, if the coming years look like the last %@ months.": {
       "extractionState": "manual",
       "localizations": {
@@ -3797,6 +3852,17 @@
         }
       }
     },
+    "Play the day": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afspil dagen"
+          }
+        }
+      }
+    },
     "Plug in, start %@": {
       "extractionState": "manual",
       "localizations": {
@@ -3826,6 +3892,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Effekt %@ og virkningsgrad %@, som på siden Hjemmebatteri."
+          }
+        }
+      }
+    },
+    "Power from": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Strøm fra"
           }
         }
       }
@@ -3936,6 +4013,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Prisgraf"
+          }
+        }
+      }
+    },
+    "Price clock": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prisur"
           }
         }
       }
@@ -4963,6 +5051,17 @@
         }
       }
     },
+    "Sun": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sol"
+          }
+        }
+      }
+    },
     "Sun stored a year": {
       "extractionState": "manual",
       "localizations": {
@@ -5227,6 +5326,50 @@
         }
       }
     },
+    "The home at %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hjemmet kl. %@"
+          }
+        }
+      }
+    },
+    "The next 24 hours, noon at the top. The longer the ray, the dearer the power. Touch a ray to read it.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De næste 24 timer med middag øverst. Jo længere stråle, jo dyrere strøm. Tryk på en stråle for at aflæse den."
+          }
+        }
+      }
+    },
+    "The panels make %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solcellerne laver %@"
+          }
+        }
+      }
+    },
+    "The price clock": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prisuret"
+          }
+        }
+      }
+    },
     "The price right now": {
       "extractionState": "manual",
       "localizations": {
@@ -5234,6 +5377,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Prisen lige nu"
+          }
+        }
+      }
+    },
+    "The ring is a 24-hour clock of the coming day: noon at the top and midnight at the bottom, the way the sun goes. Each ray is 15 minutes. The longer it is, the more a kWh costs then.\n\nThe hand points at now. The yellow arc is daylight and the blue arc is night. The green wedge marks the cheapest hour in the next 8 hours. Short grey stubs are hours whose prices aren't published yet.\n\nTouch a ray, or hold and slide round the ring, to read the price at another time.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ringen er et 24-timers ur over det kommende døgn: middag øverst og midnat nederst, som solens gang. Hver stråle er et kvarter. Jo længere den er, jo mere koster en kWh på det tidspunkt.\n\nViseren peger på nu. Den gule bue er dagslys, og den blå bue er nat. Den grønne kile markerer den billigste time de næste 8 timer. Korte grå streger er timer, hvor priserne ikke er offentliggjort endnu.\n\nTryk på en stråle, eller hold og træk rundt i ringen, for at se prisen på et andet tidspunkt."
           }
         }
       }
@@ -5366,6 +5520,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tid"
+          }
+        }
+      }
+    },
+    "Time of day": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tidspunkt"
           }
         }
       }
@@ -6877,6 +7042,17 @@
         }
       }
     },
+    "the battery is %@ full": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "batteriet er %@ fuldt"
+          }
+        }
+      }
+    },
     "the day before": {
       "extractionState": "manual",
       "localizations": {
@@ -6884,6 +7060,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "dagen før"
+          }
+        }
+      }
+    },
+    "the home uses %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "hjemmet bruger %@"
           }
         }
       }

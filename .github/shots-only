@@ -1,0 +1,7 @@
+now now
+widgets widgets
+solar solar-day day
+solar solar-day-evening day -hour 19.5
+solar solar-day-night day -hour 2.5
+battery battery-day day
+battery battery-day-night day -hour 3.5
