@@ -8295,6 +8295,28 @@
           }
         }
       }
+    },
+    "evcc can't read this car's battery, so it plans in kWh at a charger. Plug the car in, or choose the charger instead.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "evcc kan ikke læse bilens batteri, så den planlægger i kWh ved en lader. Sæt bilen til, eller vælg laderen i stedet."
+          }
+        }
+      }
+    },
+    "Only a Home Assistant administrator can add automations. Sign in as an administrator, or ask one to sign in.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kun en administrator i Home Assistant kan tilføje automatiseringer. Log ind som administrator, eller bed en om at logge ind."
+          }
+        }
+      }
     }
   }
 }
