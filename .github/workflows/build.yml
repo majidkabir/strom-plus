@@ -55,6 +55,7 @@ jobs:
             -only-testing:StromPlusUITests -retry-tests-on-failure -test-iterations 2 CODE_SIGNING_ALLOWED=NO 2>&1 | tee uitest.log \
             | grep -E "Test Case .*(passed|failed)|error:|\*\* TEST" || true
           grep -E "Test Case .*(passed|failed)|XCTAssert|error:" uitest.log | head -12 | cut -c1-300 | sed 's/^/::notice::/'
+          grep -q "Test Case" uitest.log || tail -25 uitest.log | cut -c1-250 | paste -sd'|' - | sed 's/^/::notice::log: /'
           grep -q "\*\* TEST SUCCEEDED \*\*" uitest.log
       - name: Publish UI test pictures
         if: always()
