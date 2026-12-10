@@ -6,8 +6,8 @@ struct SettingsView: View {
     @State private var confirmDisconnect = false
     /// Screenshots of the Home Assistant & evcc page open on it.
     @State private var smartHome = Demo.isOn && Demo.screen == "smarthome"
-    /// The number keyboard has no return key: Done above it, or a swipe down on the list, closes it.
-    @FocusState private var typing: Bool
+    /// The number keyboard has no return key: Done in the navigation bar, or scrolling, closes it.
+    @State private var keyboardUp = false
 
     var body: some View {
         NavigationStack {
@@ -27,19 +27,18 @@ struct SettingsView: View {
             }
             .scrollDismissesKeyboard(.immediately)
             .toolbar {
-                // Done in the navigation bar while typing: always shown, unlike items above the keyboard.
-                if typing {
+                // Done in the navigation bar whenever the keyboard is up. It follows the keyboard itself (not
+                // focus state, which two fields can't share reliably) and closes it the UIKit way.
+                if keyboardUp {
                     ToolbarItem(placement: .confirmationAction) {
-                        Button("Done") { typing = false }
+                        Button("Done") { Keyboard.hide() }
                             .fontWeight(.semibold)
                             .accessibilityIdentifier("keyboardDone")
                     }
                 }
-                ToolbarItemGroup(placement: .keyboard) {
-                    Spacer()
-                    Button("Done") { typing = false }
-                }
             }
+            .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillShowNotification)) { _ in keyboardUp = true }
+            .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillHideNotification)) { _ in keyboardUp = false }
             .navigationTitle("Settings")
             .navigationDestination(isPresented: $smartHome) { SmartHomeView() }
             .sheet(isPresented: $connecting) { OnboardingView() }
@@ -89,7 +88,6 @@ struct SettingsView: View {
                 HStack(spacing: 4) {
                     TextField("0", value: $store.setup.supplierOrePerKWh, format: .number.precision(.fractionLength(0...2)).locale(Locale(identifier: "da_DK")))
                         .keyboardType(.decimalPad)
-                        .focused($typing)
                         .accessibilityIdentifier("numberField")
                         .multilineTextAlignment(.trailing)
                         .frame(maxWidth: 90)
@@ -100,7 +98,6 @@ struct SettingsView: View {
                 HStack(spacing: 4) {
                     TextField("0", value: $store.setup.supplierMonthly, format: .number.precision(.fractionLength(0...2)).locale(Locale(identifier: "da_DK")))
                         .keyboardType(.decimalPad)
-                        .focused($typing)
                         .accessibilityIdentifier("numberField")
                         .multilineTextAlignment(.trailing)
                         .frame(maxWidth: 90)
@@ -392,5 +389,12 @@ struct OnboardingView: View {
         } catch {
             failure = error.localizedDescription
         }
+    }
+}
+
+/// Closes whatever keyboard is open.
+enum Keyboard {
+    static func hide() {
+        UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
     }
 }
