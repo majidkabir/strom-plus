@@ -9,12 +9,15 @@ final class KeyboardTests: XCTestCase {
         let row = app.buttons["addOnRow"].firstMatch
         XCTAssertTrue(row.waitForExistence(timeout: 15), "supplier add-on row")
         row.tap()
-        let field = app.textFields["amountField"].firstMatch
+        let alert = app.alerts.firstMatch
+        XCTAssertTrue(alert.waitForExistence(timeout: 5), "box opens")
+        snap(app, "box")
+        let field = alert.textFields.firstMatch
         XCTAssertTrue(field.waitForExistence(timeout: 5), "box to type in")
         XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 5), "keyboard opens")
         field.typeText("\u{8}\u{8}\u{8}\u{8}\u{8}\u{8}7")
         snap(app, "typing")
-        app.buttons["amountSave"].firstMatch.tap()
+        alert.buttons.element(boundBy: 0).tap()
         XCTAssertTrue(app.keyboards.firstMatch.waitForNonExistence(timeout: 5), "keyboard closed after Save")
         XCTAssertTrue(app.staticTexts["7"].waitForExistence(timeout: 5), "new value shown")
         snap(app, "saved")
