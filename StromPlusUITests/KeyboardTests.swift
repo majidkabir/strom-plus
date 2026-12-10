@@ -14,6 +14,13 @@ final class KeyboardTests: XCTestCase {
         XCTAssertTrue(field.waitForExistence(timeout: 15), "number field")
         field.tap()
         XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 5), "keyboard opens")
+        sleep(1)
+        snap(app, "keyboard-open")
+    }
+
+    /// Pictures for the CI log (the simulator can write to the runner's /tmp).
+    private func snap(_ app: XCUIApplication, _ name: String) {
+        try? app.screenshot().pngRepresentation.write(to: URL(fileURLWithPath: "/tmp/uitest-\(name).png"))
     }
 
     func testDoneClosesTheKeyboard() {
@@ -23,5 +30,6 @@ final class KeyboardTests: XCTestCase {
         XCTAssertTrue(done.waitForExistence(timeout: 5), "Done above the keyboard")
         done.tap()
         XCTAssertTrue(app.keyboards.firstMatch.waitForNonExistence(timeout: 5), "keyboard closed by Done")
+        snap(app, "after-done")
     }
 }
