@@ -3,6 +3,18 @@ import Foundation
 import FoundationNetworking
 #endif
 
+/// The real ChargeSession lives in Cars.swift, which needs the whole app; this one has the same fields.
+struct ChargeSession: Hashable {
+    var start: Slot
+    var end: Slot
+    var kWh: Double
+    var cost: Double
+    var bestStart: Slot
+    var bestCost: Double
+    var vehicle: String? = nil
+    var exact = false
+}
+
 #if os(Linux)
 /// Apple's localized strings aren't on Linux; the English text is enough here.
 extension String {
