@@ -27,7 +27,7 @@ struct SettingsView: View {
                 aboutSection
             }
             .scrollDismissesKeyboard(.immediately)
-            .alert(editing == .monthly ? "Supplier subscription" : "Supplier add-on",
+            .alert(editing == .monthly ? Text("Supplier subscription") : Text("Supplier add-on"),
                    isPresented: Binding(get: { editing != nil }, set: { if !$0 { editing = nil } })) {
                 TextField("0", text: $draft)
                     .keyboardType(.decimalPad)
@@ -36,7 +36,7 @@ struct SettingsView: View {
                     .accessibilityIdentifier("amountSave")
                 Button("Cancel", role: .cancel) {}
             } message: {
-                Text(editing == .monthly ? "kr/month, with VAT" : "øre/kWh, with VAT")
+                editing == .monthly ? Text("kr/month, with VAT") : Text("øre/kWh, with VAT")
             }
             .navigationTitle("Settings")
             .navigationDestination(isPresented: $smartHome) { SmartHomeView() }
