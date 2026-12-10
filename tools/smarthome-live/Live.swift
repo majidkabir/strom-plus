@@ -38,6 +38,9 @@ struct Live {
         if let url = env["EVCC_URL"] {
             do { try await evcc(url) } catch { check(false, "evcc: \(error)") }
         }
+        if let url = env["EVCC_OFFLINE_URL"] {
+            do { try await offlineCar(url) } catch { check(false, "evcc with a car it can't read: \(error)") }
+        }
         if let url = env["HA_URL"] {
             do { try await homeAssistant(url) } catch { check(false, "Home Assistant: \(error)") }
         }
@@ -53,7 +56,8 @@ struct Live {
         let s = try await e.state()
         report("evcc \(s.version ?? "?"): loadpoints \(s.loadpoints.map { "\($0.id):\($0.title)" }), vehicles \(s.vehicles.map(\.name))")
         check(!s.loadpoints.isEmpty, "evcc loadpoints")
-        let vehicle = s.vehicles.first?.name
+        // A car that is at a charger, as when it's plugged in.
+        let vehicle = s.vehicles.first { v in s.loadpoints.contains { $0.vehicleName == v.name } }?.name ?? s.vehicles.first?.name
         let ready = Date(timeIntervalSince1970: (Date().timeIntervalSince1970 / 900).rounded(.down) * 900 + 10 * 3600)
         if let v = vehicle {
             try await e.planSoc(vehicle: v, soc: 80, time: ready)
@@ -70,6 +74,22 @@ struct Live {
         try await e.clearPlan(.charger(lp))
         let rates = try await e.gridTariff()
         report("grid tariff \(rates.count) stretches; sessions \((try? await e.sessions().count).map(String.init) ?? "failed")")
+    }
+
+    /// A car evcc can't read the battery of: evcc plans it by kWh at its charger, so that's what the app sends.
+    static func offlineCar(_ url: String) async throws {
+        let e = Evcc(url)
+        let s = try await e.state()
+        guard let v = s.vehicles.first else { check(false, "no vehicle"); return }
+        let bySoc = s.plansBySoc(v.name)
+        check(!bySoc, "\(v.name) planned by kWh")
+        let lp = s.loadpoint(for: v.name)!
+        let ready = Date(timeIntervalSince1970: (Date().timeIntervalSince1970 / 900).rounded(.down) * 900 + 10 * 3600)
+        try await e.planEnergy(loadpoint: lp.id, kWh: 30, time: ready)
+        let after = try await e.state().loadpoint(for: v.name)
+        report("car evcc can't read (\(v.name)): by soc \(bySoc); 30 kWh by \(ready) → evcc plan \(after?.planTime.map { "\($0)" } ?? "-")")
+        check(after?.planTime == ready, "evcc plans the kWh")
+        try await e.clearPlan(.charger(lp.id))
     }
 
     static func homeAssistant(_ url: String) async throws {
@@ -102,9 +122,10 @@ struct Live {
         let cfg = HaAutomation.config(name: "Dishwasher", entity: "input_boolean.dishwasher", start: now, zone: c.zone)
         do {
             try await ha.saveAutomation(id: id, cfg)
-        } catch let f as HomeAssistant.Failure {
-            report("save automation as \(user) → \(f.code) '\(f.message.prefix(120))'")
+        } catch {
+            report("save automation as \(user) → '\(error.localizedDescription.prefix(140))'")
             check(env["HA_ADMIN"] == "0", "automation refused for an admin")
+            check(error is HomeAssistant.NeedsAdmin, "non-admin told plainly")
             return
         }
         check(env["HA_ADMIN"] != "0", "automation accepted for a non-admin")

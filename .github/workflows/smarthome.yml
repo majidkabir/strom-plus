@@ -32,6 +32,37 @@ jobs:
           mkdir -p /tmp/evcc && cd /tmp/evcc
           curl -fsSL -o evcc.tgz "https://github.com/evcc-io/evcc/releases/download/$EVCC_VERSION/evcc_${EVCC_VERSION}_linux-amd64.tar.gz"
           tar xzf evcc.tgz && (./evcc --demo > evcc.log 2>&1 &)
+          # A second evcc as people set it up for a car without an API: an "offline" vehicle at the charger.
+          mkdir -p /tmp/evcc2 && cat > /tmp/evcc2/evcc.yaml <<'EOF'
+          network:
+            port: 7071
+          site:
+            title: Home
+            meters:
+              grid: grid
+          meters:
+            - name: grid
+              type: template
+              template: demo-meter
+              usage: grid
+              power: 1500
+          chargers:
+            - name: wallbox
+              type: template
+              template: demo-charger
+              status: B
+          vehicles:
+            - name: model_y
+              type: template
+              template: offline
+              title: Model Y
+              capacity: 75
+          loadpoints:
+            - title: Garage
+              charger: wallbox
+              vehicle: model_y
+          EOF
+          (cd /tmp/evcc2 && /tmp/evcc/evcc --config evcc.yaml --database evcc.db > evcc.log 2>&1 &)
           cd $GITHUB_WORKSPACE
           mkdir -p /tmp/ha
           cat > /tmp/ha/configuration.yaml <<'EOF'
@@ -50,8 +81,13 @@ jobs:
           EOF
           echo "[]" > /tmp/ha/automations.yaml
           docker run -d --name ha --network host -v /tmp/ha:/config -e TZ=Europe/Copenhagen ghcr.io/home-assistant/home-assistant:stable
+          # An older Home Assistant (before the 2024.10 automation words) next to it, on port 8124.
+          mkdir -p /tmp/ha2 && cp /tmp/ha/configuration.yaml /tmp/ha/automations.yaml /tmp/ha2/
+          printf 'http:\n  server_port: 8124\n' >> /tmp/ha2/configuration.yaml
+          docker run -d --name ha2 --network host -v /tmp/ha2:/config -e TZ=Europe/Copenhagen ghcr.io/home-assistant/home-assistant:2024.6.4
           python3 .github/smarthome/ha_setup.py > ha.env 2> ha-setup.log || { tail -20 ha-setup.log | sed 's/^/::error::/'; exit 1; }
-          for i in $(seq 60); do curl -fs localhost:7070/api/state >/dev/null && break; sleep 1; done
+          HA_URL=http://localhost:8124 python3 .github/smarthome/ha_setup.py > ha2.env 2> ha2-setup.log || { tail -20 ha2-setup.log | sed 's/^/::error::/'; exit 1; }
+          for i in $(seq 60); do curl -fs localhost:7070/api/state >/dev/null && curl -fs localhost:7071/api/state >/dev/null && break; sleep 1; done
       - name: Build the app's clients
         run: |
           swift --version | head -1
@@ -59,14 +95,17 @@ jobs:
             tools/smarthome-live/Live.swift -o /tmp/live 2>&1 | tee build.log
           test -x /tmp/live || { grep -E "error:" build.log | head -10 | sed 's/^/::error::/'; exit 1; }
       - name: As the owner (admin)
-        run: EVCC_URL=http://localhost:7070 HA_URL=http://localhost:8123 HA_USER=test HA_PASS=test-pass-123 /tmp/live | tee admin.txt
+        run: EVCC_URL=http://localhost:7070 EVCC_OFFLINE_URL=http://localhost:7071 HA_URL=http://localhost:8123 HA_USER=test HA_PASS=test-pass-123 /tmp/live | tee admin.txt
+      - name: Home Assistant 2024.6
+        if: always()
+        run: HA_URL=http://localhost:8124 HA_USER=test HA_PASS=test-pass-123 /tmp/live | sed 's/\[iOS\]/[iOS, HA 2024.6]/' | tee old.txt
       - name: As a family member (not admin)
         if: always()
         run: HA_URL=http://localhost:8123 HA_USER=family HA_PASS=family-pass-123 HA_ADMIN=0 /tmp/live | tee family.txt
       - name: Report
         if: always()
         run: |
-          cat admin.txt family.txt 2>/dev/null | grep '^REPORT' | sed 's/^REPORT //' | cut -c1-400 | split -l 6 --filter='echo "::notice::$(paste -sd"|" -)"' -
+          cat admin.txt old.txt family.txt 2>/dev/null | grep '^REPORT' | sed 's/^REPORT //' | cut -c1-400 | split -l 6 --filter='echo "::notice::$(paste -sd"|" -)"' -
           docker logs ha 2>&1 | grep -iE "error" | grep -viE "zeroconf|bluetooth|usb|dhcp|ssdp|cloud|go2rtc|hassio|backup" | tail -5 | cut -c1-300 | sed 's/^/::warning::ha: /'
 
   app:

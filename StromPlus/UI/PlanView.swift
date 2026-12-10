@@ -169,7 +169,7 @@ struct ApplianceRow: View {
             if auto { autoButton } else { bell }
         }
         .padding(.vertical, 8)
-        .alert("Home Assistant didn't take it: \(autoFailed ?? "")", isPresented: Binding(get: { autoFailed != nil }, set: { if !$0 { autoFailed = nil } })) {
+        .alert(autoFailed ?? "", isPresented: Binding(get: { autoFailed != nil }, set: { if !$0 { autoFailed = nil } })) {
             Button("OK") {}
         }
     }
@@ -195,7 +195,10 @@ struct ApplianceRow: View {
                 Task {
                     if on || plan == nil { await links.cancelAutoStart(appliance) }
                     else if let plan {
-                        do { try await links.autoStart(appliance, plan: plan); Haptics.success() } catch { autoFailed = error.localizedDescription }
+                        do { try await links.autoStart(appliance, plan: plan); Haptics.success() } catch {
+                            autoFailed = error is HomeAssistant.NeedsAdmin ? error.localizedDescription
+                                : String(localized: "Home Assistant didn't take it: \(error.localizedDescription)")
+                        }
                     }
                 }
             } label: {
