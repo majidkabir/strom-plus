@@ -3,6 +3,13 @@ import Foundation
 import FoundationNetworking
 #endif
 
+#if os(Linux)
+/// Apple's localized strings aren't on Linux; the English text is enough here.
+extension String {
+    init(localized text: String) { self = text }
+}
+#endif
+
 /// The iOS app's own evcc and Home Assistant clients against a real evcc and Home Assistant (Smart home check
 /// workflow, on Linux). Prints REPORT lines; exits 1 when something the app relies on doesn't hold.
 @main
