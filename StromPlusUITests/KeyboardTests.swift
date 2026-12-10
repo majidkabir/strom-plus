@@ -17,7 +17,7 @@ final class KeyboardTests: XCTestCase {
         XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 5), "keyboard opens")
         field.typeText("\u{8}\u{8}\u{8}\u{8}\u{8}\u{8}7")
         snap(app, "typing")
-        alert.buttons["Save"].tap()
+        alert.buttons["Save"].firstMatch.tap()
         XCTAssertTrue(app.keyboards.firstMatch.waitForNonExistence(timeout: 5), "keyboard closed after Save")
         XCTAssertTrue(app.staticTexts["7"].waitForExistence(timeout: 5), "new value shown")
         snap(app, "saved")
