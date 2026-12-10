@@ -43,6 +43,19 @@ jobs:
             CODE_SIGNING_ALLOWED=NO \
             | tee build.log | grep -E "error:|warning: .*(deprecated|never)|\*\* BUILD" || true
           grep -q "\*\* BUILD SUCCEEDED \*\*" build.log
+      - name: UI tests (keyboard in Settings)
+        run: |
+          set -o pipefail
+          UDID=$(xcrun simctl list devices available -j | python3 -c "
+          import json,sys
+          d=json.load(sys.stdin)['devices']
+          c=[x for k,v in sorted(d.items(),reverse=True) if 'iOS' in k for x in v if x['name'].startswith('iPhone')]
+          print(c[0]['udid'])")
+          xcodebuild test -project StromPlus.xcodeproj -scheme StromPlus -destination "id=$UDID" \
+            -only-testing:StromPlusUITests CODE_SIGNING_ALLOWED=NO 2>&1 | tee uitest.log \
+            | grep -E "Test Case .*(passed|failed)|error:|\*\* TEST" || true
+          grep -E "Test Case .*(passed|failed)|XCTAssert|error:" uitest.log | head -12 | cut -c1-300 | sed 's/^/::notice::/'
+          grep -q "\*\* TEST SUCCEEDED \*\*" uitest.log
       # The build result and its errors go to the ci-logs branch, so they can be read without the Actions UI.
       - name: Publish build log
         if: always()

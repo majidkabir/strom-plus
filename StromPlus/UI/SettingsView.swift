@@ -25,13 +25,14 @@ struct SettingsView: View {
                 dataSection
                 aboutSection
             }
-            .scrollDismissesKeyboard(.interactively)
+            // Any scroll closes the keyboard, and so does Done above it (always there: a conditional keyboard
+            // toolbar item doesn't appear inside a Form).
+            .scrollDismissesKeyboard(.immediately)
             .toolbar {
-                if typing {
-                    ToolbarItemGroup(placement: .keyboard) {
-                        Spacer()
-                        Button("Done") { typing = false }
-                    }
+                ToolbarItemGroup(placement: .keyboard) {
+                    Spacer()
+                    Button("Done") { typing = false }
+                        .accessibilityIdentifier("keyboardDone")
                 }
             }
             .navigationTitle("Settings")
@@ -84,6 +85,7 @@ struct SettingsView: View {
                     TextField("0", value: $store.setup.supplierOrePerKWh, format: .number.precision(.fractionLength(0...2)).locale(Locale(identifier: "da_DK")))
                         .keyboardType(.decimalPad)
                         .focused($typing)
+                        .accessibilityIdentifier("numberField")
                         .multilineTextAlignment(.trailing)
                         .frame(maxWidth: 90)
                     Text("øre/kWh").foregroundStyle(.secondary)
@@ -94,6 +96,7 @@ struct SettingsView: View {
                     TextField("0", value: $store.setup.supplierMonthly, format: .number.precision(.fractionLength(0...2)).locale(Locale(identifier: "da_DK")))
                         .keyboardType(.decimalPad)
                         .focused($typing)
+                        .accessibilityIdentifier("numberField")
                         .multilineTextAlignment(.trailing)
                         .frame(maxWidth: 90)
                     Text("kr/month").foregroundStyle(.secondary)
@@ -179,7 +182,7 @@ struct SettingsView: View {
             Link(destination: URL(string: "https://majidkabir.github.io/strom/privacy.html")!) {
                 Label("Privacy policy", systemImage: "hand.raised")
             }
-            LabeledContent("Version", value: Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "")
+            LabeledContent("Version", value: "\(Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "") (\(Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? ""))")
         } header: {
             Text("About")
         } footer: {

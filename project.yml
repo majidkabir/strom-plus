@@ -85,8 +85,24 @@ targets:
         TARGETED_DEVICE_FAMILY: "1"
         CODE_SIGN_STYLE: Automatic
         SKIP_INSTALL: YES
+  StromPlusUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - StromPlusUITests
+    dependencies:
+      - target: StromPlus
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.majidkabir.stromplus.uitests
+        GENERATE_INFOPLIST_FILE: YES
+        TARGETED_DEVICE_FAMILY: "1"
+        CODE_SIGN_STYLE: Automatic
 schemes:
   StromPlus:
     build:
       targets:
         StromPlus: all
+    test:
+      targets:
+        - StromPlusUITests
