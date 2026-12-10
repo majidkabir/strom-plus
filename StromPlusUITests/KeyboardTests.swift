@@ -1,35 +1,27 @@
 import XCTest
 
-/// The number keyboard in Settings has no return key: it must still be possible to close it.
+/// Changing the supplier amounts in Settings: the keyboard opens, and it's gone again after Save.
 final class KeyboardTests: XCTestCase {
-    private func settings() -> XCUIApplication {
+    func testSaveClosesTheKeyboard() {
         let app = XCUIApplication()
         app.launchArguments = ["-demo", "YES", "-screen", "settings"]
         app.launch()
-        return app
-    }
-
-    private func openKeyboard(_ app: XCUIApplication) {
-        let field = app.textFields["numberField"].firstMatch
-        XCTAssertTrue(field.waitForExistence(timeout: 15), "number field")
-        field.tap()
+        let row = app.buttons["addOnRow"].firstMatch
+        XCTAssertTrue(row.waitForExistence(timeout: 15), "supplier add-on row")
+        row.tap()
+        let field = app.textFields["amountField"].firstMatch
+        XCTAssertTrue(field.waitForExistence(timeout: 5), "box to type in")
         XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 5), "keyboard opens")
-        sleep(1)
-        snap(app, "keyboard-open")
+        field.typeText("\u{8}\u{8}\u{8}\u{8}\u{8}\u{8}7")
+        snap(app, "typing")
+        app.buttons["amountSave"].firstMatch.tap()
+        XCTAssertTrue(app.keyboards.firstMatch.waitForNonExistence(timeout: 5), "keyboard closed after Save")
+        XCTAssertTrue(app.staticTexts["7"].waitForExistence(timeout: 5), "new value shown")
+        snap(app, "saved")
     }
 
     /// Pictures for the CI log (the simulator can write to the runner's /tmp).
     private func snap(_ app: XCUIApplication, _ name: String) {
         try? app.screenshot().pngRepresentation.write(to: URL(fileURLWithPath: "/tmp/uitest-\(name).png"))
-    }
-
-    func testDoneClosesTheKeyboard() {
-        let app = settings()
-        openKeyboard(app)
-        let done = app.buttons["keyboardDone"].firstMatch
-        XCTAssertTrue(done.waitForExistence(timeout: 5), "Done above the keyboard")
-        done.tap()
-        XCTAssertTrue(app.keyboards.firstMatch.waitForNonExistence(timeout: 5), "keyboard closed by Done")
-        snap(app, "after-done")
     }
 }
