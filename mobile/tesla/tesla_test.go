@@ -5,10 +5,13 @@ import (
 	"crypto/x509"
 	"encoding/json"
 	"encoding/pem"
+	"errors"
 	"net/url"
 	"strings"
 	"testing"
 	"time"
+
+	"github.com/teslamotors/vehicle-command/pkg/protocol"
 )
 
 type answer struct {
@@ -93,5 +96,14 @@ func TestPlanCheckAndSchedule(t *testing.T) {
 	a := read(t, SendPlan("tok", "5YJ3E1EA7KF000000", strings.Repeat("1", 64), now.Unix(), now.Add(time.Hour).Unix(), 30))
 	if a.OK || !strings.Contains(a.Error, "limit") {
 		t.Fatalf("SendPlan: %+v", a)
+	}
+}
+
+func TestAlreadySet(t *testing.T) {
+	if !alreadySet(&protocol.NominalError{Details: errors.New("car could not execute command: already_set")}) {
+		t.Fatal("already_set should be accepted")
+	}
+	if alreadySet(errors.New("car could not execute command: not_charging")) || alreadySet(nil) {
+		t.Fatal("other answers are real errors")
 	}
 }

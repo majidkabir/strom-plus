@@ -516,13 +516,19 @@ func SendPlan(token, vin, privateHex string, startUnix, endUnix int64, limit int
 		return result(nil, err)
 	}
 	defer car.Disconnect()
-	if err := car.ChangeChargeLimit(ctx, int32(limit)); err != nil {
+	// A limit that is already the one asked for comes back as "already_set": that's fine, go on to the schedule.
+	if err := car.ChangeChargeLimit(ctx, int32(limit)); err != nil && !alreadySet(err) {
 		return result(nil, fmt.Errorf("charge limit: %w", err))
 	}
 	if err := car.AddChargeSchedule(ctx, schedule(start, end, lat, lon)); err != nil {
 		return result(nil, fmt.Errorf("charge schedule: %w", err))
 	}
 	return result(true, nil)
+}
+
+// alreadySet is the car's answer when a setting already has the value sent.
+func alreadySet(err error) bool {
+	return err != nil && strings.Contains(err.Error(), "already_set")
 }
 
 // CancelPlan removes Strøm+'s schedule from the car.
