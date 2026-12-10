@@ -1,16 +1,22 @@
 import Foundation
 
 /// Your own meter data from DataHub through Eloverblik's customer API.
-/// You create the refresh token yourself on eloverblik.dk (Datadeling → Opret token); it lasts a year.
+/// You create the refresh token yourself on eloverblik.dk (menu → API-adgang → Opret token); it lasts a year.
 actor Eloverblik {
     static let base = URL(string: "https://api.eloverblik.dk/customerapi/api/")!
+
+    /// Eloverblik's tokens are JWTs: three base64url parts, the first starting "eyJ".
+    nonisolated static func looksLikeToken(_ text: String) -> Bool {
+        text.hasPrefix("eyJ") && (100...8000).contains(text.count) && text.filter { $0 == "." }.count == 2
+            && text.allSatisfy { $0.isASCII && ($0.isLetter || $0.isNumber || "-_.".contains($0)) }
+    }
 
     enum Failure: LocalizedError {
         case badToken, busy, http(Int, String), service(String), noMeter
 
         var errorDescription: String? {
             switch self {
-            case .badToken: String(localized: "Eloverblik did not accept the token. Create a new one on eloverblik.dk under Datadeling and paste it in Settings.")
+            case .badToken: String(localized: "Eloverblik did not accept the token. Create a new one on eloverblik.dk under API-adgang (API access) and paste it in Settings.")
             case .busy: String(localized: "Eloverblik is busy right now. Try again in a few minutes.")
             case .http(let code, let text): String(localized: "Eloverblik answered \(code)") + (text.isEmpty ? "" : ": " + text)
             case .service(let text): "Eloverblik: \(text)"
