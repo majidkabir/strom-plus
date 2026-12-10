@@ -1,4 +1,7 @@
 import Foundation
+#if canImport(FoundationNetworking)
+import FoundationNetworking
+#endif
 
 /// evcc on your home network (https://evcc.io). No account: evcc's API is open on the local network for
 /// reading its state and setting charging plans. Strøm+ only reads, and sets a plan when you tap Send.

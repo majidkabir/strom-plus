@@ -1,4 +1,7 @@
 import Foundation
+#if canImport(FoundationNetworking)
+import FoundationNetworking
+#endif
 
 /// Home Assistant on your home network. You sign in on Home Assistant's own page; Strøm+ gets a token for your
 /// user and keeps it in the Keychain. It reads your meter sensors and, when you tap Auto-start, writes one
