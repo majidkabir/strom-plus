@@ -6,6 +6,8 @@ struct SettingsView: View {
     @State private var confirmDisconnect = false
     /// Screenshots of the Home Assistant & evcc page open on it.
     @State private var smartHome = Demo.isOn && Demo.screen == "smarthome"
+    /// The number keyboard has no return key: Done above it, or a swipe down on the list, closes it.
+    @FocusState private var typing: Bool
 
     var body: some View {
         NavigationStack {
@@ -22,6 +24,15 @@ struct SettingsView: View {
                 }
                 dataSection
                 aboutSection
+            }
+            .scrollDismissesKeyboard(.interactively)
+            .toolbar {
+                if typing {
+                    ToolbarItemGroup(placement: .keyboard) {
+                        Spacer()
+                        Button("Done") { typing = false }
+                    }
+                }
             }
             .navigationTitle("Settings")
             .navigationDestination(isPresented: $smartHome) { SmartHomeView() }
@@ -72,6 +83,7 @@ struct SettingsView: View {
                 HStack(spacing: 4) {
                     TextField("0", value: $store.setup.supplierOrePerKWh, format: .number.precision(.fractionLength(0...2)).locale(Locale(identifier: "da_DK")))
                         .keyboardType(.decimalPad)
+                        .focused($typing)
                         .multilineTextAlignment(.trailing)
                         .frame(maxWidth: 90)
                     Text("øre/kWh").foregroundStyle(.secondary)
@@ -81,6 +93,7 @@ struct SettingsView: View {
                 HStack(spacing: 4) {
                     TextField("0", value: $store.setup.supplierMonthly, format: .number.precision(.fractionLength(0...2)).locale(Locale(identifier: "da_DK")))
                         .keyboardType(.decimalPad)
+                        .focused($typing)
                         .multilineTextAlignment(.trailing)
                         .frame(maxWidth: 90)
                     Text("kr/month").foregroundStyle(.secondary)
