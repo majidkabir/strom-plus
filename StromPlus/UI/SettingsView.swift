@@ -183,13 +183,22 @@ struct OnboardingView: View {
     @State private var busy = false
     @State private var failure: String?
     @State private var meters: [Eloverblik.MeteringPoint] = []
+    @Environment(\.scenePhase) private var phase
+    @Environment(\.openURL) private var openURL
+    /// Set when Eloverblik was opened from here: coming back, the copied token is picked up by itself.
+    @State private var opened = false
+    @State private var tried: String?
 
     var body: some View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 18) {
                     header
-                    if meters.count > 1 { meterPicker } else { steps; tokenField }
+                    if meters.count > 1 { meterPicker } else {
+                        steps
+                        Text("Or paste it here").font(.headline)
+                        tokenField
+                    }
                 }
                 .padding(20)
             }
@@ -201,6 +210,15 @@ struct OnboardingView: View {
                 }
             }
             .interactiveDismissDisabled(busy)
+            .onChange(of: phase) { _, now in
+                // Back from Eloverblik with the token copied: take it and connect, no pasting needed.
+                guard now == .active, opened, !busy, UIPasteboard.general.hasStrings,
+                      let text = UIPasteboard.general.string?.trimmingCharacters(in: .whitespacesAndNewlines),
+                      Eloverblik.looksLikeToken(text), text != tried else { return }
+                tried = text
+                token = text
+                Task { await connect() }
+            }
         }
     }
 
@@ -229,10 +247,17 @@ struct OnboardingView: View {
 
     private var steps: some View {
         VStack(alignment: .leading, spacing: 14) {
-            step(1, "Open eloverblik.dk", "Choose \"Privat\" and log in with MitID.", link: URL(string: "https://eloverblik.dk"))
-            step(2, "Open Datadeling", "In the menu, choose \"Datadeling\".")
-            step(3, "Create a token", "Tap \"Opret token\", give it any name (e.g. Strøm+) and copy it.")
-            step(4, "Paste it here", "The token is valid for a year.")
+            step(1, "Log in to Eloverblik", "Choose **Privat** and log in with MitID.")
+            Button {
+                opened = true
+                openURL(URL(string: "https://eloverblik.dk")!)
+            } label: {
+                Label("Open Eloverblik", systemImage: "arrow.up.right.square").frame(maxWidth: .infinity)
+            }
+            .buttonStyle(.borderedProminent)
+            .controlSize(.large)
+            step(2, "Create a token", "Open the menu (☰) and choose **API-adgang** (API access). Tap **Opret token** (Create token), name it Strøm+, tick the box and confirm.")
+            step(3, "Copy it and come back", "Tap **Kopier til udklipsholder** (Copy to clipboard) and come back to Strøm+. It finds the token and connects by itself.")
         }
         .padding(16)
         .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: Theme.corner, style: .continuous))

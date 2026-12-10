@@ -1520,17 +1520,6 @@
         }
       }
     },
-    "Choose \"Privat\" and log in with MitID.": {
-      "extractionState": "manual",
-      "localizations": {
-        "da": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vælg \"Privat\", og log ind med MitID."
-          }
-        }
-      }
-    },
     "Choose the car": {
       "extractionState": "manual",
       "localizations": {
@@ -2268,17 +2257,6 @@
         }
       }
     },
-    "Eloverblik did not accept the token. Create a new one on eloverblik.dk under Datadeling and paste it in Settings.": {
-      "extractionState": "manual",
-      "localizations": {
-        "da": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Eloverblik godtog ikke token. Opret et nyt på eloverblik.dk under Datadeling, og indsæt det i Indstillinger."
-          }
-        }
-      }
-    },
     "Eloverblik is busy right now. Try again in a few minutes.": {
       "extractionState": "manual",
       "localizations": {
@@ -2913,17 +2891,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "I Tesla-appen: Opladning → Planlæg → Planlagt opladning → start kl. %@. Sæt opladningsgrænsen til %lld %%."
-          }
-        }
-      }
-    },
-    "In the menu, choose \"Datadeling\".": {
-      "extractionState": "manual",
-      "localizations": {
-        "da": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vælg \"Datadeling\" i menuen."
           }
         }
       }
@@ -3643,17 +3610,6 @@
         }
       }
     },
-    "Open Datadeling": {
-      "extractionState": "manual",
-      "localizations": {
-        "da": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Åbn Datadeling"
-          }
-        }
-      }
-    },
     "Open Settings": {
       "extractionState": "manual",
       "localizations": {
@@ -3672,17 +3628,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Åbn developer.tesla.com"
-          }
-        }
-      }
-    },
-    "Open eloverblik.dk": {
-      "extractionState": "manual",
-      "localizations": {
-        "da": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Åbn eloverblik.dk"
           }
         }
       }
@@ -3749,17 +3694,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Indsæt"
-          }
-        }
-      }
-    },
-    "Paste it here": {
-      "extractionState": "manual",
-      "localizations": {
-        "da": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Indsæt det her"
           }
         }
       }
@@ -5172,17 +5106,6 @@
         }
       }
     },
-    "Tap \"Opret token\", give it any name (e.g. Strøm+) and copy it.": {
-      "extractionState": "manual",
-      "localizations": {
-        "da": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tryk på \"Opret token\", giv det et navn (f.eks. Strøm+), og kopiér det."
-          }
-        }
-      }
-    },
     "Tariffs and tax": {
       "extractionState": "manual",
       "localizations": {
@@ -5465,17 +5388,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Token og dine forbrugsdata fjernes fra telefonen. Priserne bliver."
-          }
-        }
-      }
-    },
-    "The token is valid for a year.": {
-      "extractionState": "manual",
-      "localizations": {
-        "da": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Token er gyldigt i et år."
           }
         }
       }
@@ -8314,6 +8226,94 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kun en administrator i Home Assistant kan tilføje automatiseringer. Log ind som administrator, eller bed en om at logge ind."
+          }
+        }
+      }
+    },
+    "Log in to Eloverblik": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Log ind på Eloverblik"
+          }
+        }
+      }
+    },
+    "Choose **Privat** and log in with MitID.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vælg **Privat**, og log ind med MitID."
+          }
+        }
+      }
+    },
+    "Open Eloverblik": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Åbn Eloverblik"
+          }
+        }
+      }
+    },
+    "Open the menu (☰) and choose **API-adgang** (API access). Tap **Opret token** (Create token), name it Strøm+, tick the box and confirm.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Åbn menuen (☰), og vælg **API-adgang**. Tryk på **Opret token**, kald det Strøm+, sæt flueben og bekræft."
+          }
+        }
+      }
+    },
+    "Copy it and come back": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopiér det, og kom tilbage"
+          }
+        }
+      }
+    },
+    "Tap **Kopier til udklipsholder** (Copy to clipboard) and come back to Strøm+. It finds the token and connects by itself.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tryk på **Kopier til udklipsholder**, og gå tilbage til Strøm+. Den finder selv token og forbinder."
+          }
+        }
+      }
+    },
+    "Or paste it here": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eller indsæt det her"
+          }
+        }
+      }
+    },
+    "Eloverblik did not accept the token. Create a new one on eloverblik.dk under API-adgang (API access) and paste it in Settings.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eloverblik godkendte ikke token. Opret et nyt på eloverblik.dk under API-adgang, og indsæt det under Indstillinger."
           }
         }
       }
