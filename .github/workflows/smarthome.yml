@@ -1,0 +1,187 @@
+name: Smart home check
+
+# Pushing to a test/* branch proves the iOS app's evcc and Home Assistant code against the real things:
+# its clients (compiled on Linux) against evcc and a fresh Home Assistant, as an admin and as a family member;
+# and the app itself in the simulator, reading a real evcc over the network. Findings come back as annotations;
+# the simulator's pictures go to the `smarthome-shots` branch.
+
+on:
+  push:
+    branches: ['test/**']
+  workflow_dispatch:
+
+concurrency:
+  group: smarthome-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+env:
+  EVCC_VERSION: 0.320.0
+
+jobs:
+  clients:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install websocket-client zeroconf
+      - name: evcc and Home Assistant
+        run: |
+          mkdir -p /tmp/evcc && cd /tmp/evcc
+          curl -fsSL -o evcc.tgz "https://github.com/evcc-io/evcc/releases/download/$EVCC_VERSION/evcc_${EVCC_VERSION}_linux-amd64.tar.gz"
+          tar xzf evcc.tgz && (./evcc --demo > evcc.log 2>&1 &)
+          # A second evcc as people set it up for a car without an API: an "offline" vehicle at the charger.
+          mkdir -p /tmp/evcc2 && cat > /tmp/evcc2/evcc.yaml <<'EOF'
+          network:
+            port: 7071
+          site:
+            title: Home
+            meters:
+              grid: grid
+          meters:
+            - name: grid
+              type: template
+              template: demo-meter
+              usage: grid
+              power: 1500
+          chargers:
+            - name: wallbox
+              type: template
+              template: demo-charger
+              status: B
+          vehicles:
+            - name: model_y
+              type: template
+              template: offline
+              title: Model Y
+              capacity: 75
+          loadpoints:
+            - title: Garage
+              charger: wallbox
+              vehicle: model_y
+          EOF
+          (cd /tmp/evcc2 && /tmp/evcc/evcc --config evcc.yaml --database evcc.db > evcc.log 2>&1 &)
+          cd $GITHUB_WORKSPACE
+          mkdir -p /tmp/ha
+          cat > /tmp/ha/configuration.yaml <<'EOF'
+          default_config:
+          homeassistant:
+            name: Test home
+            time_zone: Europe/Copenhagen
+            country: DK
+            currency: DKK
+          recorder:
+            commit_interval: 1
+          input_boolean:
+            dishwasher:
+              name: Dishwasher
+          automation: !include automations.yaml
+          EOF
+          echo "[]" > /tmp/ha/automations.yaml
+          docker run -d --name ha --network host -v /tmp/ha:/config -e TZ=Europe/Copenhagen ghcr.io/home-assistant/home-assistant:stable
+          # An older Home Assistant (before the 2024.10 automation words) next to it, on port 8124.
+          mkdir -p /tmp/ha2 && cp /tmp/ha/configuration.yaml /tmp/ha/automations.yaml /tmp/ha2/
+          printf 'http:\n  server_port: 8124\n' >> /tmp/ha2/configuration.yaml
+          docker run -d --name ha2 --network host -v /tmp/ha2:/config -e TZ=Europe/Copenhagen ghcr.io/home-assistant/home-assistant:2024.6.4
+          python3 .github/smarthome/ha_setup.py > ha.env 2> ha-setup.log || { tail -20 ha-setup.log | sed 's/^/::error::/'; exit 1; }
+          HA_URL=http://localhost:8124 python3 .github/smarthome/ha_setup.py > ha2.env 2> ha2-setup.log || { tail -20 ha2-setup.log | sed 's/^/::error::/'; exit 1; }
+          for i in $(seq 60); do curl -fs localhost:7070/api/state >/dev/null && curl -fs localhost:7071/api/state >/dev/null && break; sleep 1; done
+      - name: Build the app's clients
+        run: |
+          swift --version | head -1
+          swiftc -parse-as-library Shared/Pricing.swift StromPlus/Core/SmartHome.swift StromPlus/Core/Evcc.swift StromPlus/Core/HomeAssistant.swift \
+            tools/smarthome-live/Live.swift -o /tmp/live 2>&1 | tee build.log
+          test -x /tmp/live || { grep -E "error:" build.log | head -10 | sed 's/^/::error::/'; exit 1; }
+      - name: As the owner (admin)
+        run: EVCC_URL=http://localhost:7070 EVCC_OFFLINE_URL=http://localhost:7071 HA_URL=http://localhost:8123 HA_USER=test HA_PASS=test-pass-123 /tmp/live | tee admin.txt
+      - name: Home Assistant 2024.6
+        if: always()
+        run: HA_URL=http://localhost:8124 HA_USER=test HA_PASS=test-pass-123 /tmp/live | sed 's/\[iOS\]/[iOS, HA 2024.6]/' | tee old.txt
+      - name: As a family member (not admin)
+        if: always()
+        run: HA_URL=http://localhost:8123 HA_USER=family HA_PASS=family-pass-123 HA_ADMIN=0 /tmp/live | tee family.txt
+      - name: Report
+        if: always()
+        run: |
+          cat admin.txt old.txt family.txt 2>/dev/null | grep '^REPORT' | sed 's/^REPORT //' | cut -c1-400 | split -l 6 --filter='echo "::notice::$(paste -sd"|" -)"' -
+          docker logs ha 2>&1 | grep -iE "error" | grep -viE "zeroconf|bluetooth|usb|dhcp|ssdp|cloud|go2rtc|hassio|backup" | tail -5 | cut -c1-300 | sed 's/^/::warning::ha: /'
+
+  app:
+    runs-on: xcode-27
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.24'
+          cache-dependency-path: mobile/tesla/go.mod
+      - name: Build the Tesla library
+        run: mobile/tesla/build-ios.sh
+      - run: brew install xcodegen && xcodegen generate
+      - name: evcc on this Mac's network address
+        run: |
+          mkdir -p /tmp/evcc && cd /tmp/evcc
+          arch=$(uname -m | sed 's/x86_64/amd64/')
+          curl -fsSL -o evcc.tgz "https://github.com/evcc-io/evcc/releases/download/$EVCC_VERSION/evcc_${EVCC_VERSION}_macOS-all.tar.gz" \
+            || curl -fsSL -o evcc.tgz "https://github.com/evcc-io/evcc/releases/download/$EVCC_VERSION/evcc_${EVCC_VERSION}_darwin-$arch.tar.gz"
+          tar xzf evcc.tgz && (./evcc --demo > evcc.log 2>&1 &)
+          for i in $(seq 60); do curl -fs localhost:7070/api/state >/dev/null && break; sleep 1; done
+          IP=$(ipconfig getifaddr en0 || ipconfig getifaddr en1 || echo 127.0.0.1)
+          echo "IP=$IP" >> $GITHUB_ENV
+          curl -fs "http://$IP:7070/api/state" | head -c 200; echo
+      - name: Pick and boot simulator
+        id: sim
+        run: |
+          UDID=$(xcrun simctl list devices available -j | python3 -c "
+          import json,sys
+          d=json.load(sys.stdin)['devices']
+          c=[x for k,v in sorted(d.items(),reverse=True) if 'iOS' in k for x in v if x['name'].startswith('iPhone')]
+          pro=[x for x in c if x['name'].endswith('Pro')]
+          print((pro or c)[0]['udid'])")
+          echo "udid=$UDID" >> "$GITHUB_OUTPUT"
+          xcrun simctl boot "$UDID"
+          xcrun simctl bootstatus "$UDID" -b
+      - name: Build
+        run: |
+          set -o pipefail
+          xcodebuild build -project StromPlus.xcodeproj -scheme StromPlus \
+            -destination "id=${{ steps.sim.outputs.udid }}" -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO | tee build.log | grep -E "error:|\*\* BUILD" || true
+          test -d build/Build/Products/Debug-iphonesimulator/StromPlus.app
+      - name: The app reads the real evcc
+        run: |
+          UDID=${{ steps.sim.outputs.udid }}
+          BUNDLE=com.majidkabir.stromplus
+          xcrun simctl install "$UDID" build/Build/Products/Debug-iphonesimulator/StromPlus.app
+          mkdir -p shots
+          # The evcc address as the app saves it after "Connect": sample prices, a real evcc on the network.
+          # First launch of a fresh install is slow: warm up once.
+          xcrun simctl launch "$UDID" $BUNDLE -demo YES -screen now; sleep 20
+          for addr in "http://localhost:7070" "http://$IP:7070"; do
+            name=$(echo "$addr" | sed 's#http://##; s#[:.]#-#g')
+            xcrun simctl terminate "$UDID" $BUNDLE 2>/dev/null || true
+            xcrun simctl launch "$UDID" $BUNDLE -demo YES -screen smarthome -evcc.address "$addr"
+            sleep 20
+            xcrun simctl io "$UDID" screenshot "shots/evcc-$name.png"
+            echo "::notice::simulator with evcc at $addr: picture shots/evcc-$name.png"
+          done
+          # What the app's network stack said, if anything went wrong (ATS, refused).
+          xcrun simctl spawn "$UDID" log show --last 2m --predicate 'process == "StromPlus" AND (eventMessage CONTAINS[c] "ATS" OR eventMessage CONTAINS[c] "App Transport" OR eventMessage CONTAINS[c] "NSURLErrorDomain")' 2>/dev/null \
+            | tail -6 | cut -c1-300 | sed 's/^/::warning::app log: /'
+      - name: Publish pictures
+        if: always()
+        run: |
+          [ -d shots ] || exit 0
+          for f in shots/*.png; do sips -Z 1100 "$f" >/dev/null; done
+          mkdir /tmp/pub && cp shots/*.png /tmp/pub/ && cd /tmp/pub
+          git init -q -b smarthome-shots
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          echo "$GITHUB_SHA" > SOURCE
+          git add -A && git commit -qm "Smart home pictures for ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" smarthome-shots
+      - name: Build errors
+        if: failure()
+        run: grep -E "error:" build.log 2>/dev/null | sort -u | head -8 | cut -c1-300 | sed 's/^/::error::/'

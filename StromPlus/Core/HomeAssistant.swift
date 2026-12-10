@@ -1,4 +1,7 @@
 import Foundation
+#if canImport(FoundationNetworking)
+import FoundationNetworking
+#endif
 
 /// Home Assistant on your home network. You sign in on Home Assistant's own page; Strøm+ gets a token for your
 /// user and keeps it in the Keychain. It reads your meter sensors and, when you tap Auto-start, writes one
@@ -68,19 +71,48 @@ final class HomeAssistant {
         }
     }
 
-    /// Writes (or rewrites) Strøm+'s automation for one appliance. Needs an administrator sign-in.
-    func saveAutomation(id: String, _ c: HaAutomation.Config) async throws {
-        let body: [String: Any] = [
-            "id": id, "alias": c.alias, "description": c.description, "mode": "single",
-            "triggers": [["trigger": "time", "at": c.at]],
-            "conditions": [["condition": "template", "value_template": "{{ now().date() | string == '\(c.date)' }}"]],
-            "actions": [["action": c.action, "target": ["entity_id": c.entity]]],
-        ]
-        _ = try await call("api/config/automation/config/\(id)", method: "POST", body: try JSONSerialization.data(withJSONObject: body))
+    /// Only an administrator may write automations; the sign-in itself is fine.
+    struct NeedsAdmin: LocalizedError {
+        var errorDescription: String? {
+            String(localized: "Only a Home Assistant administrator can add automations. Sign in as an administrator, or ask one to sign in.")
+        }
     }
 
+    /// Writes (or rewrites) Strøm+'s automation for one appliance. Needs an administrator sign-in.
+    func saveAutomation(id: String, _ c: HaAutomation.Config) async throws {
+        do {
+            try await postAutomation(id, Self.automation(id, c, current: true))
+        } catch let f as Failure where f.code == 400 && f.message.contains("extra keys") {
+            // Home Assistant before 2024.10 only knows the older words (trigger/platform, action/service).
+            try await postAutomation(id, Self.automation(id, c, current: false))
+        }
+    }
+
+    private static func automation(_ id: String, _ c: HaAutomation.Config, current: Bool) -> [String: Any] {
+        [
+            "id": id, "alias": c.alias, "description": c.description, "mode": "single",
+            (current ? "triggers" : "trigger"): [[(current ? "trigger" : "platform"): "time", "at": c.at]],
+            (current ? "conditions" : "condition"): [["condition": "template", "value_template": "{{ now().date() | string == '\(c.date)' }}"]],
+            (current ? "actions" : "action"): [[(current ? "action" : "service"): c.action, "target": ["entity_id": c.entity]] as [String: Any]],
+        ]
+    }
+
+    private func postAutomation(_ id: String, _ body: [String: Any]) async throws {
+        do {
+            _ = try await call("api/config/automation/config/\(id)", method: "POST", body: try JSONSerialization.data(withJSONObject: body))
+        } catch let f as Failure where f.code == 401 || f.code == 403 {
+            // The sign-in works (it just read the states), so 401 here means the user isn't an administrator.
+            throw NeedsAdmin()
+        }
+    }
+
+    /// Removes Strøm+'s automation. Already gone is fine (Home Assistant says 400 "not found" for that).
     func deleteAutomation(id: String) async throws {
-        _ = try await call("api/config/automation/config/\(id)", method: "DELETE", allow404: true)
+        do {
+            _ = try await call("api/config/automation/config/\(id)", method: "DELETE", allow404: true)
+        } catch let f as Failure where f.code == 400 && f.message.lowercased().contains("not found") {
+            return
+        }
     }
 
     /// Entities an appliance can be started with: switches, scripts, buttons and the like, by name.

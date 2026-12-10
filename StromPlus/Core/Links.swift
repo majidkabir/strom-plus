@@ -101,7 +101,16 @@ final class LinkStore: ObservableObject {
     func send(_ car: Car, readyBy: Date) async throws {
         guard !sample, let e = evcc.map({ Evcc($0.address) }) else { return }
         switch Evcc.Target(car.evcc) {
-        case .car(let name): try await e.planSoc(vehicle: name, soc: Int(car.targetPercent), time: readyBy)
+        case .car(let name):
+            let s = try await e.state()
+            if s.plansBySoc(name) {
+                try await e.planSoc(vehicle: name, soc: Int(car.targetPercent), time: readyBy)
+            } else {
+                // A car evcc can't read: the same goal as kWh at the charger it is at.
+                guard let lp = s.loadpoints.first(where: { $0.vehicleName == name }) ?? (s.loadpoints.count == 1 ? s.loadpoints[0] : nil)
+                else { throw Evcc.NoCharger() }
+                try await e.planEnergy(loadpoint: lp.id, kWh: car.charge.kWh, time: readyBy)
+            }
         case .charger(let n): try await e.planEnergy(loadpoint: n, kWh: car.charge.kWh, time: readyBy)
         case nil: return
         }
@@ -303,7 +312,13 @@ final class LinkStore: ObservableObject {
             }
             let stillPlanned = h.autoStarts.filter { started[$0.key] == nil || started[$0.key]! < $0.value.addingTimeInterval(-120) }
                 .filter { $0.value > now.addingTimeInterval(-15 * 60) }
-            if stillPlanned != h.autoStarts { saveAutos(stillPlanned) }
+            if stillPlanned != h.autoStarts {
+                // Done or past: take Strøm+'s automation out of Home Assistant's list again.
+                for id in Set(h.autoStarts.keys).subtracting(stillPlanned.keys) {
+                    try? await client.deleteAutomation(id: HaAutomation.id(id))
+                }
+                saveAutos(stillPlanned)
+            }
             ha?.name = config.name
             ha?.zone = config.zone
             ha?.offline = false

@@ -1,4 +1,7 @@
 import Foundation
+#if canImport(FoundationNetworking)
+import FoundationNetworking
+#endif
 
 /// evcc on your home network (https://evcc.io). No account: evcc's API is open on the local network for
 /// reading its state and setting charging plans. Strøm+ only reads, and sets a plan when you tap Send.
@@ -12,7 +15,15 @@ struct Evcc {
         var errorDescription: String? { message }
     }
 
-    struct Vehicle: Hashable { var name: String; var title: String; var capacityKWh: Double? }
+    /// The car can't report its battery and isn't at a charger, so evcc has nowhere to plan its kWh.
+    struct NoCharger: LocalizedError {
+        var errorDescription: String? {
+            String(localized: "evcc can't read this car's battery, so it plans in kWh at a charger. Plug the car in, or choose the charger instead.")
+        }
+    }
+
+    /// `hasSoc` is false for cars evcc can't read the battery of (its "offline" vehicles).
+    struct Vehicle: Hashable { var name: String; var title: String; var capacityKWh: Double?; var hasSoc = true }
 
     struct Loadpoint: Hashable {
         /// evcc counts loadpoints from 1 in its API.
@@ -36,6 +47,14 @@ struct Evcc {
 
         func loadpoint(for vehicle: String?) -> Loadpoint? {
             loadpoints.first { vehicle != nil && $0.vehicleName == vehicle } ?? (loadpoints.count == 1 ? loadpoints[0] : nil)
+        }
+
+        /// evcc plans a car by battery % only when it knows the car's battery size and level; otherwise it plans by
+        /// kWh at the charger and ignores a % plan (core/loadpoint.go socBasedPlanning).
+        func plansBySoc(_ vehicle: String) -> Bool {
+            guard let v = vehicles.first(where: { $0.name == vehicle }) else { return true }
+            let soc = loadpoints.first { $0.vehicleName == vehicle }?.vehicleSoc ?? 0
+            return (v.capacityKWh ?? 0) > 0 && (v.hasSoc || soc > 0)
         }
     }
 
@@ -66,7 +85,8 @@ struct Evcc {
         let o = try await object("api/state")
         let vehicles = (o["vehicles"] as? [String: Any] ?? [:]).map { name, v in
             let vo = v as? [String: Any]
-            return Vehicle(name: name, title: vo?["title"] as? String ?? name, capacityKWh: num(vo?["capacity"]))
+            let features = (vo?["features"] as? [String] ?? []).map { $0.lowercased() }
+            return Vehicle(name: name, title: vo?["title"] as? String ?? name, capacityKWh: num(vo?["capacity"]), hasSoc: !features.contains("offline"))
         }.sorted { $0.title < $1.title }
         let loadpoints = (o["loadpoints"] as? [[String: Any]] ?? []).enumerated().map { i, l in
             Loadpoint(id: i + 1, title: l["title"] as? String ?? "", mode: l["mode"] as? String,
