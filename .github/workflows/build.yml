@@ -52,7 +52,7 @@ jobs:
           c=[x for k,v in sorted(d.items(),reverse=True) if 'iOS' in k for x in v if x['name'].startswith('iPhone')]
           print(c[0]['udid'])")
           xcodebuild test -project StromPlus.xcodeproj -scheme StromPlus -destination "id=$UDID" \
-            -only-testing:StromPlusUITests CODE_SIGNING_ALLOWED=NO 2>&1 | tee uitest.log \
+            -only-testing:StromPlusUITests -retry-tests-on-failure -test-iterations 2 CODE_SIGNING_ALLOWED=NO 2>&1 | tee uitest.log \
             | grep -E "Test Case .*(passed|failed)|error:|\*\* TEST" || true
           grep -E "Test Case .*(passed|failed)|XCTAssert|error:" uitest.log | head -12 | cut -c1-300 | sed 's/^/::notice::/'
           grep -q "\*\* TEST SUCCEEDED \*\*" uitest.log

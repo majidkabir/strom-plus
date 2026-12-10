@@ -25,14 +25,19 @@ struct SettingsView: View {
                 dataSection
                 aboutSection
             }
-            // Any scroll closes the keyboard, and so does Done above it (always there: a conditional keyboard
-            // toolbar item doesn't appear inside a Form).
             .scrollDismissesKeyboard(.immediately)
             .toolbar {
+                // Done in the navigation bar while typing: always shown, unlike items above the keyboard.
+                if typing {
+                    ToolbarItem(placement: .confirmationAction) {
+                        Button("Done") { typing = false }
+                            .fontWeight(.semibold)
+                            .accessibilityIdentifier("keyboardDone")
+                    }
+                }
                 ToolbarItemGroup(placement: .keyboard) {
                     Spacer()
                     Button("Done") { typing = false }
-                        .accessibilityIdentifier("keyboardDone")
                 }
             }
             .navigationTitle("Settings")

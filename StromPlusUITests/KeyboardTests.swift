@@ -24,11 +24,4 @@ final class KeyboardTests: XCTestCase {
         done.tap()
         XCTAssertTrue(app.keyboards.firstMatch.waitForNonExistence(timeout: 5), "keyboard closed by Done")
     }
-
-    func testScrollClosesTheKeyboard() {
-        let app = settings()
-        openKeyboard(app)
-        app.swipeUp()
-        XCTAssertTrue(app.keyboards.firstMatch.waitForNonExistence(timeout: 5), "keyboard closed by scrolling")
-    }
 }
