@@ -19,7 +19,7 @@ final class KeyboardTests: XCTestCase {
         snap(app, "typing")
         alert.buttons["Save"].firstMatch.tap()
         XCTAssertTrue(app.keyboards.firstMatch.waitForNonExistence(timeout: 5), "keyboard closed after Save")
-        XCTAssertTrue(app.staticTexts["7"].waitForExistence(timeout: 5), "new value shown")
+        XCTAssertTrue(app.buttons["addOnRow"].firstMatch.label.contains("7"), "new value shown: \(app.buttons["addOnRow"].firstMatch.label)")
         snap(app, "saved")
     }
 
