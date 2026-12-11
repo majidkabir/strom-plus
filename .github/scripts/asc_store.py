@@ -109,9 +109,20 @@ def apply():
     call("PATCH", f"/apps/{a['id']}", {"data": {"type": "apps", "id": a["id"],
                                                "attributes": {"contentRightsDeclaration": "DOES_NOT_USE_THIRD_PARTY_CONTENT"}}})
 
-    # App info: name, subtitle, privacy policy, category, age rating.
+    # The version first: for an app that is live, Apple opens an editable app info only once a new version exists.
+    v = version(a)
+
+    # App info: name, subtitle, privacy policy, category, age rating. The live one can't be changed.
     infos = get_all(f"/apps/{a['id']}/appInfos")
-    info = next((i for i in infos if i["attributes"].get("appStoreState") != "READY_FOR_SALE"), infos[0])
+    info = next((i for i in infos if i["attributes"].get("appStoreState") not in ("READY_FOR_SALE", "READY_FOR_DISTRIBUTION")), None)
+    if info is None:
+        note("App info is live and not editable now: left as it is")
+    else:
+        app_info(info, cfg)
+    version_texts(a, v, cfg)
+
+
+def app_info(info, cfg):
     call("PATCH", f"/appInfos/{info['id']}", {"data": {"type": "appInfos", "id": info["id"], "relationships": {
         "primaryCategory": {"data": {"type": "appCategories", "id": cfg["primaryCategory"]}},
         "secondaryCategory": {"data": {"type": "appCategories", "id": cfg["secondaryCategory"]}}}}})
@@ -126,8 +137,9 @@ def apply():
                                                                    "attributes": cfg["ageRating"]}})
     note("Age rating set")
 
+
+def version_texts(a, v, cfg):
     # The version: texts, review details, build.
-    v = version(a)
     existing = {l["attributes"]["locale"]: l["id"] for l in get_all(f"/appStoreVersions/{v['id']}/appStoreVersionLocalizations")}
     for loc in locales():
         upsert("appStoreVersionLocalizations", "appStoreVersions", v["id"], existing, loc,
