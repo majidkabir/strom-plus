@@ -8317,6 +8317,28 @@
           }
         }
       }
+    },
+    "kr/month, with VAT": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "kr/md inkl. moms"
+          }
+        }
+      }
+    },
+    "øre/kWh, with VAT": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "øre/kWh inkl. moms"
+          }
+        }
+      }
     }
   }
 }

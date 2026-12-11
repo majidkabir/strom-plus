@@ -6,8 +6,9 @@ struct SettingsView: View {
     @State private var confirmDisconnect = false
     /// Screenshots of the Home Assistant & evcc page open on it.
     @State private var smartHome = Demo.isOn && Demo.screen == "smarthome"
-    /// The number keyboard has no return key: Done above it, or a swipe down on the list, closes it.
-    @FocusState private var typing: Bool
+    /// The amount being changed, and its text while typing.
+    @State private var editing: Amount?
+    @State private var draft = ""
 
     var body: some View {
         NavigationStack {
@@ -25,14 +26,17 @@ struct SettingsView: View {
                 dataSection
                 aboutSection
             }
-            .scrollDismissesKeyboard(.interactively)
-            .toolbar {
-                if typing {
-                    ToolbarItemGroup(placement: .keyboard) {
-                        Spacer()
-                        Button("Done") { typing = false }
-                    }
-                }
+            .scrollDismissesKeyboard(.immediately)
+            .alert(editing == .monthly ? Text("Supplier subscription") : Text("Supplier add-on"),
+                   isPresented: Binding(get: { editing != nil }, set: { if !$0 { editing = nil } })) {
+                TextField("0", text: $draft)
+                    .keyboardType(.decimalPad)
+                    .accessibilityIdentifier("amountField")
+                Button("Save") { saveAmount() }
+                    .accessibilityIdentifier("amountSave")
+                Button("Cancel", role: .cancel) {}
+            } message: {
+                editing == .monthly ? Text("kr/month, with VAT") : Text("øre/kWh, with VAT")
             }
             .navigationTitle("Settings")
             .navigationDestination(isPresented: $smartHome) { SmartHomeView() }
@@ -74,31 +78,44 @@ struct SettingsView: View {
         }
     }
 
+    private enum Amount: Hashable { case addOn, monthly }
+    private static let amountFormat = FloatingPointFormatStyle<Double>.number.precision(.fractionLength(0...2)).locale(Locale(identifier: "da_DK"))
+
+    /// An amount you change in a small box with Save, which closes the keyboard (the number keyboard has no
+    /// return key, and SwiftUI's Done above it doesn't always show).
+    private func amountRow(_ label: LocalizedStringKey, value: Double, unit: LocalizedStringKey, field: Amount) -> some View {
+        Button {
+            draft = value.formatted(Self.amountFormat)
+            editing = field
+        } label: {
+            LabeledContent(label) {
+                HStack(spacing: 4) {
+                    Text(value.formatted(Self.amountFormat)).foregroundStyle(.tint).monospacedDigit()
+                    Text(unit).foregroundStyle(.secondary)
+                }
+            }
+        }
+        .foregroundStyle(.primary)
+        .accessibilityIdentifier(field == .addOn ? "addOnRow" : "monthlyRow")
+    }
+
+    private func saveAmount() {
+        let text = draft.replacingOccurrences(of: ",", with: ".").trimmingCharacters(in: .whitespaces)
+        guard let v = Double(text.isEmpty ? "0" : text), v >= 0, v.isFinite else { return }
+        switch editing {
+        case .addOn: store.setup.supplierOrePerKWh = v
+        case .monthly: store.setup.supplierMonthly = v
+        case nil: break
+        }
+    }
+
     private var priceSection: some View {
         Section {
             Picker("Price area", selection: $store.setup.area) {
                 ForEach(PriceArea.allCases) { Text($0.label).tag($0) }
             }
-            LabeledContent("Supplier add-on") {
-                HStack(spacing: 4) {
-                    TextField("0", value: $store.setup.supplierOrePerKWh, format: .number.precision(.fractionLength(0...2)).locale(Locale(identifier: "da_DK")))
-                        .keyboardType(.decimalPad)
-                        .focused($typing)
-                        .multilineTextAlignment(.trailing)
-                        .frame(maxWidth: 90)
-                    Text("øre/kWh").foregroundStyle(.secondary)
-                }
-            }
-            LabeledContent("Supplier subscription") {
-                HStack(spacing: 4) {
-                    TextField("0", value: $store.setup.supplierMonthly, format: .number.precision(.fractionLength(0...2)).locale(Locale(identifier: "da_DK")))
-                        .keyboardType(.decimalPad)
-                        .focused($typing)
-                        .multilineTextAlignment(.trailing)
-                        .frame(maxWidth: 90)
-                    Text("kr/month").foregroundStyle(.secondary)
-                }
-            }
+            amountRow("Supplier add-on", value: store.setup.supplierOrePerKWh, unit: "øre/kWh", field: .addOn)
+            amountRow("Supplier subscription", value: store.setup.supplierMonthly, unit: "kr/month", field: .monthly)
         } header: {
             Text("Your electricity deal")
         } footer: {
@@ -179,7 +196,7 @@ struct SettingsView: View {
             Link(destination: URL(string: "https://majidkabir.github.io/strom/privacy.html")!) {
                 Label("Privacy policy", systemImage: "hand.raised")
             }
-            LabeledContent("Version", value: Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "")
+            LabeledContent("Version", value: "\(Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "") (\(Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? ""))")
         } header: {
             Text("About")
         } footer: {
