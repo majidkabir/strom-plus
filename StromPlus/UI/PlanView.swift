@@ -147,18 +147,14 @@ struct ApplianceRow: View {
                             Text(plan.map { $0.startsNow ? "Now" : Format.time($0.start) } ?? "–")
                                 .font(.title3.weight(.bold).monospacedDigit())
                         }
-                        HStack(alignment: .firstTextBaseline, spacing: 6) {
-                            (Text(detail).foregroundStyle(.secondary) + savingText)
-                                .font(.caption)
-                                .lineLimit(1)
-                                .minimumScaleFactor(0.85)
-                            Spacer(minLength: 4)
-                            if let plan {
-                                Text("done \(Format.time(plan.end))")
-                                    .font(.caption.monospacedDigit())
-                                    .foregroundStyle(.secondary)
-                                    .fixedSize()
-                            }
+                        // Three lines, so the saving is never cut off: what to do and the saving, then when it's done.
+                        (Text(detail).foregroundStyle(.secondary) + savingText)
+                            .font(.caption)
+                            .fixedSize(horizontal: false, vertical: true)
+                        if let plan {
+                            Text("done \(Format.time(plan.end))")
+                                .font(.caption.monospacedDigit())
+                                .foregroundStyle(.secondary)
                         }
                     }
                 }
