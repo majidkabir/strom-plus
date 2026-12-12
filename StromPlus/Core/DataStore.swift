@@ -41,6 +41,7 @@ final class DataStore: ObservableObject {
 
     /// How far back the first sync goes.
     static let historyDays = 400
+    private var lastHoleCheck: Date?
 
     private init() {
         let setup = SharedState.loadSetup()
@@ -197,29 +198,25 @@ final class DataStore: ObservableObject {
 
     private func syncUsage(_ client: Eloverblik, meter: String) async throws {
         let today = Time.startOfDay(.now)
-        var from = Time.addDays(-Self.historyDays, to: today)
-        // DataHub can correct the last few days, so fetch those again.
-        if let last = latestUsageDay { from = max(from, Time.addDays(-4, to: last)) }
-        // DataHub has data up to yesterday; the end date is exclusive and may not be in the future.
-        var chunkStart = from
-        let total = max(1, Time.calendar.dateComponents([.day], from: from, to: today).day ?? 1)
-        while chunkStart < today {
-            let chunkEnd = min(Time.addDays(30, to: chunkStart), today)
-            let done = Time.calendar.dateComponents([.day], from: from, to: chunkStart).day ?? 0
-            state = .working(total > 40 ? String(localized: "Fetching your usage… \(Int(Double(done) / Double(total) * 100)) %") : String(localized: "Fetching your usage…"))
+        // Missing days inside the history are asked for again once a day: a request that failed once
+        // (Eloverblik busy or briefly broken) must not leave a hole for good.
+        let holes = lastHoleCheck.map { Date().timeIntervalSince($0) > 20 * 3600 } ?? true
+        let ranges = UsageGaps.ranges(usage.keys, historyStart: Time.addDays(-Self.historyDays, to: today), today: today, holes: holes)
+        for (i, (from, to)) in ranges.enumerated() {
+            state = .working(ranges.count > 1 ? String(localized: "Fetching your usage… \(i * 100 / ranges.count) %") : String(localized: "Fetching your usage…"))
             let part: [Slot: Double]
             do {
-                part = try await client.usage(meter: meter, from: chunkStart, to: chunkEnd)
+                part = try await client.usage(meter: meter, from: from, to: to)
             } catch Eloverblik.Failure.service {
-                // E.g. a period before you moved in: skip it, keep the rest.
-                chunkStart = chunkEnd
+                // E.g. a period before you moved in: skip it, keep the rest (a hole is tried again tomorrow).
                 continue
             }
+            guard !part.isEmpty else { continue }
             usage.merge(part) { _, new in new }
             Cache.saveSeries(usage, "usage")
             revision += 1
-            chunkStart = chunkEnd
         }
+        if holes { lastHoleCheck = Date() }
     }
 
     // MARK: - Demo
