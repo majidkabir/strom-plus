@@ -116,7 +116,20 @@ struct UsageView: View {
                 .disabled(!canGoBack)
                 .accessibilityLabel("Previous")
             Spacer()
-            Text(title).font(.headline).monospacedDigit()
+            VStack(spacing: 2) {
+                Text(title).font(.headline).monospacedDigit()
+                // Back to the latest page after browsing.
+                if res.page != nil, currentStart != defaultStart(for: res, near: nil) {
+                    Button("Today") {
+                        selected = nil
+                        pageStart = nil
+                        Haptics.tap()
+                    }
+                    .buttonStyle(.borderless)
+                    .buttonBorderShape(.automatic)
+                    .font(.subheadline.weight(.semibold))
+                }
+            }
             Spacer()
             Button { move(1) } label: { Image(systemName: "chevron.right").frame(width: 36, height: 36) }
                 .disabled(!canGoForward)
@@ -237,6 +250,12 @@ struct UsageView: View {
             }
             .chartXScale(domain: data.domain)
             .chartXSelection(value: $selected)
+            // A slow drag moves the selection along the bars; a quick swipe goes to the previous or next page.
+            .simultaneousGesture(DragGesture(minimumDistance: 30).onEnded { v in
+                let flick = v.predictedEndTranslation.width - v.translation.width
+                guard abs(v.translation.width) > 48, abs(v.translation.width) > 2 * abs(v.translation.height), abs(flick) > 60 else { return }
+                if v.translation.width < 0, canGoForward { move(1) } else if v.translation.width > 0, canGoBack { move(-1) }
+            })
             .chartXAxis {
                 if res == .quarter || res == .hour {
                     AxisMarks(values: Time.ticks(data.domain.lowerBound, data.domain.upperBound, every: 3)) { v in
