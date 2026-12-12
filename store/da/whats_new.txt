@@ -1,1 +1,1 @@
-Hele besparelsen vises nu ved hvert apparat under Plan. Under Forbrug kan du stryge på grafen for at gå til forrige eller næste dag, måned eller år, og trykke på I dag for at komme tilbage.
+Hele besparelsen vises nu ved hvert apparat under Plan. Under Forbrug kan du stryge på grafen for at gå til forrige eller næste dag, måned eller år, og trykke på I dag for at komme tilbage. Rettet: måneder, der manglede i dit forbrug, bliver nu hentet igen.

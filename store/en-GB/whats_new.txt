@@ -1,1 +1,1 @@
-The whole saving now shows on each appliance in Plan. On Usage, swipe the chart to go to the previous or next day, month or year, and tap Today to jump back.
+The whole saving now shows on each appliance in Plan. On Usage, swipe the chart to go to the previous or next day, month or year, and tap Today to jump back. Fixed: months missing from your usage history are now fetched again.
