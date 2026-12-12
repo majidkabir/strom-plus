@@ -11,7 +11,10 @@ enum UsageGaps {
         if usage.isEmpty { return split(historyStart, today) }
         let days = Set(usage.map { Time.startOfDay(Time.date($0)) })
         guard let first = days.min(), let last = days.max() else { return split(historyStart, today) }
-        var out: [(Date, Date)] = []
+        // The newest days first (again from a few days back), so a hole that fails can't hold them up.
+        var out = split(max(historyStart, Time.addDays(-4, to: last)), today)
+        // Days before the first reading (a first request that failed, or before you moved in).
+        if holes, first > historyStart { out += split(historyStart, first) }
         var day = max(first, historyStart)
         var holeStart: Date?
         while holes, day < last {
@@ -23,7 +26,6 @@ enum UsageGaps {
             }
             day = Time.addDays(1, to: day)
         }
-        out += split(max(historyStart, Time.addDays(-4, to: last)), today)
         return out
     }
 

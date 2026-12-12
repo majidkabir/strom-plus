@@ -433,7 +433,8 @@ struct CarDetailView: View {
 
     private var readyBinding: Binding<Date> {
         Binding(get: {
-            Time.calendar.date(byAdding: .minute, value: car?.readyBy ?? 420, to: Time.startOfDay(.now)) ?? .now
+            let r = car?.readyBy ?? 420
+            return Time.calendar.date(bySettingHour: r / 60 % 24, minute: r % 60, second: 0, of: .now) ?? .now
         }, set: { d in
             guard var c = car else { return }
             let parts = Time.calendar.dateComponents([.hour, .minute], from: d)

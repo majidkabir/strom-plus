@@ -342,9 +342,7 @@ struct PlanStrip: View {
 
     private func deadlineSlot(_ now: Slot) -> Slot {
         guard let readyBy = plan.appliance.readyBy else { return Int.max }
-        var d = Time.calendar.date(byAdding: .minute, value: readyBy, to: Time.startOfDay(.now)) ?? .now
-        while d.timeIntervalSinceNow < Double(plan.appliance.minutes) * 60 { d = Time.addDays(1, to: d) }
-        return Time.slot(d)
+        return Time.slot(Planner.deadline(readyBy: readyBy, minutes: plan.appliance.minutes))
     }
 }
 

@@ -72,8 +72,16 @@ enum Planner {
 
     /// The next time the clock shows `readyBy` (minutes after midnight), at least `minutes` from now.
     static func deadline(readyBy: Int, minutes: Int, now: Date = .now) -> Date {
-        var deadline = Time.calendar.date(byAdding: .minute, value: readyBy, to: Time.startOfDay(now)) ?? now
-        while deadline.timeIntervalSince(now) < Double(minutes) * 60 { deadline = Time.addDays(1, to: deadline) }
+        // Wall-clock time, so "ready by 07:00" stays 07:00 on the days the clocks change.
+        func at(_ day: Date) -> Date {
+            Time.calendar.date(bySettingHour: readyBy / 60 % 24, minute: readyBy % 60, second: 0, of: day) ?? day
+        }
+        var day = Time.startOfDay(now)
+        var deadline = at(day)
+        while deadline.timeIntervalSince(now) < Double(minutes) * 60 {
+            day = Time.addDays(1, to: day)
+            deadline = at(day)
+        }
         return deadline
     }
 

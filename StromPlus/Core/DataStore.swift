@@ -30,8 +30,11 @@ final class DataStore: ObservableObject {
             SharedState.save(setup)
             WidgetCenter.shared.reloadAllTimelines()
             if setup.area != oldValue.area {
-                spot = [:]
-                Task { await sync() }
+                // A running sync drops what it fetched for the old area; this one fetches the new area's history.
+                generation += 1
+                spot = Cache.loadSeries("spot-\(setup.area.rawValue)")
+                revision += 1
+                Task { await sync(force: true) }
             }
         }
     }
@@ -41,7 +44,6 @@ final class DataStore: ObservableObject {
 
     /// How far back the first sync goes.
     static let historyDays = 400
-    private var lastHoleCheck: Date?
 
     private init() {
         let setup = SharedState.loadSetup()
@@ -56,8 +58,10 @@ final class DataStore: ObservableObject {
 
     /// Your own data from this phone.
     private func loadSaved() {
-        hasToken = Keychain.read("refresh") != nil
         meter = Cache.load(Eloverblik.MeteringPoint.self, "meter")
+        // Connected = a token and a chosen meter (a token alone, e.g. "Skip" at the meter list or after a
+        // reinstall, which keeps the Keychain, isn't).
+        hasToken = Keychain.read("refresh") != nil && meter != nil
         usage = Cache.loadSeries("usage")
         spot = Cache.loadSeries("spot-\(setup.area.rawValue)")
         lastSync = UserDefaults.standard.object(forKey: "lastSync") as? Date
@@ -83,9 +87,11 @@ final class DataStore: ObservableObject {
     private var days: [Slot: DayPrices] = [:]
 
     func day(_ s: Slot) -> DayPrices? {
-        let first = s - Time.quarterOfDay(s)
+        // The real day: 92 or 100 quarters when the clocks change.
+        let start = Time.startOfDay(Time.date(s))
+        let first = Time.slot(start)
         if let d = days[first] { return d }
-        let prices = (first..<(first + 96)).compactMap { price($0) }
+        let prices = Time.slots(start, Time.addDays(1, to: start)).compactMap { price($0) }
         guard !prices.isEmpty else { return nil }
         let d = DayPrices(scale: Level.Scale(prices), average: prices.reduce(0, +) / Double(prices.count))
         days[first] = d
@@ -115,11 +121,12 @@ final class DataStore: ObservableObject {
         let points = try await client.meteringPoints()
         if isDemo { stopDemo(sync: false) }
         Keychain.write(token.trimmingCharacters(in: .whitespacesAndNewlines), for: "refresh")
-        hasToken = true
         return points
     }
 
     func choose(_ point: Eloverblik.MeteringPoint) {
+        generation += 1
+        hasToken = true
         if meter?.id != point.id {
             usage = [:]
             Cache.saveSeries(usage, "usage")
@@ -133,6 +140,7 @@ final class DataStore: ObservableObject {
     }
 
     func disconnect() {
+        generation += 1
         Keychain.write(nil, for: "refresh")
         hasToken = false
         meter = nil
@@ -145,34 +153,66 @@ final class DataStore: ObservableObject {
     // MARK: - Sync
 
     private var syncing = false
+    /// A sync asked for while one was running: run again when it ends (it may be for an old meter or area).
+    private var pending = false
+    /// Changes when the meter or price area changes: a running sync throws away what it fetched for the old one.
+    private var generation = 0
     private var lastUsageFetch: Date?
 
     /// Fetches what is new. Usage is fetched at most once an hour unless `force` (pull to refresh).
     func sync(force: Bool = false) async {
-        guard !Demo.isOn, !syncing else { return }
+        guard !Demo.isOn else { return }
+        if syncing {
+            if force { pending = true }
+            return
+        }
         syncing = true
-        defer { syncing = false }
+        var force = force
+        repeat {
+            pending = false
+            await runSync(force: force)
+            force = true
+        } while pending
+        syncing = false
+    }
+
+    private func runSync(force: Bool) async {
         let recent = lastUsageFetch.map { Date().timeIntervalSince($0) < 3600 } ?? false
-        do {
-            try await syncPrices()
-            if force || !recent || usage.isEmpty, let token = Keychain.read("refresh"), let meter {
-                let client = Eloverblik(refreshToken: token)
-                state = .working(String(localized: "Fetching your tariffs…"))
+        var failure: Error?
+        // Each step on its own: prices or tariffs failing must not stop the usage.
+        do { try await syncPrices() } catch { failure = error }
+        if force || !recent || usage.isEmpty, let token = Keychain.read("refresh"), let meter {
+            let client = Eloverblik(refreshToken: token)
+            let gen = generation
+            state = .working(String(localized: "Fetching your tariffs…"))
+            do {
                 let charges = try await client.charges(meter: meter.id)
-                if !charges.tariffs.isEmpty {
+                if !charges.tariffs.isEmpty, gen == generation {
                     var s = setup
                     s.tariffs = charges.tariffs
                     s.gridMonthlyExVAT = charges.subscriptionsMonthly
                     setup = s
                 }
-                try await syncUsage(client, meter: meter.id)
-                lastUsageFetch = .now
+            } catch Eloverblik.Failure.badToken {
+                failure = Eloverblik.Failure.badToken
+            } catch {
+                // The saved tariffs are used until it works again.
             }
+            if case Eloverblik.Failure.badToken? = failure {} else {
+                do {
+                    try await syncUsage(client, meter: meter.id)
+                    lastUsageFetch = .now
+                } catch {
+                    failure = error
+                }
+            }
+        }
+        if let failure {
+            state = .failed(failure.localizedDescription)
+        } else {
             lastSync = .now
             UserDefaults.standard.set(lastSync, forKey: "lastSync")
             state = .idle
-        } catch {
-            state = .failed(error.localizedDescription)
         }
         SharedState.saveRecent(area: setup.area, spot: spot)
         WidgetCenter.shared.reloadAllTimelines()
@@ -190,7 +230,10 @@ final class DataStore: ObservableObject {
             if Time.date(last + 1) >= end { return }
         }
         state = .working(String(localized: "Fetching prices…"))
-        let fresh = try await EnergiData.spot(area: setup.area, from: from, to: end)
+        let area = setup.area
+        let fresh = try await EnergiData.spot(area: area, from: from, to: end)
+        // The area changed meanwhile: these are the old area's prices.
+        guard setup.area == area else { return }
         spot.merge(fresh) { _, new in new }
         Cache.saveSeries(spot, "spot-\(setup.area.rawValue)")
         revision += 1
@@ -200,23 +243,33 @@ final class DataStore: ObservableObject {
         let today = Time.startOfDay(.now)
         // Missing days inside the history are asked for again once a day: a request that failed once
         // (Eloverblik busy or briefly broken) must not leave a hole for good.
-        let holes = lastHoleCheck.map { Date().timeIntervalSince($0) > 20 * 3600 } ?? true
+        let gen = generation
+        let lastCheck = UserDefaults.standard.object(forKey: "lastHoleCheck") as? Date
+        let holes = lastCheck.map { Date().timeIntervalSince($0) > 20 * 3600 } ?? true
         let ranges = UsageGaps.ranges(usage.keys, historyStart: Time.addDays(-Self.historyDays, to: today), today: today, holes: holes)
         for (i, (from, to)) in ranges.enumerated() {
             state = .working(ranges.count > 1 ? String(localized: "Fetching your usage… \(i * 100 / ranges.count) %") : String(localized: "Fetching your usage…"))
+            let newest = to >= today
             let part: [Slot: Double]
             do {
                 part = try await client.usage(meter: meter, from: from, to: to)
             } catch Eloverblik.Failure.service {
                 // E.g. a period before you moved in: skip it, keep the rest (a hole is tried again tomorrow).
                 continue
+            } catch {
+                // Only a bad token, or the newest days failing, stops the sync; a hole is tried again tomorrow.
+                if newest { throw error }
+                if case Eloverblik.Failure.badToken = error { throw error }
+                continue
             }
+            // Another meter was chosen (or it was disconnected) meanwhile: this is the old one's data.
+            guard gen == generation, self.meter?.id == meter else { return }
             guard !part.isEmpty else { continue }
             usage.merge(part) { _, new in new }
             Cache.saveSeries(usage, "usage")
             revision += 1
         }
-        if holes { lastHoleCheck = Date() }
+        if holes { UserDefaults.standard.set(Date(), forKey: "lastHoleCheck") }
     }
 
     // MARK: - Demo
