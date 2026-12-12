@@ -119,10 +119,10 @@ struct UsageView: View {
             VStack(spacing: 2) {
                 Text(title).font(.headline).monospacedDigit()
                 // Back to the latest page after browsing.
-                if res.page != nil, currentStart != defaultStart(for: res, near: nil) {
+                if let page = res.page, let today = Time.calendar.dateInterval(of: page, for: .now)?.start, currentStart != today {
                     Button("Today") {
                         selected = nil
-                        pageStart = nil
+                        pageStart = today
                         Haptics.tap()
                     }
                     .buttonStyle(.borderless)
