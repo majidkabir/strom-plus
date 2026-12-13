@@ -58,6 +58,12 @@ struct RootView: View {
                 .tag(4)
         }
         .sheet(isPresented: $onboarding) { OnboardingView() }
+        .onOpenURL { url in
+            guard let t = DeepLink.tab(for: url) else { return }
+            onboarding = false
+            tab = t
+            if url.host?.lowercased() == "smarthome" { DeepLink.shared.smartHome = true }
+        }
         .task {
             if Demo.isOn {
                 onboarding = Demo.screen == "onboarding"

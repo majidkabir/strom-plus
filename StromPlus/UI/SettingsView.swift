@@ -40,6 +40,11 @@ struct SettingsView: View {
             }
             .navigationTitle("Settings")
             .navigationDestination(isPresented: $smartHome) { SmartHomeView() }
+            .onReceive(DeepLink.shared.$smartHome) { open in
+                guard open else { return }
+                smartHome = true
+                DeepLink.shared.smartHome = false
+            }
             .sheet(isPresented: $connecting) { OnboardingView() }
             .confirmationDialog("Disconnect Eloverblik?", isPresented: $confirmDisconnect, titleVisibility: .visible) {
                 Button("Disconnect and delete usage", role: .destructive) { store.disconnect() }

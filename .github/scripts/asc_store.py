@@ -9,6 +9,7 @@
   asc_store.py nominate     → sends the featuring nomination in store/nomination.json (once per name)
   asc_store.py accessibility → publishes the Accessibility Nutrition Label in store/accessibility.json
   asc_store.py cpp          → creates or updates the custom product pages in store/cpp/<page>/
+  asc_store.py cancel       → takes back the open review submission
   asc_store.py submit       → submits the version for App Review, with the event and custom product pages that are ready
 """
 import hashlib
@@ -305,7 +306,7 @@ def event():
     a = app()
     sched = [{"territories": cfg["territories"], "publishStart": cfg["publishStart"],
               "eventStart": cfg["eventStart"], "eventEnd": cfg["eventEnd"]}]
-    attrs = {k: cfg[k] for k in ("badge", "purchaseRequirement", "primaryLocale", "priority", "purpose")}
+    attrs = {k: cfg[k] for k in ("badge", "purchaseRequirement", "primaryLocale", "priority", "purpose", "deepLink") if k in cfg}
     attrs["territorySchedules"] = sched
     ev = next((e for e in get_all(f"/apps/{a['id']}/appEvents") if e["attributes"]["referenceName"] == cfg["referenceName"]), None)
     if ev is None:
@@ -436,6 +437,16 @@ def cpp():
             note(f"{cfg['name']} {loc}: {n} screenshots, ppid={page['id']}")
 
 
+def cancel():
+    """Takes the open review submission back (to add a new build or more items), as Remove from Review does."""
+    a = app()
+    for sub in get_all(f"/reviewSubmissions?filter[app]={a['id']}&filter[platform]=IOS"):
+        st = sub["attributes"].get("state")
+        if st in ("WAITING_FOR_REVIEW", "READY_FOR_REVIEW", "UNRESOLVED_ISSUES"):
+            call("PATCH", f"/reviewSubmissions/{sub['id']}", {"data": {"type": "reviewSubmissions", "id": sub["id"], "attributes": {"canceled": True}}})
+            note(f"Review submission {sub['id']} ({st}) taken back")
+
+
 def submit():
     a = app()
     v = version(a)
@@ -466,7 +477,7 @@ if __name__ == "__main__":
     try:
         {"status": status, "apply": apply, "screenshots": screenshots, "previews": previews,
          "submit": submit, "event": event, "nominate": nominate, "accessibility": accessibility,
-         "cpp": cpp}[sys.argv[1]]()
+         "cpp": cpp, "cancel": cancel}[sys.argv[1]]()
     except Exception as e:  # noqa: BLE001 - show every failure as an annotation
         import traceback
         where = traceback.extract_tb(e.__traceback__)[-1]
