@@ -31,6 +31,7 @@ struct NowView: View {
     @State private var grown = 0.0
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.colorScheme) private var scheme
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         NavigationStack {
@@ -93,7 +94,7 @@ struct NowView: View {
             let time = HStack(spacing: 0) {
                 Text("Now \(Format.span(slot, slot + 1))")
                     .font(.subheadline.weight(.medium).monospacedDigit())
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color.muted)
                 InfoButton(title: "The price clock", text: Explain.priceNow + "\n\n" + Explain.priceClock)
             }
             ViewThatFits(in: .horizontal) {
@@ -106,7 +107,7 @@ struct NowView: View {
                         .font(.title2.weight(.bold))
                     Text("Then it's **\(Format.percent(drop)) cheaper**: \(Format.number(wait.average, digits: 2)) instead of \(Format.number(parts.total, digits: 2)) kr/kWh.")
                         .font(.subheadline)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Color.muted)
                 } else {
                     Text(level == .expensive ? "Use what you need now" : "Good time to use power")
                         .font(.title2.weight(.bold))
@@ -114,16 +115,23 @@ struct NowView: View {
                          ? "It stays this dear for the next 8 hours."
                          : "It won't get much cheaper in the next 8 hours.")
                         .font(.subheadline)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Color.muted)
                 }
             }
             .fixedSize(horizontal: false, vertical: true)
+            if typeSize.isAccessibilitySize {
+                // The middle of the clock stays small to fit; with large text the price is also written out here.
+                Text("Now \(Format.perKWh(parts.total))")
+                    .font(.title.weight(.bold).monospacedDigit())
+                    .foregroundStyle(level.ink)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
             priceClock(now: now, slot: slot, bars: bars, parts: shown?.1 ?? parts,
                        level: shown.map { scale.level($0.1.total) } ?? level, shown: shown?.0,
                        highlight: wait.map { (start: Time.date($0.start), end: Time.date($0.end)) })
             Text("The next 24 hours. Longer rays cost more.")
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Color.muted)
                 .multilineTextAlignment(.center)
                 .frame(maxWidth: .infinity)
                 .fixedSize(horizontal: false, vertical: true)
@@ -162,9 +170,9 @@ struct NowView: View {
         if let low = known.min(by: { ($0.price ?? 0) < ($1.price ?? 0) }),
            let high = known.max(by: { ($0.price ?? 0) < ($1.price ?? 0) }) {
             HStack(alignment: .top, spacing: 12) {
-                extreme(low, "arrow.down", Text("Lowest, at \(Format.time(low.start))"), Level.cheap.color)
+                extreme(low, "arrow.down", Text("Lowest, at \(Format.time(low.start))"), Level.cheap.ink)
                 Spacer(minLength: 0)
-                extreme(high, "arrow.up", Text("Highest, at \(Format.time(high.start))"), Level.expensive.color)
+                extreme(high, "arrow.up", Text("Highest, at \(Format.time(high.start))"), Level.expensive.ink)
             }
         }
     }
@@ -185,7 +193,7 @@ struct NowView: View {
                         .foregroundStyle(.primary)
                     caption
                         .font(.caption.monospacedDigit())
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Color.muted)
                 }
             }
         }
@@ -213,16 +221,16 @@ struct NowView: View {
                 if let shown { Text(verbatim: Format.span(shown, shown + 1)) } else { Text("Now") }
             }
             .font(.caption.weight(.semibold).monospacedDigit())
-            .foregroundStyle(.secondary)
+            .foregroundStyle(Color.muted)
             Text(Format.number(parts.total, digits: 2))
                 .font(.system(size: 44, weight: .bold, design: .rounded).monospacedDigit())
-                .foregroundStyle(level.color)
+                .foregroundStyle(level.ink)
                 .contentTransition(.numericText())
                 .lineLimit(1)
                 .minimumScaleFactor(0.6)
             Text("kr/kWh")
                 .font(.footnote.weight(.medium))
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Color.muted)
         }
         .frame(maxWidth: 100)
         .dynamicTypeSize(...DynamicTypeSize.large)
@@ -310,7 +318,7 @@ struct NowView: View {
                     RoundedRectangle(cornerRadius: 2).fill(Theme.saving.opacity(0.35)).frame(width: 14, height: 10)
                 }
                 .font(.footnote)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Color.muted)
             }
         }
     }
@@ -325,7 +333,7 @@ struct NowView: View {
         return Card {
             CardTitle(title: "Best time to run", symbol: "calendar.badge.clock")
             if plans.isEmpty {
-                Text("Add your appliances in Plan to see when to run them.").font(.subheadline).foregroundStyle(.secondary)
+                Text("Add your appliances in Plan to see when to run them.").font(.subheadline).foregroundStyle(Color.muted)
             }
             ForEach(Array(plans), id: \.appliance.id) { plan in
                 Button { tab = 1 } label: {
@@ -339,11 +347,11 @@ struct NowView: View {
                             Text(plan.appliance.name).font(.subheadline.weight(.semibold))
                             Text(plan.startsNow ? "Start now" : "Start \(Format.time(plan.start)) \(Time.date(plan.start).relativeDay)")
                                 .font(.subheadline)
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(Color.muted)
                         }
                         Spacer()
                         if plan.saving >= 0.5 { SavingBadge(amount: plan.saving) }
-                        Image(systemName: "chevron.right").font(.caption.weight(.semibold)).foregroundStyle(.tertiary)
+                        Image(systemName: "chevron.right").font(.caption.weight(.semibold)).foregroundStyle(Color.muted)
                     }
                     .contentShape(Rectangle())
                 }
@@ -364,7 +372,7 @@ struct NowView: View {
                                   subtitle: "\(m.days) of \(m.daysInMonth) days · from your meter", symbol: "doc.text.fill",
                                   info: Explain.monthBill)
                         Spacer()
-                        Image(systemName: "chevron.right").font(.caption.weight(.semibold)).foregroundStyle(.tertiary)
+                        Image(systemName: "chevron.right").font(.caption.weight(.semibold)).foregroundStyle(Color.muted)
                     }
                     HStack(alignment: .firstTextBaseline) {
                         Stat(value: Format.krWhole(m.cost), label: "Used so far")
@@ -372,7 +380,7 @@ struct NowView: View {
                         if let change = m.change {
                             Stat(value: (change <= 0 ? "−" : "+") + Format.percent(abs(change)),
                                  label: "a day vs last month",
-                                 tint: change <= 0 ? Theme.saving : Level.expensive.color)
+                                 tint: change <= 0 ? Theme.saving.ink : Level.expensive.ink)
                         }
                     }
                     if m.split.totalKWh > 0 {
@@ -380,7 +388,7 @@ struct NowView: View {
                             ShareBar(split: m.split, height: 8)
                             Text("**\(Format.percent(m.split.cheapShare))** of it at cheap hours · bill includes \(Format.krWhole(m.fixedPerMonth)) fixed fees")
                                 .font(.caption)
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(Color.muted)
                         }
                     }
                 }
@@ -416,7 +424,7 @@ struct TodayCard: View {
                     if split.totalKWh > 0 {
                         VStack(alignment: .leading, spacing: 6) {
                             ShareBar(split: split, height: 8)
-                            Text("**\(Format.percent(split.cheapShare))** of it at cheap hours").font(.caption).foregroundStyle(.secondary)
+                            Text("**\(Format.percent(split.cheapShare))** of it at cheap hours").font(.caption).foregroundStyle(Color.muted)
                         }
                     }
                 }

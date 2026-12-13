@@ -40,7 +40,7 @@ struct CardTitle: View {
                 if let info { InfoButton(title: title, text: info) }
             }
             if let subtitle {
-                Text(subtitle).font(.subheadline).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                Text(subtitle).font(.subheadline).foregroundStyle(Color.muted).fixedSize(horizontal: false, vertical: true)
             }
         }
         .accessibilityElement(children: .combine)
@@ -54,7 +54,7 @@ struct LevelChip: View {
             .font(.subheadline.weight(.semibold))
             .padding(.horizontal, 10)
             .padding(.vertical, 5)
-            .foregroundStyle(level.color)
+            .foregroundStyle(level.ink)
             .background(level.color.opacity(0.14), in: Capsule())
     }
 }
@@ -69,13 +69,27 @@ struct Stat: View {
         VStack(alignment: .leading, spacing: 2) {
             Text(value)
                 .font(.title3.weight(.semibold).monospacedDigit())
-                .foregroundStyle(tint)
-                .lineLimit(1)
+                .foregroundStyle(tint == .primary ? tint : tint.ink)
+                .lineLimit(2)
                 .minimumScaleFactor(0.6)
-            Text(label).font(.caption).foregroundStyle(.secondary)
+            Text(label).font(.caption).foregroundStyle(Color.muted)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .accessibilityElement(children: .combine)
+    }
+}
+
+/// A row that becomes a column when its parts don't fit side by side (large text, long words).
+struct AdaptiveStack<Content: View>: View {
+    var alignment: VerticalAlignment = .firstTextBaseline
+    var spacing: CGFloat = 8
+    @ViewBuilder var content: Content
+
+    var body: some View {
+        ViewThatFits(in: .horizontal) {
+            HStack(alignment: alignment, spacing: spacing) { content }.lineLimit(1)
+            VStack(alignment: .leading, spacing: 2) { content }.fixedSize(horizontal: false, vertical: true)
+        }
     }
 }
 
@@ -88,7 +102,7 @@ struct SavingBadge: View {
             .padding(.horizontal, 8)
             .padding(.vertical, 4)
             .foregroundStyle(.white)
-            .background(Theme.saving, in: Capsule())
+            .background(Theme.saving.deep, in: Capsule())
     }
 }
 
@@ -103,7 +117,7 @@ struct EmptyNote: View {
         VStack(spacing: 10) {
             Image(systemName: symbol).font(.largeTitle).foregroundStyle(.tint)
             Text(title).font(.headline)
-            Text(text).font(.subheadline).foregroundStyle(.secondary).multilineTextAlignment(.center)
+            Text(text).font(.subheadline).foregroundStyle(Color.muted).multilineTextAlignment(.center)
             if let action {
                 Button(action.0, action: action.1).buttonStyle(.borderedProminent).padding(.top, 4)
             }
@@ -123,7 +137,7 @@ struct SyncBanner: View {
                 Image(systemName: "sparkles").foregroundStyle(.tint)
                 Text("Sample data. Connect your own meter in Settings.")
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color.muted)
                 Spacer(minLength: 0)
             }
             .padding(10)
@@ -135,13 +149,13 @@ struct SyncBanner: View {
         case .working(let text):
             HStack(spacing: 8) {
                 ProgressView().controlSize(.small)
-                Text(text).font(.footnote).foregroundStyle(.secondary)
+                Text(text).font(.footnote).foregroundStyle(Color.muted)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
         case .failed(let text):
             HStack(alignment: .top, spacing: 8) {
-                Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(.orange)
-                Text(text).font(.footnote).foregroundStyle(.secondary)
+                Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(Color.orange.ink)
+                Text(text).font(.footnote).foregroundStyle(Color.muted)
                 Spacer(minLength: 0)
                 Button("Retry") { Task { await store.sync(force: true) } }.font(.footnote.weight(.semibold))
             }
@@ -204,7 +218,7 @@ struct InfoButton: View {
         Button { shown = true } label: {
             Image(systemName: "info.circle")
                 .font(.subheadline)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Color.muted)
                 .frame(minWidth: 28, minHeight: 28)
                 .contentShape(Rectangle())
         }
@@ -244,7 +258,7 @@ struct PaybackChart: View {
                 .foregroundStyle(Color.orange)
                 .lineStyle(StrokeStyle(lineWidth: 1.5, dash: [5, 3]))
                 .annotation(position: .top, alignment: .leading, spacing: 2) {
-                    Text("Price").font(.caption2.weight(.semibold)).foregroundStyle(.orange)
+                    Text("Price").font(.caption2.weight(.semibold)).foregroundStyle(Color.orange.ink)
                 }
             if let years, years <= span {
                 PointMark(x: .value("Year", years), y: .value("Saved", price))
@@ -265,9 +279,9 @@ struct PaybackChart: View {
                 AxisValueLabel { if let k = v.as(Double.self) { Text("\(Int(k))") } }
             }
         }
-        .dynamicTypeSize(...DynamicTypeSize.xxLarge)
+        .dynamicTypeSize(...DynamicTypeSize.accessibility3)
         .frame(height: 150)
-        .overlay(alignment: .bottomTrailing) { Text("years").font(.caption2).foregroundStyle(.secondary).offset(y: 2) }
+        .overlay(alignment: .bottomTrailing) { Text("years").font(.caption2).foregroundStyle(Color.muted).offset(y: 2) }
     }
 }
 
@@ -288,7 +302,7 @@ struct KrField: View {
                 .font(.body.monospacedDigit())
                 .focused($focused)
                 .frame(maxWidth: 140)
-            Text("kr").foregroundStyle(.secondary)
+            Text("kr").foregroundStyle(Color.muted)
         }
         .padding(10)
         .background(Color(.tertiarySystemFill), in: RoundedRectangle(cornerRadius: 10, style: .continuous))

@@ -112,7 +112,7 @@ struct UsageView: View {
 
     private var pager: some View {
         HStack {
-            Button { move(-1) } label: { Image(systemName: "chevron.left").frame(width: 36, height: 36) }
+            Button { move(-1) } label: { Image(systemName: "chevron.left").frame(width: 44, height: 44) }
                 .disabled(!canGoBack)
                 .accessibilityLabel("Previous")
             Spacer()
@@ -120,10 +120,12 @@ struct UsageView: View {
                 Text(title).font(.headline).monospacedDigit()
                 // Back to the latest page after browsing.
                 if let page = res.page, let today = Time.calendar.dateInterval(of: page, for: .now)?.start, currentStart != today {
-                    Button("Today") {
+                    Button {
                         selected = nil
                         pageStart = today
                         Haptics.tap()
+                    } label: {
+                        Text("Today").padding(.horizontal, 10).frame(minHeight: 44).contentShape(Rectangle())
                     }
                     .buttonStyle(.borderless)
                     .buttonBorderShape(.automatic)
@@ -131,7 +133,7 @@ struct UsageView: View {
                 }
             }
             Spacer()
-            Button { move(1) } label: { Image(systemName: "chevron.right").frame(width: 36, height: 36) }
+            Button { move(1) } label: { Image(systemName: "chevron.right").frame(width: 44, height: 44) }
                 .disabled(!canGoForward)
                 .accessibilityLabel("Next")
         }
@@ -230,10 +232,10 @@ struct UsageView: View {
                 }
                 if let today = ahead.today {
                     RuleMark(x: .value("Today", today))
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Color.muted)
                         .lineStyle(StrokeStyle(lineWidth: 1, dash: [3, 3]))
                         .annotation(position: .top, alignment: .center, spacing: 2) {
-                            Text("Today").font(.caption2.weight(.bold)).foregroundStyle(.secondary)
+                            Text("Today").font(.caption2.weight(.bold)).foregroundStyle(Color.muted)
                         }
                 }
                 ForEach(segments(data, pick: pick)) { seg in bar(seg) }
@@ -243,7 +245,7 @@ struct UsageView: View {
                                  yStart: .value("Zero", 0.0), yEnd: .value("Top", value(b)))
                             .foregroundStyle(.clear)
                             .annotation(position: .top, spacing: 4) {
-                                Text("\(max(1, b.daysWithUsage / 30)) mo").font(.caption2).foregroundStyle(.secondary)
+                                Text("\(max(1, b.daysWithUsage / 30)) mo").font(.caption2).foregroundStyle(Color.muted)
                             }
                     }
                 }
@@ -277,12 +279,12 @@ struct UsageView: View {
             .chartYAxisLabel(metric == .kWh ? "kWh" : "kr", position: .topLeading)
             .frame(height: 210)
             .environment(\.timeZone, Time.zone)
-            .dynamicTypeSize(...DynamicTypeSize.xxLarge)
+            .dynamicTypeSize(...DynamicTypeSize.accessibility3)
             .overlay {
                 if noUsage {
                     Text("Usage for this period isn't in DataHub yet. It usually arrives the next day.")
                         .font(.subheadline)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Color.muted)
                         .multilineTextAlignment(.center)
                         .padding(12)
                         .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
@@ -291,7 +293,7 @@ struct UsageView: View {
             LevelLegend(note: "hours of each day")
             if !ahead.days.isEmpty {
                 Text("Faint bars: the rest of the month at your average so far, \(metric == .kWh ? Format.kWh(ahead.perDay) : Format.kr(ahead.perDay)) a day.")
-                    .font(.caption).foregroundStyle(.secondary)
+                    .font(.caption).foregroundStyle(Color.muted)
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
@@ -317,29 +319,27 @@ struct UsageView: View {
         VStack(alignment: .leading, spacing: 6) {
             Text(pick.map(label) ?? String(localized: "Total"))
                 .font(.subheadline)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Color.muted)
                 .lineLimit(1)
-            HStack(alignment: .firstTextBaseline, spacing: 10) {
+            AdaptiveStack(spacing: 10) {
                 Text(metric == .kWh ? Format.kWh(kWh) : Format.krWhole(cost))
-                    .font(.system(size: 32, weight: .bold, design: .rounded).monospacedDigit())
+                    .font(.system(.largeTitle, design: .rounded, weight: .bold).monospacedDigit())
                     .contentTransition(.numericText())
                     .lineLimit(1)
                     .minimumScaleFactor(0.6)
                 Text(metric == .kWh ? Format.krWhole(cost) : Format.kWh(kWh))
                     .font(.headline.monospacedDigit())
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color.muted)
                     .lineLimit(1)
             }
             if split.totalKWh > 0 {
                 ShareBar(split: split, height: 8)
-                HStack(spacing: 6) {
+                AdaptiveStack(spacing: 6) {
                     Text("**\(Format.percent(split.cheapShare))** at cheap hours")
-                        .foregroundStyle(split.cheapShare >= 0.4 ? Theme.saving : .primary)
-                    if let paid { Text("· avg. \(Format.perKWh(paid))").foregroundStyle(.secondary) }
+                        .foregroundStyle(split.cheapShare >= 0.4 ? Theme.saving.ink : .primary)
+                    if let paid { Text("· avg. \(Format.perKWh(paid))").foregroundStyle(Color.muted) }
                 }
                 .font(.subheadline.monospacedDigit())
-                .lineLimit(1)
-                .minimumScaleFactor(0.8)
             }
         }
         .frame(minHeight: 96, alignment: .topLeading)
@@ -394,13 +394,13 @@ struct UsageView: View {
                     HStack(spacing: 10) {
                         Image(systemName: change <= 0 ? "arrow.down.right.circle.fill" : "arrow.up.right.circle.fill")
                             .font(.title2)
-                            .foregroundStyle(change <= 0 ? Theme.saving : Level.expensive.color)
+                            .foregroundStyle(change <= 0 ? Theme.saving.ink : Level.expensive.ink)
                         VStack(alignment: .leading, spacing: 2) {
                             Text(change <= 0 ? "\(Format.percent(abs(change))) less than \(previousName)" : "\(Format.percent(abs(change))) more than \(previousName)")
                                 .font(.subheadline.weight(.semibold))
                             Text(kWhChange <= 0 ? "\(Format.krWhole(p.cost)) then · use down \(Format.percent(abs(kWhChange)))" : "\(Format.krWhole(p.cost)) then · use up \(Format.percent(abs(kWhChange)))")
                                 .font(.caption)
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(Color.muted)
                         }
                     }
                 }
@@ -435,9 +435,9 @@ struct UsageView: View {
                                         Text(Format.krWhole(b.cost)).font(.subheadline.weight(.semibold).monospacedDigit())
                                         Text(Format.kWh(b.kWh) + (b.paidPrice.map { " · " + Format.kr($0) + "/kWh" } ?? ""))
                                             .font(.caption.monospacedDigit())
-                                            .foregroundStyle(.secondary)
+                                            .foregroundStyle(Color.muted)
                                     }
-                                    Image(systemName: "chevron.right").font(.caption2.weight(.semibold)).foregroundStyle(.tertiary)
+                                    Image(systemName: "chevron.right").font(.caption2.weight(.semibold)).foregroundStyle(Color.muted)
                                 }
                                 .padding(.horizontal, 16)
                                 .padding(.vertical, 10)

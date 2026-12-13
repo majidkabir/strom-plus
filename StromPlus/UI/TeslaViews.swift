@@ -35,21 +35,21 @@ struct TeslaConnectView: View {
                 Section {
                     Text("Strøm+ can read the battery and send the cheapest charging time straight to the car. Everything runs on this phone with your own Tesla developer app: about 15 minutes, once.")
                         .font(.subheadline)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Color.muted)
                 }
                 stepRow(1, "Your website for the key") {
                     TextField("yourname.github.io", text: $link.domain)
                         .textInputAutocapitalization(.never).autocorrectionDisabled().keyboardType(.URL)
                         .font(.footnote.monospaced())
                     Text("Tesla reads the car key's public half from a website you control. A free GitHub Pages site works.")
-                        .font(.footnote).foregroundStyle(.secondary)
+                        .font(.footnote).foregroundStyle(Color.muted)
                 }
                 stepRow(2, "Make the car key") {
                     if let pem = link.publicKey, link.hasKey {
                         Text("Put this public key on the website at:").font(.footnote)
                         Text("\(link.origin)/.well-known/appspecific/com.tesla.3p.public-key.pem")
                             .font(.caption.monospaced()).textSelection(.enabled)
-                        Text(pem).font(.system(size: 10, design: .monospaced)).textSelection(.enabled)
+                        Text(pem).font(.system(.caption2, design: .monospaced)).textSelection(.enabled)
                         HStack {
                             Button { UIPasteboard.general.string = pem; Haptics.success() } label: { Label("Copy", systemImage: "doc.on.doc") }
                             Spacer()
@@ -65,7 +65,7 @@ struct TeslaConnectView: View {
                 stepRow(4, "Sign in with Tesla") {
                     if step == 4 {
                         Text("Allow every permission Tesla asks for: vehicle information, location and charging.")
-                            .font(.footnote).foregroundStyle(.secondary)
+                            .font(.footnote).foregroundStyle(Color.muted)
                         action("Sign in with Tesla") { try await link.signIn(); try await loadVehicles() }
                     }
                 }
@@ -81,7 +81,7 @@ struct TeslaConnectView: View {
                             HStack {
                                 VStack(alignment: .leading) {
                                     Text(v.name.isEmpty ? v.vin : v.name)
-                                    Text(v.vin).font(.caption.monospaced()).foregroundStyle(.secondary)
+                                    Text(v.vin).font(.caption.monospaced()).foregroundStyle(Color.muted)
                                 }
                                 Spacer()
                                 if car?.vin == v.vin { Image(systemName: "checkmark").foregroundStyle(.tint) }
@@ -93,23 +93,23 @@ struct TeslaConnectView: View {
                 stepRow(6, "Add the key to the car") {
                     if let url = link.pairingURL {
                         Text("Sit in the car with your phone (it is the car's key). Tap below, open it in the Tesla app and approve. The car shows \"\(link.domain)\".")
-                            .font(.footnote).foregroundStyle(.secondary)
+                            .font(.footnote).foregroundStyle(Color.muted)
                         Button { openURL(url) } label: { Label("Add key in the Tesla app", systemImage: "key.fill") }
                         action("Check the key") { await checkKey() }
                         if paired == false {
-                            Text("The car doesn't have the key yet.").font(.footnote).foregroundStyle(.orange)
+                            Text("The car doesn't have the key yet.").font(.footnote).foregroundStyle(Color.orange.ink)
                         }
                     }
                 }
                 if step == 7 {
                     Section {
                         Label("Connected. Strøm+ reads the battery and can send charging times to the car.", systemImage: "checkmark.seal.fill")
-                            .foregroundStyle(Theme.saving)
+                            .foregroundStyle(Theme.saving.ink)
                         Button("Done") { dismiss() }.font(.headline)
                     }
                 }
                 if let error {
-                    Section { Text(error).font(.footnote).foregroundStyle(.red) }
+                    Section { Text(error).font(.footnote).foregroundStyle(Color.red.ink) }
                 }
                 if link.hasKey {
                     Section {
@@ -145,7 +145,7 @@ struct TeslaConnectView: View {
                 field("Allowed redirect URI", link.redirectURI)
                 Text("OAuth grant type: **Authorization Code and Machine-to-Machine**. Scopes: **Vehicle Information**, **Vehicle Location**, **Vehicle Charging Management**.")
                 Text("Tesla may ask for billing details. One car's use (reading the battery, a charging time a day) normally stays within Tesla's monthly free allowance, and the dashboard lets you cap spending.")
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color.muted)
             }
             .font(.footnote)
             Button { openURL(URL(string: "https://developer.tesla.com/dashboard")!) } label: {
@@ -167,7 +167,7 @@ struct TeslaConnectView: View {
     private func field(_ label: LocalizedStringKey, _ value: String) -> some View {
         HStack {
             VStack(alignment: .leading, spacing: 1) {
-                Text(label).font(.caption).foregroundStyle(.secondary)
+                Text(label).font(.caption).foregroundStyle(Color.muted)
                 Text(value).font(.footnote.monospaced()).textSelection(.enabled)
             }
             Spacer()
@@ -181,9 +181,9 @@ struct TeslaConnectView: View {
         Section {
             HStack(spacing: 10) {
                 Image(systemName: step > n ? "checkmark.circle.fill" : "\(n).circle")
-                    .foregroundStyle(step > n ? Theme.saving : (step == n ? Color.accentColor : .secondary))
+                    .foregroundStyle(step > n ? Theme.saving : (step == n ? Color.accentColor : Color.muted))
                     .font(.title3)
-                Text(title).font(.headline).foregroundStyle(step >= n ? .primary : .secondary)
+                Text(title).font(.headline).foregroundStyle(step >= n ? Color.primary : Color.muted)
             }
             if step == n || (n == 1 && !link.registered) { content() }
         }
