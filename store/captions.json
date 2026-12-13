@@ -48,8 +48,8 @@
       "Ready by the time you leave"
     ],
     "11-smarthome": [
-      "Starts by itself in the cheap hour",
-      "With Home Assistant or evcc"
+      "Works with Home Assistant and evcc",
+      "Starts machines and the car in the cheap hour"
     ]
   },
   "da": {
@@ -91,8 +91,8 @@
       "Klar når du skal afsted"
     ],
     "11-smarthome": [
-      "Starter selv i den billige time",
-      "Med Home Assistant eller evcc"
+      "Virker med Home Assistant og evcc",
+      "Starter maskiner og elbil i den billige time"
     ]
   }
 }
