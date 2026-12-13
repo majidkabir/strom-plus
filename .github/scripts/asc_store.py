@@ -74,7 +74,8 @@ def status():
 
 
 def locales():
-    return sorted(d for d in os.listdir(STORE) if os.path.isdir(os.path.join(STORE, d)) and d != "review")
+    """Folders that hold a listing (name.txt), not the art and page folders next to them."""
+    return sorted(d for d in os.listdir(STORE) if os.path.exists(os.path.join(STORE, d, "name.txt")))
 
 
 def version(a):
