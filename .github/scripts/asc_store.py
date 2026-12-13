@@ -403,6 +403,8 @@ def cpp():
     root = os.path.join(STORE, "cpp")
     pages = {p["attributes"]["name"]: p for p in get_all(f"/apps/{a['id']}/appCustomProductPages")}
     for slug in sorted(os.listdir(root)):
+        if not os.path.exists(os.path.join(root, slug, "page.json")):
+            continue
         cfg = json.load(open(os.path.join(root, slug, "page.json"), encoding="utf-8"))
         texts = cfg["promotionalText"]
         page = pages.get(cfg["name"])
