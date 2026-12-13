@@ -35,6 +35,9 @@ jobs:
           tail -16 /tmp/pick.log | sed 's/^/::notice::/'
           mkdir -p /tmp/out && cp /tmp/houses.json /tmp/out/
           python3 -c "import json;h=json.load(open('/tmp/houses.json'));print('::notice::',len(h),'houses picked')"
+      - name: Probe services
+        if: env.DATAFORSYNINGEN_TOKEN != ''
+        run: research/roof/probe.sh
       - name: Read roofs
         if: env.DATAFORSYNINGEN_TOKEN != ''
         run: |
