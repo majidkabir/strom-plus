@@ -1,0 +1,11 @@
+{
+ "IPHONE": {
+  "supportsVoiceover": true,
+  "supportsLargerText": true,
+  "supportsDarkInterface": true,
+  "supportsSufficientContrast": true,
+  "supportsReducedMotion": true,
+  "supportsDifferentiateWithoutColorAlone": false,
+  "supportsVoiceControl": false
+ }
+}
