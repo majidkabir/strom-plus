@@ -21,7 +21,7 @@ extension Color {
             let bg = dark ? Ink.luminance(UIColor(red: 0.173, green: 0.173, blue: 0.180, alpha: 1))
                           : Ink.luminance(UIColor(red: 0.949, green: 0.949, blue: 0.969, alpha: 1))
             var c = UIColor(hue: h, saturation: s, brightness: b, alpha: 1)
-            for _ in 0..<60 where Ink.contrast(Ink.luminance(c), bg) < 4.6 {
+            for _ in 0..<60 where Ink.contrast(Ink.luminance(c), bg) < 5.0 {
                 if dark {
                     if b < 1 { b = min(1, b + 0.02) } else { s = max(0, s - 0.03) }
                 } else {
