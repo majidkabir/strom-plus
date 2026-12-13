@@ -42,6 +42,14 @@
     "8-solar-directions": [
       "Which way should panels face?",
       "Also with panels facing several ways"
+    ],
+    "3-car": [
+      "Charge the car in the cheapest hours",
+      "Ready by the time you leave"
+    ],
+    "11-smarthome": [
+      "Starts by itself in the cheap hour",
+      "With Home Assistant or evcc"
     ]
   },
   "da": {
@@ -77,6 +85,14 @@
     "8-solar-directions": [
       "Hvilken vej skal panelerne vende?",
       "Også med paneler mod flere sider"
+    ],
+    "3-car": [
+      "Lad elbilen i de billigste timer",
+      "Klar når du skal afsted"
+    ],
+    "11-smarthome": [
+      "Starter selv i den billige time",
+      "Med Home Assistant eller evcc"
     ]
   }
 }

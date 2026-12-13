@@ -5,7 +5,11 @@
                               price free, Denmark only) to the app and its 1.0 version, attaches the newest build
   asc_store.py screenshots  → replaces the version's iPhone 6.9" screenshots with store/<locale>/screenshots/*.png
   asc_store.py previews     → replaces the version's iPhone 6.9" app previews with store/<locale>/previews/*.mp4
-  asc_store.py submit       → submits the version for App Review (only when asked)
+  asc_store.py event        → creates or updates the In-App Event in store/event/ (texts, schedule, art)
+  asc_store.py nominate     → sends the featuring nomination in store/nomination.json (once per name)
+  asc_store.py accessibility → publishes the Accessibility Nutrition Label in store/accessibility.json
+  asc_store.py cpp          → creates or updates the custom product pages in store/cpp/<page>/
+  asc_store.py submit       → submits the version for App Review, with the event and custom product pages that are ready
 """
 import hashlib
 import json
@@ -282,14 +286,175 @@ def previews():
         note(f"{loc}: {len(files)} previews")
 
 
+def upload(data, ops):
+    for op in ops:
+        chunk = data[op["offset"]:op["offset"] + op["length"]]
+        req = urllib.request.Request(op["url"], data=chunk, method=op["method"],
+                                     headers={h["name"]: h["value"] for h in op["requestHeaders"]})
+        urllib.request.urlopen(req).read()
+
+
+def rel(kind, id_):
+    return {"data": {"type": kind, "id": id_}}
+
+
+def event():
+    """The In-App Event: one per referenceName, editable while a draft (or rejected)."""
+    folder = os.path.join(STORE, "event")
+    cfg = json.load(open(os.path.join(folder, "event.json"), encoding="utf-8"))
+    a = app()
+    sched = [{"territories": cfg["territories"], "publishStart": cfg["publishStart"],
+              "eventStart": cfg["eventStart"], "eventEnd": cfg["eventEnd"]}]
+    attrs = {k: cfg[k] for k in ("badge", "purchaseRequirement", "primaryLocale", "priority", "purpose")}
+    attrs["territorySchedules"] = sched
+    ev = next((e for e in get_all(f"/apps/{a['id']}/appEvents") if e["attributes"]["referenceName"] == cfg["referenceName"]), None)
+    if ev is None:
+        ev = call("POST", "/appEvents", {"data": {"type": "appEvents", "attributes": {"referenceName": cfg["referenceName"], **attrs},
+                                                  "relationships": {"app": rel("apps", a["id"])}}})["data"]
+    elif ev["attributes"]["eventState"] in ("DRAFT", "READY_FOR_REVIEW", "REJECTED"):
+        call("PATCH", f"/appEvents/{ev['id']}", {"data": {"type": "appEvents", "id": ev["id"], "attributes": attrs}})
+    else:
+        note(f"Event is {ev['attributes']['eventState']}: not changed")
+        return
+    locs = {l["attributes"]["locale"]: l for l in get_all(f"/appEvents/{ev['id']}/localizations")}
+    for loc, texts in cfg["localizations"].items():
+        if loc in locs:
+            l = locs[loc]
+            call("PATCH", f"/appEventLocalizations/{l['id']}", {"data": {"type": "appEventLocalizations", "id": l["id"], "attributes": texts}})
+        else:
+            l = call("POST", "/appEventLocalizations", {"data": {"type": "appEventLocalizations", "attributes": {"locale": loc, **texts},
+                                                                 "relationships": {"appEvent": rel("appEvents", ev["id"])}}})["data"]
+        for old in get_all(f"/appEventLocalizations/{l['id']}/appEventScreenshots"):
+            call("DELETE", f"/appEventScreenshots/{old['id']}")
+        for kind, name in (("EVENT_CARD", cfg["card"]), ("EVENT_DETAILS_PAGE", cfg["details"])):
+            data = open(os.path.join(folder, name), "rb").read()
+            shot = call("POST", "/appEventScreenshots", {"data": {"type": "appEventScreenshots",
+                                                                  "attributes": {"fileName": name, "fileSize": len(data), "appEventAssetType": kind},
+                                                                  "relationships": {"appEventLocalization": rel("appEventLocalizations", l["id"])}}})["data"]
+            upload(data, shot["attributes"]["uploadOperations"])
+            call("PATCH", f"/appEventScreenshots/{shot['id']}", {"data": {"type": "appEventScreenshots", "id": shot["id"], "attributes": {"uploaded": True}}})
+        note(f"Event {loc}: texts and art")
+    state = call("GET", f"/appEvents/{ev['id']}")["data"]["attributes"]["eventState"]
+    note(f"Event {ev['id']}: {state}")
+
+
+def nominate():
+    cfg = json.load(open(os.path.join(STORE, "nomination.json"), encoding="utf-8"))
+    a = app()
+    for st in ("DRAFT", "SUBMITTED"):
+        for n in get_all(f"/nominations?filter[state]={st}&filter[relatedApps]={a['id']}"):
+            if n["attributes"]["name"] == cfg["name"]:
+                note(f"Nomination already {st}: {n['id']}")
+                return
+    attrs = {k: cfg[k] for k in ("type", "name", "description", "notes", "publishStartDate", "deviceFamilies", "locales",
+                                 "supplementalMaterialsUris", "hasInAppEvents")}
+    attrs["submitted"] = True
+    rels = {"relatedApps": {"data": [{"type": "apps", "id": a["id"]}]},
+            "supportedTerritories": {"data": [{"type": "territories", "id": t} for t in cfg["territories"]]}}
+    if cfg.get("hasInAppEvents"):
+        evs = [e for e in get_all(f"/apps/{a['id']}/appEvents") if e["attributes"]["eventState"] not in ("PAST", "ARCHIVED")]
+        if evs:
+            rels["inAppEvents"] = {"data": [{"type": "appEvents", "id": e["id"]} for e in evs]}
+    n = call("POST", "/nominations", {"data": {"type": "nominations", "attributes": attrs, "relationships": rels}})["data"]
+    note(f"Nomination sent: {n['id']} ({n['attributes'].get('state')})")
+
+
+def accessibility():
+    cfg = json.load(open(os.path.join(STORE, "accessibility.json"), encoding="utf-8"))
+    a = app()
+    for fam, flags in cfg.items():
+        decl = next((d for d in get_all(f"/apps/{a['id']}/accessibilityDeclarations")
+                     if d["attributes"]["deviceFamily"] == fam and d["attributes"]["state"] == "DRAFT"), None)
+        if decl is None:
+            decl = call("POST", "/accessibilityDeclarations", {"data": {"type": "accessibilityDeclarations",
+                                                                        "attributes": {"deviceFamily": fam, **flags},
+                                                                        "relationships": {"app": rel("apps", a["id"])}}})["data"]
+        else:
+            call("PATCH", f"/accessibilityDeclarations/{decl['id']}", {"data": {"type": "accessibilityDeclarations", "id": decl["id"], "attributes": flags}})
+        call("PATCH", f"/accessibilityDeclarations/{decl['id']}", {"data": {"type": "accessibilityDeclarations", "id": decl["id"], "attributes": {"publish": True}}})
+        on = [k[8:] for k, v in flags.items() if v]
+        note(f"Accessibility {fam} published: {', '.join(on)}")
+
+
+def cpp_shots(loc_id, folder):
+    files = sorted(f for f in os.listdir(folder) if f.endswith(".png"))
+    sets = get_all(f"/appCustomProductPageLocalizations/{loc_id}/appScreenshotSets")
+    s = next((x for x in sets if x["attributes"]["screenshotDisplayType"] == "APP_IPHONE_67"), None)
+    if s:
+        for shot in get_all(f"/appScreenshotSets/{s['id']}/appScreenshots"):
+            call("DELETE", f"/appScreenshots/{shot['id']}")
+    else:
+        s = call("POST", "/appScreenshotSets", {"data": {"type": "appScreenshotSets", "attributes": {"screenshotDisplayType": "APP_IPHONE_67"},
+                                                         "relationships": {"appCustomProductPageLocalization": rel("appCustomProductPageLocalizations", loc_id)}}})["data"]
+    for f in files:
+        data = open(os.path.join(folder, f), "rb").read()
+        shot = call("POST", "/appScreenshots", {"data": {"type": "appScreenshots", "attributes": {"fileName": f, "fileSize": len(data)},
+                                                          "relationships": {"appScreenshotSet": rel("appScreenshotSets", s["id"])}}})["data"]
+        upload(data, shot["attributes"]["uploadOperations"])
+        call("PATCH", f"/appScreenshots/{shot['id']}", {"data": {"type": "appScreenshots", "id": shot["id"], "attributes": {
+            "uploaded": True, "sourceFileChecksum": hashlib.md5(data).hexdigest()}}})
+    return len(files)
+
+
+def cpp():
+    """Custom product pages: store/cpp/<page>/page.json {name, promotionalText: {locale: text}} and
+    store/cpp/<page>/<locale>/*.png. Links come out as the product page URL with ?ppid=<page id>."""
+    a = app()
+    root = os.path.join(STORE, "cpp")
+    pages = {p["attributes"]["name"]: p for p in get_all(f"/apps/{a['id']}/appCustomProductPages")}
+    for slug in sorted(os.listdir(root)):
+        cfg = json.load(open(os.path.join(root, slug, "page.json"), encoding="utf-8"))
+        texts = cfg["promotionalText"]
+        page = pages.get(cfg["name"])
+        if page is None:
+            inc = [{"type": "appCustomProductPageVersions", "id": "${v}", "relationships": {"appCustomProductPageLocalizations": {
+                "data": [{"type": "appCustomProductPageLocalizations", "id": "${%s}" % loc} for loc in texts]}}}]
+            inc += [{"type": "appCustomProductPageLocalizations", "id": "${%s}" % loc,
+                     "attributes": {"locale": loc, "promotionalText": t}} for loc, t in texts.items()]
+            page = call("POST", "/appCustomProductPages", {"data": {"type": "appCustomProductPages", "attributes": {"name": cfg["name"]},
+                                                                    "relationships": {"app": rel("apps", a["id"]),
+                                                                                      "appCustomProductPageVersions": {"data": [{"type": "appCustomProductPageVersions", "id": "${v}"}]}}},
+                                                           "included": inc})["data"]
+        vers = get_all(f"/appCustomProductPages/{page['id']}/appCustomProductPageVersions")
+        v = next((x for x in vers if x["attributes"]["state"] in ("PREPARE_FOR_SUBMISSION", "REJECTED")), None)
+        if v is None:
+            note(f"{cfg['name']}: no editable version ({', '.join(x['attributes']['state'] for x in vers)})")
+            continue
+        locs = {l["attributes"]["locale"]: l for l in get_all(f"/appCustomProductPageVersions/{v['id']}/appCustomProductPageLocalizations")}
+        for loc, t in texts.items():
+            if loc in locs:
+                l = locs[loc]
+                call("PATCH", f"/appCustomProductPageLocalizations/{l['id']}", {"data": {"type": "appCustomProductPageLocalizations", "id": l["id"],
+                                                                                          "attributes": {"promotionalText": t}}})
+            else:
+                l = call("POST", "/appCustomProductPageLocalizations", {"data": {"type": "appCustomProductPageLocalizations",
+                                                                                 "attributes": {"locale": loc, "promotionalText": t},
+                                                                                 "relationships": {"appCustomProductPageVersion": rel("appCustomProductPageVersions", v["id"])}}})["data"]
+            n = cpp_shots(l["id"], os.path.join(root, slug, loc))
+            note(f"{cfg['name']} {loc}: {n} screenshots, ppid={page['id']}")
+
+
 def submit():
     a = app()
     v = version(a)
     sub = call("POST", "/reviewSubmissions", {"data": {"type": "reviewSubmissions", "attributes": {"platform": "IOS"},
                                                         "relationships": {"app": {"data": {"type": "apps", "id": a["id"]}}}}})["data"]
-    call("POST", "/reviewSubmissionItems", {"data": {"type": "reviewSubmissionItems", "relationships": {
-        "reviewSubmission": {"data": {"type": "reviewSubmissions", "id": sub["id"]}},
-        "appStoreVersion": {"data": {"type": "appStoreVersions", "id": v["id"]}}}}})
+    item = lambda key, kind, id_: call("POST", "/reviewSubmissionItems", {"data": {"type": "reviewSubmissionItems", "relationships": {
+        "reviewSubmission": rel("reviewSubmissions", sub["id"]), key: rel(kind, id_)}}})
+    item("appStoreVersion", "appStoreVersions", v["id"])
+    for e in get_all(f"/apps/{a['id']}/appEvents"):
+        if e["attributes"]["eventState"] in ("DRAFT", "READY_FOR_REVIEW", "REJECTED"):
+            try:
+                item("appEvent", "appEvents", e["id"]); note(f"Event {e['attributes']['referenceName']} added")
+            except Exception as ex:  # noqa: BLE001
+                note(f"Event not added: {ex}")
+    for p in get_all(f"/apps/{a['id']}/appCustomProductPages"):
+        for cv in get_all(f"/appCustomProductPages/{p['id']}/appCustomProductPageVersions"):
+            if cv["attributes"]["state"] in ("PREPARE_FOR_SUBMISSION", "READY_FOR_REVIEW", "REJECTED"):
+                try:
+                    item("appCustomProductPageVersion", "appCustomProductPageVersions", cv["id"]); note(f"Page {p['attributes']['name']} added")
+                except Exception as ex:  # noqa: BLE001
+                    note(f"Page not added: {ex}")
     call("PATCH", f"/reviewSubmissions/{sub['id']}", {"data": {"type": "reviewSubmissions", "id": sub["id"],
                                                                "attributes": {"submitted": True}}})
     note(f"Version {VERSION} submitted for App Review")
@@ -298,7 +463,8 @@ def submit():
 if __name__ == "__main__":
     try:
         {"status": status, "apply": apply, "screenshots": screenshots, "previews": previews,
-         "submit": submit}[sys.argv[1]]()
+         "submit": submit, "event": event, "nominate": nominate, "accessibility": accessibility,
+         "cpp": cpp}[sys.argv[1]]()
     except Exception as e:  # noqa: BLE001 - show every failure as an annotation
         import traceback
         where = traceback.extract_tb(e.__traceback__)[-1]

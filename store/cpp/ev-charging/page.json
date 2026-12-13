@@ -1,0 +1,14 @@
+{
+ "name": "EV charging",
+ "shots": [
+  "3-car",
+  "2-plan",
+  "11-smarthome",
+  "1-now",
+  "4-usage"
+ ],
+ "promotionalText": {
+  "en-GB": "Charge your EV in the cheapest hours. Strøm+ plans it from tomorrow's prices and can start it by itself with Tesla, evcc or Home Assistant.",
+  "da": "Lad elbilen i de billigste timer. Strøm+ planlægger ud fra morgendagens priser og kan selv starte den med Tesla, evcc eller Home Assistant."
+ }
+}
