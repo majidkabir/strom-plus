@@ -12,7 +12,7 @@ for u in \
   "https://api.dataforsyningen.dk/wms/dhm?service=WMS&request=GetCapabilities" ; do
   code=$(curl -s -o /tmp/p.txt -w '%{http_code}' "$u&token=$DATAFORSYNINGEN_TOKEN")
   echo "::notice::$code ${u%%\?*} $(head -c 160 /tmp/p.txt | tr -d '\n' | tr -s ' ')"
-  case "$code" in 200) grep -o '<[a-z:]*[Nn]ame>[^<]*</[a-z:]*[Nn]ame>' /tmp/p.txt | head -40 | tr '\n' ' ' | cut -c1-900 | sed 's/^/::notice::names /';; esac
+  case "$code" in 200) grep -o '<[a-z:]*[Nn]ame>[^<]*</[a-z:]*[Nn]ame>' /tmp/p.txt | head -40 | tr '\n' ' ' | cut -c1-900 >> /tmp/names.txt;; esac
 done
 code=$(curl -s -o /tmp/p.txt -w '%{http_code}' -H "Authorization: Bearer $DATAFORSYNINGEN_TOKEN" https://download.dataforsyningen.dk/processes)
 echo "::notice::$code download processes $(python3 -c "
