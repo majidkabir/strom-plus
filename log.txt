@@ -1,0 +1,127 @@
+WCS coverages: ['DTM', 'dhm_terraen', 'dhm_overflade']
+{"address": "Kløckersvej 8B, 2820 Gentofte", "panels_total": 31, "gable_check": {"az_diff": 179, "tilt_diff": 0.3}, "error": null}
+{"address": "Bregnevej 14, 2820 Gentofte", "panels_total": 11, "gable_check": {"az_diff": 180, "tilt_diff": 0.2}, "error": null}
+{"address": "Gentoftegade 67, 2820 Gentofte", "panels_total": 16, "gable_check": {"az_diff": 180, "tilt_diff": 0.4}, "error": null}
+{"address": "Skolevej 18, 2820 Gentofte", "panels_total": 9, "gable_check": {"az_diff": 178, "tilt_diff": 0.8}, "error": null}
+{"address": "H.A. Clausens Vej 22, 2820 Gentofte", "panels_total": 13, "gable_check": {"az_diff": 89, "tilt_diff": 18.9}, "error": null}
+{"address": "Kløckersvej 11, 2820 Gentofte", "panels_total": 15, "gable_check": {"az_diff": 180, "tilt_diff": 0.1}, "error": null}
+{"address": "Kløckersvej 18, 2820 Gentofte", "panels_total": 26, "gable_check": {"az_diff": 92, "tilt_diff": 37.5}, "error": null}
+{"address": "Høeghsmindevej 50, 2820 Gentofte", "panels_total": 49, "gable_check": {"az_diff": 179, "tilt_diff": 0.4}, "error": null}
+{"address": "Bregnevej 20, 2820 Gentofte", "panels_total": 2, "gable_check": null, "error": null}
+{"address": "Caroline Amalie Vej 62, 2800 Kongens Lyngby", "panels_total": 32, "gable_check": {"az_diff": 180, "tilt_diff": 6.9}, "error": null}
+{"address": "Gammel Bagsværdvej 14A, 2800 Kongens Lyngby", "panels_total": 41, "gable_check": {"az_diff": 180, "tilt_diff": 0.1}, "error": null}
+{"address": "Sophus Schandorphs Vej 2, 2800 Kongens Lyngby", "panels_total": 26, "gable_check": {"az_diff": 179, "tilt_diff": 0.0}, "error": null}
+{"address": "Borgevej 32A, 2800 Kongens Lyngby", "panels_total": 52, "gable_check": {"az_diff": 180, "tilt_diff": 0.2}, "error": null}
+{"address": "Skovbrynet 34, 2800 Kongens Lyngby", "panels_total": 23, "gable_check": {"az_diff": 180, "tilt_diff": 0.5}, "error": null}
+{"address": "Sophus Schandorphs Vej 17, 2800 Kongens Lyngby", "panels_total": 16, "gable_check": {"az_diff": 91, "tilt_diff": 3.9}, "error": null}
+{"address": "Agnesvej 2, 2800 Kongens Lyngby", "panels_total": 35, "gable_check": {"az_diff": 180, "tilt_diff": 0.5}, "error": null}
+{"address": "Fuglevadsvej 26, 2800 Kongens Lyngby", "panels_total": 23, "gable_check": {"az_diff": 180, "tilt_diff": 0.2}, "error": null}
+{"address": "Bagsværdvej 66, 2800 Kongens Lyngby", "panels_total": 40, "gable_check": {"az_diff": 180, "tilt_diff": 0.4}, "error": null}
+{"address": "Sankt Clara Vej 54, 4000 Roskilde", "panels_total": 14, "gable_check": null, "error": null}
+{"address": "Lysevangsvej 14, 4000 Roskilde", "panels_total": 17, "gable_check": {"az_diff": 180, "tilt_diff": 0.1}, "error": null}
+{"address": "Bøgevej 48, 4000 Roskilde", "panels_total": 20, "gable_check": {"az_diff": 179, "tilt_diff": 0.2}, "error": null}
+{"address": "Møllehusvej 76, 4000 Roskilde", "panels_total": 6, "gable_check": {"az_diff": 91, "tilt_diff": 1.6}, "error": null}
+{"address": "Klintevej 1, 4000 Roskilde", "panels_total": 21, "gable_check": {"az_diff": 180, "tilt_diff": 0.5}, "error": null}
+{"address": "Provstevænget 5, 4000 Roskilde", "panels_total": 32, "gable_check": null, "error": null}
+{"address": "Elmevej 31A, 4000 Roskilde", "panels_total": 28, "gable_check": {"az_diff": 180, "tilt_diff": 0.4}, "error": null}
+{"address": "Elmevej 30, 4000 Roskilde", "panels_total": 32, "gable_check": {"az_diff": 180, "tilt_diff": 0.7}, "error": null}
+{"address": "Ny Østergade 18, 4000 Roskilde", "panels_total": 14, "gable_check": {"az_diff": 89, "tilt_diff": 2.4}, "error": null}
+{"address": "Ingemannsvej 34, 4600 Køge", "panels_total": 67, "gable_check": {"az_diff": 180, "tilt_diff": 0.1}, "error": null}
+{"address": "Blåhøjvej 2, 4600 Køge", "panels_total": 49, "gable_check": null, "error": null}
+{"address": "Ølbyvej 34, 4600 Køge", "panels_total": 28, "gable_check": {"az_diff": 180, "tilt_diff": 0.6}, "error": null}
+{"address": "Dybvadvej 12, 4600 Køge", "panels_total": 36, "gable_check": {"az_diff": 180, "tilt_diff": 0.3}, "error": null}
+{"address": "Gennervej 6, 4600 Køge", "panels_total": 43, "gable_check": {"az_diff": 179, "tilt_diff": 0.2}, "error": null}
+{"address": "Zoffmannsvej 53, 4600 Køge", "panels_total": 41, "gable_check": {"az_diff": 90, "tilt_diff": 3.7}, "error": null}
+{"address": "Søndre Alle 8, 4600 Køge", "panels_total": 11, "gable_check": {"az_diff": 95, "tilt_diff": 2.4}, "error": null}
+{"address": "Åvænget 6, 4600 Køge", "panels_total": 22, "gable_check": {"az_diff": 180, "tilt_diff": 0.2}, "error": null}
+{"address": "Zoffmannsvej 47, 4600 Køge", "panels_total": 20, "gable_check": {"az_diff": 180, "tilt_diff": 0.1}, "error": null}
+{"address": "Skolegade 11, 4300 Holbæk", "panels_total": 34, "gable_check": {"az_diff": 180, "tilt_diff": 0.2}, "error": null}
+{"address": "Gasværksvej 5, 4300 Holbæk", "panels_total": 13, "gable_check": {"az_diff": 180, "tilt_diff": 0.1}, "error": null}
+{"address": "Marievej 68, 4300 Holbæk", "panels_total": 19, "gable_check": {"az_diff": 180, "tilt_diff": 0.5}, "error": null}
+{"address": "Hegnet 24, 4300 Holbæk", "panels_total": 18, "gable_check": {"az_diff": 179, "tilt_diff": 0.3}, "error": null}
+{"address": "Munkholmvej 37, 4300 Holbæk", "panels_total": 39, "gable_check": {"az_diff": 180, "tilt_diff": 0.3}, "error": null}
+{"address": "Bakken 12, 4300 Holbæk", "panels_total": 60, "gable_check": {"az_diff": 180, "tilt_diff": 0.0}, "error": null}
+{"address": "Peder Billesvej 84, 4300 Holbæk", "panels_total": 50, "gable_check": {"az_diff": 180, "tilt_diff": 0.8}, "error": null}
+{"address": "Barsebæk 26, 4300 Holbæk", "panels_total": 61, "gable_check": {"az_diff": 179, "tilt_diff": 0.5}, "error": null}
+{"address": "Peder Billesvej 130, 4300 Holbæk", "panels_total": 61, "gable_check": null, "error": null}
+{"address": "Rugårdsvej 90, 5000 Odense C", "panels_total": 39, "gable_check": {"az_diff": 180, "tilt_diff": 0.1}, "error": null}
+{"address": "Sommervej 2, 5250 Odense SV", "panels_total": 13, "gable_check": {"az_diff": 180, "tilt_diff": 2.1}, "error": null}
+{"address": "Bragesvej 22, 5200 Odense V", "panels_total": 21, "gable_check": {"az_diff": 180, "tilt_diff": 0.0}, "error": null}
+{"address": "Møllemarksvej 40, 5200 Odense V", "panels_total": 34, "gable_check": {"az_diff": 180, "tilt_diff": 0.0}, "error": null}
+{"address": "Solskinshøjen 6, 5250 Odense SV", "panels_total": 16, "gable_check": {"az_diff": 180, "tilt_diff": 0.0}, "error": null}
+{"address": "Bragesvej 23, 5200 Odense V", "panels_total": 5, "gable_check": {"az_diff": 180, "tilt_diff": 0.0}, "error": null}
+{"address": "Møllemarksvej 36, 5200 Odense V", "panels_total": 67, "gable_check": {"az_diff": 179, "tilt_diff": 0.0}, "error": null}
+{"address": "Bragesvej 26, 5200 Odense V", "panels_total": 40, "gable_check": {"az_diff": 180, "tilt_diff": 0.8}, "error": null}
+{"address": "Thomas Overskous Vej 32, 5000 Odense C", "panels_total": 29, "gable_check": {"az_diff": 180, "tilt_diff": 0.0}, "error": null}
+{"address": "Sankt Jørgens Vej 5, 5700 Svendborg", "panels_total": 31, "gable_check": {"az_diff": 180, "tilt_diff": 0.3}, "error": null}
+{"address": "Strandvej 82, 5700 Svendborg", "panels_total": 24, "gable_check": {"az_diff": 180, "tilt_diff": 0.3}, "error": null}
+{"address": "Bruuns Alle 4, 5700 Svendborg", "panels_total": 48, "gable_check": {"az_diff": 180, "tilt_diff": 0.2}, "error": null}
+{"address": "Brydegårdsvej 14, 5700 Svendborg", "panels_total": 9, "gable_check": {"az_diff": 180, "tilt_diff": 0.1}, "error": null}
+{"address": "Johan Lundbyes Vej 11, 5700 Svendborg", "panels_total": 39, "gable_check": {"az_diff": 180, "tilt_diff": 0.3}, "error": null}
+{"address": "Niels Juels Vej 8, 5700 Svendborg", "panels_total": 20, "gable_check": {"az_diff": 180, "tilt_diff": 0.1}, "error": null}
+{"address": "Struebjerg 14, 5700 Svendborg", "panels_total": 29, "gable_check": {"az_diff": 179, "tilt_diff": 4.2}, "error": null}
+{"address": "Dronningemaen 76, 5700 Svendborg", "panels_total": 30, "gable_check": {"az_diff": 180, "tilt_diff": 0.4}, "error": null}
+{"address": "Johan Lundbyes Vej 9, 5700 Svendborg", "panels_total": 32, "gable_check": {"az_diff": 180, "tilt_diff": 0.2}, "error": null}
+{"address": "Skovparken 12, 8240 Risskov", "panels_total": 18, "gable_check": null, "error": null}
+{"address": "Bynkevej 3A, 8240 Risskov", "panels_total": 56, "gable_check": {"az_diff": 180, "tilt_diff": 0.2}, "error": null}
+{"address": "Spergelvej 3, 8240 Risskov", "panels_total": 46, "gable_check": {"az_diff": 180, "tilt_diff": 0.1}, "error": null}
+{"address": "Voldbjergvej 6, 8240 Risskov", "panels_total": 16, "gable_check": {"az_diff": 180, "tilt_diff": 0.3}, "error": null}
+{"address": "Højrisvej 22, 8240 Risskov", "panels_total": 37, "gable_check": null, "error": null}
+{"address": "Bynkevej 10, 8240 Risskov", "panels_total": 37, "gable_check": {"az_diff": 180, "tilt_diff": 0.4}, "error": null}
+{"address": "Lystrupvej 40B, 8240 Risskov", "panels_total": 39, "gable_check": {"az_diff": 180, "tilt_diff": 0.1}, "error": null}
+{"address": "Skovparken 14, 8240 Risskov", "panels_total": 17, "gable_check": null, "error": null}
+{"address": "Skovparken 10, 8240 Risskov", "panels_total": 19, "gable_check": null, "error": null}
+{"address": "Strandgade 10A, 7100 Vejle", "panels_total": 12, "gable_check": {"az_diff": 179, "tilt_diff": 0.1}, "error": null}
+{"address": "Østerbrogade 41, 7100 Vejle", "panels_total": 27, "gable_check": {"az_diff": 180, "tilt_diff": 0.5}, "error": null}
+{"address": "Fjordgade 8, 7100 Vejle", "panels_total": 6, "gable_check": {"az_diff": 180, "tilt_diff": 0.0}, "error": null}
+{"address": "Holmen 10, 7100 Vejle", "panels_total": 13, "gable_check": {"az_diff": 180, "tilt_diff": 0.5}, "error": null}
+{"address": "Skovvang 16, 7100 Vejle", "panels_total": 2, "gable_check": {"az_diff": 180, "tilt_diff": 0.3}, "error": null}
+{"address": "Langelinie 5, 7100 Vejle", "panels_total": 11, "gable_check": {"az_diff": 178, "tilt_diff": 0.0}, "error": null}
+{"address": "Strandgade 12, 7100 Vejle", "panels_total": 8, "gable_check": {"az_diff": 179, "tilt_diff": 1.5}, "error": null}
+{"address": "Skovvang 32, 7100 Vejle", "panels_total": 11, "gable_check": {"az_diff": 0, "tilt_diff": 23.4}, "error": null}
+{"address": "Jernbanegade 30, 7100 Vejle", "panels_total": 36, "gable_check": {"az_diff": 180, "tilt_diff": 0.3}, "error": null}
+{"address": "Nørre Alle 32, 7400 Herning", "panels_total": 45, "gable_check": {"az_diff": 180, "tilt_diff": 0.2}, "error": null}
+{"address": "Gammel Landevej 78, 7400 Herning", "panels_total": 33, "gable_check": {"az_diff": 180, "tilt_diff": 0.1}, "error": null}
+{"address": "Gammel Landevej 60, 7400 Herning", "panels_total": 12, "gable_check": {"az_diff": 179, "tilt_diff": 0.6}, "error": null}
+{"address": "Farvergårdvej 4, 7400 Herning", "panels_total": 12, "gable_check": {"az_diff": 180, "tilt_diff": 0.1}, "error": null}
+{"address": "Nørre Alle 40, 7400 Herning", "panels_total": 39, "gable_check": {"az_diff": 179, "tilt_diff": 0.0}, "error": null}
+{"address": "Grundtvigsvej 15, 7400 Herning", "panels_total": 28, "gable_check": null, "error": null}
+{"address": "Bellisvej 12, 7400 Herning", "panels_total": 70, "gable_check": {"az_diff": 180, "tilt_diff": 0.6}, "error": null}
+{"address": "Nørre Alle 27, 7400 Herning", "panels_total": 23, "gable_check": {"az_diff": 179, "tilt_diff": 0.2}, "error": null}
+{"address": "Nørregade 48, 7400 Herning", "panels_total": 22, "gable_check": null, "error": null}
+{"address": "Eriksensvej 9, 6710 Esbjerg V", "panels_total": 28, "gable_check": {"az_diff": 90, "tilt_diff": 0.0}, "error": null}
+{"address": "Solsortevej 6, 6705 Esbjerg Ø", "panels_total": 33, "gable_check": {"az_diff": 180, "tilt_diff": 0.1}, "error": null}
+{"address": "Holmestien 10, 6700 Esbjerg", "panels_total": 54, "gable_check": null, "error": null}
+{"address": "Kirsebærvej 2B, 6700 Esbjerg", "panels_total": 44, "gable_check": {"az_diff": 180, "tilt_diff": 0.3}, "error": null}
+{"address": "Kvaglundvej 15, 6705 Esbjerg Ø", "panels_total": 23, "gable_check": {"az_diff": 179, "tilt_diff": 0.1}, "error": null}
+{"address": "Højvangs Alle 44, 6700 Esbjerg", "panels_total": 46, "gable_check": null, "error": null}
+{"address": "Hybenvej 1, 6715 Esbjerg N", "panels_total": 16, "gable_check": {"az_diff": 180, "tilt_diff": 0.7}, "error": null}
+{"address": "Eriksensvej 49, 6710 Esbjerg V", "panels_total": 61, "gable_check": null, "error": null}
+{"address": "Enebærvej 18, 6715 Esbjerg N", "panels_total": 49, "gable_check": {"az_diff": 180, "tilt_diff": 0.2}, "error": null}
+{"address": "Bejsebakkevej 4, 9000 Aalborg", "panels_total": 7, "gable_check": {"az_diff": 180, "tilt_diff": 0.2}, "error": null}
+{"address": "Svalegårdsvej 13, 9000 Aalborg", "panels_total": 10, "gable_check": {"az_diff": 89, "tilt_diff": 2.7}, "error": null}
+{"address": "Strøybergsvej 64, 9000 Aalborg", "panels_total": 63, "gable_check": null, "error": null}
+{"address": "Klostermarken 44, 9000 Aalborg", "panels_total": 34, "gable_check": {"az_diff": 90, "tilt_diff": 1.2}, "error": null}
+{"address": "Hasserisvej 153, 9000 Aalborg", "panels_total": 40, "gable_check": {"az_diff": 179, "tilt_diff": 0.3}, "error": null}
+{"address": "Ole Kjærs Vej 13, 9000 Aalborg", "panels_total": 37, "gable_check": {"az_diff": 180, "tilt_diff": 0.8}, "error": null}
+{"address": "Hasserisgade 31, 9000 Aalborg", "panels_total": 10, "gable_check": {"az_diff": 180, "tilt_diff": 0.2}, "error": null}
+{"address": "Hasserisvej 104, 9000 Aalborg", "panels_total": 12, "gable_check": {"az_diff": 180, "tilt_diff": 0.2}, "error": null}
+{"address": "Platanvej 12, 9000 Aalborg", "panels_total": 47, "gable_check": {"az_diff": 179, "tilt_diff": 0.3}, "error": null}
+{"address": "Ahornvej 3, 7700 Thisted", "panels_total": 45, "gable_check": {"az_diff": 180, "tilt_diff": 0.3}, "error": null}
+{"address": "Solbakkevej 63, 7700 Thisted", "panels_total": 26, "gable_check": {"az_diff": 180, "tilt_diff": 0.2}, "error": null}
+{"address": "Mågevej 18, 7700 Thisted", "panels_total": 52, "gable_check": {"az_diff": 178, "tilt_diff": 0.4}, "error": null}
+{"address": "P. L. Halds Vej 33, 7700 Thisted", "panels_total": 41, "gable_check": {"az_diff": 179, "tilt_diff": 0.0}, "error": null}
+{"address": "Malthe Bruuns Vej 17, 7700 Thisted", "panels_total": 4, "gable_check": {"az_diff": 180, "tilt_diff": 0.2}, "error": null}
+{"address": "Birkevej 11, 7700 Thisted", "panels_total": 63, "gable_check": null, "error": null}
+{"address": "Baunevej 3, 7700 Thisted", "panels_total": 12, "gable_check": {"az_diff": 179, "tilt_diff": 0.1}, "error": null}
+{"address": "P. L. Halds Vej 75, 7700 Thisted", "panels_total": 49, "gable_check": {"az_diff": 180, "tilt_diff": 1.8}, "error": null}
+{"address": "Drosselvej 6, 7700 Thisted", "panels_total": 24, "gable_check": {"az_diff": 180, "tilt_diff": 0.4}, "error": null}
+{"address": "Louisenhøj 14, 3700 Rønne", "panels_total": 23, "gable_check": {"az_diff": 180, "tilt_diff": 0.3}, "error": null}
+{"address": "Kirsebærstien 11, 3700 Rønne", "panels_total": 49, "gable_check": {"az_diff": 180, "tilt_diff": 0.2}, "error": null}
+{"address": "Ydunsvej 21, 3700 Rønne", "panels_total": 23, "gable_check": {"az_diff": 180, "tilt_diff": 0.2}, "error": null}
+{"address": "Smallesund 109, 3700 Rønne", "panels_total": 39, "gable_check": null, "error": null}
+{"address": "Asavej 30, 3700 Rønne", "panels_total": 42, "gable_check": {"az_diff": 180, "tilt_diff": 0.1}, "error": null}
+{"address": "Kalmarvej 14, 3700 Rønne", "panels_total": 17, "gable_check": {"az_diff": 179, "tilt_diff": 0.0}, "error": null}
+{"address": "Svanekevej 11, 3700 Rønne", "panels_total": 22, "gable_check": null, "error": null}
+{"address": "Sveasvej 30, 3700 Rønne", "panels_total": 31, "gable_check": {"az_diff": 180, "tilt_diff": 0.1}, "error": null}
+{"address": "Drosselvangen 10, 3700 Rønne", "panels_total": 45, "gable_check": {"az_diff": 90, "tilt_diff": 3.0}, "error": null}

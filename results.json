@@ -1,0 +1,6416 @@
+[
+ {
+  "address": "Kløckersvej 8B, 2820 Gentofte",
+  "area": "Gentofte",
+  "lat": 55.746017,
+  "lon": 12.544838,
+  "footprint_m2": 195.1,
+  "osm_roof": {},
+  "sides": [
+   {
+    "tilt": 41.1,
+    "azimuth": 355,
+    "facing": "N",
+    "area_m2": 55.7,
+    "fit_rms_m": 0.016,
+    "panels": 13,
+    "kwp": 5.59
+   },
+   {
+    "tilt": 40.8,
+    "azimuth": 176,
+    "facing": "S",
+    "area_m2": 41.6,
+    "fit_rms_m": 0.023,
+    "panels": 12,
+    "kwp": 5.16
+   },
+   {
+    "tilt": 47.3,
+    "azimuth": 86,
+    "facing": "E",
+    "area_m2": 35.4,
+    "fit_rms_m": 0.021,
+    "panels": 7,
+    "kwp": 3.01
+   },
+   {
+    "tilt": 46.8,
+    "azimuth": 266,
+    "facing": "W",
+    "area_m2": 29.7,
+    "fit_rms_m": 0.014,
+    "panels": 6,
+    "kwp": 2.58
+   },
+   {
+    "tilt": 39.2,
+    "azimuth": 175,
+    "facing": "S",
+    "area_m2": 18.0,
+    "fit_rms_m": 0.024,
+    "panels": 2,
+    "kwp": 0.86
+   },
+   {
+    "tilt": 2.4,
+    "azimuth": null,
+    "facing": "flat",
+    "area_m2": 17.6,
+    "fit_rms_m": 0.024,
+    "panels": 4,
+    "kwp": 1.72
+   }
+  ],
+  "panels_total": 31,
+  "gable_check": {
+   "az_diff": 179,
+   "tilt_diff": 0.3
+  },
+  "google": null
+ },
+ {
+  "address": "Bregnevej 14, 2820 Gentofte",
+  "area": "Gentofte",
+  "lat": 55.744311,
+  "lon": 12.542068,
+  "footprint_m2": 93.2,
+  "osm_roof": {},
+  "sides": [
+   {
+    "tilt": 48.9,
+    "azimuth": 353,
+    "facing": "N",
+    "area_m2": 46.7,
+    "fit_rms_m": 0.016,
+    "panels": 14,
+    "kwp": 6.02
+   },
+   {
+    "tilt": 49.1,
+    "azimuth": 173,
+    "facing": "S",
+    "area_m2": 45.5,
+    "fit_rms_m": 0.037,
+    "panels": 10,
+    "kwp": 4.3
+   },
+   {
+    "tilt": 49.7,
+    "azimuth": 83,
+    "facing": "E",
+    "area_m2": 8.9,
+    "fit_rms_m": 0.044,
+    "panels": 1,
+    "kwp": 0.43
+   }
+  ],
+  "panels_total": 11,
+  "gable_check": {
+   "az_diff": 180,
+   "tilt_diff": 0.2
+  },
+  "google": null
+ },
+ {
+  "address": "Gentoftegade 67, 2820 Gentofte",
+  "area": "Gentofte",
+  "lat": 55.744246,
+  "lon": 12.541288,
+  "footprint_m2": 130.6,
+  "osm_roof": {},
+  "sides": [
+   {
+    "tilt": 42.8,
+    "azimuth": 358,
+    "facing": "N",
+    "area_m2": 52.4,
+    "fit_rms_m": 0.024,
+    "panels": 18,
+    "kwp": 7.74
+   },
+   {
+    "tilt": 43.2,
+    "azimuth": 178,
+    "facing": "S",
+    "area_m2": 51.3,
+    "fit_rms_m": 0.019,
+    "panels": 14,
+    "kwp": 6.02
+   },
+   {
+    "tilt": 6.4,
+    "azimuth": null,
+    "facing": "flat",
+    "area_m2": 10.9,
+    "fit_rms_m": 0.024,
+    "panels": 2,
+    "kwp": 0.86
+   }
+  ],
+  "panels_total": 16,
+  "gable_check": {
+   "az_diff": 180,
+   "tilt_diff": 0.4
+  },
+  "google": null
+ },
+ {
+  "address": "Skolevej 18, 2820 Gentofte",
+  "area": "Gentofte",
+  "lat": 55.74509,
+  "lon": 12.547479,
+  "footprint_m2": 101.0,
+  "osm_roof": {},
+  "sides": [
+   {
+    "tilt": 27.7,
+    "azimuth": 92,
+    "facing": "E",
+    "area_m2": 19.9,
+    "fit_rms_m": 0.028,
+    "panels": 4,
+    "kwp": 1.72
+   },
+   {
+    "tilt": 28.5,
+    "azimuth": 270,
+    "facing": "W",
+    "area_m2": 18.9,
+    "fit_rms_m": 0.036,
+    "panels": 3,
+    "kwp": 1.29
+   },
+   {
+    "tilt": 44.1,
+    "azimuth": 272,
+    "facing": "W",
+    "area_m2": 16.7,
+    "fit_rms_m": 0.034,
+    "panels": 2,
+    "kwp": 0.86
+   },
+   {
+    "tilt": 44.2,
+    "azimuth": 91,
+    "facing": "E",
+    "area_m2": 10.7,
+    "fit_rms_m": 0.032,
+    "panels": 0,
+    "kwp": 0.0
+   }
+  ],
+  "panels_total": 9,
+  "gable_check": {
+   "az_diff": 178,
+   "tilt_diff": 0.8
+  },
+  "google": null
+ },
+ {
+  "address": "H.A. Clausens Vej 22, 2820 Gentofte",
+  "area": "Gentofte",
+  "lat": 55.748959,
+  "lon": 12.545383,
+  "footprint_m2": 142.1,
+  "osm_roof": {},
+  "sides": [
+   {
+    "tilt": 44.8,
+    "azimuth": 136,
+    "facing": "SE",
+    "area_m2": 25.5,
+    "fit_rms_m": 0.027,
+    "panels": 4,
+    "kwp": 1.72
+   },
+   {
+    "tilt": 25.9,
+    "azimuth": 225,
+    "facing": "SW",
+    "area_m2": 16.2,
+    "fit_rms_m": 0.01,
+    "panels": 2,
+    "kwp": 0.86
+   },
+   {
+    "tilt": 44.7,
+    "azimuth": 315,
+    "facing": "NW",
+    "area_m2": 16.2,
+    "fit_rms_m": 0.022,
+    "panels": 2,
+    "kwp": 0.86
+   },
+   {
+    "tilt": 44.8,
+    "azimuth": 315,
+    "facing": "NW",
+    "area_m2": 14.9,
+    "fit_rms_m": 0.031,
+    "panels": 1,
+    "kwp": 0.43
+   },
+   {
+    "tilt": 48.0,
+    "azimuth": 46,
+    "facing": "NE",
+    "area_m2": 14.6,
+    "fit_rms_m": 0.039,
+    "panels": 2,
+    "kwp": 0.86
+   },
+   {
+    "tilt": 48.5,
+    "azimuth": 226,
+    "facing": "SW",
+    "area_m2": 13.0,
+    "fit_rms_m": 0.029,
+    "panels": 2,
+    "kwp": 0.86
+   }
+  ],
+  "panels_total": 13,
+  "gable_check": {
+   "az_diff": 89,
+   "tilt_diff": 18.9
+  },
+  "google": null
+ },
+ {
+  "address": "Kløckersvej 11, 2820 Gentofte",
+  "area": "Gentofte",
+  "lat": 55.746577,
+  "lon": 12.546066,
+  "footprint_m2": 119.1,
+  "osm_roof": {},
+  "sides": [
+   {
+    "tilt": 51.7,
+    "azimuth": 7,
+    "facing": "N",
+    "area_m2": 60.4,
+    "fit_rms_m": 0.027,
+    "panels": 13,
+    "kwp": 5.59
+   },
+   {
+    "tilt": 51.6,
+    "azimuth": 187,
+    "facing": "S",
+    "area_m2": 58.2,
+    "fit_rms_m": 0.026,
+    "panels": 13,
+    "kwp": 5.59
+   },
+   {
+    "tilt": 0.2,
+    "azimuth": null,
+    "facing": "flat",
+    "area_m2": 13.1,
+    "fit_rms_m": 0.011,
+    "panels": 2,
+    "kwp": 0.86
+   }
+  ],
+  "panels_total": 15,
+  "gable_check": {
+   "az_diff": 180,
+   "tilt_diff": 0.1
+  },
+  "google": null
+ },
+ {
+  "address": "Kløckersvej 18, 2820 Gentofte",
+  "area": "Gentofte",
+  "lat": 55.746235,
+  "lon": 12.546073,
+  "footprint_m2": 165.0,
+  "osm_roof": {},
+  "sides": [
+   {
+    "tilt": 44.6,
+    "azimuth": 186,
+    "facing": "S",
+    "area_m2": 59.8,
+    "fit_rms_m": 0.028,
+    "panels": 19,
+    "kwp": 8.17
+   },
+   {
+    "tilt": 7.1,
+    "azimuth": 278,
+    "facing": "W",
+    "area_m2": 31.0,
+    "fit_rms_m": 0.03,
+    "panels": 7,
+    "kwp": 3.01
+   },
+   {
+    "tilt": 44.7,
+    "azimuth": 6,
+    "facing": "N",
+    "area_m2": 23.7,
+    "fit_rms_m": 0.028,
+    "panels": 5,
+    "kwp": 2.15
+   },
+   {
+    "tilt": 44.6,
+    "azimuth": 7,
+    "facing": "N",
+    "area_m2": 17.1,
+    "fit_rms_m": 0.026,
+    "panels": 2,
+    "kwp": 0.86
+   }
+  ],
+  "panels_total": 26,
+  "gable_check": {
+   "az_diff": 92,
+   "tilt_diff": 37.5
+  },
+  "google": null
+ },
+ {
+  "address": "Høeghsmindevej 50, 2820 Gentofte",
+  "area": "Gentofte",
+  "lat": 55.75171,
+  "lon": 12.548719,
+  "footprint_m2": 288.6,
+  "osm_roof": {},
+  "sides": [
+   {
+    "tilt": 51.1,
+    "azimuth": 218,
+    "facing": "SW",
+    "area_m2": 73.4,
+    "fit_rms_m": 0.029,
+    "panels": 12,
+    "kwp": 5.16
+   },
+   {
+    "tilt": 50.7,
+    "azimuth": 39,
+    "facing": "NE",
+    "area_m2": 58.1,
+    "fit_rms_m": 0.032,
+    "panels": 13,
+    "kwp": 5.59
+   },
+   {
+    "tilt": 50.8,
+    "azimuth": 38,
+    "facing": "NE",
+    "area_m2": 38.5,
+    "fit_rms_m": 0.027,
+    "panels": 9,
+    "kwp": 3.87
+   },
+   {
+    "tilt": 51.1,
+    "azimuth": 128,
+    "facing": "SE",
+    "area_m2": 25.5,
+    "fit_rms_m": 0.024,
+    "panels": 5,
+    "kwp": 2.15
+   },
+   {
+    "tilt": 50.7,
+    "azimuth": 308,
+    "facing": "NW",
+    "area_m2": 17.2,
+    "fit_rms_m": 0.016,
+    "panels": 2,
+    "kwp": 0.86
+   },
+   {
+    "tilt": 3.1,
+    "azimuth": null,
+    "facing": "flat",
+    "area_m2": 15.1,
+    "fit_rms_m": 0.015,
+    "panels": 2,
+    "kwp": 0.86
+   },
+   {
+    "tilt": 0.8,
+    "azimuth": null,
+    "facing": "flat",
+    "area_m2": 14.7,
+    "fit_rms_m": 0.026,
+    "panels": 3,
+    "kwp": 1.29
+   },
+   {
+    "tilt": 1.9,
+    "azimuth": null,
+    "facing": "flat",
+    "area_m2": 14.2,
+    "fit_rms_m": 0.032,
+    "panels": 1,
+    "kwp": 0.43
+   },
+   {
+    "tilt": 50.2,
+    "azimuth": 128,
+    "facing": "SE",
+    "area_m2": 13.0,
+    "fit_rms_m": 0.03,
+    "panels": 1,
+    "kwp": 0.43
+   },
+   {
+    "tilt": 1.5,
+    "azimuth": null,
+    "facing": "flat",
+    "area_m2": 11.4,
+    "fit_rms_m": 0.031,
+    "panels": 1,
+    "kwp": 0.43
+   },
+   {
+    "tilt": 3.6,
+    "azimuth": null,
+    "facing": "flat",
+    "area_m2": 8.0,
+    "fit_rms_m": 0.023,
+    "panels": 0,
+    "kwp": 0.0
+   }
+  ],
+  "panels_total": 49,
+  "gable_check": {
+   "az_diff": 179,
+   "tilt_diff": 0.4
+  },
+  "google": null
+ },
+ {
+  "address": "Bregnevej 20, 2820 Gentofte",
+  "area": "Gentofte",
+  "lat": 55.743705,
+  "lon": 12.542247,
+  "footprint_m2": 82.2,
+  "osm_roof": {},
+  "sides": [
+   {
+    "tilt": 6.5,
+    "azimuth": null,
+    "facing": "flat",
+    "area_m2": 18.2,
+    "fit_rms_m": 0.065,
+    "panels": 0,
+    "kwp": 0.0
+   },
+   {
+    "tilt": 12.8,
+    "azimuth": 267,
+    "facing": "W",
+    "area_m2": 15.1,
+    "fit_rms_m": 0.029,
+    "panels": 2,
+    "kwp": 0.86
+   },
+   {
+    "tilt": 6.2,
+    "azimuth": null,
+    "facing": "flat",
+    "area_m2": 11.9,
+    "fit_rms_m": 0.068,
+    "panels": 0,
+    "kwp": 0.0
+   }
+  ],
+  "panels_total": 2,
+  "gable_check": null,
+  "google": null
+ },
+ {
+  "address": "Caroline Amalie Vej 62, 2800 Kongens Lyngby",
+  "area": "Lyngby",
+  "lat": 55.783778,
+  "lon": 12.503053,
+  "footprint_m2": 218.9,
+  "osm_roof": {},
+  "sides": [
+   {
+    "tilt": 21.8,
+    "azimuth": 85,
+    "facing": "E",
+    "area_m2": 62.0,
+    "fit_rms_m": 0.077,
+    "panels": 19,
+    "kwp": 8.17
+   },
+   {
+    "tilt": 28.7,
+    "azimuth": 265,
+    "facing": "W",
+    "area_m2": 23.4,
+    "fit_rms_m": 0.018,
+    "panels": 4,
+    "kwp": 1.72
+   },
+   {
+    "tilt": 28.5,
+    "azimuth": 176,
+    "facing": "S",
+    "area_m2": 20.4,
+    "fit_rms_m": 0.027,
+    "panels": 3,
+    "kwp": 1.29
+   },
+   {
+    "tilt": 27.6,
+    "azimuth": 355,
+    "facing": "N",
+    "area_m2": 20.2,
+    "fit_rms_m": 0.023,
+    "panels": 4,
+    "kwp": 1.72
+   },
+   {
+    "tilt": 14.4,
+    "azimuth": 176,
+    "facing": "S",
+    "area_m2": 14.2,
+    "fit_rms_m": 0.013,
+    "panels": 3,
+    "kwp": 1.29
+   },
+   {
+    "tilt": 13.7,
+    "azimuth": 263,
+    "facing": "W",
+    "area_m2": 10.2,
+    "fit_rms_m": 0.027,
+    "panels": 2,
+    "kwp": 0.86
+   },
+   {
+    "tilt": 29.3,
+    "azimuth": 264,
+    "facing": "W",
+    "area_m2": 7.2,
+    "fit_rms_m": 0.016,
+    "panels": 1,
+    "kwp": 0.43
+   }
+  ],
+  "panels_total": 32,
+  "gable_check": {
+   "az_diff": 180,
+   "tilt_diff": 6.9
+  },
+  "google": null
+ },
+ {
+  "address": "Gammel Bagsværdvej 14A, 2800 Kongens Lyngby",
+  "area": "Lyngby",
+  "lat": 55.769766,
+  "lon": 12.495415,
+  "footprint_m2": 181.9,
+  "osm_roof": {},
+  "sides": [
+   {
+    "tilt": 30.0,
+    "azimuth": 298,
+    "facing": "WNW",
+    "area_m2": 80.2,
+    "fit_rms_m": 0.033,
+    "panels": 23,
+    "kwp": 9.89
+   },
+   {
+    "tilt": 29.9,
+    "azimuth": 118,
+    "facing": "ESE",
+    "area_m2": 73.5,
+    "fit_rms_m": 0.023,
+    "panels": 17,
+    "kwp": 7.31
+   },
+   {
+    "tilt": 44.3,
+    "azimuth": 208,
+    "facing": "SSW",
+    "area_m2": 10.1,
+    "fit_rms_m": 0.014,
+    "panels": 1,
+    "kwp": 0.43
+   },
+   {
+    "tilt": 29.1,
+    "azimuth": 30,
+    "facing": "NNE",
+    "area_m2": 6.6,
+    "fit_rms_m": 0.019,
+    "panels": 0,
+    "kwp": 0.0
+   },
+   {
+    "tilt": 29.4,
+    "azimuth": 208,
+    "facing": "SSW",
+    "area_m2": 6.6,
+    "fit_rms_m": 0.013,
+    "panels": 0,
+    "kwp": 0.0
+   }
+  ],
+  "panels_total": 41,
+  "gable_check": {
+   "az_diff": 180,
+   "tilt_diff": 0.1
+  },
+  "google": null
+ },
+ {
+  "address": "Sophus Schandorphs Vej 2, 2800 Kongens Lyngby",
+  "area": "Lyngby",
+  "lat": 55.768421,
+  "lon": 12.490547,
+  "footprint_m2": 102.7,
+  "osm_roof": {},
+  "sides": [
+   {
+    "tilt": 51.3,
+    "azimuth": 317,
+    "facing": "NW",
+    "area_m2": 52.2,
+    "fit_rms_m": 0.019,
+    "panels": 13,
+    "kwp": 5.59
+   },
+   {
+    "tilt": 51.3,
+    "azimuth": 138,
+    "facing": "SE",
+    "area_m2": 31.5,
+    "fit_rms_m": 0.033,
+    "panels": 7,
+    "kwp": 3.01
+   },
+   {
+    "tilt": 51.4,
+    "azimuth": 228,
+    "facing": "SW",
+    "area_m2": 21.8,
+    "fit_rms_m": 0.026,
+    "panels": 3,
+    "kwp": 1.29
+   },
+   {
+    "tilt": 51.3,
+    "azimuth": 47,
+    "facing": "NE",
+    "area_m2": 20.2,
+    "fit_rms_m": 0.026,
+    "panels": 3,
+    "kwp": 1.29
+   }
+  ],
+  "panels_total": 26,
+  "gable_check": {
+   "az_diff": 179,
+   "tilt_diff": 0.0
+  },
+  "google": null
+ },
+ {
+  "address": "Borgevej 32A, 2800 Kongens Lyngby",
+  "area": "Lyngby",
+  "lat": 55.784711,
+  "lon": 12.501232,
+  "footprint_m2": 287.2,
+  "osm_roof": {},
+  "sides": [
+   {
+    "tilt": 29.5,
+    "azimuth": 212,
+    "facing": "SSW",
+    "area_m2": 123.1,
+    "fit_rms_m": 0.022,
+    "panels": 42,
+    "kwp": 18.06
+   },
+   {
+    "tilt": 29.3,
+    "azimuth": 32,
+    "facing": "NNE",
+    "area_m2": 109.1,
+    "fit_rms_m": 0.015,
+    "panels": 36,
+    "kwp": 15.48
+   },
+   {
+    "tilt": 29.0,
+    "azimuth": 212,
+    "facing": "SSW",
+    "area_m2": 38.1,
+    "fit_rms_m": 0.018,
+    "panels": 10,
+    "kwp": 4.3
+   },
+   {
+    "tilt": 29.1,
+    "azimuth": 32,
+    "facing": "NNE",
+    "area_m2": 30.9,
+    "fit_rms_m": 0.017,
+    "panels": 5,
+    "kwp": 2.15
+   }
+  ],
+  "panels_total": 52,
+  "gable_check": {
+   "az_diff": 180,
+   "tilt_diff": 0.2
+  },
+  "google": null
+ },
+ {
+  "address": "Skovbrynet 34, 2800 Kongens Lyngby",
+  "area": "Lyngby",
+  "lat": 55.782962,
+  "lon": 12.487856,
+  "footprint_m2": 177.9,
+  "osm_roof": {},
+  "sides": [
+   {
+    "tilt": 30.4,
+    "azimuth": 67,
+    "facing": "ENE",
+    "area_m2": 34.7,
+    "fit_rms_m": 0.022,
+    "panels": 8,
+    "kwp": 3.44
+   },
+   {
+    "tilt": 30.9,
+    "azimuth": 247,
+    "facing": "WSW",
+    "area_m2": 34.1,
+    "fit_rms_m": 0.02,
+    "panels": 7,
+    "kwp": 3.01
+   },
+   {
+    "tilt": 30.5,
+    "azimuth": 157,
+    "facing": "SSE",
+    "area_m2": 18.0,
+    "fit_rms_m": 0.028,
+    "panels": 1,
+    "kwp": 0.43
+   },
+   {
+    "tilt": 30.5,
+    "azimuth": 67,
+    "facing": "ENE",
+    "area_m2": 16.9,
+    "fit_rms_m": 0.019,
+    "panels": 2,
+    "kwp": 0.86
+   },
+   {
+    "tilt": 31.1,
+    "azimuth": 247,
+    "facing": "WSW",
+    "area_m2": 16.4,
+    "fit_rms_m": 0.021,
+    "panels": 3,
+    "kwp": 1.29
+   },
+   {
+    "tilt": 31.0,
+    "azimuth": 337,
+    "facing": "NNW",
+    "area_m2": 14.7,
+    "fit_rms_m": 0.018,
+    "panels": 1,
+    "kwp": 0.43
+   },
+   {
+    "tilt": 27.4,
+    "azimuth": 70,
+    "facing": "ENE",
+    "area_m2": 8.5,
+    "fit_rms_m": 0.034,
+    "panels": 1,
+    "kwp": 0.43
+   },
+   {
+    "tilt": 30.6,
+    "azimuth": 335,
+    "facing": "NNW",
+    "area_m2": 8.5,
+    "fit_rms_m": 0.022,
+    "panels": 0,
+    "kwp": 0.0
+   },
+   {
+    "tilt": 28.4,
+    "azimuth": 245,
+    "facing": "WSW",
+    "area_m2": 8.2,
+    "fit_rms_m": 0.042,
+    "panels": 1,
+    "kwp": 0.43
+   }
+  ],
+  "panels_total": 23,
+  "gable_check": {
+   "az_diff": 180,
+   "tilt_diff": 0.5
+  },
+  "google": null
+ },
+ {
+  "address": "Sophus Schandorphs Vej 17, 2800 Kongens Lyngby",
+  "area": "Lyngby",
+  "lat": 55.767146,
+  "lon": 12.488905,
+  "footprint_m2": 94.3,
+  "osm_roof": {},
+  "sides": [
+   {
+    "tilt": 47.6,
+    "azimuth": 228,
+    "facing": "SW",
+    "area_m2": 26.1,
+    "fit_rms_m": 0.018,
+    "panels": 6,
+    "kwp": 2.58
+   },
+   {
+    "tilt": 43.7,
+    "azimuth": 137,
+    "facing": "SE",
+    "area_m2": 22.6,
+    "fit_rms_m": 0.025,
+    "panels": 4,
+    "kwp": 1.72
+   },
+   {
+    "tilt": 47.7,
+    "azimuth": 47,
+    "facing": "NE",
+    "area_m2": 21.4,
+    "fit_rms_m": 0.02,
+    "panels": 4,
+    "kwp": 1.72
+   },
+   {
+    "tilt": 45.6,
+    "azimuth": 317,
+    "facing": "NW",
+    "area_m2": 13.9,
+    "fit_rms_m": 0.016,
+    "panels": 2,
+    "kwp": 0.86
+   }
+  ],
+  "panels_total": 16,
+  "gable_check": {
+   "az_diff": 91,
+   "tilt_diff": 3.9
+  },
+  "google": null
+ },
+ {
+  "address": "Agnesvej 2, 2800 Kongens Lyngby",
+  "area": "Lyngby",
+  "lat": 55.783936,
+  "lon": 12.503095,
+  "footprint_m2": 135.3,
+  "osm_roof": {},
+  "sides": [
+   {
+    "tilt": 20.8,
+    "azimuth": 86,
+    "facing": "E",
+    "area_m2": 65.4,
+    "fit_rms_m": 0.047,
+    "panels": 19,
+    "kwp": 8.17
+   },
+   {
+    "tilt": 20.3,
+    "azimuth": 266,
+    "facing": "W",
+    "area_m2": 57.2,
+    "fit_rms_m": 0.049,
+    "panels": 16,
+    "kwp": 6.88
+   }
+  ],
+  "panels_total": 35,
+  "gable_check": {
+   "az_diff": 180,
+   "tilt_diff": 0.5
+  },
+  "google": null
+ },
+ {
+  "address": "Fuglevadsvej 26, 2800 Kongens Lyngby",
+  "area": "Lyngby",
+  "lat": 55.782055,
+  "lon": 12.500065,
+  "footprint_m2": 116.6,
+  "osm_roof": {},
+  "sides": [
+   {
+    "tilt": 54.0,
+    "azimuth": 242,
+    "facing": "WSW",
+    "area_m2": 34.8,
+    "fit_rms_m": 0.029,
+    "panels": 9,
+    "kwp": 3.87
+   },
+   {
+    "tilt": 53.8,
+    "azimuth": 62,
+    "facing": "ENE",
+    "area_m2": 21.9,
+    "fit_rms_m": 0.024,
+    "panels": 4,
+    "kwp": 1.72
+   },
+   {
+    "tilt": 42.4,
+    "azimuth": 62,
+    "facing": "ENE",
+    "area_m2": 21.7,
+    "fit_rms_m": 0.019,
+    "panels": 4,
+    "kwp": 1.72
+   },
+   {
+    "tilt": 53.3,
+    "azimuth": 332,
+    "facing": "NNW",
+    "area_m2": 20.4,
+    "fit_rms_m": 0.029,
+    "panels": 4,
+    "kwp": 1.72
+   },
+   {
+    "tilt": 53.5,
+    "azimuth": 152,
+    "facing": "SSE",
+    "area_m2": 18.3,
+    "fit_rms_m": 0.023,
+    "panels": 3,
+    "kwp": 1.29
+   },
+   {
+    "tilt": 53.7,
+    "azimuth": 242,
+    "facing": "WSW",
+    "area_m2": 18.1,
+    "fit_rms_m": 0.025,
+    "panels": 3,
+    "kwp": 1.29
+   }
+  ],
+  "panels_total": 23,
+  "gable_check": {
+   "az_diff": 180,
+   "tilt_diff": 0.2
+  },
+  "google": null
+ },
+ {
+  "address": "Bagsværdvej 66, 2800 Kongens Lyngby",
+  "area": "Lyngby",
+  "lat": 55.765811,
+  "lon": 12.487072,
+  "footprint_m2": 315.4,
+  "osm_roof": {},
+  "sides": [
+   {
+    "tilt": 43.6,
+    "azimuth": 170,
+    "facing": "S",
+    "area_m2": 107.1,
+    "fit_rms_m": 0.023,
+    "panels": 30,
+    "kwp": 12.9
+   },
+   {
+    "tilt": 44.0,
+    "azimuth": 350,
+    "facing": "N",
+    "area_m2": 103.8,
+    "fit_rms_m": 0.022,
+    "panels": 24,
+    "kwp": 10.32
+   },
+   {
+    "tilt": 0.3,
+    "azimuth": null,
+    "facing": "flat",
+    "area_m2": 22.1,
+    "fit_rms_m": 0.012,
+    "panels": 5,
+    "kwp": 2.15
+   },
+   {
+    "tilt": 0.7,
+    "azimuth": null,
+    "facing": "flat",
+    "area_m2": 19.2,
+    "fit_rms_m": 0.03,
+    "panels": 3,
+    "kwp": 1.29
+   },
+   {
+    "tilt": 0.3,
+    "azimuth": null,
+    "facing": "flat",
+    "area_m2": 11.2,
+    "fit_rms_m": 0.032,
+    "panels": 1,
+    "kwp": 0.43
+   },
+   {
+    "tilt": 6.4,
+    "azimuth": null,
+    "facing": "flat",
+    "area_m2": 10.3,
+    "fit_rms_m": 0.013,
+    "panels": 1,
+    "kwp": 0.43
+   }
+  ],
+  "panels_total": 40,
+  "gable_check": {
+   "az_diff": 180,
+   "tilt_diff": 0.4
+  },
+  "google": null
+ },
+ {
+  "address": "Sankt Clara Vej 54, 4000 Roskilde",
+  "area": "Roskilde",
+  "lat": 55.650017,
+  "lon": 12.082424,
+  "footprint_m2": 140.1,
+  "osm_roof": {},
+  "sides": [
+   {
+    "tilt": 0.8,
+    "azimuth": null,
+    "facing": "flat",
+    "area_m2": 33.4,
+    "fit_rms_m": 0.035,
+    "panels": 3,
+    "kwp": 1.29
+   },
+   {
+    "tilt": 39.3,
+    "azimuth": 164,
+    "facing": "SSE",
+    "area_m2": 24.6,
+    "fit_rms_m": 0.02,
+    "panels": 4,
+    "kwp": 1.72
+   },
+   {
+    "tilt": 47.7,
+    "azimuth": 74,
+    "facing": "ENE",
+    "area_m2": 24.2,
+    "fit_rms_m": 0.035,
+    "panels": 4,
+    "kwp": 1.72
+   },
+   {
+    "tilt": 49.2,
+    "azimuth": 254,
+    "facing": "WSW",
+    "area_m2": 16.9,
+    "fit_rms_m": 0.025,
+    "panels": 3,
+    "kwp": 1.29
+   },
+   {
+    "tilt": 38.6,
+    "azimuth": 344,
+    "facing": "NNW",
+    "area_m2": 12.9,
+    "fit_rms_m": 0.024,
+    "panels": 1,
+    "kwp": 0.43
+   }
+  ],
+  "panels_total": 14,
+  "gable_check": null,
+  "google": null
+ },
+ {
+  "address": "Lysevangsvej 14, 4000 Roskilde",
+  "area": "Roskilde",
+  "lat": 55.639322,
+  "lon": 12.095644,
+  "footprint_m2": 109.6,
+  "osm_roof": {},
+  "sides": [
+   {
+    "tilt": 46.6,
+    "azimuth": 171,
+    "facing": "S",
+    "area_m2": 46.8,
+    "fit_rms_m": 0.027,
+    "panels": 13,
+    "kwp": 5.59
+   },
+   {
+    "tilt": 46.5,
+    "azimuth": 351,
+    "facing": "N",
+    "area_m2": 41.8,
+    "fit_rms_m": 0.023,
+    "panels": 11,
+    "kwp": 4.73
+   },
+   {
+    "tilt": 0.3,
+    "azimuth": null,
+    "facing": "flat",
+    "area_m2": 17.0,
+    "fit_rms_m": 0.014,
+    "panels": 4,
+    "kwp": 1.72
+   }
+  ],
+  "panels_total": 17,
+  "gable_check": {
+   "az_diff": 180,
+   "tilt_diff": 0.1
+  },
+  "google": null
+ },
+ {
+  "address": "Bøgevej 48, 4000 Roskilde",
+  "area": "Roskilde",
+  "lat": 55.643821,
+  "lon": 12.065034,
+  "footprint_m2": 115.9,
+  "osm_roof": {},
+  "sides": [
+   {
+    "tilt": 38.6,
+    "azimuth": 349,
+    "facing": "N",
+    "area_m2": 45.7,
+    "fit_rms_m": 0.02,
+    "panels": 11,
+    "kwp": 4.73
+   },
+   {
+    "tilt": 38.8,
+    "azimuth": 168,
+    "facing": "SSE",
+    "area_m2": 45.0,
+    "fit_rms_m": 0.03,
+    "panels": 14,
+    "kwp": 6.02
+   },
+   {
+    "tilt": 0.9,
+    "azimuth": null,
+    "facing": "flat",
+    "area_m2": 18.6,
+    "fit_rms_m": 0.021,
+    "panels": 4,
+    "kwp": 1.72
+   },
+   {
+    "tilt": 1.7,
+    "azimuth": null,
+    "facing": "flat",
+    "area_m2": 10.6,
+    "fit_rms_m": 0.025,
+    "panels": 2,
+    "kwp": 0.86
+   }
+  ],
+  "panels_total": 20,
+  "gable_check": {
+   "az_diff": 179,
+   "tilt_diff": 0.2
+  },
+  "google": null
+ },
+ {
+  "address": "Møllehusvej 76, 4000 Roskilde",
+  "area": "Roskilde",
+  "lat": 55.641325,
+  "lon": 12.068315,
+  "footprint_m2": 94.7,
+  "osm_roof": {},
+  "sides": [
+   {
+    "tilt": 18.0,
+    "azimuth": 259,
+    "facing": "WSW",
+    "area_m2": 17.7,
+    "fit_rms_m": 0.016,
+    "panels": 3,
+    "kwp": 1.29
+   },
+   {
+    "tilt": 16.4,
+    "azimuth": 168,
+    "facing": "SSE",
+    "area_m2": 12.8,
+    "fit_rms_m": 0.019,
+    "panels": 1,
+    "kwp": 0.43
+   },
+   {
+    "tilt": 17.1,
+    "azimuth": 79,
+    "facing": "E",
+    "area_m2": 12.4,
+    "fit_rms_m": 0.016,
+    "panels": 2,
+    "kwp": 0.86
+   },
+   {
+    "tilt": 18.0,
+    "azimuth": 79,
+    "facing": "ENE",
+    "area_m2": 11.4,
+    "fit_rms_m": 0.029,
+    "panels": 0,
+    "kwp": 0.0
+   },
+   {
+    "tilt": 16.9,
+    "azimuth": 350,
+    "facing": "N",
+    "area_m2": 10.7,
+    "fit_rms_m": 0.013,
+    "panels": 1,
+    "kwp": 0.43
+   },
+   {
+    "tilt": 19.1,
+    "azimuth": 350,
+    "facing": "N",
+    "area_m2": 7.4,
+    "fit_rms_m": 0.014,
+    "panels": 1,
+    "kwp": 0.43
+   },
+   {
+    "tilt": 17.1,
+    "azimuth": 168,
+    "facing": "SSE",
+    "area_m2": 7.0,
+    "fit_rms_m": 0.018,
+    "panels": 0,
+    "kwp": 0.0
+   }
+  ],
+  "panels_total": 6,
+  "gable_check": {
+   "az_diff": 91,
+   "tilt_diff": 1.6
+  },
+  "google": null
+ },
+ {
+  "address": "Klintevej 1, 4000 Roskilde",
+  "area": "Roskilde",
+  "lat": 55.637986,
+  "lon": 12.097952,
+  "footprint_m2": 208.8,
+  "osm_roof": {},
+  "sides": [
+   {
+    "tilt": 25.1,
+    "azimuth": 178,
+    "facing": "S",
+    "area_m2": 30.8,
+    "fit_rms_m": 0.025,
+    "panels": 6,
+    "kwp": 2.58
+   },
+   {
+    "tilt": 24.6,
+    "azimuth": 358,
+    "facing": "N",
+    "area_m2": 28.3,
+    "fit_rms_m": 0.015,
+    "panels": 6,
+    "kwp": 2.58
+   },
+   {
+    "tilt": 20.8,
+    "azimuth": 358,
+    "facing": "N",
+    "area_m2": 21.9,
+    "fit_rms_m": 0.018,
+    "panels": 4,
+    "kwp": 1.72
+   },
+   {
+    "tilt": 20.0,
+    "azimuth": 86,
+    "facing": "E",
+    "area_m2": 20.8,
+    "fit_rms_m": 0.042,
+    "panels": 5,
+    "kwp": 2.15
+   },
+   {
+    "tilt": 21.5,
+    "azimuth": 268,
+    "facing": "W",
+    "area_m2": 20.6,
+    "fit_rms_m": 0.015,
+    "panels": 4,
+    "kwp": 1.72
+   },
+   {
+    "tilt": 21.0,
+    "azimuth": 177,
+    "facing": "S",
+    "area_m2": 19.4,
+    "fit_rms_m": 0.018,
+    "panels": 3,
+    "kwp": 1.29
+   },
+   {
+    "tilt": 25.1,
+    "azimuth": 87,
+    "facing": "E",
+    "area_m2": 15.0,
+    "fit_rms_m": 0.025,
+    "panels": 2,
+    "kwp": 0.86
+   },
+   {
+    "tilt": 23.6,
+    "azimuth": 269,
+    "facing": "W",
+    "area_m2": 11.9,
+    "fit_rms_m": 0.028,
+    "panels": 1,
+    "kwp": 0.43
+   },
+   {
+    "tilt": 5.3,
+    "azimuth": null,
+    "facing": "flat",
+    "area_m2": 9.0,
+    "fit_rms_m": 0.031,
+    "panels": 0,
+    "kwp": 0.0
+   }
+  ],
+  "panels_total": 21,
+  "gable_check": {
+   "az_diff": 180,
+   "tilt_diff": 0.5
+  },
+  "google": null
+ },
+ {
+  "address": "Provstevænget 5, 4000 Roskilde",
+  "area": "Roskilde",
+  "lat": 55.644263,
+  "lon": 12.081517,
+  "footprint_m2": 261.3,
+  "osm_roof": {},
+  "sides": [
+   {
+    "tilt": 47.0,
+    "azimuth": 190,
+    "facing": "S",
+    "area_m2": 55.9,
+    "fit_rms_m": 0.032,
+    "panels": 10,
+    "kwp": 4.3
+   },
+   {
+    "tilt": 0.3,
+    "azimuth": null,
+    "facing": "flat",
+    "area_m2": 55.5,
+    "fit_rms_m": 0.02,
+    "panels": 16,
+    "kwp": 6.88
+   },
+   {
+    "tilt": 47.6,
+    "azimuth": 9,
+    "facing": "N",
+    "area_m2": 43.0,
+    "fit_rms_m": 0.038,
+    "panels": 6,
+    "kwp": 2.58
+   },
+   {
+    "tilt": 46.7,
+    "azimuth": 100,
+    "facing": "E",
+    "area_m2": 20.5,
+    "fit_rms_m": 0.039,
+    "panels": 4,
+    "kwp": 1.72
+   },
+   {
+    "tilt": 44.9,
+    "azimuth": 280,
+    "facing": "W",
+    "area_m2": 14.7,
+    "fit_rms_m": 0.037,
+    "panels": 2,
+    "kwp": 0.86
+   }
+  ],
+  "panels_total": 32,
+  "gable_check": null,
+  "google": null
+ },
+ {
+  "address": "Elmevej 31A, 4000 Roskilde",
+  "area": "Roskilde",
+  "lat": 55.642034,
+  "lon": 12.06366,
+  "footprint_m2": 125.0,
+  "osm_roof": {},
+  "sides": [
+   {
+    "tilt": 44.9,
+    "azimuth": 79,
+    "facing": "E",
+    "area_m2": 56.7,
+    "fit_rms_m": 0.02,
+    "panels": 17,
+    "kwp": 7.31
+   },
+   {
+    "tilt": 45.3,
+    "azimuth": 259,
+    "facing": "W",
+    "area_m2": 41.4,
+    "fit_rms_m": 0.034,
+    "panels": 9,
+    "kwp": 3.87
+   },
+   {
+    "tilt": 2.5,
+    "azimuth": null,
+    "facing": "flat",
+    "area_m2": 21.5,
+    "fit_rms_m": 0.049,
+    "panels": 2,
+    "kwp": 0.86
+   }
+  ],
+  "panels_total": 28,
+  "gable_check": {
+   "az_diff": 180,
+   "tilt_diff": 0.4
+  },
+  "google": null
+ },
+ {
+  "address": "Elmevej 30, 4000 Roskilde",
+  "area": "Roskilde",
+  "lat": 55.642199,
+  "lon": 12.064192,
+  "footprint_m2": 113.8,
+  "osm_roof": {},
+  "sides": [
+   {
+    "tilt": 45.3,
+    "azimuth": 259,
+    "facing": "W",
+    "area_m2": 59.3,
+    "fit_rms_m": 0.017,
+    "panels": 19,
+    "kwp": 8.17
+   },
+   {
+    "tilt": 44.6,
+    "azimuth": 79,
+    "facing": "E",
+    "area_m2": 49.2,
+    "fit_rms_m": 0.026,
+    "panels": 8,
+    "kwp": 3.44
+   },
+   {
+    "tilt": 1.5,
+    "azimuth": null,
+    "facing": "flat",
+    "area_m2": 20.5,
+    "fit_rms_m": 0.018,
+    "panels": 5,
+    "kwp": 2.15
+   }
+  ],
+  "panels_total": 32,
+  "gable_check": {
+   "az_diff": 180,
+   "tilt_diff": 0.7
+  },
+  "google": null
+ },
+ {
+  "address": "Ny Østergade 18, 4000 Roskilde",
+  "area": "Roskilde",
+  "lat": 55.638139,
+  "lon": 12.091767,
+  "footprint_m2": 112.2,
+  "osm_roof": {},
+  "sides": [
+   {
+    "tilt": 45.7,
+    "azimuth": 351,
+    "facing": "N",
+    "area_m2": 28.9,
+    "fit_rms_m": 0.037,
+    "panels": 7,
+    "kwp": 3.01
+   },
+   {
+    "tilt": 48.1,
+    "azimuth": 262,
+    "facing": "W",
+    "area_m2": 28.8,
+    "fit_rms_m": 0.032,
+    "panels": 6,
+    "kwp": 2.58
+   },
+   {
+    "tilt": 45.5,
+    "azimuth": 171,
+    "facing": "S",
+    "area_m2": 21.9,
+    "fit_rms_m": 0.028,
+    "panels": 2,
+    "kwp": 0.86
+   },
+   {
+    "tilt": 1.4,
+    "azimuth": null,
+    "facing": "flat",
+    "area_m2": 21.3,
+    "fit_rms_m": 0.012,
+    "panels": 5,
+    "kwp": 2.15
+   },
+   {
+    "tilt": 47.1,
+    "azimuth": 82,
+    "facing": "E",
+    "area_m2": 10.3,
+    "fit_rms_m": 0.027,
+    "panels": 1,
+    "kwp": 0.43
+   }
+  ],
+  "panels_total": 14,
+  "gable_check": {
+   "az_diff": 89,
+   "tilt_diff": 2.4
+  },
+  "google": null
+ },
+ {
+  "address": "Ingemannsvej 34, 4600 Køge",
+  "area": "Køge",
+  "lat": 55.450048,
+  "lon": 12.183443,
+  "footprint_m2": 167.0,
+  "osm_roof": {},
+  "sides": [
+   {
+    "tilt": 44.5,
+    "azimuth": 98,
+    "facing": "E",
+    "area_m2": 105.2,
+    "fit_rms_m": 0.03,
+    "panels": 34,
+    "kwp": 14.62
+   },
+   {
+    "tilt": 44.6,
+    "azimuth": 278,
+    "facing": "W",
+    "area_m2": 103.8,
+    "fit_rms_m": 0.029,
+    "panels": 33,
+    "kwp": 14.19
+   }
+  ],
+  "panels_total": 67,
+  "gable_check": {
+   "az_diff": 180,
+   "tilt_diff": 0.1
+  },
+  "google": null
+ },
+ {
+  "address": "Blåhøjvej 2, 4600 Køge",
+  "area": "Køge",
+  "lat": 55.466666,
+  "lon": 12.167794,
+  "footprint_m2": 239.7,
+  "osm_roof": {},
+  "sides": [
+   {
+    "tilt": 0.7,
+    "azimuth": null,
+    "facing": "flat",
+    "area_m2": 85.3,
+    "fit_rms_m": 0.041,
+    "panels": 22,
+    "kwp": 9.46
+   },
+   {
+    "tilt": 24.8,
+    "azimuth": 26,
+    "facing": "NNE",
+    "area_m2": 76.5,
+    "fit_rms_m": 0.024,
+    "panels": 24,
+    "kwp": 10.32
+   },
+   {
+    "tilt": 24.6,
+    "azimuth": 206,
+    "facing": "SSW",
+    "area_m2": 75.3,
+    "fit_rms_m": 0.028,
+    "panels": 27,
+    "kwp": 11.61
+   }
+  ],
+  "panels_total": 49,
+  "gable_check": null,
+  "google": null
+ },
+ {
+  "address": "Ølbyvej 34, 4600 Køge",
+  "area": "Køge",
+  "lat": 55.462963,
+  "lon": 12.172034,
+  "footprint_m2": 173.8,
+  "osm_roof": {},
+  "sides": [
+   {
+    "tilt": 30.2,
+    "azimuth": 356,
+    "facing": "N",
+    "area_m2": 75.5,
+    "fit_rms_m": 0.02,
+    "panels": 23,
+    "kwp": 9.89
+   },
+   {
+    "tilt": 30.8,
+    "azimuth": 176,
+    "facing": "S",
+    "area_m2": 48.3,
+    "fit_rms_m": 0.024,
+    "panels": 15,
+    "kwp": 6.45
+   },
+   {
+    "tilt": 32.8,
+    "azimuth": 87,
+    "facing": "E",
+    "area_m2": 30.1,
+    "fit_rms_m": 0.029,
+    "panels": 7,
+    "kwp": 3.01
+   },
+   {
+    "tilt": 33.2,
+    "azimuth": 265,
+    "facing": "W",
+    "area_m2": 26.0,
+    "fit_rms_m": 0.029,
+    "panels": 6,
+    "kwp": 2.58
+   }
+  ],
+  "panels_total": 28,
+  "gable_check": {
+   "az_diff": 180,
+   "tilt_diff": 0.6
+  },
+  "google": null
+ },
+ {
+  "address": "Dybvadvej 12, 4600 Køge",
+  "area": "Køge",
+  "lat": 55.467457,
+  "lon": 12.170088,
+  "footprint_m2": 237.5,
+  "osm_roof": {},
+  "sides": [
+   {
+    "tilt": 24.7,
+    "azimuth": 26,
+    "facing": "NNE",
+    "area_m2": 74.9,
+    "fit_rms_m": 0.02,
+    "panels": 24,
+    "kwp": 10.32
+   },
+   {
+    "tilt": 25.0,
+    "azimuth": 206,
+    "facing": "SSW",
+    "area_m2": 63.8,
+    "fit_rms_m": 0.023,
+    "panels": 17,
+    "kwp": 7.31
+   },
+   {
+    "tilt": 3.9,
+    "azimuth": null,
+    "facing": "flat",
+    "area_m2": 35.0,
+    "fit_rms_m": 0.055,
+    "panels": 7,
+    "kwp": 3.01
+   },
+   {
+    "tilt": 34.5,
+    "azimuth": 296,
+    "facing": "WNW",
+    "area_m2": 22.9,
+    "fit_rms_m": 0.035,
+    "panels": 5,
+    "kwp": 2.15
+   },
+   {
+    "tilt": 33.5,
+    "azimuth": 116,
+    "facing": "ESE",
+    "area_m2": 21.9,
+    "fit_rms_m": 0.027,
+    "panels": 4,
+    "kwp": 1.72
+   },
+   {
+    "tilt": 1.5,
+    "azimuth": null,
+    "facing": "flat",
+    "area_m2": 10.7,
+    "fit_rms_m": 0.015,
+    "panels": 2,
+    "kwp": 0.86
+   },
+   {
+    "tilt": 2.3,
+    "azimuth": null,
+    "facing": "flat",
+    "area_m2": 10.1,
+    "fit_rms_m": 0.029,
+    "panels": 1,
+    "kwp": 0.43
+   }
+  ],
+  "panels_total": 36,
+  "gable_check": {
+   "az_diff": 180,
+   "tilt_diff": 0.3
+  },
+  "google": null
+ },
+ {
+  "address": "Gennervej 6, 4600 Køge",
+  "area": "Køge",
+  "lat": 55.468643,
+  "lon": 12.169975,
+  "footprint_m2": 261.8,
+  "osm_roof": {},
+  "sides": [
+   {
+    "tilt": 25.2,
+    "azimuth": 176,
+    "facing": "S",
+    "area_m2": 104.5,
+    "fit_rms_m": 0.03,
+    "panels": 34,
+    "kwp": 14.62
+   },
+   {
+    "tilt": 25.4,
+    "azimuth": 355,
+    "facing": "N",
+    "area_m2": 99.9,
+    "fit_rms_m": 0.027,
+    "panels": 33,
+    "kwp": 14.19
+   },
+   {
+    "tilt": 0.7,
+    "azimuth": null,
+    "facing": "flat",
+    "area_m2": 22.6,
+    "fit_rms_m": 0.027,
+    "panels": 5,
+    "kwp": 2.15
+   },
+   {
+    "tilt": 2.7,
+    "azimuth": null,
+    "facing": "flat",
+    "area_m2": 16.3,
+    "fit_rms_m": 0.017,
+    "panels": 4,
+    "kwp": 1.72
+   }
+  ],
+  "panels_total": 43,
+  "gable_check": {
+   "az_diff": 179,
+   "tilt_diff": 0.2
+  },
+  "google": null
+ },
+ {
+  "address": "Zoffmannsvej 53, 4600 Køge",
+  "area": "Køge",
+  "lat": 55.464181,
+  "lon": 12.173078,
+  "footprint_m2": 211.0,
+  "osm_roof": {},
+  "sides": [
+   {
+    "tilt": 40.2,
+    "azimuth": 1,
+    "facing": "N",
+    "area_m2": 61.6,
+    "fit_rms_m": 0.019,
+    "panels": 18,
+    "kwp": 7.74
+   },
+   {
+    "tilt": 43.9,
+    "azimuth": 271,
+    "facing": "W",
+    "area_m2": 46.4,
+    "fit_rms_m": 0.027,
+    "panels": 13,
+    "kwp": 5.59
+   },
+   {
+    "tilt": 44.2,
+    "azimuth": 91,
+    "facing": "E",
+    "area_m2": 45.3,
+    "fit_rms_m": 0.032,
+    "panels": 9,
+    "kwp": 3.87
+   },
+   {
+    "tilt": 40.2,
+    "azimuth": 181,
+    "facing": "S",
+    "area_m2": 30.4,
+    "fit_rms_m": 0.026,
+    "panels": 7,
+    "kwp": 3.01
+   },
+   {
+    "tilt": 1.9,
+    "azimuth": null,
+    "facing": "flat",
+    "area_m2": 25.6,
+    "fit_rms_m": 0.02,
+    "panels": 7,
+    "kwp": 3.01
+   },
+   {
+    "tilt": 0.6,
+    "azimuth": null,
+    "facing": "flat",
+    "area_m2": 23.0,
+    "fit_rms_m": 0.033,
+    "panels": 5,
+    "kwp": 2.15
+   }
+  ],
+  "panels_total": 41,
+  "gable_check": {
+   "az_diff": 90,
+   "tilt_diff": 3.7
+  },
+  "google": null
+ },
+ {
+  "address": "Søndre Alle 8, 4600 Køge",
+  "area": "Køge",
+  "lat": 55.453704,
+  "lon": 12.179858,
+  "footprint_m2": 174.8,
+  "osm_roof": {},
+  "sides": [
+   {
+    "tilt": 10.5,
+    "azimuth": 298,
+    "facing": "WNW",
+    "area_m2": 33.2,
+    "fit_rms_m": 0.025,
+    "panels": 7,
+    "kwp": 3.01
+   },
+   {
+    "tilt": 8.1,
+    "azimuth": 33,
+    "facing": "NNE",
+    "area_m2": 21.7,
+    "fit_rms_m": 0.038,
+    "panels": 5,
+    "kwp": 2.15
+   },
+   {
+    "tilt": 0.5,
+    "azimuth": null,
+    "facing": "flat",
+    "area_m2": 21.6,
+    "fit_rms_m": 0.076,
+    "panels": 0,
+    "kwp": 0.0
+   },
+   {
+    "tilt": 6.0,
+    "azimuth": null,
+    "facing": "flat",
+    "area_m2": 21.2,
+    "fit_rms_m": 0.023,
+    "panels": 4,
+    "kwp": 1.72
+   }
+  ],
+  "panels_total": 11,
+  "gable_check": {
+   "az_diff": 95,
+   "tilt_diff": 2.4
+  },
+  "google": null
+ },
+ {
+  "address": "Åvænget 6, 4600 Køge",
+  "area": "Køge",
+  "lat": 55.453135,
+  "lon": 12.181839,
+  "footprint_m2": 105.7,
+  "osm_roof": {},
+  "sides": [
+   {
+    "tilt": 50.9,
+    "azimuth": 127,
+    "facing": "SE",
+    "area_m2": 47.9,
+    "fit_rms_m": 0.03,
+    "panels": 14,
+    "kwp": 6.02
+   },
+   {
+    "tilt": 51.1,
+    "azimuth": 307,
+    "facing": "NW",
+    "area_m2": 46.1,
+    "fit_rms_m": 0.038,
+    "panels": 8,
+    "kwp": 3.44
+   },
+   {
+    "tilt": 2.2,
+    "azimuth": null,
+    "facing": "flat",
+    "area_m2": 7.7,
+    "fit_rms_m": 0.062,
+    "panels": 0,
+    "kwp": 0.0
+   }
+  ],
+  "panels_total": 22,
+  "gable_check": {
+   "az_diff": 180,
+   "tilt_diff": 0.2
+  },
+  "google": null
+ },
+ {
+  "address": "Zoffmannsvej 47, 4600 Køge",
+  "area": "Køge",
+  "lat": 55.464187,
+  "lon": 12.174,
+  "footprint_m2": 131.6,
+  "osm_roof": {},
+  "sides": [
+   {
+    "tilt": 39.0,
+    "azimuth": 181,
+    "facing": "S",
+    "area_m2": 57.2,
+    "fit_rms_m": 0.022,
+    "panels": 15,
+    "kwp": 6.45
+   },
+   {
+    "tilt": 39.1,
+    "azimuth": 1,
+    "facing": "N",
+    "area_m2": 26.6,
+    "fit_rms_m": 0.016,
+    "panels": 6,
+    "kwp": 2.58
+   },
+   {
+    "tilt": 39.2,
+    "azimuth": 1,
+    "facing": "N",
+    "area_m2": 26.2,
+    "fit_rms_m": 0.023,
+    "panels": 8,
+    "kwp": 3.44
+   },
+   {
+    "tilt": 7.1,
+    "azimuth": 268,
+    "facing": "W",
+    "area_m2": 15.3,
+    "fit_rms_m": 0.034,
+    "panels": 3,
+    "kwp": 1.29
+   },
+   {
+    "tilt": 2.8,
+    "azimuth": null,
+    "facing": "flat",
+    "area_m2": 11.4,
+    "fit_rms_m": 0.031,
+    "panels": 2,
+    "kwp": 0.86
+   }
+  ],
+  "panels_total": 20,
+  "gable_check": {
+   "az_diff": 180,
+   "tilt_diff": 0.1
+  },
+  "google": null
+ },
+ {
+  "address": "Skolegade 11, 4300 Holbæk",
+  "area": "Holbæk",
+  "lat": 55.714845,
+  "lon": 11.71913,
+  "footprint_m2": 137.2,
+  "osm_roof": {},
+  "sides": [
+   {
+    "tilt": 44.3,
+    "azimuth": 89,
+    "facing": "E",
+    "area_m2": 73.3,
+    "fit_rms_m": 0.027,
+    "panels": 21,
+    "kwp": 9.03
+   },
+   {
+    "tilt": 44.1,
+    "azimuth": 269,
+    "facing": "W",
+    "area_m2": 66.9,
+    "fit_rms_m": 0.028,
+    "panels": 13,
+    "kwp": 5.59
+   }
+  ],
+  "panels_total": 34,
+  "gable_check": {
+   "az_diff": 180,
+   "tilt_diff": 0.2
+  },
+  "google": null
+ },
+ {
+  "address": "Gasværksvej 5, 4300 Holbæk",
+  "area": "Holbæk",
+  "lat": 55.719061,
+  "lon": 11.708779,
+  "footprint_m2": 61.1,
+  "osm_roof": {},
+  "sides": [
+   {
+    "tilt": 53.3,
+    "azimuth": 180,
+    "facing": "S",
+    "area_m2": 46.1,
+    "fit_rms_m": 0.02,
+    "panels": 13,
+    "kwp": 5.59
+   },
+   {
+    "tilt": 53.4,
+    "azimuth": 0,
+    "facing": "N",
+    "area_m2": 21.2,
+    "fit_rms_m": 0.029,
+    "panels": 0,
+    "kwp": 0.0
+   }
+  ],
+  "panels_total": 13,
+  "gable_check": {
+   "az_diff": 180,
+   "tilt_diff": 0.1
+  },
+  "google": null
+ },
+ {
+  "address": "Marievej 68, 4300 Holbæk",
+  "area": "Holbæk",
+  "lat": 55.709501,
+  "lon": 11.708829,
+  "footprint_m2": 109.2,
+  "osm_roof": {},
+  "sides": [
+   {
+    "tilt": 39.5,
+    "azimuth": 41,
+    "facing": "NE",
+    "area_m2": 29.0,
+    "fit_rms_m": 0.018,
+    "panels": 5,
+    "kwp": 2.15
+   },
+   {
+    "tilt": 40.0,
+    "azimuth": 221,
+    "facing": "SW",
+    "area_m2": 23.8,
+    "fit_rms_m": 0.014,
+    "panels": 5,
+    "kwp": 2.15
+   },
+   {
+    "tilt": 40.0,
+    "azimuth": 131,
+    "facing": "SE",
+    "area_m2": 20.3,
+    "fit_rms_m": 0.029,
+    "panels": 3,
+    "kwp": 1.29
+   },
+   {
+    "tilt": 40.0,
+    "azimuth": 311,
+    "facing": "NW",
+    "area_m2": 19.4,
+    "fit_rms_m": 0.027,
+    "panels": 2,
+    "kwp": 0.86
+   },
+   {
+    "tilt": 2.0,
+    "azimuth": null,
+    "facing": "flat",
+    "area_m2": 17.9,
+    "fit_rms_m": 0.012,
+    "panels": 4,
+    "kwp": 1.72
+   }
+  ],
+  "panels_total": 19,
+  "gable_check": {
+   "az_diff": 180,
+   "tilt_diff": 0.5
+  },
+  "google": null
+ },
+ {
+  "address": "Hegnet 24, 4300 Holbæk",
+  "area": "Holbæk",
+  "lat": 55.711338,
+  "lon": 11.72029,
+  "footprint_m2": 99.3,
+  "osm_roof": {},
+  "sides": [
+   {
+    "tilt": 53.1,
+    "azimuth": 178,
+    "facing": "S",
+    "area_m2": 53.5,
+    "fit_rms_m": 0.027,
+    "panels": 15,
+    "kwp": 6.45
+   },
+   {
+    "tilt": 53.4,
+    "azimuth": 359,
+    "facing": "N",
+    "area_m2": 43.4,
+    "fit_rms_m": 0.032,
+    "panels": 8,
+    "kwp": 3.44
+   },
+   {
+    "tilt": 6.7,
+    "azimuth": null,
+    "facing": "flat",
+    "area_m2": 14.8,
+    "fit_rms_m": 0.013,
+    "panels": 3,
+    "kwp": 1.29
+   }
+  ],
+  "panels_total": 18,
+  "gable_check": {
+   "az_diff": 179,
+   "tilt_diff": 0.3
+  },
+  "google": null
+ },
+ {
+  "address": "Munkholmvej 37, 4300 Holbæk",
+  "area": "Holbæk",
+  "lat": 55.715046,
+  "lon": 11.729805,
+  "footprint_m2": 105.8,
+  "osm_roof": {},
+  "sides": [
+   {
+    "tilt": 51.8,
+    "azimuth": 272,
+    "facing": "W",
+    "area_m2": 63.3,
+    "fit_rms_m": 0.038,
+    "panels": 19,
+    "kwp": 8.17
+   },
+   {
+    "tilt": 51.5,
+    "azimuth": 92,
+    "facing": "E",
+    "area_m2": 59.8,
+    "fit_rms_m": 0.028,
+    "panels": 20,
+    "kwp": 8.6
+   }
+  ],
+  "panels_total": 39,
+  "gable_check": {
+   "az_diff": 180,
+   "tilt_diff": 0.3
+  },
+  "google": null
+ },
+ {
+  "address": "Bakken 12, 4300 Holbæk",
+  "area": "Holbæk",
+  "lat": 55.713133,
+  "lon": 11.721076,
+  "footprint_m2": 134.2,
+  "osm_roof": {},
+  "sides": [
+   {
+    "tilt": 45.0,
+    "azimuth": 270,
+    "facing": "W",
+    "area_m2": 82.3,
+    "fit_rms_m": 0.019,
+    "panels": 30,
+    "kwp": 12.9
+   },
+   {
+    "tilt": 45.0,
+    "azimuth": 90,
+    "facing": "E",
+    "area_m2": 80.1,
+    "fit_rms_m": 0.017,
+    "panels": 30,
+    "kwp": 12.9
+   }
+  ],
+  "panels_total": 60,
+  "gable_check": {
+   "az_diff": 180,
+   "tilt_diff": 0.0
+  },
+  "google": null
+ },
+ {
+  "address": "Peder Billesvej 84, 4300 Holbæk",
+  "area": "Holbæk",
+  "lat": 55.707683,
+  "lon": 11.704617,
+  "footprint_m2": 214.1,
+  "osm_roof": {},
+  "sides": [
+   {
+    "tilt": 30.0,
+    "azimuth": 225,
+    "facing": "SW",
+    "area_m2": 78.9,
+    "fit_rms_m": 0.02,
+    "panels": 19,
+    "kwp": 8.17
+   },
+   {
+    "tilt": 30.8,
+    "azimuth": 45,
+    "facing": "NE",
+    "area_m2": 75.7,
+    "fit_rms_m": 0.035,
+    "panels": 21,
+    "kwp": 9.03
+   },
+   {
+    "tilt": 0.5,
+    "azimuth": null,
+    "facing": "flat",
+    "area_m2": 36.0,
+    "fit_rms_m": 0.014,
+    "panels": 10,
+    "kwp": 4.3
+   }
+  ],
+  "panels_total": 50,
+  "gable_check": {
+   "az_diff": 180,
+   "tilt_diff": 0.8
+  },
+  "google": null
+ },
+ {
+  "address": "Barsebæk 26, 4300 Holbæk",
+  "area": "Holbæk",
+  "lat": 55.706172,
+  "lon": 11.70559,
+  "footprint_m2": 241.9,
+  "osm_roof": {},
+  "sides": [
+   {
+    "tilt": 22.7,
+    "azimuth": 45,
+    "facing": "NE",
+    "area_m2": 108.6,
+    "fit_rms_m": 0.018,
+    "panels": 31,
+    "kwp": 13.33
+   },
+   {
+    "tilt": 22.2,
+    "azimuth": 226,
+    "facing": "SW",
+    "area_m2": 69.8,
+    "fit_rms_m": 0.021,
+    "panels": 20,
+    "kwp": 8.6
+   },
+   {
+    "tilt": 0.9,
+    "azimuth": null,
+    "facing": "flat",
+    "area_m2": 22.9,
+    "fit_rms_m": 0.01,
+    "panels": 6,
+    "kwp": 2.58
+   },
+   {
+    "tilt": 21.3,
+    "azimuth": 225,
+    "facing": "SW",
+    "area_m2": 19.8,
+    "fit_rms_m": 0.014,
+    "panels": 4,
+    "kwp": 1.72
+   }
+  ],
+  "panels_total": 61,
+  "gable_check": {
+   "az_diff": 179,
+   "tilt_diff": 0.5
+  },
+  "google": null
+ },
+ {
+  "address": "Peder Billesvej 130, 4300 Holbæk",
+  "area": "Holbæk",
+  "lat": 55.707462,
+  "lon": 11.707501,
+  "footprint_m2": 212.3,
+  "osm_roof": {},
+  "sides": [
+   {
+    "tilt": 0.3,
+    "azimuth": null,
+    "facing": "flat",
+    "area_m2": 135.4,
+    "fit_rms_m": 0.022,
+    "panels": 49,
+    "kwp": 21.07
+   },
+   {
+    "tilt": 1.4,
+    "azimuth": null,
+    "facing": "flat",
+    "area_m2": 47.1,
+    "fit_rms_m": 0.022,
+    "panels": 12,
+    "kwp": 5.16
+   }
+  ],
+  "panels_total": 61,
+  "gable_check": null,
+  "google": null
+ },
+ {
+  "address": "Rugårdsvej 90, 5000 Odense C",
+  "area": "Odense",
+  "lat": 55.399923,
+  "lon": 10.358966,
+  "footprint_m2": 116.1,
+  "osm_roof": {},
+  "sides": [
+   {
+    "tilt": 51.5,
+    "azimuth": 35,
+    "facing": "NE",
+    "area_m2": 58.8,
+    "fit_rms_m": 0.034,
+    "panels": 19,
+    "kwp": 8.17
+   },
+   {
+    "tilt": 51.4,
+    "azimuth": 215,
+    "facing": "SW",
+    "area_m2": 58.2,
+    "fit_rms_m": 0.039,
+    "panels": 16,
+    "kwp": 6.88
+   },
+   {
+    "tilt": 1.7,
+    "azimuth": null,
+    "facing": "flat",
+    "area_m2": 17.1,
+    "fit_rms_m": 0.014,
+    "panels": 4,
+    "kwp": 1.72
+   }
+  ],
+  "panels_total": 39,
+  "gable_check": {
+   "az_diff": 180,
+   "tilt_diff": 0.1
+  },
+  "google": null
+ },
+ {
+  "address": "Sommervej 2, 5250 Odense SV",
+  "area": "Odense",
+  "lat": 55.381684,
+  "lon": 10.352836,
+  "footprint_m2": 130.6,
+  "osm_roof": {},
+  "sides": [
+   {
+    "tilt": 20.4,
+    "azimuth": 352,
+    "facing": "N",
+    "area_m2": 54.8,
+    "fit_rms_m": 0.024,
+    "panels": 16,
+    "kwp": 6.88
+   },
+   {
+    "tilt": 18.3,
+    "azimuth": 172,
+    "facing": "S",
+    "area_m2": 47.2,
+    "fit_rms_m": 0.038,
+    "panels": 13,
+    "kwp": 5.59
+   }
+  ],
+  "panels_total": 13,
+  "gable_check": {
+   "az_diff": 180,
+   "tilt_diff": 2.1
+  },
+  "google": null
+ },
+ {
+  "address": "Bragesvej 22, 5200 Odense V",
+  "area": "Odense",
+  "lat": 55.390707,
+  "lon": 10.342613,
+  "footprint_m2": 127.0,
+  "osm_roof": {},
+  "sides": [
+   {
+    "tilt": 50.7,
+    "azimuth": 149,
+    "facing": "SSE",
+    "area_m2": 51.8,
+    "fit_rms_m": 0.038,
+    "panels": 17,
+    "kwp": 7.31
+   },
+   {
+    "tilt": 50.7,
+    "azimuth": 329,
+    "facing": "NNW",
+    "area_m2": 51.5,
+    "fit_rms_m": 0.032,
+    "panels": 15,
+    "kwp": 6.45
+   },
+   {
+    "tilt": 3.2,
+    "azimuth": null,
+    "facing": "flat",
+    "area_m2": 21.0,
+    "fit_rms_m": 0.008,
+    "panels": 4,
+    "kwp": 1.72
+   }
+  ],
+  "panels_total": 21,
+  "gable_check": {
+   "az_diff": 180,
+   "tilt_diff": 0.0
+  },
+  "google": null
+ },
+ {
+  "address": "Møllemarksvej 40, 5200 Odense V",
+  "area": "Odense",
+  "lat": 55.396594,
+  "lon": 10.343333,
+  "footprint_m2": 138.9,
+  "osm_roof": {},
+  "sides": [
+   {
+    "tilt": 50.6,
+    "azimuth": 228,
+    "facing": "SW",
+    "area_m2": 54.4,
+    "fit_rms_m": 0.035,
+    "panels": 18,
+    "kwp": 7.74
+   },
+   {
+    "tilt": 50.6,
+    "azimuth": 48,
+    "facing": "NE",
+    "area_m2": 42.4,
+    "fit_rms_m": 0.039,
+    "panels": 9,
+    "kwp": 3.87
+   },
+   {
+    "tilt": 1.3,
+    "azimuth": null,
+    "facing": "flat",
+    "area_m2": 18.1,
+    "fit_rms_m": 0.011,
+    "panels": 2,
+    "kwp": 0.86
+   },
+   {
+    "tilt": 1.7,
+    "azimuth": null,
+    "facing": "flat",
+    "area_m2": 17.8,
+    "fit_rms_m": 0.019,
+    "panels": 4,
+    "kwp": 1.72
+   },
+   {
+    "tilt": 0.4,
+    "azimuth": null,
+    "facing": "flat",
+    "area_m2": 9.0,
+    "fit_rms_m": 0.016,
+    "panels": 1,
+    "kwp": 0.43
+   }
+  ],
+  "panels_total": 34,
+  "gable_check": {
+   "az_diff": 180,
+   "tilt_diff": 0.0
+  },
+  "google": null
+ },
+ {
+  "address": "Solskinshøjen 6, 5250 Odense SV",
+  "area": "Odense",
+  "lat": 55.381752,
+  "lon": 10.349918,
+  "footprint_m2": 78.6,
+  "osm_roof": {},
+  "sides": [
+   {
+    "tilt": 49.9,
+    "azimuth": 168,
+    "facing": "SSE",
+    "area_m2": 49.2,
+    "fit_rms_m": 0.032,
+    "panels": 14,
+    "kwp": 6.02
+   },
+   {
+    "tilt": 49.9,
+    "azimuth": 348,
+    "facing": "NNW",
+    "area_m2": 44.9,
+    "fit_rms_m": 0.024,
+    "panels": 13,
+    "kwp": 5.59
+   },
+   {
+    "tilt": 2.5,
+    "azimuth": null,
+    "facing": "flat",
+    "area_m2": 12.0,
+    "fit_rms_m": 0.022,
+    "panels": 2,
+    "kwp": 0.86
+   }
+  ],
+  "panels_total": 16,
+  "gable_check": {
+   "az_diff": 180,
+   "tilt_diff": 0.0
+  },
+  "google": null
+ },
+ {
+  "address": "Bragesvej 23, 5200 Odense V",
+  "area": "Odense",
+  "lat": 55.390767,
+  "lon": 10.343174,
+  "footprint_m2": 90.5,
+  "osm_roof": {},
+  "sides": [
+   {
+    "tilt": 50.6,
+    "azimuth": 329,
+    "facing": "NNW",
+    "area_m2": 46.7,
+    "fit_rms_m": 0.03,
+    "panels": 14,
+    "kwp": 6.02
+   },
+   {
+    "tilt": 50.6,
+    "azimuth": 149,
+    "facing": "SSE",
+    "area_m2": 18.1,
+    "fit_rms_m": 0.031,
+    "panels": 2,
+    "kwp": 0.86
+   },
+   {
+    "tilt": 0.5,
+    "azimuth": null,
+    "facing": "flat",
+    "area_m2": 14.9,
+    "fit_rms_m": 0.022,
+    "panels": 3,
+    "kwp": 1.29
+   }
+  ],
+  "panels_total": 5,
+  "gable_check": {
+   "az_diff": 180,
+   "tilt_diff": 0.0
+  },
+  "google": null
+ },
+ {
+  "address": "Møllemarksvej 36, 5200 Odense V",
+  "area": "Odense",
+  "lat": 55.396328,
+  "lon": 10.342878,
+  "footprint_m2": 233.6,
+  "osm_roof": {},
+  "sides": [
+   {
+    "tilt": 44.9,
+    "azimuth": 40,
+    "facing": "NE",
+    "area_m2": 84.8,
+    "fit_rms_m": 0.03,
+    "panels": 30,
+    "kwp": 12.9
+   },
+   {
+    "tilt": 44.9,
+    "azimuth": 219,
+    "facing": "SW",
+    "area_m2": 57.6,
+    "fit_rms_m": 0.025,
+    "panels": 11,
+    "kwp": 4.73
+   },
+   {
+    "tilt": 0.5,
+    "azimuth": null,
+    "facing": "flat",
+    "area_m2": 37.0,
+    "fit_rms_m": 0.023,
+    "panels": 11,
+    "kwp": 4.73
+   },
+   {
+    "tilt": 3.9,
+    "azimuth": null,
+    "facing": "flat",
+    "area_m2": 23.7,
+    "fit_rms_m": 0.023,
+    "panels": 6,
+    "kwp": 2.58
+   },
+   {
+    "tilt": 45.0,
+    "azimuth": 129,
+    "facing": "SE",
+    "area_m2": 19.4,
+    "fit_rms_m": 0.027,
+    "panels": 4,
+    "kwp": 1.72
+   },
+   {
+    "tilt": 44.9,
+    "azimuth": 310,
+    "facing": "NW",
+    "area_m2": 17.4,
+    "fit_rms_m": 0.033,
+    "panels": 3,
+    "kwp": 1.29
+   },
+   {
+    "tilt": 3.1,
+    "azimuth": null,
+    "facing": "flat",
+    "area_m2": 14.3,
+    "fit_rms_m": 0.012,
+    "panels": 2,
+    "kwp": 0.86
+   }
+  ],
+  "panels_total": 67,
+  "gable_check": {
+   "az_diff": 179,
+   "tilt_diff": 0.0
+  },
+  "google": null
+ },
+ {
+  "address": "Bragesvej 26, 5200 Odense V",
+  "area": "Odense",
+  "lat": 55.391013,
+  "lon": 10.342315,
+  "footprint_m2": 220.6,
+  "osm_roof": {},
+  "sides": [
+   {
+    "tilt": 50.4,
+    "azimuth": 149,
+    "facing": "SSE",
+    "area_m2": 72.6,
+    "fit_rms_m": 0.033,
+    "panels": 26,
+    "kwp": 11.18
+   },
+   {
+    "tilt": 51.2,
+    "azimuth": 329,
+    "facing": "NNW",
+    "area_m2": 71.2,
+    "fit_rms_m": 0.03,
+    "panels": 25,
+    "kwp": 10.75
+   },
+   {
+    "tilt": 1.0,
+    "azimuth": null,
+    "facing": "flat",
+    "area_m2": 40.6,
+    "fit_rms_m": 0.022,
+    "panels": 9,
+    "kwp": 3.87
+   },
+   {
+    "tilt": 2.6,
+    "azimuth": null,
+    "facing": "flat",
+    "area_m2": 38.1,
+    "fit_rms_m": 0.054,
+    "panels": 5,
+    "kwp": 2.15
+   },
+   {
+    "tilt": 17.0,
+    "azimuth": 149,
+    "facing": "SSE",
+    "area_m2": 9.0,
+    "fit_rms_m": 0.027,
+    "panels": 0,
+    "kwp": 0.0
+   }
+  ],
+  "panels_total": 40,
+  "gable_check": {
+   "az_diff": 180,
+   "tilt_diff": 0.8
+  },
+  "google": null
+ },
+ {
+  "address": "Thomas Overskous Vej 32, 5000 Odense C",
+  "area": "Odense",
+  "lat": 55.399199,
+  "lon": 10.356106,
+  "footprint_m2": 67.3,
+  "osm_roof": {},
+  "sides": [
+   {
+    "tilt": 55.4,
+    "azimuth": 322,
+    "facing": "NW",
+    "area_m2": 49.9,
+    "fit_rms_m": 0.033,
+    "panels": 15,
+    "kwp": 6.45
+   },
+   {
+    "tilt": 55.4,
+    "azimuth": 142,
+    "facing": "SE",
+    "area_m2": 49.0,
+    "fit_rms_m": 0.031,
+    "panels": 14,
+    "kwp": 6.02
+   }
+  ],
+  "panels_total": 29,
+  "gable_check": {
+   "az_diff": 180,
+   "tilt_diff": 0.0
+  },
+  "google": null
+ },
+ {
+  "address": "Sankt Jørgens Vej 5, 5700 Svendborg",
+  "area": "Svendborg",
+  "lat": 55.057071,
+  "lon": 10.602702,
+  "footprint_m2": 139.2,
+  "osm_roof": {},
+  "sides": [
+   {
+    "tilt": 35.4,
+    "azimuth": 299,
+    "facing": "WNW",
+    "area_m2": 64.8,
+    "fit_rms_m": 0.02,
+    "panels": 16,
+    "kwp": 6.88
+   },
+   {
+    "tilt": 35.7,
+    "azimuth": 119,
+    "facing": "ESE",
+    "area_m2": 57.7,
+    "fit_rms_m": 0.023,
+    "panels": 14,
+    "kwp": 6.02
+   },
+   {
+    "tilt": 25.1,
+    "azimuth": 30,
+    "facing": "NNE",
+    "area_m2": 7.2,
+    "fit_rms_m": 0.019,
+    "panels": 1,
+    "kwp": 0.43
+   },
+   {
+    "tilt": 25.0,
+    "azimuth": 208,
+    "facing": "SSW",
+    "area_m2": 6.7,
+    "fit_rms_m": 0.018,
+    "panels": 1,
+    "kwp": 0.43
+   }
+  ],
+  "panels_total": 31,
+  "gable_check": {
+   "az_diff": 180,
+   "tilt_diff": 0.3
+  },
+  "google": null
+ },
+ {
+  "address": "Strandvej 82, 5700 Svendborg",
+  "area": "Svendborg",
+  "lat": 55.051786,
+  "lon": 10.600365,
+  "footprint_m2": 297.1,
+  "osm_roof": {},
+  "sides": [
+   {
+    "tilt": 24.0,
+    "azimuth": 331,
+    "facing": "NNW",
+    "area_m2": 99.2,
+    "fit_rms_m": 0.019,
+    "panels": 34,
+    "kwp": 14.62
+   },
+   {
+    "tilt": 24.3,
+    "azimuth": 151,
+    "facing": "SSE",
+    "area_m2": 70.4,
+    "fit_rms_m": 0.021,
+    "panels": 14,
+    "kwp": 6.02
+   },
+   {
+    "tilt": 25.5,
+    "azimuth": 241,
+    "facing": "WSW",
+    "area_m2": 23.2,
+    "fit_rms_m": 0.023,
+    "panels": 4,
+    "kwp": 1.72
+   },
+   {
+    "tilt": 26.0,
+    "azimuth": 151,
+    "facing": "SSE",
+    "area_m2": 20.3,
+    "fit_rms_m": 0.022,
+    "panels": 3,
+    "kwp": 1.29
+   },
+   {
+    "tilt": 25.7,
+    "azimuth": 332,
+    "facing": "NNW",
+    "area_m2": 13.7,
+    "fit_rms_m": 0.017,
+    "panels": 1,
+    "kwp": 0.43
+   },
+   {
+    "tilt": 26.0,
+    "azimuth": 61,
+    "facing": "ENE",
+    "area_m2": 12.6,
+    "fit_rms_m": 0.022,
+    "panels": 1,
+    "kwp": 0.43
+   },
+   {
+    "tilt": 7.1,
+    "azimuth": 244,
+    "facing": "WSW",
+    "area_m2": 10.8,
+    "fit_rms_m": 0.048,
+    "panels": 2,
+    "kwp": 0.86
+   },
+   {
+    "tilt": 22.7,
+    "azimuth": 331,
+    "facing": "NNW",
+    "area_m2": 8.0,
+    "fit_rms_m": 0.024,
+    "panels": 0,
+    "kwp": 0.0
+   }
+  ],
+  "panels_total": 24,
+  "gable_check": {
+   "az_diff": 180,
+   "tilt_diff": 0.3
+  },
+  "google": null
+ },
+ {
+  "address": "Bruuns Alle 4, 5700 Svendborg",
+  "area": "Svendborg",
+  "lat": 55.056313,
+  "lon": 10.591635,
+  "footprint_m2": 139.6,
+  "osm_roof": {},
+  "sides": [
+   {
+    "tilt": 26.4,
+    "azimuth": 248,
+    "facing": "WSW",
+    "area_m2": 83.1,
+    "fit_rms_m": 0.013,
+    "panels": 29,
+    "kwp": 12.47
+   },
+   {
+    "tilt": 26.2,
+    "azimuth": 68,
+    "facing": "ENE",
+    "area_m2": 61.3,
+    "fit_rms_m": 0.014,
+    "panels": 19,
+    "kwp": 8.17
+   }
+  ],
+  "panels_total": 48,
+  "gable_check": {
+   "az_diff": 180,
+   "tilt_diff": 0.2
+  },
+  "google": null
+ },
+ {
+  "address": "Brydegårdsvej 14, 5700 Svendborg",
+  "area": "Svendborg",
+  "lat": 55.050141,
+  "lon": 10.595912,
+  "footprint_m2": 97.3,
+  "osm_roof": {},
+  "sides": [
+   {
+    "tilt": 43.0,
+    "azimuth": 329,
+    "facing": "NNW",
+    "area_m2": 51.9,
+    "fit_rms_m": 0.021,
+    "panels": 14,
+    "kwp": 6.02
+   },
+   {
+    "tilt": 42.9,
+    "azimuth": 149,
+    "facing": "SSE",
+    "area_m2": 44.5,
+    "fit_rms_m": 0.02,
+    "panels": 9,
+    "kwp": 3.87
+   }
+  ],
+  "panels_total": 9,
+  "gable_check": {
+   "az_diff": 180,
+   "tilt_diff": 0.1
+  },
+  "google": null
+ },
+ {
+  "address": "Johan Lundbyes Vej 11, 5700 Svendborg",
+  "area": "Svendborg",
+  "lat": 55.05029,
+  "lon": 10.594623,
+  "footprint_m2": 116.1,
+  "osm_roof": {},
+  "sides": [
+   {
+    "tilt": 48.1,
+    "azimuth": 54,
+    "facing": "NE",
+    "area_m2": 70.5,
+    "fit_rms_m": 0.027,
+    "panels": 20,
+    "kwp": 8.6
+   },
+   {
+    "tilt": 48.4,
+    "azimuth": 234,
+    "facing": "SW",
+    "area_m2": 65.3,
+    "fit_rms_m": 0.035,
+    "panels": 19,
+    "kwp": 8.17
+   }
+  ],
+  "panels_total": 39,
+  "gable_check": {
+   "az_diff": 180,
+   "tilt_diff": 0.3
+  },
+  "google": null
+ },
+ {
+  "address": "Niels Juels Vej 8, 5700 Svendborg",
+  "area": "Svendborg",
+  "lat": 55.05363,
+  "lon": 10.609935,
+  "footprint_m2": 168.4,
+  "osm_roof": {},
+  "sides": [
+   {
+    "tilt": 32.4,
+    "azimuth": 4,
+    "facing": "N",
+    "area_m2": 33.2,
+    "fit_rms_m": 0.026,
+    "panels": 8,
+    "kwp": 3.44
+   },
+   {
+    "tilt": 32.5,
+    "azimuth": 184,
+    "facing": "S",
+    "area_m2": 32.4,
+    "fit_rms_m": 0.021,
+    "panels": 7,
+    "kwp": 3.01
+   },
+   {
+    "tilt": 32.4,
+    "azimuth": 274,
+    "facing": "W",
+    "area_m2": 27.1,
+    "fit_rms_m": 0.026,
+    "panels": 5,
+    "kwp": 2.15
+   },
+   {
+    "tilt": 32.4,
+    "azimuth": 94,
+    "facing": "E",
+    "area_m2": 26.0,
+    "fit_rms_m": 0.018,
+    "panels": 5,
+    "kwp": 2.15
+   },
+   {
+    "tilt": 1.7,
+    "azimuth": null,
+    "facing": "flat",
+    "area_m2": 18.2,
+    "fit_rms_m": 0.023,
+    "panels": 3,
+    "kwp": 1.29
+   }
+  ],
+  "panels_total": 20,
+  "gable_check": {
+   "az_diff": 180,
+   "tilt_diff": 0.1
+  },
+  "google": null
+ },
+ {
+  "address": "Struebjerg 14, 5700 Svendborg",
+  "area": "Svendborg",
+  "lat": 55.066338,
+  "lon": 10.599135,
+  "footprint_m2": 165.7,
+  "osm_roof": {},
+  "sides": [
+   {
+    "tilt": 14.8,
+    "azimuth": 243,
+    "facing": "WSW",
+    "area_m2": 48.3,
+    "fit_rms_m": 0.021,
+    "panels": 14,
+    "kwp": 6.02
+   },
+   {
+    "tilt": 10.6,
+    "azimuth": 64,
+    "facing": "ENE",
+    "area_m2": 39.6,
+    "fit_rms_m": 0.072,
+    "panels": 8,
+    "kwp": 3.44
+   },
+   {
+    "tilt": 5.6,
+    "azimuth": null,
+    "facing": "flat",
+    "area_m2": 28.9,
+    "fit_rms_m": 0.011,
+    "panels": 7,
+    "kwp": 3.01
+   }
+  ],
+  "panels_total": 29,
+  "gable_check": {
+   "az_diff": 179,
+   "tilt_diff": 4.2
+  },
+  "google": null
+ },
+ {
+  "address": "Dronningemaen 76, 5700 Svendborg",
+  "area": "Svendborg",
+  "lat": 55.062051,
+  "lon": 10.600748,
+  "footprint_m2": 87.1,
+  "osm_roof": {},
+  "sides": [
+   {
+    "tilt": 46.5,
+    "azimuth": 229,
+    "facing": "SW",
+    "area_m2": 51.1,
+    "fit_rms_m": 0.03,
+    "panels": 14,
+    "kwp": 6.02
+   },
+   {
+    "tilt": 46.9,
+    "azimuth": 49,
+    "facing": "NE",
+    "area_m2": 49.2,
+    "fit_rms_m": 0.022,
+    "panels": 16,
+    "kwp": 6.88
+   }
+  ],
+  "panels_total": 30,
+  "gable_check": {
+   "az_diff": 180,
+   "tilt_diff": 0.4
+  },
+  "google": null
+ },
+ {
+  "address": "Johan Lundbyes Vej 9, 5700 Svendborg",
+  "area": "Svendborg",
+  "lat": 55.050451,
+  "lon": 10.594433,
+  "footprint_m2": 104.5,
+  "osm_roof": {},
+  "sides": [
+   {
+    "tilt": 41.6,
+    "azimuth": 144,
+    "facing": "SE",
+    "area_m2": 59.9,
+    "fit_rms_m": 0.026,
+    "panels": 16,
+    "kwp": 6.88
+   },
+   {
+    "tilt": 41.4,
+    "azimuth": 324,
+    "facing": "NW",
+    "area_m2": 57.0,
+    "fit_rms_m": 0.028,
+    "panels": 16,
+    "kwp": 6.88
+   }
+  ],
+  "panels_total": 32,
+  "gable_check": {
+   "az_diff": 180,
+   "tilt_diff": 0.2
+  },
+  "google": null
+ },
+ {
+  "address": "Skovparken 12, 8240 Risskov",
+  "area": "Aarhus Risskov",
+  "lat": 56.185026,
+  "lon": 10.222639,
+  "footprint_m2": 62.7,
+  "osm_roof": {},
+  "sides": [
+   {
+    "tilt": 0.2,
+    "azimuth": null,
+    "facing": "flat",
+    "area_m2": 58.9,
+    "fit_rms_m": 0.034,
+    "panels": 18,
+    "kwp": 7.74
+   }
+  ],
+  "panels_total": 18,
+  "gable_check": null,
+  "google": null
+ },
+ {
+  "address": "Bynkevej 3A, 8240 Risskov",
+  "area": "Aarhus Risskov",
+  "lat": 56.20372,
+  "lon": 10.237493,
+  "footprint_m2": 161.8,
+  "osm_roof": {},
+  "sides": [
+   {
+    "tilt": 30.6,
+    "azimuth": 265,
+    "facing": "W",
+    "area_m2": 77.3,
+    "fit_rms_m": 0.033,
+    "panels": 26,
+    "kwp": 11.18
+   },
+   {
+    "tilt": 30.4,
+    "azimuth": 85,
+    "facing": "E",
+    "area_m2": 75.1,
+    "fit_rms_m": 0.03,
+    "panels": 26,
+    "kwp": 11.18
+   },
+   {
+    "tilt": 2.8,
+    "azimuth": null,
+    "facing": "flat",
+    "area_m2": 18.6,
+    "fit_rms_m": 0.016,
+    "panels": 4,
+    "kwp": 1.72
+   }
+  ],
+  "panels_total": 56,
+  "gable_check": {
+   "az_diff": 180,
+   "tilt_diff": 0.2
+  },
+  "google": null
+ },
+ {
+  "address": "Spergelvej 3, 8240 Risskov",
+  "area": "Aarhus Risskov",
+  "lat": 56.203295,
+  "lon": 10.237715,
+  "footprint_m2": 177.4,
+  "osm_roof": {
+   "roof:colour": "#afb6a4"
+  },
+  "sides": [
+   {
+    "tilt": 25.2,
+    "azimuth": 265,
+    "facing": "W",
+    "area_m2": 74.4,
+    "fit_rms_m": 0.026,
+    "panels": 22,
+    "kwp": 9.46
+   },
+   {
+    "tilt": 25.3,
+    "azimuth": 85,
+    "facing": "E",
+    "area_m2": 72.2,
+    "fit_rms_m": 0.025,
+    "panels": 21,
+    "kwp": 9.03
+   },
+   {
+    "tilt": 1.4,
+    "azimuth": null,
+    "facing": "flat",
+    "area_m2": 19.0,
+    "fit_rms_m": 0.016,
+    "panels": 3,
+    "kwp": 1.29
+   }
+  ],
+  "panels_total": 46,
+  "gable_check": {
+   "az_diff": 180,
+   "tilt_diff": 0.1
+  },
+  "google": null
+ },
+ {
+  "address": "Voldbjergvej 6, 8240 Risskov",
+  "area": "Aarhus Risskov",
+  "lat": 56.200019,
+  "lon": 10.238696,
+  "footprint_m2": 118.8,
+  "osm_roof": {},
+  "sides": [
+   {
+    "tilt": 42.5,
+    "azimuth": 172,
+    "facing": "S",
+    "area_m2": 42.3,
+    "fit_rms_m": 0.017,
+    "panels": 12,
+    "kwp": 5.16
+   },
+   {
+    "tilt": 42.8,
+    "azimuth": 352,
+    "facing": "N",
+    "area_m2": 33.8,
+    "fit_rms_m": 0.028,
+    "panels": 7,
+    "kwp": 3.01
+   },
+   {
+    "tilt": 42.6,
+    "azimuth": 352,
+    "facing": "N",
+    "area_m2": 23.5,
+    "fit_rms_m": 0.027,
+    "panels": 4,
+    "kwp": 1.72
+   },
+   {
+    "tilt": 42.7,
+    "azimuth": 172,
+    "facing": "S",
+    "area_m2": 22.2,
+    "fit_rms_m": 0.028,
+    "panels": 4,
+    "kwp": 1.72
+   }
+  ],
+  "panels_total": 16,
+  "gable_check": {
+   "az_diff": 180,
+   "tilt_diff": 0.3
+  },
+  "google": null
+ },
+ {
+  "address": "Højrisvej 22, 8240 Risskov",
+  "area": "Aarhus Risskov",
+  "lat": 56.189741,
+  "lon": 10.227156,
+  "footprint_m2": 169.6,
+  "osm_roof": {},
+  "sides": [
+   {
+    "tilt": 1.6,
+    "azimuth": null,
+    "facing": "flat",
+    "area_m2": 79.9,
+    "fit_rms_m": 0.017,
+    "panels": 30,
+    "kwp": 12.9
+   },
+   {
+    "tilt": 0.2,
+    "azimuth": null,
+    "facing": "flat",
+    "area_m2": 30.4,
+    "fit_rms_m": 0.024,
+    "panels": 4,
+    "kwp": 1.72
+   },
+   {
+    "tilt": 0.8,
+    "azimuth": null,
+    "facing": "flat",
+    "area_m2": 13.0,
+    "fit_rms_m": 0.024,
+    "panels": 3,
+    "kwp": 1.29
+   }
+  ],
+  "panels_total": 37,
+  "gable_check": null,
+  "google": null
+ },
+ {
+  "address": "Bynkevej 10, 8240 Risskov",
+  "area": "Aarhus Risskov",
+  "lat": 56.204338,
+  "lon": 10.238747,
+  "footprint_m2": 206.8,
+  "osm_roof": {},
+  "sides": [
+   {
+    "tilt": 24.9,
+    "azimuth": 86,
+    "facing": "E",
+    "area_m2": 57.8,
+    "fit_rms_m": 0.024,
+    "panels": 19,
+    "kwp": 8.17
+   },
+   {
+    "tilt": 24.5,
+    "azimuth": 266,
+    "facing": "W",
+    "area_m2": 51.7,
+    "fit_rms_m": 0.03,
+    "panels": 14,
+    "kwp": 6.02
+   },
+   {
+    "tilt": 29.8,
+    "azimuth": 355,
+    "facing": "N",
+    "area_m2": 43.5,
+    "fit_rms_m": 0.019,
+    "panels": 13,
+    "kwp": 5.59
+   },
+   {
+    "tilt": 29.6,
+    "azimuth": 176,
+    "facing": "S",
+    "area_m2": 30.7,
+    "fit_rms_m": 0.024,
+    "panels": 4,
+    "kwp": 1.72
+   }
+  ],
+  "panels_total": 37,
+  "gable_check": {
+   "az_diff": 180,
+   "tilt_diff": 0.4
+  },
+  "google": null
+ },
+ {
+  "address": "Lystrupvej 40B, 8240 Risskov",
+  "area": "Aarhus Risskov",
+  "lat": 56.204856,
+  "lon": 10.237004,
+  "footprint_m2": 155.2,
+  "osm_roof": {},
+  "sides": [
+   {
+    "tilt": 24.9,
+    "azimuth": 83,
+    "facing": "E",
+    "area_m2": 65.8,
+    "fit_rms_m": 0.018,
+    "panels": 22,
+    "kwp": 9.46
+   },
+   {
+    "tilt": 24.8,
+    "azimuth": 263,
+    "facing": "W",
+    "area_m2": 53.6,
+    "fit_rms_m": 0.021,
+    "panels": 14,
+    "kwp": 6.02
+   },
+   {
+    "tilt": 24.8,
+    "azimuth": 174,
+    "facing": "S",
+    "area_m2": 18.9,
+    "fit_rms_m": 0.018,
+    "panels": 3,
+    "kwp": 1.29
+   },
+   {
+    "tilt": 24.6,
+    "azimuth": 353,
+    "facing": "N",
+    "area_m2": 17.2,
+    "fit_rms_m": 0.02,
+    "panels": 3,
+    "kwp": 1.29
+   }
+  ],
+  "panels_total": 39,
+  "gable_check": {
+   "az_diff": 180,
+   "tilt_diff": 0.1
+  },
+  "google": null
+ },
+ {
+  "address": "Skovparken 14, 8240 Risskov",
+  "area": "Aarhus Risskov",
+  "lat": 56.185022,
+  "lon": 10.222849,
+  "footprint_m2": 62.8,
+  "osm_roof": {},
+  "sides": [
+   {
+    "tilt": 0.3,
+    "azimuth": null,
+    "facing": "flat",
+    "area_m2": 56.2,
+    "fit_rms_m": 0.03,
+    "panels": 17,
+    "kwp": 7.31
+   }
+  ],
+  "panels_total": 17,
+  "gable_check": null,
+  "google": null
+ },
+ {
+  "address": "Skovparken 10, 8240 Risskov",
+  "area": "Aarhus Risskov",
+  "lat": 56.185197,
+  "lon": 10.222678,
+  "footprint_m2": 62.8,
+  "osm_roof": {},
+  "sides": [
+   {
+    "tilt": 0.3,
+    "azimuth": null,
+    "facing": "flat",
+    "area_m2": 58.1,
+    "fit_rms_m": 0.035,
+    "panels": 19,
+    "kwp": 8.17
+   }
+  ],
+  "panels_total": 19,
+  "gable_check": null,
+  "google": null
+ },
+ {
+  "address": "Strandgade 10A, 7100 Vejle",
+  "area": "Vejle",
+  "lat": 55.709166,
+  "lon": 9.541726,
+  "footprint_m2": 66.7,
+  "osm_roof": {
+   "roof:levels": "1",
+   "roof:shape": "gabled"
+  },
+  "sides": [
+   {
+    "tilt": 46.8,
+    "azimuth": 213,
+    "facing": "SSW",
+    "area_m2": 43.0,
+    "fit_rms_m": 0.036,
+    "panels": 12,
+    "kwp": 5.16
+   },
+   {
+    "tilt": 46.9,
+    "azimuth": 34,
+    "facing": "NNE",
+    "area_m2": 41.9,
+    "fit_rms_m": 0.027,
+    "panels": 11,
+    "kwp": 4.73
+   }
+  ],
+  "panels_total": 12,
+  "gable_check": {
+   "az_diff": 179,
+   "tilt_diff": 0.1
+  },
+  "google": null
+ },
+ {
+  "address": "Østerbrogade 41, 7100 Vejle",
+  "area": "Vejle",
+  "lat": 55.709984,
+  "lon": 9.545915,
+  "footprint_m2": 86.6,
+  "osm_roof": {
+   "roof:levels": "1",
+   "roof:shape": "gabled"
+  },
+  "sides": [
+   {
+    "tilt": 48.1,
+    "azimuth": 304,
+    "facing": "NW",
+    "area_m2": 49.6,
+    "fit_rms_m": 0.025,
+    "panels": 13,
+    "kwp": 5.59
+   },
+   {
+    "tilt": 48.6,
+    "azimuth": 124,
+    "facing": "SE",
+    "area_m2": 46.5,
+    "fit_rms_m": 0.029,
+    "panels": 14,
+    "kwp": 6.02
+   }
+  ],
+  "panels_total": 27,
+  "gable_check": {
+   "az_diff": 180,
+   "tilt_diff": 0.5
+  },
+  "google": null
+ },
+ {
+  "address": "Fjordgade 8, 7100 Vejle",
+  "area": "Vejle",
+  "lat": 55.709524,
+  "lon": 9.54238,
+  "footprint_m2": 63.5,
+  "osm_roof": {
+   "roof:levels": "1",
+   "roof:shape": "gabled"
+  },
+  "sides": [
+   {
+    "tilt": 41.9,
+    "azimuth": 213,
+    "facing": "SSW",
+    "area_m2": 32.2,
+    "fit_rms_m": 0.035,
+    "panels": 6,
+    "kwp": 2.58
+   },
+   {
+    "tilt": 41.9,
+    "azimuth": 33,
+    "facing": "NNE",
+    "area_m2": 31.6,
+    "fit_rms_m": 0.029,
+    "panels": 7,
+    "kwp": 3.01
+   }
+  ],
+  "panels_total": 6,
+  "gable_check": {
+   "az_diff": 180,
+   "tilt_diff": 0.0
+  },
+  "google": null
+ },
+ {
+  "address": "Holmen 10, 7100 Vejle",
+  "area": "Vejle",
+  "lat": 55.708423,
+  "lon": 9.540926,
+  "footprint_m2": 67.0,
+  "osm_roof": {
+   "roof:levels": "1",
+   "roof:shape": "gabled"
+  },
+  "sides": [
+   {
+    "tilt": 41.8,
+    "azimuth": 219,
+    "facing": "SW",
+    "area_m2": 34.1,
+    "fit_rms_m": 0.04,
+    "panels": 7,
+    "kwp": 3.01
+   },
+   {
+    "tilt": 41.3,
+    "azimuth": 39,
+    "facing": "NE",
+    "area_m2": 31.3,
+    "fit_rms_m": 0.032,
+    "panels": 6,
+    "kwp": 2.58
+   }
+  ],
+  "panels_total": 13,
+  "gable_check": {
+   "az_diff": 180,
+   "tilt_diff": 0.5
+  },
+  "google": null
+ },
+ {
+  "address": "Skovvang 16, 7100 Vejle",
+  "area": "Vejle",
+  "lat": 55.712302,
+  "lon": 9.550167,
+  "footprint_m2": 96.6,
+  "osm_roof": {
+   "roof:levels": "1",
+   "roof:shape": "gabled"
+  },
+  "sides": [
+   {
+    "tilt": 47.3,
+    "azimuth": 11,
+    "facing": "N",
+    "area_m2": 32.3,
+    "fit_rms_m": 0.03,
+    "panels": 1,
+    "kwp": 0.43
+   },
+   {
+    "tilt": 47.0,
+    "azimuth": 191,
+    "facing": "S",
+    "area_m2": 18.8,
+    "fit_rms_m": 0.026,
+    "panels": 2,
+    "kwp": 0.86
+   },
+   {
+    "tilt": 19.9,
+    "azimuth": 10,
+    "facing": "N",
+    "area_m2": 10.7,
+    "fit_rms_m": 0.022,
+    "panels": 2,
+    "kwp": 0.86
+   }
+  ],
+  "panels_total": 2,
+  "gable_check": {
+   "az_diff": 180,
+   "tilt_diff": 0.3
+  },
+  "google": null
+ },
+ {
+  "address": "Langelinie 5, 7100 Vejle",
+  "area": "Vejle",
+  "lat": 55.707641,
+  "lon": 9.538749,
+  "footprint_m2": 67.8,
+  "osm_roof": {
+   "roof:levels": "1",
+   "roof:shape": "gabled"
+  },
+  "sides": [
+   {
+    "tilt": 42.7,
+    "azimuth": 307,
+    "facing": "NW",
+    "area_m2": 35.5,
+    "fit_rms_m": 0.037,
+    "panels": 8,
+    "kwp": 3.44
+   },
+   {
+    "tilt": 42.7,
+    "azimuth": 129,
+    "facing": "SE",
+    "area_m2": 27.6,
+    "fit_rms_m": 0.026,
+    "panels": 3,
+    "kwp": 1.29
+   }
+  ],
+  "panels_total": 11,
+  "gable_check": {
+   "az_diff": 178,
+   "tilt_diff": 0.0
+  },
+  "google": null
+ },
+ {
+  "address": "Strandgade 12, 7100 Vejle",
+  "area": "Vejle",
+  "lat": 55.709077,
+  "lon": 9.541983,
+  "footprint_m2": 77.7,
+  "osm_roof": {
+   "roof:levels": "1",
+   "roof:shape": "gabled"
+  },
+  "sides": [
+   {
+    "tilt": 44.0,
+    "azimuth": 214,
+    "facing": "SW",
+    "area_m2": 37.6,
+    "fit_rms_m": 0.05,
+    "panels": 8,
+    "kwp": 3.44
+   },
+   {
+    "tilt": 45.5,
+    "azimuth": 33,
+    "facing": "NNE",
+    "area_m2": 35.4,
+    "fit_rms_m": 0.04,
+    "panels": 7,
+    "kwp": 3.01
+   }
+  ],
+  "panels_total": 8,
+  "gable_check": {
+   "az_diff": 179,
+   "tilt_diff": 1.5
+  },
+  "google": null
+ },
+ {
+  "address": "Skovvang 32, 7100 Vejle",
+  "area": "Vejle",
+  "lat": 55.711936,
+  "lon": 9.551723,
+  "footprint_m2": 129.3,
+  "osm_roof": {
+   "roof:levels": "1",
+   "roof:shape": "gabled"
+  },
+  "sides": [
+   {
+    "tilt": 21.0,
+    "azimuth": 194,
+    "facing": "SSW",
+    "area_m2": 24.5,
+    "fit_rms_m": 0.011,
+    "panels": 6,
+    "kwp": 2.58
+   },
+   {
+    "tilt": 44.4,
+    "azimuth": 194,
+    "facing": "SSW",
+    "area_m2": 24.4,
+    "fit_rms_m": 0.025,
+    "panels": 5,
+    "kwp": 2.15
+   },
+   {
+    "tilt": 40.3,
+    "azimuth": 7,
+    "facing": "N",
+    "area_m2": 23.1,
+    "fit_rms_m": 0.072,
+    "panels": 2,
+    "kwp": 0.86
+   },
+   {
+    "tilt": 42.0,
+    "azimuth": 13,
+    "facing": "NNE",
+    "area_m2": 22.0,
+    "fit_rms_m": 0.029,
+    "panels": 4,
+    "kwp": 1.72
+   }
+  ],
+  "panels_total": 11,
+  "gable_check": {
+   "az_diff": 0,
+   "tilt_diff": 23.4
+  },
+  "google": null
+ },
+ {
+  "address": "Jernbanegade 30, 7100 Vejle",
+  "area": "Vejle",
+  "lat": 55.71097,
+  "lon": 9.540003,
+  "footprint_m2": 200.1,
+  "osm_roof": {
+   "roof:levels": "1",
+   "roof:shape": "half-hipped"
+  },
+  "sides": [
+   {
+    "tilt": 51.5,
+    "azimuth": 317,
+    "facing": "NW",
+    "area_m2": 75.8,
+    "fit_rms_m": 0.037,
+    "panels": 16,
+    "kwp": 6.88
+   },
+   {
+    "tilt": 51.8,
+    "azimuth": 137,
+    "facing": "SE",
+    "area_m2": 45.0,
+    "fit_rms_m": 0.028,
+    "panels": 10,
+    "kwp": 4.3
+   },
+   {
+    "tilt": 51.6,
+    "azimuth": 137,
+    "facing": "SE",
+    "area_m2": 26.8,
+    "fit_rms_m": 0.033,
+    "panels": 5,
+    "kwp": 2.15
+   },
+   {
+    "tilt": 2.3,
+    "azimuth": null,
+    "facing": "flat",
+    "area_m2": 19.1,
+    "fit_rms_m": 0.02,
+    "panels": 3,
+    "kwp": 1.29
+   },
+   {
+    "tilt": 51.3,
+    "azimuth": 227,
+    "facing": "SW",
+    "area_m2": 13.3,
+    "fit_rms_m": 0.039,
+    "panels": 1,
+    "kwp": 0.43
+   },
+   {
+    "tilt": 50.9,
+    "azimuth": 47,
+    "facing": "NE",
+    "area_m2": 13.2,
+    "fit_rms_m": 0.038,
+    "panels": 1,
+    "kwp": 0.43
+   }
+  ],
+  "panels_total": 36,
+  "gable_check": {
+   "az_diff": 180,
+   "tilt_diff": 0.3
+  },
+  "google": null
+ },
+ {
+  "address": "Nørre Alle 32, 7400 Herning",
+  "area": "Herning",
+  "lat": 56.140759,
+  "lon": 8.976728,
+  "footprint_m2": 265.7,
+  "osm_roof": {},
+  "sides": [
+   {
+    "tilt": 29.7,
+    "azimuth": 16,
+    "facing": "NNE",
+    "area_m2": 84.4,
+    "fit_rms_m": 0.018,
+    "panels": 24,
+    "kwp": 10.32
+   },
+   {
+    "tilt": 29.5,
+    "azimuth": 196,
+    "facing": "SSW",
+    "area_m2": 57.4,
+    "fit_rms_m": 0.019,
+    "panels": 17,
+    "kwp": 7.31
+   },
+   {
+    "tilt": 29.4,
+    "azimuth": 286,
+    "facing": "WNW",
+    "area_m2": 34.0,
+    "fit_rms_m": 0.017,
+    "panels": 7,
+    "kwp": 3.01
+   },
+   {
+    "tilt": 29.0,
+    "azimuth": 286,
+    "facing": "WNW",
+    "area_m2": 26.9,
+    "fit_rms_m": 0.014,
+    "panels": 5,
+    "kwp": 2.15
+   },
+   {
+    "tilt": 30.8,
+    "azimuth": 106,
+    "facing": "ESE",
+    "area_m2": 26.4,
+    "fit_rms_m": 0.022,
+    "panels": 6,
+    "kwp": 2.58
+   },
+   {
+    "tilt": 29.3,
+    "azimuth": 106,
+    "facing": "ESE",
+    "area_m2": 26.2,
+    "fit_rms_m": 0.02,
+    "panels": 5,
+    "kwp": 2.15
+   },
+   {
+    "tilt": 29.3,
+    "azimuth": 196,
+    "facing": "SSW",
+    "area_m2": 24.2,
+    "fit_rms_m": 0.019,
+    "panels": 5,
+    "kwp": 2.15
+   }
+  ],
+  "panels_total": 45,
+  "gable_check": {
+   "az_diff": 180,
+   "tilt_diff": 0.2
+  },
+  "google": null
+ },
+ {
+  "address": "Gammel Landevej 78, 7400 Herning",
+  "area": "Herning",
+  "lat": 56.141408,
+  "lon": 8.970972,
+  "footprint_m2": 210.2,
+  "osm_roof": {},
+  "sides": [
+   {
+    "tilt": 24.6,
+    "azimuth": 171,
+    "facing": "S",
+    "area_m2": 58.6,
+    "fit_rms_m": 0.029,
+    "panels": 17,
+    "kwp": 7.31
+   },
+   {
+    "tilt": 24.5,
+    "azimuth": 351,
+    "facing": "N",
+    "area_m2": 54.3,
+    "fit_rms_m": 0.033,
+    "panels": 13,
+    "kwp": 5.59
+   },
+   {
+    "tilt": 25.0,
+    "azimuth": 81,
+    "facing": "E",
+    "area_m2": 39.6,
+    "fit_rms_m": 0.021,
+    "panels": 8,
+    "kwp": 3.44
+   },
+   {
+    "tilt": 22.8,
+    "azimuth": 260,
+    "facing": "W",
+    "area_m2": 29.5,
+    "fit_rms_m": 0.051,
+    "panels": 7,
+    "kwp": 3.01
+   },
+   {
+    "tilt": 47.4,
+    "azimuth": 305,
+    "facing": "NW",
+    "area_m2": 10.6,
+    "fit_rms_m": 0.035,
+    "panels": 1,
+    "kwp": 0.43
+   }
+  ],
+  "panels_total": 33,
+  "gable_check": {
+   "az_diff": 180,
+   "tilt_diff": 0.1
+  },
+  "google": null
+ },
+ {
+  "address": "Gammel Landevej 60, 7400 Herning",
+  "area": "Herning",
+  "lat": 56.141622,
+  "lon": 8.973506,
+  "footprint_m2": 80.8,
+  "osm_roof": {},
+  "sides": [
+   {
+    "tilt": 39.6,
+    "azimuth": 163,
+    "facing": "SSE",
+    "area_m2": 43.8,
+    "fit_rms_m": 0.019,
+    "panels": 12,
+    "kwp": 5.16
+   },
+   {
+    "tilt": 39.0,
+    "azimuth": 344,
+    "facing": "NNW",
+    "area_m2": 36.9,
+    "fit_rms_m": 0.027,
+    "panels": 6,
+    "kwp": 2.58
+   }
+  ],
+  "panels_total": 12,
+  "gable_check": {
+   "az_diff": 179,
+   "tilt_diff": 0.6
+  },
+  "google": null
+ },
+ {
+  "address": "Farvergårdvej 4, 7400 Herning",
+  "area": "Herning",
+  "lat": 56.141689,
+  "lon": 8.972251,
+  "footprint_m2": 143.3,
+  "osm_roof": {},
+  "sides": [
+   {
+    "tilt": 24.7,
+    "azimuth": 349,
+    "facing": "N",
+    "area_m2": 96.0,
+    "fit_rms_m": 0.016,
+    "panels": 32,
+    "kwp": 13.76
+   },
+   {
+    "tilt": 24.6,
+    "azimuth": 169,
+    "facing": "SSE",
+    "area_m2": 42.6,
+    "fit_rms_m": 0.017,
+    "panels": 12,
+    "kwp": 5.16
+   }
+  ],
+  "panels_total": 12,
+  "gable_check": {
+   "az_diff": 180,
+   "tilt_diff": 0.1
+  },
+  "google": null
+ },
+ {
+  "address": "Nørre Alle 40, 7400 Herning",
+  "area": "Herning",
+  "lat": 56.141345,
+  "lon": 8.97688,
+  "footprint_m2": 166.1,
+  "osm_roof": {},
+  "sides": [
+   {
+    "tilt": 39.9,
+    "azimuth": 195,
+    "facing": "SSW",
+    "area_m2": 101.2,
+    "fit_rms_m": 0.024,
+    "panels": 39,
+    "kwp": 16.77
+   },
+   {
+    "tilt": 39.9,
+    "azimuth": 16,
+    "facing": "NNE",
+    "area_m2": 100.4,
+    "fit_rms_m": 0.019,
+    "panels": 32,
+    "kwp": 13.76
+   }
+  ],
+  "panels_total": 39,
+  "gable_check": {
+   "az_diff": 179,
+   "tilt_diff": 0.0
+  },
+  "google": null
+ },
+ {
+  "address": "Grundtvigsvej 15, 7400 Herning",
+  "area": "Herning",
+  "lat": 56.141474,
+  "lon": 8.964913,
+  "footprint_m2": 136.0,
+  "osm_roof": {},
+  "sides": [
+   {
+    "tilt": 41.6,
+    "azimuth": 170,
+    "facing": "S",
+    "area_m2": 49.4,
+    "fit_rms_m": 0.026,
+    "panels": 14,
+    "kwp": 6.02
+   },
+   {
+    "tilt": 3.2,
+    "azimuth": null,
+    "facing": "flat",
+    "area_m2": 37.0,
+    "fit_rms_m": 0.022,
+    "panels": 12,
+    "kwp": 5.16
+   },
+   {
+    "tilt": 41.5,
+    "azimuth": 350,
+    "facing": "N",
+    "area_m2": 34.6,
+    "fit_rms_m": 0.023,
+    "panels": 8,
+    "kwp": 3.44
+   },
+   {
+    "tilt": 40.3,
+    "azimuth": 260,
+    "facing": "W",
+    "area_m2": 11.7,
+    "fit_rms_m": 0.029,
+    "panels": 1,
+    "kwp": 0.43
+   },
+   {
+    "tilt": 40.5,
+    "azimuth": 79,
+    "facing": "E",
+    "area_m2": 8.6,
+    "fit_rms_m": 0.024,
+    "panels": 1,
+    "kwp": 0.43
+   }
+  ],
+  "panels_total": 28,
+  "gable_check": null,
+  "google": null
+ },
+ {
+  "address": "Bellisvej 12, 7400 Herning",
+  "area": "Herning",
+  "lat": 56.142459,
+  "lon": 8.972123,
+  "footprint_m2": 216.7,
+  "osm_roof": {},
+  "sides": [
+   {
+    "tilt": 28.8,
+    "azimuth": 76,
+    "facing": "ENE",
+    "area_m2": 107.2,
+    "fit_rms_m": 0.021,
+    "panels": 36,
+    "kwp": 15.48
+   },
+   {
+    "tilt": 29.4,
+    "azimuth": 256,
+    "facing": "WSW",
+    "area_m2": 91.1,
+    "fit_rms_m": 0.049,
+    "panels": 30,
+    "kwp": 12.9
+   },
+   {
+    "tilt": 0.0,
+    "azimuth": null,
+    "facing": "flat",
+    "area_m2": 23.5,
+    "fit_rms_m": 0.025,
+    "panels": 4,
+    "kwp": 1.72
+   }
+  ],
+  "panels_total": 70,
+  "gable_check": {
+   "az_diff": 180,
+   "tilt_diff": 0.6
+  },
+  "google": null
+ },
+ {
+  "address": "Nørre Alle 27, 7400 Herning",
+  "area": "Herning",
+  "lat": 56.14124,
+  "lon": 8.976219,
+  "footprint_m2": 151.2,
+  "osm_roof": {},
+  "sides": [
+   {
+    "tilt": 52.6,
+    "azimuth": 285,
+    "facing": "WNW",
+    "area_m2": 42.9,
+    "fit_rms_m": 0.039,
+    "panels": 11,
+    "kwp": 4.73
+   },
+   {
+    "tilt": 52.4,
+    "azimuth": 106,
+    "facing": "ESE",
+    "area_m2": 42.5,
+    "fit_rms_m": 0.035,
+    "panels": 9,
+    "kwp": 3.87
+   },
+   {
+    "tilt": 14.7,
+    "azimuth": 15,
+    "facing": "NNE",
+    "area_m2": 27.3,
+    "fit_rms_m": 0.03,
+    "panels": 5,
+    "kwp": 2.15
+   },
+   {
+    "tilt": 14.7,
+    "azimuth": 195,
+    "facing": "SSW",
+    "area_m2": 22.5,
+    "fit_rms_m": 0.024,
+    "panels": 3,
+    "kwp": 1.29
+   }
+  ],
+  "panels_total": 23,
+  "gable_check": {
+   "az_diff": 179,
+   "tilt_diff": 0.2
+  },
+  "google": null
+ },
+ {
+  "address": "Nørregade 48, 7400 Herning",
+  "area": "Herning",
+  "lat": 56.138892,
+  "lon": 8.979247,
+  "footprint_m2": 125.9,
+  "osm_roof": {
+   "roof:levels": "0"
+  },
+  "sides": [
+   {
+    "tilt": 1.1,
+    "azimuth": null,
+    "facing": "flat",
+    "area_m2": 51.4,
+    "fit_rms_m": 0.081,
+    "panels": 22,
+    "kwp": 9.46
+   }
+  ],
+  "panels_total": 22,
+  "gable_check": null,
+  "google": null
+ },
+ {
+  "address": "Eriksensvej 9, 6710 Esbjerg V",
+  "area": "Esbjerg",
+  "lat": 55.49261,
+  "lon": 8.431156,
+  "footprint_m2": 190.0,
+  "osm_roof": {},
+  "sides": [
+   {
+    "tilt": 44.7,
+    "azimuth": 115,
+    "facing": "ESE",
+    "area_m2": 55.6,
+    "fit_rms_m": 0.026,
+    "panels": 10,
+    "kwp": 4.3
+   },
+   {
+    "tilt": 44.7,
+    "azimuth": 205,
+    "facing": "SSW",
+    "area_m2": 48.2,
+    "fit_rms_m": 0.033,
+    "panels": 11,
+    "kwp": 4.73
+   },
+   {
+    "tilt": 44.6,
+    "azimuth": 25,
+    "facing": "NNE",
+    "area_m2": 47.2,
+    "fit_rms_m": 0.02,
+    "panels": 11,
+    "kwp": 4.73
+   },
+   {
+    "tilt": 44.2,
+    "azimuth": 295,
+    "facing": "WNW",
+    "area_m2": 26.8,
+    "fit_rms_m": 0.03,
+    "panels": 4,
+    "kwp": 1.72
+   },
+   {
+    "tilt": 44.6,
+    "azimuth": 296,
+    "facing": "WNW",
+    "area_m2": 18.4,
+    "fit_rms_m": 0.032,
+    "panels": 3,
+    "kwp": 1.29
+   }
+  ],
+  "panels_total": 28,
+  "gable_check": {
+   "az_diff": 90,
+   "tilt_diff": 0.0
+  },
+  "google": null
+ },
+ {
+  "address": "Solsortevej 6, 6705 Esbjerg Ø",
+  "area": "Esbjerg",
+  "lat": 55.481141,
+  "lon": 8.466045,
+  "footprint_m2": 172.7,
+  "osm_roof": {},
+  "sides": [
+   {
+    "tilt": 21.0,
+    "azimuth": 181,
+    "facing": "S",
+    "area_m2": 80.2,
+    "fit_rms_m": 0.016,
+    "panels": 27,
+    "kwp": 11.61
+   },
+   {
+    "tilt": 20.9,
+    "azimuth": 1,
+    "facing": "N",
+    "area_m2": 71.4,
+    "fit_rms_m": 0.014,
+    "panels": 21,
+    "kwp": 9.03
+   },
+   {
+    "tilt": 0.2,
+    "azimuth": null,
+    "facing": "flat",
+    "area_m2": 23.2,
+    "fit_rms_m": 0.016,
+    "panels": 6,
+    "kwp": 2.58
+   }
+  ],
+  "panels_total": 33,
+  "gable_check": {
+   "az_diff": 180,
+   "tilt_diff": 0.1
+  },
+  "google": null
+ },
+ {
+  "address": "Holmestien 10, 6700 Esbjerg",
+  "area": "Esbjerg",
+  "lat": 55.491387,
+  "lon": 8.451224,
+  "footprint_m2": 251.4,
+  "osm_roof": {},
+  "sides": [
+   {
+    "tilt": 1.1,
+    "azimuth": null,
+    "facing": "flat",
+    "area_m2": 147.2,
+    "fit_rms_m": 0.058,
+    "panels": 53,
+    "kwp": 22.79
+   },
+   {
+    "tilt": 12.5,
+    "azimuth": 188,
+    "facing": "S",
+    "area_m2": 18.7,
+    "fit_rms_m": 0.03,
+    "panels": 0,
+    "kwp": 0.0
+   },
+   {
+    "tilt": 0.1,
+    "azimuth": null,
+    "facing": "flat",
+    "area_m2": 10.6,
+    "fit_rms_m": 0.013,
+    "panels": 1,
+    "kwp": 0.43
+   }
+  ],
+  "panels_total": 54,
+  "gable_check": null,
+  "google": null
+ },
+ {
+  "address": "Kirsebærvej 2B, 6700 Esbjerg",
+  "area": "Esbjerg",
+  "lat": 55.490837,
+  "lon": 8.457756,
+  "footprint_m2": 184.2,
+  "osm_roof": {},
+  "sides": [
+   {
+    "tilt": 29.5,
+    "azimuth": 219,
+    "facing": "SW",
+    "area_m2": 62.1,
+    "fit_rms_m": 0.064,
+    "panels": 16,
+    "kwp": 6.88
+   },
+   {
+    "tilt": 29.2,
+    "azimuth": 39,
+    "facing": "NE",
+    "area_m2": 54.6,
+    "fit_rms_m": 0.02,
+    "panels": 13,
+    "kwp": 5.59
+   },
+   {
+    "tilt": 0.5,
+    "azimuth": null,
+    "facing": "flat",
+    "area_m2": 29.9,
+    "fit_rms_m": 0.022,
+    "panels": 7,
+    "kwp": 3.01
+   },
+   {
+    "tilt": 28.5,
+    "azimuth": 309,
+    "facing": "NW",
+    "area_m2": 23.7,
+    "fit_rms_m": 0.024,
+    "panels": 4,
+    "kwp": 1.72
+   },
+   {
+    "tilt": 29.4,
+    "azimuth": 129,
+    "facing": "SE",
+    "area_m2": 22.4,
+    "fit_rms_m": 0.026,
+    "panels": 4,
+    "kwp": 1.72
+   },
+   {
+    "tilt": 5.8,
+    "azimuth": null,
+    "facing": "flat",
+    "area_m2": 11.7,
+    "fit_rms_m": 0.032,
+    "panels": 0,
+    "kwp": 0.0
+   }
+  ],
+  "panels_total": 44,
+  "gable_check": {
+   "az_diff": 180,
+   "tilt_diff": 0.3
+  },
+  "google": null
+ },
+ {
+  "address": "Kvaglundvej 15, 6705 Esbjerg Ø",
+  "area": "Esbjerg",
+  "lat": 55.481737,
+  "lon": 8.469392,
+  "footprint_m2": 110.9,
+  "osm_roof": {},
+  "sides": [
+   {
+    "tilt": 41.5,
+    "azimuth": 307,
+    "facing": "NW",
+    "area_m2": 50.2,
+    "fit_rms_m": 0.02,
+    "panels": 12,
+    "kwp": 5.16
+   },
+   {
+    "tilt": 41.6,
+    "azimuth": 128,
+    "facing": "SE",
+    "area_m2": 42.4,
+    "fit_rms_m": 0.037,
+    "panels": 11,
+    "kwp": 4.73
+   }
+  ],
+  "panels_total": 23,
+  "gable_check": {
+   "az_diff": 179,
+   "tilt_diff": 0.1
+  },
+  "google": null
+ },
+ {
+  "address": "Højvangs Alle 44, 6700 Esbjerg",
+  "area": "Esbjerg",
+  "lat": 55.488992,
+  "lon": 8.456592,
+  "footprint_m2": 218.5,
+  "osm_roof": {},
+  "sides": [
+   {
+    "tilt": 0.9,
+    "azimuth": null,
+    "facing": "flat",
+    "area_m2": 62.4,
+    "fit_rms_m": 0.03,
+    "panels": 17,
+    "kwp": 7.31
+   },
+   {
+    "tilt": 50.5,
+    "azimuth": 309,
+    "facing": "NW",
+    "area_m2": 49.6,
+    "fit_rms_m": 0.044,
+    "panels": 11,
+    "kwp": 4.73
+   },
+   {
+    "tilt": 50.1,
+    "azimuth": 130,
+    "facing": "SE",
+    "area_m2": 43.9,
+    "fit_rms_m": 0.045,
+    "panels": 8,
+    "kwp": 3.44
+   },
+   {
+    "tilt": 12.9,
+    "azimuth": 39,
+    "facing": "NE",
+    "area_m2": 37.1,
+    "fit_rms_m": 0.034,
+    "panels": 6,
+    "kwp": 2.58
+   },
+   {
+    "tilt": 55.8,
+    "azimuth": 40,
+    "facing": "NE",
+    "area_m2": 18.5,
+    "fit_rms_m": 0.046,
+    "panels": 2,
+    "kwp": 0.86
+   },
+   {
+    "tilt": 56.2,
+    "azimuth": 219,
+    "facing": "SW",
+    "area_m2": 17.3,
+    "fit_rms_m": 0.049,
+    "panels": 2,
+    "kwp": 0.86
+   }
+  ],
+  "panels_total": 46,
+  "gable_check": null,
+  "google": null
+ },
+ {
+  "address": "Hybenvej 1, 6715 Esbjerg N",
+  "area": "Esbjerg",
+  "lat": 55.496115,
+  "lon": 8.451916,
+  "footprint_m2": 91.7,
+  "osm_roof": {},
+  "sides": [
+   {
+    "tilt": 45.5,
+    "azimuth": 186,
+    "facing": "S",
+    "area_m2": 54.8,
+    "fit_rms_m": 0.026,
+    "panels": 16,
+    "kwp": 6.88
+   },
+   {
+    "tilt": 44.8,
+    "azimuth": 6,
+    "facing": "N",
+    "area_m2": 51.0,
+    "fit_rms_m": 0.021,
+    "panels": 14,
+    "kwp": 6.02
+   }
+  ],
+  "panels_total": 16,
+  "gable_check": {
+   "az_diff": 180,
+   "tilt_diff": 0.7
+  },
+  "google": null
+ },
+ {
+  "address": "Eriksensvej 49, 6710 Esbjerg V",
+  "area": "Esbjerg",
+  "lat": 55.495648,
+  "lon": 8.43193,
+  "footprint_m2": 193.0,
+  "osm_roof": {},
+  "sides": [
+   {
+    "tilt": 0.2,
+    "azimuth": null,
+    "facing": "flat",
+    "area_m2": 149.1,
+    "fit_rms_m": 0.019,
+    "panels": 61,
+    "kwp": 26.23
+   }
+  ],
+  "panels_total": 61,
+  "gable_check": null,
+  "google": null
+ },
+ {
+  "address": "Enebærvej 18, 6715 Esbjerg N",
+  "area": "Esbjerg",
+  "lat": 55.497918,
+  "lon": 8.452305,
+  "footprint_m2": 223.3,
+  "osm_roof": {},
+  "sides": [
+   {
+    "tilt": 26.7,
+    "azimuth": 187,
+    "facing": "S",
+    "area_m2": 85.1,
+    "fit_rms_m": 0.013,
+    "panels": 28,
+    "kwp": 12.04
+   },
+   {
+    "tilt": 26.9,
+    "azimuth": 7,
+    "facing": "N",
+    "area_m2": 83.6,
+    "fit_rms_m": 0.013,
+    "panels": 28,
+    "kwp": 12.04
+   },
+   {
+    "tilt": 26.8,
+    "azimuth": 96,
+    "facing": "E",
+    "area_m2": 41.4,
+    "fit_rms_m": 0.014,
+    "panels": 10,
+    "kwp": 4.3
+   },
+   {
+    "tilt": 26.8,
+    "azimuth": 277,
+    "facing": "W",
+    "area_m2": 41.2,
+    "fit_rms_m": 0.014,
+    "panels": 11,
+    "kwp": 4.73
+   }
+  ],
+  "panels_total": 49,
+  "gable_check": {
+   "az_diff": 180,
+   "tilt_diff": 0.2
+  },
+  "google": null
+ },
+ {
+  "address": "Bejsebakkevej 4, 9000 Aalborg",
+  "area": "Aalborg",
+  "lat": 57.037829,
+  "lon": 9.901682,
+  "footprint_m2": 101.2,
+  "osm_roof": {},
+  "sides": [
+   {
+    "tilt": 52.8,
+    "azimuth": 332,
+    "facing": "NNW",
+    "area_m2": 48.7,
+    "fit_rms_m": 0.03,
+    "panels": 11,
+    "kwp": 4.73
+   },
+   {
+    "tilt": 52.6,
+    "azimuth": 152,
+    "facing": "SSE",
+    "area_m2": 28.0,
+    "fit_rms_m": 0.034,
+    "panels": 6,
+    "kwp": 2.58
+   },
+   {
+    "tilt": 3.2,
+    "azimuth": null,
+    "facing": "flat",
+    "area_m2": 12.5,
+    "fit_rms_m": 0.038,
+    "panels": 1,
+    "kwp": 0.43
+   }
+  ],
+  "panels_total": 7,
+  "gable_check": {
+   "az_diff": 180,
+   "tilt_diff": 0.2
+  },
+  "google": null
+ },
+ {
+  "address": "Svalegårdsvej 13, 9000 Aalborg",
+  "area": "Aalborg",
+  "lat": 57.039592,
+  "lon": 9.881114,
+  "footprint_m2": 107.2,
+  "osm_roof": {},
+  "sides": [
+   {
+    "tilt": 47.6,
+    "azimuth": 14,
+    "facing": "NNE",
+    "area_m2": 34.4,
+    "fit_rms_m": 0.023,
+    "panels": 5,
+    "kwp": 2.15
+   },
+   {
+    "tilt": 44.9,
+    "azimuth": 285,
+    "facing": "WNW",
+    "area_m2": 25.1,
+    "fit_rms_m": 0.022,
+    "panels": 5,
+    "kwp": 2.15
+   },
+   {
+    "tilt": 4.0,
+    "azimuth": null,
+    "facing": "flat",
+    "area_m2": 15.4,
+    "fit_rms_m": 0.026,
+    "panels": 2,
+    "kwp": 0.86
+   },
+   {
+    "tilt": 48.1,
+    "azimuth": 195,
+    "facing": "SSW",
+    "area_m2": 13.9,
+    "fit_rms_m": 0.022,
+    "panels": 2,
+    "kwp": 0.86
+   },
+   {
+    "tilt": 45.3,
+    "azimuth": 106,
+    "facing": "ESE",
+    "area_m2": 11.8,
+    "fit_rms_m": 0.019,
+    "panels": 1,
+    "kwp": 0.43
+   }
+  ],
+  "panels_total": 10,
+  "gable_check": {
+   "az_diff": 89,
+   "tilt_diff": 2.7
+  },
+  "google": null
+ },
+ {
+  "address": "Strøybergsvej 64, 9000 Aalborg",
+  "area": "Aalborg",
+  "lat": 57.043157,
+  "lon": 9.883591,
+  "footprint_m2": 311.5,
+  "osm_roof": {},
+  "sides": [
+   {
+    "tilt": 0.1,
+    "azimuth": null,
+    "facing": "flat",
+    "area_m2": 96.8,
+    "fit_rms_m": 0.026,
+    "panels": 30,
+    "kwp": 12.9
+   },
+   {
+    "tilt": 0.2,
+    "azimuth": null,
+    "facing": "flat",
+    "area_m2": 62.9,
+    "fit_rms_m": 0.022,
+    "panels": 18,
+    "kwp": 7.74
+   },
+   {
+    "tilt": 0.4,
+    "azimuth": null,
+    "facing": "flat",
+    "area_m2": 46.7,
+    "fit_rms_m": 0.025,
+    "panels": 12,
+    "kwp": 5.16
+   },
+   {
+    "tilt": 1.1,
+    "azimuth": null,
+    "facing": "flat",
+    "area_m2": 13.3,
+    "fit_rms_m": 0.028,
+    "panels": 2,
+    "kwp": 0.86
+   },
+   {
+    "tilt": 1.0,
+    "azimuth": null,
+    "facing": "flat",
+    "area_m2": 9.4,
+    "fit_rms_m": 0.019,
+    "panels": 1,
+    "kwp": 0.43
+   }
+  ],
+  "panels_total": 63,
+  "gable_check": null,
+  "google": null
+ },
+ {
+  "address": "Klostermarken 44, 9000 Aalborg",
+  "area": "Aalborg",
+  "lat": 57.049076,
+  "lon": 9.899749,
+  "footprint_m2": 222.4,
+  "osm_roof": {},
+  "sides": [
+   {
+    "tilt": 50.9,
+    "azimuth": 9,
+    "facing": "N",
+    "area_m2": 63.1,
+    "fit_rms_m": 0.024,
+    "panels": 16,
+    "kwp": 6.88
+   },
+   {
+    "tilt": 49.7,
+    "azimuth": 279,
+    "facing": "W",
+    "area_m2": 59.8,
+    "fit_rms_m": 0.02,
+    "panels": 11,
+    "kwp": 4.73
+   },
+   {
+    "tilt": 50.5,
+    "azimuth": 189,
+    "facing": "S",
+    "area_m2": 58.3,
+    "fit_rms_m": 0.025,
+    "panels": 12,
+    "kwp": 5.16
+   },
+   {
+    "tilt": 49.9,
+    "azimuth": 99,
+    "facing": "E",
+    "area_m2": 28.8,
+    "fit_rms_m": 0.029,
+    "panels": 6,
+    "kwp": 2.58
+   },
+   {
+    "tilt": 49.8,
+    "azimuth": 99,
+    "facing": "E",
+    "area_m2": 18.8,
+    "fit_rms_m": 0.026,
+    "panels": 3,
+    "kwp": 1.29
+   },
+   {
+    "tilt": 21.8,
+    "azimuth": 9,
+    "facing": "N",
+    "area_m2": 12.1,
+    "fit_rms_m": 0.019,
+    "panels": 2,
+    "kwp": 0.86
+   },
+   {
+    "tilt": 20.5,
+    "azimuth": 9,
+    "facing": "N",
+    "area_m2": 11.1,
+    "fit_rms_m": 0.012,
+    "panels": 1,
+    "kwp": 0.43
+   },
+   {
+    "tilt": 20.7,
+    "azimuth": 189,
+    "facing": "S",
+    "area_m2": 9.9,
+    "fit_rms_m": 0.01,
+    "panels": 2,
+    "kwp": 0.86
+   },
+   {
+    "tilt": 22.6,
+    "azimuth": 9,
+    "facing": "N",
+    "area_m2": 9.0,
+    "fit_rms_m": 0.012,
+    "panels": 1,
+    "kwp": 0.43
+   }
+  ],
+  "panels_total": 34,
+  "gable_check": {
+   "az_diff": 90,
+   "tilt_diff": 1.2
+  },
+  "google": null
+ },
+ {
+  "address": "Hasserisvej 153, 9000 Aalborg",
+  "area": "Aalborg",
+  "lat": 57.040946,
+  "lon": 9.888297,
+  "footprint_m2": 288.3,
+  "osm_roof": {},
+  "sides": [
+   {
+    "tilt": 30.4,
+    "azimuth": 47,
+    "facing": "NE",
+    "area_m2": 63.3,
+    "fit_rms_m": 0.019,
+    "panels": 16,
+    "kwp": 6.88
+   },
+   {
+    "tilt": 30.7,
+    "azimuth": 226,
+    "facing": "SW",
+    "area_m2": 49.3,
+    "fit_rms_m": 0.021,
+    "panels": 9,
+    "kwp": 3.87
+   },
+   {
+    "tilt": 30.5,
+    "azimuth": 137,
+    "facing": "SE",
+    "area_m2": 20.8,
+    "fit_rms_m": 0.017,
+    "panels": 3,
+    "kwp": 1.29
+   },
+   {
+    "tilt": 30.4,
+    "azimuth": 137,
+    "facing": "SE",
+    "area_m2": 19.9,
+    "fit_rms_m": 0.014,
+    "panels": 3,
+    "kwp": 1.29
+   },
+   {
+    "tilt": 3.1,
+    "azimuth": null,
+    "facing": "flat",
+    "area_m2": 18.3,
+    "fit_rms_m": 0.03,
+    "panels": 3,
+    "kwp": 1.29
+   },
+   {
+    "tilt": 30.4,
+    "azimuth": 316,
+    "facing": "NW",
+    "area_m2": 17.8,
+    "fit_rms_m": 0.023,
+    "panels": 2,
+    "kwp": 0.86
+   },
+   {
+    "tilt": 30.2,
+    "azimuth": 316,
+    "facing": "NW",
+    "area_m2": 15.4,
+    "fit_rms_m": 0.018,
+    "panels": 2,
+    "kwp": 0.86
+   },
+   {
+    "tilt": 0.3,
+    "azimuth": null,
+    "facing": "flat",
+    "area_m2": 10.6,
+    "fit_rms_m": 0.015,
+    "panels": 1,
+    "kwp": 0.43
+   },
+   {
+    "tilt": 3.9,
+    "azimuth": null,
+    "facing": "flat",
+    "area_m2": 10.1,
+    "fit_rms_m": 0.026,
+    "panels": 0,
+    "kwp": 0.0
+   },
+   {
+    "tilt": 29.5,
+    "azimuth": 226,
+    "facing": "SW",
+    "area_m2": 9.4,
+    "fit_rms_m": 0.019,
+    "panels": 1,
+    "kwp": 0.43
+   }
+  ],
+  "panels_total": 40,
+  "gable_check": {
+   "az_diff": 179,
+   "tilt_diff": 0.3
+  },
+  "google": null
+ },
+ {
+  "address": "Ole Kjærs Vej 13, 9000 Aalborg",
+  "area": "Aalborg",
+  "lat": 57.032145,
+  "lon": 9.905515,
+  "footprint_m2": 132.7,
+  "osm_roof": {},
+  "sides": [
+   {
+    "tilt": 54.4,
+    "azimuth": 98,
+    "facing": "E",
+    "area_m2": 50.9,
+    "fit_rms_m": 0.044,
+    "panels": 14,
+    "kwp": 6.02
+   },
+   {
+    "tilt": 53.6,
+    "azimuth": 278,
+    "facing": "W",
+    "area_m2": 49.6,
+    "fit_rms_m": 0.047,
+    "panels": 15,
+    "kwp": 6.45
+   },
+   {
+    "tilt": 54.9,
+    "azimuth": 98,
+    "facing": "E",
+    "area_m2": 18.1,
+    "fit_rms_m": 0.05,
+    "panels": 3,
+    "kwp": 1.29
+   },
+   {
+    "tilt": 23.9,
+    "azimuth": 277,
+    "facing": "W",
+    "area_m2": 15.2,
+    "fit_rms_m": 0.033,
+    "panels": 3,
+    "kwp": 1.29
+   },
+   {
+    "tilt": 55.1,
+    "azimuth": 278,
+    "facing": "W",
+    "area_m2": 10.1,
+    "fit_rms_m": 0.047,
+    "panels": 1,
+    "kwp": 0.43
+   },
+   {
+    "tilt": 22.5,
+    "azimuth": 278,
+    "facing": "W",
+    "area_m2": 9.7,
+    "fit_rms_m": 0.035,
+    "panels": 1,
+    "kwp": 0.43
+   }
+  ],
+  "panels_total": 37,
+  "gable_check": {
+   "az_diff": 180,
+   "tilt_diff": 0.8
+  },
+  "google": null
+ },
+ {
+  "address": "Hasserisgade 31, 9000 Aalborg",
+  "area": "Aalborg",
+  "lat": 57.045622,
+  "lon": 9.904893,
+  "footprint_m2": 88.4,
+  "osm_roof": {
+   "roof:levels": "1"
+  },
+  "sides": [
+   {
+    "tilt": 42.1,
+    "azimuth": 335,
+    "facing": "NNW",
+    "area_m2": 43.8,
+    "fit_rms_m": 0.029,
+    "panels": 12,
+    "kwp": 5.16
+   },
+   {
+    "tilt": 42.3,
+    "azimuth": 155,
+    "facing": "SSE",
+    "area_m2": 29.0,
+    "fit_rms_m": 0.027,
+    "panels": 7,
+    "kwp": 3.01
+   },
+   {
+    "tilt": 48.7,
+    "azimuth": 65,
+    "facing": "ENE",
+    "area_m2": 17.2,
+    "fit_rms_m": 0.031,
+    "panels": 2,
+    "kwp": 0.86
+   },
+   {
+    "tilt": 40.9,
+    "azimuth": 156,
+    "facing": "SSE",
+    "area_m2": 11.6,
+    "fit_rms_m": 0.027,
+    "panels": 1,
+    "kwp": 0.43
+   }
+  ],
+  "panels_total": 10,
+  "gable_check": {
+   "az_diff": 180,
+   "tilt_diff": 0.2
+  },
+  "google": null
+ },
+ {
+  "address": "Hasserisvej 104, 9000 Aalborg",
+  "area": "Aalborg",
+  "lat": 57.045218,
+  "lon": 9.901127,
+  "footprint_m2": 162.7,
+  "osm_roof": {},
+  "sides": [
+   {
+    "tilt": 43.9,
+    "azimuth": 346,
+    "facing": "NNW",
+    "area_m2": 82.8,
+    "fit_rms_m": 0.021,
+    "panels": 21,
+    "kwp": 9.03
+   },
+   {
+    "tilt": 44.1,
+    "azimuth": 166,
+    "facing": "SSE",
+    "area_m2": 59.2,
+    "fit_rms_m": 0.025,
+    "panels": 12,
+    "kwp": 5.16
+   }
+  ],
+  "panels_total": 12,
+  "gable_check": {
+   "az_diff": 180,
+   "tilt_diff": 0.2
+  },
+  "google": null
+ },
+ {
+  "address": "Platanvej 12, 9000 Aalborg",
+  "area": "Aalborg",
+  "lat": 57.035038,
+  "lon": 9.881659,
+  "footprint_m2": 241.7,
+  "osm_roof": {},
+  "sides": [
+   {
+    "tilt": 24.0,
+    "azimuth": 196,
+    "facing": "SSW",
+    "area_m2": 88.1,
+    "fit_rms_m": 0.032,
+    "panels": 29,
+    "kwp": 12.47
+   },
+   {
+    "tilt": 23.7,
+    "azimuth": 15,
+    "facing": "NNE",
+    "area_m2": 73.9,
+    "fit_rms_m": 0.026,
+    "panels": 19,
+    "kwp": 8.17
+   },
+   {
+    "tilt": 0.4,
+    "azimuth": null,
+    "facing": "flat",
+    "area_m2": 43.7,
+    "fit_rms_m": 0.033,
+    "panels": 15,
+    "kwp": 6.45
+   },
+   {
+    "tilt": 24.9,
+    "azimuth": 284,
+    "facing": "WNW",
+    "area_m2": 14.3,
+    "fit_rms_m": 0.031,
+    "panels": 2,
+    "kwp": 0.86
+   },
+   {
+    "tilt": 25.5,
+    "azimuth": 106,
+    "facing": "ESE",
+    "area_m2": 11.0,
+    "fit_rms_m": 0.032,
+    "panels": 1,
+    "kwp": 0.43
+   }
+  ],
+  "panels_total": 47,
+  "gable_check": {
+   "az_diff": 179,
+   "tilt_diff": 0.3
+  },
+  "google": null
+ },
+ {
+  "address": "Ahornvej 3, 7700 Thisted",
+  "area": "Thisted",
+  "lat": 56.959073,
+  "lon": 8.716411,
+  "footprint_m2": 250.2,
+  "osm_roof": {},
+  "sides": [
+   {
+    "tilt": 24.8,
+    "azimuth": 2,
+    "facing": "N",
+    "area_m2": 88.0,
+    "fit_rms_m": 0.018,
+    "panels": 30,
+    "kwp": 12.9
+   },
+   {
+    "tilt": 25.1,
+    "azimuth": 182,
+    "facing": "S",
+    "area_m2": 65.4,
+    "fit_rms_m": 0.02,
+    "panels": 16,
+    "kwp": 6.88
+   },
+   {
+    "tilt": 25.3,
+    "azimuth": 91,
+    "facing": "E",
+    "area_m2": 28.0,
+    "fit_rms_m": 0.019,
+    "panels": 7,
+    "kwp": 3.01
+   },
+   {
+    "tilt": 25.0,
+    "azimuth": 271,
+    "facing": "W",
+    "area_m2": 26.7,
+    "fit_rms_m": 0.016,
+    "panels": 6,
+    "kwp": 2.58
+   },
+   {
+    "tilt": 0.4,
+    "azimuth": null,
+    "facing": "flat",
+    "area_m2": 25.0,
+    "fit_rms_m": 0.009,
+    "panels": 8,
+    "kwp": 3.44
+   },
+   {
+    "tilt": 24.8,
+    "azimuth": 91,
+    "facing": "E",
+    "area_m2": 20.6,
+    "fit_rms_m": 0.019,
+    "panels": 4,
+    "kwp": 1.72
+   },
+   {
+    "tilt": 25.0,
+    "azimuth": 272,
+    "facing": "W",
+    "area_m2": 18.9,
+    "fit_rms_m": 0.014,
+    "panels": 4,
+    "kwp": 1.72
+   }
+  ],
+  "panels_total": 45,
+  "gable_check": {
+   "az_diff": 180,
+   "tilt_diff": 0.3
+  },
+  "google": null
+ },
+ {
+  "address": "Solbakkevej 63, 7700 Thisted",
+  "area": "Thisted",
+  "lat": 56.96146,
+  "lon": 8.702216,
+  "footprint_m2": 183.0,
+  "osm_roof": {},
+  "sides": [
+   {
+    "tilt": 21.1,
+    "azimuth": 33,
+    "facing": "NNE",
+    "area_m2": 94.6,
+    "fit_rms_m": 0.015,
+    "panels": 27,
+    "kwp": 11.61
+   },
+   {
+    "tilt": 20.9,
+    "azimuth": 213,
+    "facing": "SSW",
+    "area_m2": 78.5,
+    "fit_rms_m": 0.017,
+    "panels": 20,
+    "kwp": 8.6
+   },
+   {
+    "tilt": 0.9,
+    "azimuth": null,
+    "facing": "flat",
+    "area_m2": 24.5,
+    "fit_rms_m": 0.006,
+    "panels": 6,
+    "kwp": 2.58
+   }
+  ],
+  "panels_total": 26,
+  "gable_check": {
+   "az_diff": 180,
+   "tilt_diff": 0.2
+  },
+  "google": null
+ },
+ {
+  "address": "Mågevej 18, 7700 Thisted",
+  "area": "Thisted",
+  "lat": 56.960953,
+  "lon": 8.711521,
+  "footprint_m2": 237.2,
+  "osm_roof": {},
+  "sides": [
+   {
+    "tilt": 26.7,
+    "azimuth": 321,
+    "facing": "NW",
+    "area_m2": 81.3,
+    "fit_rms_m": 0.021,
+    "panels": 26,
+    "kwp": 11.18
+   },
+   {
+    "tilt": 26.3,
+    "azimuth": 139,
+    "facing": "SE",
+    "area_m2": 62.3,
+    "fit_rms_m": 0.05,
+    "panels": 14,
+    "kwp": 6.02
+   },
+   {
+    "tilt": 0.2,
+    "azimuth": null,
+    "facing": "flat",
+    "area_m2": 22.4,
+    "fit_rms_m": 0.014,
+    "panels": 4,
+    "kwp": 1.72
+   },
+   {
+    "tilt": 26.1,
+    "azimuth": 51,
+    "facing": "NE",
+    "area_m2": 20.9,
+    "fit_rms_m": 0.022,
+    "panels": 4,
+    "kwp": 1.72
+   },
+   {
+    "tilt": 26.5,
+    "azimuth": 231,
+    "facing": "SW",
+    "area_m2": 20.4,
+    "fit_rms_m": 0.022,
+    "panels": 4,
+    "kwp": 1.72
+   }
+  ],
+  "panels_total": 52,
+  "gable_check": {
+   "az_diff": 178,
+   "tilt_diff": 0.4
+  },
+  "google": null
+ },
+ {
+  "address": "P. L. Halds Vej 33, 7700 Thisted",
+  "area": "Thisted",
+  "lat": 56.958642,
+  "lon": 8.708974,
+  "footprint_m2": 197.2,
+  "osm_roof": {},
+  "sides": [
+   {
+    "tilt": 24.0,
+    "azimuth": 57,
+    "facing": "ENE",
+    "area_m2": 57.8,
+    "fit_rms_m": 0.019,
+    "panels": 18,
+    "kwp": 7.74
+   },
+   {
+    "tilt": 24.0,
+    "azimuth": 238,
+    "facing": "WSW",
+    "area_m2": 45.2,
+    "fit_rms_m": 0.015,
+    "panels": 11,
+    "kwp": 4.73
+   },
+   {
+    "tilt": 2.0,
+    "azimuth": null,
+    "facing": "flat",
+    "area_m2": 33.5,
+    "fit_rms_m": 0.031,
+    "panels": 6,
+    "kwp": 2.58
+   },
+   {
+    "tilt": 29.5,
+    "azimuth": 327,
+    "facing": "NNW",
+    "area_m2": 25.2,
+    "fit_rms_m": 0.017,
+    "panels": 5,
+    "kwp": 2.15
+   },
+   {
+    "tilt": 29.7,
+    "azimuth": 148,
+    "facing": "SSE",
+    "area_m2": 24.9,
+    "fit_rms_m": 0.014,
+    "panels": 6,
+    "kwp": 2.58
+   }
+  ],
+  "panels_total": 41,
+  "gable_check": {
+   "az_diff": 179,
+   "tilt_diff": 0.0
+  },
+  "google": null
+ },
+ {
+  "address": "Malthe Bruuns Vej 17, 7700 Thisted",
+  "area": "Thisted",
+  "lat": 56.957855,
+  "lon": 8.695978,
+  "footprint_m2": 81.9,
+  "osm_roof": {},
+  "sides": [
+   {
+    "tilt": 40.5,
+    "azimuth": 30,
+    "facing": "NNE",
+    "area_m2": 36.8,
+    "fit_rms_m": 0.026,
+    "panels": 8,
+    "kwp": 3.44
+   },
+   {
+    "tilt": 40.3,
+    "azimuth": 210,
+    "facing": "SSW",
+    "area_m2": 32.1,
+    "fit_rms_m": 0.028,
+    "panels": 3,
+    "kwp": 1.29
+   },
+   {
+    "tilt": 1.3,
+    "azimuth": null,
+    "facing": "flat",
+    "area_m2": 6.4,
+    "fit_rms_m": 0.01,
+    "panels": 1,
+    "kwp": 0.43
+   }
+  ],
+  "panels_total": 4,
+  "gable_check": {
+   "az_diff": 180,
+   "tilt_diff": 0.2
+  },
+  "google": null
+ },
+ {
+  "address": "Birkevej 11, 7700 Thisted",
+  "area": "Thisted",
+  "lat": 56.95532,
+  "lon": 8.717206,
+  "footprint_m2": 306.5,
+  "osm_roof": {},
+  "sides": [
+   {
+    "tilt": 26.7,
+    "azimuth": 2,
+    "facing": "N",
+    "area_m2": 93.8,
+    "fit_rms_m": 0.01,
+    "panels": 33,
+    "kwp": 14.19
+   },
+   {
+    "tilt": 0.2,
+    "azimuth": null,
+    "facing": "flat",
+    "area_m2": 89.6,
+    "fit_rms_m": 0.045,
+    "panels": 26,
+    "kwp": 11.18
+   },
+   {
+    "tilt": 26.4,
+    "azimuth": 182,
+    "facing": "S",
+    "area_m2": 76.7,
+    "fit_rms_m": 0.02,
+    "panels": 20,
+    "kwp": 8.6
+   },
+   {
+    "tilt": 25.6,
+    "azimuth": 272,
+    "facing": "W",
+    "area_m2": 30.9,
+    "fit_rms_m": 0.017,
+    "panels": 9,
+    "kwp": 3.87
+   },
+   {
+    "tilt": 25.5,
+    "azimuth": 92,
+    "facing": "E",
+    "area_m2": 28.4,
+    "fit_rms_m": 0.015,
+    "panels": 8,
+    "kwp": 3.44
+   }
+  ],
+  "panels_total": 63,
+  "gable_check": null,
+  "google": null
+ },
+ {
+  "address": "Baunevej 3, 7700 Thisted",
+  "area": "Thisted",
+  "lat": 56.95709,
+  "lon": 8.701349,
+  "footprint_m2": 114.7,
+  "osm_roof": {},
+  "sides": [
+   {
+    "tilt": 31.4,
+    "azimuth": 207,
+    "facing": "SSW",
+    "area_m2": 28.5,
+    "fit_rms_m": 0.032,
+    "panels": 6,
+    "kwp": 2.58
+   },
+   {
+    "tilt": 31.3,
+    "azimuth": 28,
+    "facing": "NNE",
+    "area_m2": 28.3,
+    "fit_rms_m": 0.028,
+    "panels": 6,
+    "kwp": 2.58
+   },
+   {
+    "tilt": 33.8,
+    "azimuth": 118,
+    "facing": "ESE",
+    "area_m2": 20.6,
+    "fit_rms_m": 0.039,
+    "panels": 3,
+    "kwp": 1.29
+   },
+   {
+    "tilt": 34.3,
+    "azimuth": 298,
+    "facing": "WNW",
+    "area_m2": 20.1,
+    "fit_rms_m": 0.033,
+    "panels": 3,
+    "kwp": 1.29
+   },
+   {
+    "tilt": 24.5,
+    "azimuth": 297,
+    "facing": "WNW",
+    "area_m2": 6.5,
+    "fit_rms_m": 0.016,
+    "panels": 0,
+    "kwp": 0.0
+   }
+  ],
+  "panels_total": 12,
+  "gable_check": {
+   "az_diff": 179,
+   "tilt_diff": 0.1
+  },
+  "google": null
+ },
+ {
+  "address": "P. L. Halds Vej 75, 7700 Thisted",
+  "area": "Thisted",
+  "lat": 56.961284,
+  "lon": 8.713944,
+  "footprint_m2": 181.9,
+  "osm_roof": {},
+  "sides": [
+   {
+    "tilt": 30.9,
+    "azimuth": 108,
+    "facing": "ESE",
+    "area_m2": 74.4,
+    "fit_rms_m": 0.013,
+    "panels": 25,
+    "kwp": 10.75
+   },
+   {
+    "tilt": 29.1,
+    "azimuth": 288,
+    "facing": "WNW",
+    "area_m2": 68.6,
+    "fit_rms_m": 0.012,
+    "panels": 19,
+    "kwp": 8.17
+   },
+   {
+    "tilt": 27.3,
+    "azimuth": 18,
+    "facing": "NNE",
+    "area_m2": 22.3,
+    "fit_rms_m": 0.018,
+    "panels": 5,
+    "kwp": 2.15
+   },
+   {
+    "tilt": 27.5,
+    "azimuth": 198,
+    "facing": "SSW",
+    "area_m2": 21.5,
+    "fit_rms_m": 0.012,
+    "panels": 5,
+    "kwp": 2.15
+   }
+  ],
+  "panels_total": 49,
+  "gable_check": {
+   "az_diff": 180,
+   "tilt_diff": 1.8
+  },
+  "google": null
+ },
+ {
+  "address": "Drosselvej 6, 7700 Thisted",
+  "area": "Thisted",
+  "lat": 56.961787,
+  "lon": 8.708431,
+  "footprint_m2": 146.3,
+  "osm_roof": {},
+  "sides": [
+   {
+    "tilt": 16.3,
+    "azimuth": 199,
+    "facing": "SSW",
+    "area_m2": 76.2,
+    "fit_rms_m": 0.024,
+    "panels": 24,
+    "kwp": 10.32
+   },
+   {
+    "tilt": 16.7,
+    "azimuth": 19,
+    "facing": "NNE",
+    "area_m2": 51.0,
+    "fit_rms_m": 0.015,
+    "panels": 16,
+    "kwp": 6.88
+   }
+  ],
+  "panels_total": 24,
+  "gable_check": {
+   "az_diff": 180,
+   "tilt_diff": 0.4
+  },
+  "google": null
+ },
+ {
+  "address": "Louisenhøj 14, 3700 Rønne",
+  "area": "Rønne",
+  "lat": 55.109403,
+  "lon": 14.715476,
+  "footprint_m2": 105.1,
+  "osm_roof": {},
+  "sides": [
+   {
+    "tilt": 19.7,
+    "azimuth": 236,
+    "facing": "SW",
+    "area_m2": 51.2,
+    "fit_rms_m": 0.012,
+    "panels": 14,
+    "kwp": 6.02
+   },
+   {
+    "tilt": 20.0,
+    "azimuth": 56,
+    "facing": "ENE",
+    "area_m2": 40.7,
+    "fit_rms_m": 0.014,
+    "panels": 9,
+    "kwp": 3.87
+   }
+  ],
+  "panels_total": 23,
+  "gable_check": {
+   "az_diff": 180,
+   "tilt_diff": 0.3
+  },
+  "google": null
+ },
+ {
+  "address": "Kirsebærstien 11, 3700 Rønne",
+  "area": "Rønne",
+  "lat": 55.098973,
+  "lon": 14.708719,
+  "footprint_m2": 148.8,
+  "osm_roof": {},
+  "sides": [
+   {
+    "tilt": 25.0,
+    "azimuth": 272,
+    "facing": "W",
+    "area_m2": 66.4,
+    "fit_rms_m": 0.018,
+    "panels": 24,
+    "kwp": 10.32
+   },
+   {
+    "tilt": 24.8,
+    "azimuth": 92,
+    "facing": "E",
+    "area_m2": 60.6,
+    "fit_rms_m": 0.018,
+    "panels": 18,
+    "kwp": 7.74
+   },
+   {
+    "tilt": 5.2,
+    "azimuth": null,
+    "facing": "flat",
+    "area_m2": 25.4,
+    "fit_rms_m": 0.02,
+    "panels": 7,
+    "kwp": 3.01
+   }
+  ],
+  "panels_total": 49,
+  "gable_check": {
+   "az_diff": 180,
+   "tilt_diff": 0.2
+  },
+  "google": null
+ },
+ {
+  "address": "Ydunsvej 21, 3700 Rønne",
+  "area": "Rønne",
+  "lat": 55.098373,
+  "lon": 14.723955,
+  "footprint_m2": 158.7,
+  "osm_roof": {},
+  "sides": [
+   {
+    "tilt": 24.7,
+    "azimuth": 354,
+    "facing": "N",
+    "area_m2": 78.4,
+    "fit_rms_m": 0.027,
+    "panels": 26,
+    "kwp": 11.18
+   },
+   {
+    "tilt": 24.5,
+    "azimuth": 174,
+    "facing": "S",
+    "area_m2": 73.5,
+    "fit_rms_m": 0.036,
+    "panels": 23,
+    "kwp": 9.89
+   }
+  ],
+  "panels_total": 23,
+  "gable_check": {
+   "az_diff": 180,
+   "tilt_diff": 0.2
+  },
+  "google": null
+ },
+ {
+  "address": "Smallesund 109, 3700 Rønne",
+  "area": "Rønne",
+  "lat": 55.10768,
+  "lon": 14.718277,
+  "footprint_m2": 157.6,
+  "osm_roof": {},
+  "sides": [
+   {
+    "tilt": 3.2,
+    "azimuth": null,
+    "facing": "flat",
+    "area_m2": 66.5,
+    "fit_rms_m": 0.036,
+    "panels": 13,
+    "kwp": 5.59
+   },
+   {
+    "tilt": 43.0,
+    "azimuth": 58,
+    "facing": "ENE",
+    "area_m2": 49.2,
+    "fit_rms_m": 0.02,
+    "panels": 14,
+    "kwp": 6.02
+   },
+   {
+    "tilt": 43.1,
+    "azimuth": 238,
+    "facing": "WSW",
+    "area_m2": 45.6,
+    "fit_rms_m": 0.017,
+    "panels": 12,
+    "kwp": 5.16
+   }
+  ],
+  "panels_total": 39,
+  "gable_check": null,
+  "google": null
+ },
+ {
+  "address": "Asavej 30, 3700 Rønne",
+  "area": "Rønne",
+  "lat": 55.095135,
+  "lon": 14.726278,
+  "footprint_m2": 246.4,
+  "osm_roof": {},
+  "sides": [
+   {
+    "tilt": 24.8,
+    "azimuth": 191,
+    "facing": "S",
+    "area_m2": 94.1,
+    "fit_rms_m": 0.016,
+    "panels": 32,
+    "kwp": 13.76
+   },
+   {
+    "tilt": 24.7,
+    "azimuth": 11,
+    "facing": "N",
+    "area_m2": 90.7,
+    "fit_rms_m": 0.017,
+    "panels": 32,
+    "kwp": 13.76
+   },
+   {
+    "tilt": 1.1,
+    "azimuth": null,
+    "facing": "flat",
+    "area_m2": 36.2,
+    "fit_rms_m": 0.015,
+    "panels": 10,
+    "kwp": 4.3
+   },
+   {
+    "tilt": 25.2,
+    "azimuth": 9,
+    "facing": "N",
+    "area_m2": 18.2,
+    "fit_rms_m": 0.029,
+    "panels": 4,
+    "kwp": 1.72
+   }
+  ],
+  "panels_total": 42,
+  "gable_check": {
+   "az_diff": 180,
+   "tilt_diff": 0.1
+  },
+  "google": null
+ },
+ {
+  "address": "Kalmarvej 14, 3700 Rønne",
+  "area": "Rønne",
+  "lat": 55.105272,
+  "lon": 14.712378,
+  "footprint_m2": 120.2,
+  "osm_roof": {},
+  "sides": [
+   {
+    "tilt": 21.5,
+    "azimuth": 166,
+    "facing": "SSE",
+    "area_m2": 40.9,
+    "fit_rms_m": 0.013,
+    "panels": 11,
+    "kwp": 4.73
+   },
+   {
+    "tilt": 21.5,
+    "azimuth": 347,
+    "facing": "NNW",
+    "area_m2": 37.1,
+    "fit_rms_m": 0.011,
+    "panels": 8,
+    "kwp": 3.44
+   },
+   {
+    "tilt": 3.1,
+    "azimuth": null,
+    "facing": "flat",
+    "area_m2": 23.7,
+    "fit_rms_m": 0.015,
+    "panels": 6,
+    "kwp": 2.58
+   }
+  ],
+  "panels_total": 17,
+  "gable_check": {
+   "az_diff": 179,
+   "tilt_diff": 0.0
+  },
+  "google": null
+ },
+ {
+  "address": "Svanekevej 11, 3700 Rønne",
+  "area": "Rønne",
+  "lat": 55.10108,
+  "lon": 14.709656,
+  "footprint_m2": 128.1,
+  "osm_roof": {},
+  "sides": [
+   {
+    "tilt": 1.6,
+    "azimuth": null,
+    "facing": "flat",
+    "area_m2": 37.5,
+    "fit_rms_m": 0.017,
+    "panels": 12,
+    "kwp": 5.16
+   },
+   {
+    "tilt": 54.0,
+    "azimuth": 347,
+    "facing": "NNW",
+    "area_m2": 23.9,
+    "fit_rms_m": 0.026,
+    "panels": 5,
+    "kwp": 2.15
+   },
+   {
+    "tilt": 54.5,
+    "azimuth": 168,
+    "facing": "SSE",
+    "area_m2": 23.4,
+    "fit_rms_m": 0.026,
+    "panels": 5,
+    "kwp": 2.15
+   },
+   {
+    "tilt": 56.1,
+    "azimuth": 77,
+    "facing": "ENE",
+    "area_m2": 18.9,
+    "fit_rms_m": 0.031,
+    "panels": 3,
+    "kwp": 1.29
+   },
+   {
+    "tilt": 39.2,
+    "azimuth": 258,
+    "facing": "WSW",
+    "area_m2": 14.2,
+    "fit_rms_m": 0.038,
+    "panels": 2,
+    "kwp": 0.86
+   }
+  ],
+  "panels_total": 22,
+  "gable_check": null,
+  "google": null
+ },
+ {
+  "address": "Sveasvej 30, 3700 Rønne",
+  "area": "Rønne",
+  "lat": 55.109364,
+  "lon": 14.708078,
+  "footprint_m2": 105.2,
+  "osm_roof": {},
+  "sides": [
+   {
+    "tilt": 44.9,
+    "azimuth": 118,
+    "facing": "ESE",
+    "area_m2": 43.4,
+    "fit_rms_m": 0.025,
+    "panels": 11,
+    "kwp": 4.73
+   },
+   {
+    "tilt": 45.0,
+    "azimuth": 298,
+    "facing": "WNW",
+    "area_m2": 39.3,
+    "fit_rms_m": 0.027,
+    "panels": 12,
+    "kwp": 5.16
+   },
+   {
+    "tilt": 6.1,
+    "azimuth": null,
+    "facing": "flat",
+    "area_m2": 29.8,
+    "fit_rms_m": 0.019,
+    "panels": 8,
+    "kwp": 3.44
+   }
+  ],
+  "panels_total": 31,
+  "gable_check": {
+   "az_diff": 180,
+   "tilt_diff": 0.1
+  },
+  "google": null
+ },
+ {
+  "address": "Drosselvangen 10, 3700 Rønne",
+  "area": "Rønne",
+  "lat": 55.106959,
+  "lon": 14.718637,
+  "footprint_m2": 228.2,
+  "osm_roof": {},
+  "sides": [
+   {
+    "tilt": 25.4,
+    "azimuth": 57,
+    "facing": "ENE",
+    "area_m2": 65.2,
+    "fit_rms_m": 0.02,
+    "panels": 20,
+    "kwp": 8.6
+   },
+   {
+    "tilt": 22.4,
+    "azimuth": 327,
+    "facing": "NNW",
+    "area_m2": 36.5,
+    "fit_rms_m": 0.022,
+    "panels": 11,
+    "kwp": 4.73
+   },
+   {
+    "tilt": 25.1,
+    "azimuth": 239,
+    "facing": "WSW",
+    "area_m2": 32.0,
+    "fit_rms_m": 0.034,
+    "panels": 7,
+    "kwp": 3.01
+   },
+   {
+    "tilt": 22.9,
+    "azimuth": 146,
+    "facing": "SE",
+    "area_m2": 32.0,
+    "fit_rms_m": 0.033,
+    "panels": 7,
+    "kwp": 3.01
+   },
+   {
+    "tilt": 2.1,
+    "azimuth": null,
+    "facing": "flat",
+    "area_m2": 25.9,
+    "fit_rms_m": 0.02,
+    "panels": 5,
+    "kwp": 2.15
+   },
+   {
+    "tilt": 2.1,
+    "azimuth": null,
+    "facing": "flat",
+    "area_m2": 24.5,
+    "fit_rms_m": 0.018,
+    "panels": 6,
+    "kwp": 2.58
+   }
+  ],
+  "panels_total": 45,
+  "gable_check": {
+   "az_diff": 90,
+   "tilt_diff": 3.0
+  },
+  "google": null
+ }
+]
