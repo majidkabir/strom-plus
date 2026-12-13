@@ -42,9 +42,9 @@ struct SmartHomeView: View {
     var body: some View {
         Form {
             Section {
-            } footer: {
+            } footer: { Group {
                 Text("Strøm+ talks to them only on your own Wi-Fi. Nothing is sent anywhere else.")
-            }
+            }.foregroundStyle(Color.muted) }
             evccSection
             haSection
         }
@@ -87,14 +87,14 @@ struct SmartHomeView: View {
                 Button("Disconnect", role: .destructive) { links.disconnectEvcc() }
             } else {
                 Text("Charges your car at the cheapest time. Strøm+ sends it your plan and your exact price, and reads back each charge.")
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color.muted)
                 ConnectRows(kind: .evcc)
             }
-        } header: {
+        } header: { Group {
             Text(links.evcc?.state.map { [$0.title, $0.version.map { "v\($0)" }].compactMap { $0 }.joined(separator: " · ") }.flatMap { $0.isEmpty ? nil : "evcc · \($0)" } ?? "evcc")
-        } footer: {
+        }.foregroundStyle(Color.muted) } footer: { Group {
             if links.evcc != nil { Text("Link a car to evcc in the car's settings on the Plan page.") }
-        }
+        }.foregroundStyle(Color.muted) }
     }
 
     // MARK: Home Assistant
@@ -129,17 +129,17 @@ struct SmartHomeView: View {
                 Button("Disconnect", role: .destructive) { links.disconnectHa() }
             } else {
                 Text("Starts appliances at the cheapest time, and shows today's use from your meter reader.")
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color.muted)
                 ConnectRows(kind: .homeAssistant)
             }
-        } header: {
+        } header: { Group {
             Text(links.ha?.name.map { "Home Assistant · \($0)" } ?? "Home Assistant")
-        } footer: {
+        }.foregroundStyle(Color.muted) } footer: { Group {
             if let h = links.ha {
                 Text("The meter reader's kWh counter gives today's use on the Now page, before Eloverblik has it.") + Text(" ") +
                     Text("To start appliances by themselves, pick what starts each one in its settings on the Plan page (\(h.starters.count) to choose from).")
             }
-        }
+        }.foregroundStyle(Color.muted) }
     }
 }
 
@@ -158,7 +158,7 @@ private struct ConnectRows: View {
 
     var body: some View {
         if let found {
-            if found.isEmpty { Text("Not found on this Wi-Fi. Type the address instead.").foregroundStyle(.secondary) }
+            if found.isEmpty { Text("Not found on this Wi-Fi. Type the address instead.").foregroundStyle(Color.muted) }
             ForEach(found) { f in
                 Button {
                     go(f.address)
@@ -210,7 +210,7 @@ private struct ConnectRows: View {
             Button("Type the address") { typing = true }
         }
         if failed {
-            Text("Couldn't connect. Check the address, and that the phone is on the same Wi-Fi.").font(.footnote).foregroundStyle(.red)
+            Text("Couldn't connect. Check the address, and that the phone is on the same Wi-Fi.").font(.footnote).foregroundStyle(Color.red.ink)
         }
     }
 
@@ -273,10 +273,10 @@ private struct EvccPricesSheet: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
                     if !EvccPrices.ready(setup) {
-                        Text("Connect Eloverblik first. The price needs your own tariffs.").foregroundStyle(.secondary)
+                        Text("Connect Eloverblik first. The price needs your own tariffs.").foregroundStyle(Color.muted)
                     } else {
                         Text("evcc then plans with the same price as Strøm+: spot price, your grid company's tariffs, elafgift, VAT and your supplier's add-on, for every quarter.")
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(Color.muted)
                         Steps(steps: [
                             "In evcc, open **Configuration › Tariffs & forecasts** and add a grid import tariff.",
                             "Choose the provider **Energinet** and region **\(setup.area.rawValue)**.",
@@ -286,9 +286,9 @@ private struct EvccPricesSheet: View {
                         CopyButton(title: "Copy the formula", text: EvccPrices.formula(setup))
                         CopyButton(title: "Copy for evcc.yaml", text: EvccPrices.yaml(setup), prominent: false)
                         if let until = EvccPrices.goodUntil(setup) {
-                            Text("Good until \(Format.day(until)), when your tariffs change. Strøm+ tells you here.").font(.footnote).foregroundStyle(.secondary)
+                            Text("Good until \(Format.day(until)), when your tariffs change. Strøm+ tells you here.").font(.footnote).foregroundStyle(Color.muted)
                         }
-                        Text("Strøm+ checks evcc's price against its own each time you open the app.").font(.footnote).foregroundStyle(.secondary)
+                        Text("Strøm+ checks evcc's price against its own each time you open the app.").font(.footnote).foregroundStyle(Color.muted)
                     }
                 }
                 .padding(20)
@@ -310,7 +310,7 @@ private struct EdsSheet: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
                     Text("The add-on adds the spot price, tariffs and VAT itself. What it can't know is your supplier's add-on.")
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Color.muted)
                     Steps(steps: [
                         "In Home Assistant, open **Settings › Devices & services › Energi Data Service › Configure**.",
                         grid.map { g -> LocalizedStringKey in "Turn on tariffs and choose your grid company: **\(g)**." },

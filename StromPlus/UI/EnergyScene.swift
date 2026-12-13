@@ -504,7 +504,7 @@ struct EnergySceneLegend: View {
             dot(Color(red: 0.43, green: 0.66, blue: 1.0), "Grid")
         }
         .font(.caption)
-        .foregroundStyle(.secondary)
+        .foregroundStyle(Color.muted)
     }
 
     private func dot(_ color: Color, _ name: LocalizedStringKey) -> some View {

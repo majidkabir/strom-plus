@@ -1,6 +1,71 @@
 import SwiftUI
 
+#if canImport(UIKit)
+import UIKit
+
+/// Text colours with at least 4.5:1 contrast on the app's backgrounds (WCAG AA), in light and dark.
+extension Color {
+    /// Secondary text: darker than the system's .secondary, which only nearly passes on grouped backgrounds.
+    static let muted = Color(UIColor { $0.userInterfaceStyle == .dark
+        ? UIColor(red: 0.64, green: 0.64, blue: 0.67, alpha: 1)
+        : UIColor(red: 0.37, green: 0.37, blue: 0.40, alpha: 1) })
+
+    /// The same hue, darkened (light) or lightened (dark) until text in it reads at 4.5:1 on cards and pages.
+    var ink: Color {
+        let base = UIColor(self)
+        return Color(UIColor { tc in
+            let dark = tc.userInterfaceStyle == .dark
+            var h: CGFloat = 0, s: CGFloat = 0, b: CGFloat = 0, a: CGFloat = 0
+            base.resolvedColor(with: tc).getHue(&h, saturation: &s, brightness: &b, alpha: &a)
+            // Worst case behind text: the grouped page in light (F2F2F7), the raised card in dark (2C2C2E).
+            let bg = dark ? Ink.luminance(UIColor(red: 0.173, green: 0.173, blue: 0.180, alpha: 1))
+                          : Ink.luminance(UIColor(red: 0.949, green: 0.949, blue: 0.969, alpha: 1))
+            var c = UIColor(hue: h, saturation: s, brightness: b, alpha: 1)
+            for _ in 0..<60 where Ink.contrast(Ink.luminance(c), bg) < 5.0 {
+                if dark {
+                    if b < 1 { b = min(1, b + 0.02) } else { s = max(0, s - 0.03) }
+                } else {
+                    b = max(0, b - 0.02)
+                }
+                c = UIColor(hue: h, saturation: s, brightness: b, alpha: 1)
+            }
+            return c
+        })
+    }
+}
+
+extension Color {
+    /// The same hue, darkened until white text on it reads at 4.5:1, in light and dark.
+    var deep: Color {
+        let base = UIColor(self)
+        return Color(UIColor { tc in
+            var h: CGFloat = 0, s: CGFloat = 0, b: CGFloat = 0, a: CGFloat = 0
+            base.resolvedColor(with: tc).getHue(&h, saturation: &s, brightness: &b, alpha: &a)
+            var c = UIColor(hue: h, saturation: s, brightness: b, alpha: 1)
+            for _ in 0..<60 where Ink.contrast(Ink.luminance(c), 1) < 4.6 {
+                b = max(0, b - 0.02)
+                c = UIColor(hue: h, saturation: s, brightness: b, alpha: 1)
+            }
+            return c
+        })
+    }
+}
+
+enum Ink {
+    static func luminance(_ c: UIColor) -> CGFloat {
+        var r: CGFloat = 0, g: CGFloat = 0, b: CGFloat = 0, a: CGFloat = 0
+        c.getRed(&r, green: &g, blue: &b, alpha: &a)
+        func lin(_ x: CGFloat) -> CGFloat { x <= 0.03928 ? x / 12.92 : pow((x + 0.055) / 1.055, 2.4) }
+        return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b)
+    }
+    static func contrast(_ a: CGFloat, _ b: CGFloat) -> CGFloat { (max(a, b) + 0.05) / (min(a, b) + 0.05) }
+}
+#endif
+
 extension Level {
+    /// For text and icons drawn in the level's colour.
+    var ink: Color { color.ink }
+
     var color: Color {
         switch self {
         case .cheap: Color(red: 0.13, green: 0.66, blue: 0.42)

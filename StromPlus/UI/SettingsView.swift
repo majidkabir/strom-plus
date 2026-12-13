@@ -18,11 +18,11 @@ struct SettingsView: View {
                 tariffSection
                 Section {
                     SmartHomeRow()
-                } header: {
+                } header: { Group {
                     Text("Smart home")
-                } footer: {
+                }.foregroundStyle(Color.muted) } footer: { Group {
                     Text("Only if you already run them at home. Strøm+ plans and checks, they switch things on.")
-                }
+                }.foregroundStyle(Color.muted) }
                 dataSection
                 aboutSection
             }
@@ -76,11 +76,11 @@ struct SettingsView: View {
                     Label("Explore with sample data", systemImage: "sparkles")
                 }
             }
-        } header: {
+        } header: { Group {
             Text("Your meter")
-        } footer: {
+        }.foregroundStyle(Color.muted) } footer: { Group {
             Text("Usage comes from DataHub through Eloverblik. The token is kept in the Keychain on this phone and only sent to Eloverblik.")
-        }
+        }.foregroundStyle(Color.muted) }
     }
 
     private enum Amount: Hashable { case addOn, monthly }
@@ -96,7 +96,7 @@ struct SettingsView: View {
             LabeledContent(label) {
                 HStack(spacing: 4) {
                     Text(value.formatted(Self.amountFormat)).foregroundStyle(.tint).monospacedDigit()
-                    Text(unit).foregroundStyle(.secondary)
+                    Text(unit).foregroundStyle(Color.muted)
                 }
             }
         }
@@ -121,11 +121,11 @@ struct SettingsView: View {
             }
             amountRow("Supplier add-on", value: store.setup.supplierOrePerKWh, unit: "øre/kWh", field: .addOn)
             amountRow("Supplier subscription", value: store.setup.supplierMonthly, unit: "kr/month", field: .monthly)
-        } header: {
+        } header: { Group {
             Text("Your electricity deal")
-        } footer: {
+        }.foregroundStyle(Color.muted) } footer: { Group {
             Text("Both with VAT, as on your supplier's price page or bill (for Strømlinet: \"tillæg\" and \"abonnement\"). Strøm+ adds them to the spot price, your grid tariffs, Energinet's tariffs, elafgift and VAT.")
-        }
+        }.foregroundStyle(Color.muted) }
     }
 
     @ViewBuilder private var tariffSection: some View {
@@ -134,28 +134,28 @@ struct SettingsView: View {
         Section {
             if current.isEmpty {
                 Text(store.hasToken ? "Tariffs are fetched on the next sync." : "Connect Eloverblik to use your own grid tariffs.")
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color.muted)
             }
             ForEach(current, id: \.self) { t in
                 VStack(alignment: .leading, spacing: 2) {
                     HStack {
                         Text(t.name)
                         Spacer()
-                        Text(range(t)).monospacedDigit().foregroundStyle(.secondary)
+                        Text(range(t)).monospacedDigit().foregroundStyle(Color.muted)
                     }
                     if !t.owner.isEmpty, !t.owner.allSatisfy(\.isNumber) {
-                        Text(t.owner).font(.caption).foregroundStyle(.secondary)
+                        Text(t.owner).font(.caption).foregroundStyle(Color.muted)
                     }
                 }
             }
             if store.setup.gridMonthlyExVAT > 0 {
                 LabeledContent("Subscriptions", value: String(localized: "\(Format.kr(store.setup.gridMonthlyExVAT * PriceSetup.vat))/month"))
             }
-        } header: {
+        } header: { Group {
             Text("Tariffs and tax")
-        } footer: {
+        }.foregroundStyle(Color.muted) } footer: { Group {
             Text("From your grid company and Energinet through Eloverblik, shown with VAT. Past periods use the oldest tariffs Eloverblik returns.")
-        }
+        }.foregroundStyle(Color.muted) }
     }
 
     private func range(_ t: Tariff) -> String {
@@ -185,9 +185,9 @@ struct SettingsView: View {
                 }
             }
             .disabled(store.state.isWorking)
-        } header: {
+        } header: { Group {
             Text("Data")
-        }
+        }.foregroundStyle(Color.muted) }
     }
 
     private var aboutSection: some View {
@@ -202,11 +202,11 @@ struct SettingsView: View {
                 Label("Privacy policy", systemImage: "hand.raised")
             }
             LabeledContent("Version", value: "\(Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "") (\(Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? ""))")
-        } header: {
+        } header: { Group {
             Text("About")
-        } footer: {
+        }.foregroundStyle(Color.muted) } footer: { Group {
             Text("Unofficial and open source, with no account, ads or tracking. Prices: Energi Data Service (Energinet, CC BY 4.0). Usage and tariffs: DataHub through Eloverblik. Solar: weather from Open-Meteo for your area. Your data stays on your phone.")
-        }
+        }.foregroundStyle(Color.muted) }
     }
 }
 
@@ -264,7 +264,7 @@ struct OnboardingView: View {
                 .foregroundStyle(.tint)
             Text("See your own usage").font(.largeTitle.weight(.bold))
             Text("Strøm+ reads your meter from DataHub through Eloverblik, Energinet's official site. You need a token from there; it takes a minute.")
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Color.muted)
             if !store.isDemo {
                 Button {
                     store.startDemo()
@@ -304,7 +304,7 @@ struct OnboardingView: View {
                 .font(.subheadline.weight(.bold))
                 .foregroundStyle(.white)
                 .frame(width: 26, height: 26)
-                .background(Color.accentColor, in: Circle())
+                .background(Color.accentColor.deep, in: Circle())
             VStack(alignment: .leading, spacing: 2) {
                 if let link {
                     Link(destination: link) {
@@ -313,7 +313,7 @@ struct OnboardingView: View {
                 } else {
                     Text(title).font(.headline)
                 }
-                Text(text).font(.subheadline).foregroundStyle(.secondary)
+                Text(text).font(.subheadline).foregroundStyle(Color.muted)
             }
         }
     }
@@ -330,7 +330,7 @@ struct OnboardingView: View {
                     .autocorrectionDisabled()
                     .textInputAutocapitalization(.never)
                 if token.isEmpty {
-                    Text("Token").font(.footnote).foregroundStyle(.tertiary).padding(16).allowsHitTesting(false)
+                    Text("Token").font(.footnote).foregroundStyle(Color.muted).padding(16).allowsHitTesting(false)
                 }
             }
             HStack {
@@ -357,11 +357,11 @@ struct OnboardingView: View {
             if let failure {
                 Label(failure, systemImage: "exclamationmark.triangle.fill")
                     .font(.subheadline)
-                    .foregroundStyle(.orange)
+                    .foregroundStyle(Color.orange.ink)
             }
             Text("Without a token you still get live prices and the planner.")
                 .font(.footnote)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Color.muted)
         }
     }
 
@@ -377,7 +377,7 @@ struct OnboardingView: View {
                         Text(m.address.isEmpty ? m.id : m.address).font(.headline)
                         Text([m.postcode, m.city, m.isConsumption ? String(localized: "Consumption") : String(localized: "Production")].compactMap { $0 }.joined(separator: " · "))
                             .font(.subheadline)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(Color.muted)
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(14)

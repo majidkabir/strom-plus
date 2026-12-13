@@ -61,7 +61,7 @@ struct PriceChart: View {
                                 .font(.caption2.weight(.bold))
                                 .foregroundStyle(.white)
                                 .padding(.horizontal, 6).padding(.vertical, 2)
-                                .background(Theme.saving, in: Capsule())
+                                .background(Theme.saving.deep, in: Capsule())
                                 .lineLimit(1)
                                 .fixedSize()
                         }
@@ -86,8 +86,8 @@ struct PriceChart: View {
                     .foregroundStyle(.primary.opacity(0.6))
                     .annotation(position: .top, spacing: 4, overflowResolution: .init(x: .fit(to: .chart), y: .disabled)) {
                         VStack(spacing: 1) {
-                            Text(Format.time(p.start) + "–" + Format.time(p.end)).font(.caption2).foregroundStyle(.secondary)
-                            Text(Format.perKWh(p.price)).font(.caption.weight(.bold).monospacedDigit()).foregroundStyle(p.level.color)
+                            Text(Format.time(p.start) + "–" + Format.time(p.end)).font(.caption2).foregroundStyle(Color.muted)
+                            Text(Format.perKWh(p.price)).font(.caption.weight(.bold).monospacedDigit()).foregroundStyle(p.level.ink)
                         }
                         .padding(.horizontal, 8)
                         .padding(.vertical, 4)
@@ -117,7 +117,7 @@ struct PriceChart: View {
         }
         .chartYAxisLabel("kr/kWh", position: .topLeading)
         .environment(\.timeZone, Time.zone)
-        .dynamicTypeSize(...DynamicTypeSize.xxLarge)
+        .dynamicTypeSize(...DynamicTypeSize.accessibility3)
         .frame(height: height)
         .accessibilityLabel("Price chart")
         .accessibilityValue(accessibilitySummary)
@@ -134,19 +134,33 @@ struct LevelLegend: View {
     var note: LocalizedStringKey? = nil
 
     var body: some View {
-        HStack(spacing: 12) {
-            item(.cheap)
-            item(.normal)
-            item(.expensive)
-            if let note {
-                Spacer(minLength: 4)
-                Text(note).foregroundStyle(.tertiary)
+        // One line when it fits; with large text the colours and the note stack instead of clipping.
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: 12) {
+                items
+                if let note {
+                    Spacer(minLength: 4)
+                    Text(note)
+                }
+            }
+            .lineLimit(1)
+            VStack(alignment: .leading, spacing: 4) {
+                HStack(spacing: 12) { items }.lineLimit(1)
+                if let note { Text(note).fixedSize(horizontal: false, vertical: true) }
+            }
+            VStack(alignment: .leading, spacing: 4) {
+                items
+                if let note { Text(note).fixedSize(horizontal: false, vertical: true) }
             }
         }
         .font(.caption)
-        .foregroundStyle(.secondary)
-        .lineLimit(1)
-        .dynamicTypeSize(...DynamicTypeSize.xxLarge)
+        .foregroundStyle(Color.muted)
+    }
+
+    @ViewBuilder private var items: some View {
+        item(.cheap)
+        item(.normal)
+        item(.expensive)
     }
 
     private func item(_ level: Level) -> some View {
@@ -186,7 +200,7 @@ struct PriceBreakdown: View {
                 VStack(alignment: .leading, spacing: 4) { legend(items) }
             }
             .font(.caption2)
-            .foregroundStyle(.secondary)
+            .foregroundStyle(Color.muted)
         }
         .accessibilityElement(children: .combine)
         .accessibilityLabel("Spot \(Format.kr(parts.spot)), grid and tax \(Format.kr(parts.grid)), supplier \(Format.kr(parts.supplier)) per kWh")
@@ -236,12 +250,12 @@ struct CostBreakdown: View {
                     HStack(spacing: 8) {
                         Circle().fill(items[i].3).frame(width: 8, height: 8)
                         Text(items[i].0).font(.subheadline)
-                        Text(items[i].1).font(.caption).foregroundStyle(.tertiary)
+                        Text(items[i].1).font(.caption).foregroundStyle(Color.muted)
                         Spacer()
                         Text(Format.krWhole(items[i].2)).font(.subheadline.weight(.semibold).monospacedDigit())
                         Text(Format.percent(items[i].2 / total))
                             .font(.caption.monospacedDigit())
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(Color.muted)
                             .frame(width: 40, alignment: .trailing)
                     }
                 }

@@ -278,7 +278,7 @@ struct PriceDialFace: View {
             if !Self.near(monochrome ? nil : marked, Double(h)) {
                 Text(verbatim: label(h))
                     .font(.system(size: 11, weight: h == 0 ? .bold : .medium).monospacedDigit())
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color.muted)
                     .position(g.point(g.outer + 14, Double(h)))
             }
         }
@@ -289,7 +289,7 @@ struct PriceDialFace: View {
                 .foregroundStyle(.white)
                 .padding(.horizontal, 7)
                 .padding(.vertical, 3)
-                .background(Level.cheap.color, in: Capsule())
+                .background(Level.cheap.color.deep, in: Capsule())
                 .fixedSize()
                 .position(x: min(max(raw.x, 26), g.size.width - 26), y: min(max(raw.y, 12), g.size.height - 12))
         }
@@ -338,7 +338,7 @@ struct DialTile: View {
                         if !monochrome {
                             Text("kr/kWh")
                                 .font(.system(size: max(8, side * 0.085), weight: .semibold))
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(Color.muted)
                         }
                     }
                     .frame(width: side * 0.5)
@@ -365,7 +365,7 @@ struct DialSmall: View {
             if let advice {
                 Text(verbatim: advice)
                     .font(.caption2.weight(.bold))
-                    .foregroundStyle(good ? Level.cheap.color : Color.secondary)
+                    .foregroundStyle(good ? Level.cheap.ink : Color.muted)
                     .lineLimit(1)
                     .minimumScaleFactor(0.7)
             }
@@ -403,7 +403,7 @@ struct DialWide: View {
                 if let detail {
                     Text(verbatim: detail)
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Color.muted)
                         .lineLimit(1)
                         .minimumScaleFactor(0.8)
                 }
@@ -428,7 +428,7 @@ struct DialWide: View {
                 .font(.caption.weight(.semibold).monospacedDigit())
             Text(verbatim: Format.time(bar.start))
                 .font(.caption.monospacedDigit())
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Color.muted)
         }
         .lineLimit(1)
     }

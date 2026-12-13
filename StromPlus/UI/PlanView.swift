@@ -56,7 +56,10 @@ struct PlanView: View {
             Text(title).font(.title3.weight(.bold))
             Spacer()
             if let action {
-                Button(action.0, action: action.1).font(.subheadline.weight(.semibold))
+                Button(action: action.1) {
+                    Text(action.0).frame(minWidth: 44, minHeight: 44, alignment: .trailing).contentShape(Rectangle())
+                }
+                .font(.subheadline.weight(.semibold))
             }
         }
         .padding(.top, 4)
@@ -84,7 +87,7 @@ struct PlanView: View {
                     if yearly >= 10 {
                         Text("Run at these times every time: about **\(Format.krRound(yearly)) a year**.")
                             .font(.subheadline)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(Color.muted)
                     }
                 }
                 if !known.isEmpty { PlanTimeline(plans: known) }
@@ -108,7 +111,7 @@ struct PlanView: View {
                 if known.contains(where: { $0.limited && $0.appliance.readyBy == nil }) {
                     Text("Tomorrow's prices come around 13:00. Times may move then.")
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Color.muted)
                 }
             }
         }
@@ -142,19 +145,19 @@ struct ApplianceRow: View {
                         .foregroundStyle(.tint)
                     VStack(alignment: .leading, spacing: 1) {
                         HStack(alignment: .firstTextBaseline, spacing: 6) {
-                            Text(appliance.name).font(.subheadline.weight(.semibold)).lineLimit(1)
+                            Text(appliance.name).font(.subheadline.weight(.semibold)).lineLimit(2)
                             Spacer(minLength: 4)
                             Text(plan.map { $0.startsNow ? "Now" : Format.time($0.start) } ?? "–")
                                 .font(.title3.weight(.bold).monospacedDigit())
                         }
                         // Three lines, so the saving is never cut off: what to do and the saving, then when it's done.
-                        (Text(detail).foregroundStyle(.secondary) + savingText)
+                        (Text(detail).foregroundStyle(Color.muted) + savingText)
                             .font(.caption)
                             .fixedSize(horizontal: false, vertical: true)
                         if let plan {
                             Text("done \(Format.time(plan.end))")
                                 .font(.caption.monospacedDigit())
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(Color.muted)
                         }
                     }
                 }
@@ -180,7 +183,7 @@ struct ApplianceRow: View {
 
     private var savingText: Text {
         guard let plan, plan.saving >= 0.05 else { return Text("") }
-        return Text(verbatim: " · ") + Text("save \(Format.kr(plan.saving))").fontWeight(.bold).foregroundColor(Theme.saving)
+        return Text(verbatim: " · ") + Text("save \(Format.kr(plan.saving))").fontWeight(.bold).foregroundColor(Theme.saving.ink)
     }
 
     /// Same round button as the bell, with a play mark: Home Assistant starts it at the planned minute.
@@ -274,7 +277,7 @@ struct PlanTimeline: View {
                         .foregroundStyle(.white)
                         .padding(.horizontal, 5)
                         .frame(width: max(22, w * CGFloat(plan.end - plan.start)), height: 18, alignment: .leading)
-                        .background(Color.accentColor, in: RoundedRectangle(cornerRadius: 5, style: .continuous))
+                        .background(Color.accentColor.deep, in: RoundedRectangle(cornerRadius: 5, style: .continuous))
                         .offset(x: min(x, geo.size.width - 22))
                     }
                 }
@@ -283,11 +286,11 @@ struct PlanTimeline: View {
             GeometryReader { geo in
                 let w = geo.size.width / span
                 ZStack(alignment: .topLeading) {
-                    Text("Now").font(.caption2.weight(.semibold)).foregroundStyle(.secondary)
+                    Text("Now").font(.caption2.weight(.semibold)).foregroundStyle(Color.muted)
                     ForEach(ticks.filter { $0 - now >= 8 && slots.count - ($0 - now) >= 6 }, id: \.self) { t in
                         Text(Format.tick(Time.date(t), days: true))
                             .font(.caption2)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(Color.muted)
                             .fixedSize()
                             .offset(x: w * CGFloat(t - now) - 7)
                     }
@@ -334,7 +337,7 @@ struct PlanStrip: View {
                 Text(Format.time(last) + (Time.calendar.isDateInToday(Time.date(last)) ? "" : " " + Time.date(last).relativeDay))
             }
             .font(.caption2)
-            .foregroundStyle(.secondary)
+            .foregroundStyle(Color.muted)
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("Cheapest run from \(Format.time(plan.start)) to \(Format.time(plan.end))")
@@ -388,27 +391,27 @@ struct ApplianceEditor: View {
                     Stepper(value: $appliance.runsPerWeek, in: 1...14) {
                         LabeledContent("Times a week", value: "\(appliance.runsPerWeek)")
                     }
-                } footer: {
+                } footer: { Group {
                     Text("Average power \(Format.kW(appliance.kW)). For a car: energy to add ÷ charger power = time. 40 kWh at 11 kW takes about 3 h 40 min.")
-                }
+                }.foregroundStyle(Color.muted) }
                 Section {
                     Toggle("Must be done by", isOn: $hasDeadline)
                     if hasDeadline {
                         DatePicker("Time", selection: $deadline, displayedComponents: .hourAndMinute)
                             .environment(\.locale, Locale(identifier: "en_DK"))
                     }
-                } footer: {
+                } footer: { Group {
                     Text("For the car: when you leave in the morning. Strøm+ then only looks for slots that finish in time.")
-                }
+                }.foregroundStyle(Color.muted) }
                 if let ha = links.ha {
                     Section {
                         Picker("Start with Home Assistant", selection: $appliance.starter) {
                             Text("Not automatic").tag(String?.none)
                             ForEach(ha.starters) { e in Text(e.name).tag(String?.some(e.id)) }
                         }
-                    } footer: {
+                    } footer: { Group {
                         Text("It must be ready to start, for example loaded and set to remote start.")
-                    }
+                    }.foregroundStyle(Color.muted) }
                 }
                 if !isNew {
                     Section {

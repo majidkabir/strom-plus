@@ -38,7 +38,7 @@ struct SolarView: View {
                                     .foregroundStyle(Theme.sun)
                                     .symbolEffect(.pulse)
                                 Text(sun == nil ? "Getting a year of sunshine for your home…" : "Working out your year with panels…")
-                                    .font(.subheadline).foregroundStyle(.secondary)
+                                    .font(.subheadline).foregroundStyle(Color.muted)
                             }
                             .frame(maxWidth: .infinity).padding(.vertical, 24)
                         }
@@ -60,7 +60,7 @@ struct SolarView: View {
                     }
                     moreCard.id("more")
                     Text("Weather data by Open-Meteo.com (CC BY 4.0).")
-                        .font(.caption2).foregroundStyle(.secondary)
+                        .font(.caption2).foregroundStyle(Color.muted)
                 }
                 .padding(.top, 8)
                 .page()
@@ -170,14 +170,14 @@ struct SolarView: View {
                     .frame(width: 84, height: 64)
                 VStack(alignment: .leading, spacing: 2) {
                     Text("\(setup.panels) panels, \(kWpText), facing \(facingText)")
-                        .font(.subheadline).foregroundStyle(.secondary)
+                        .font(.subheadline).foregroundStyle(Color.muted)
                         .fixedSize(horizontal: false, vertical: true)
                     if s.battery != nil {
-                        Text("and a \(batteryText) battery").font(.subheadline.weight(.semibold)).foregroundStyle(Color.teal)
+                        Text("and a \(batteryText) battery").font(.subheadline.weight(.semibold)).foregroundStyle(Color.teal.ink)
                     }
                     Text(Format.krRound(perMonth))
-                        .font(.system(size: 40, weight: .bold, design: .rounded).monospacedDigit())
-                        .foregroundStyle(Theme.saving)
+                        .font(.system(.largeTitle, design: .rounded, weight: .bold).monospacedDigit())
+                        .foregroundStyle(Theme.saving.ink)
                         .contentTransition(.numericText(value: perMonth))
                         .lineLimit(1).minimumScaleFactor(0.6)
                     Text("less a month on your electricity").font(.subheadline.weight(.medium))
@@ -185,7 +185,7 @@ struct SolarView: View {
             }
 
             VStack(alignment: .leading, spacing: 6) {
-                Text("Where the power goes").font(.caption.weight(.semibold)).foregroundStyle(.secondary)
+                Text("Where the power goes").font(.caption.weight(.semibold)).foregroundStyle(Color.muted)
                 GeometryReader { geo in
                     HStack(spacing: 2) {
                         RoundedRectangle(cornerRadius: 4).fill(Theme.saving.gradient)
@@ -221,7 +221,7 @@ struct SolarView: View {
                 }
             }
             Text("Covers \(Format.percent(t.used > 0 ? min(1, (t.selfUsed + s.fromBatteryPerYear / 365 * Double(t.days)) / t.used) : 0)) of your own use. Your use and prices, with the sun that shone on your home over the same \(s.months.count) months.")
-                .font(.footnote).foregroundStyle(.secondary)
+                .font(.footnote).foregroundStyle(Color.muted)
                 .fixedSize(horizontal: false, vertical: true)
         }
     }
@@ -236,27 +236,27 @@ struct SolarView: View {
                 HStack {
                     Text("Panels")
                     Spacer()
-                    Text("\(setup.groups[group].panels)").monospacedDigit().foregroundStyle(.secondary)
+                    Text("\(setup.groups[group].panels)").monospacedDigit().foregroundStyle(Color.muted)
                 }
             }
             Stepper(value: current.wattPeak, in: 200...700, step: 10) {
                 HStack {
                     Text("Each panel")
                     Spacer()
-                    Text("\(Format.number(setup.groups[group].wattPeak)) W").monospacedDigit().foregroundStyle(.secondary)
+                    Text("\(Format.number(setup.groups[group].wattPeak)) W").monospacedDigit().foregroundStyle(Color.muted)
                 }
             }
             Text("Together \(setup.panels) panels, \(kWpText). The watt figure is on the panel's data sheet (often 400–450 W).")
-                .font(.footnote).foregroundStyle(.secondary)
+                .font(.footnote).foregroundStyle(Color.muted)
 
             Divider()
             HStack(alignment: .center, spacing: 18) {
                 DirectionDial(groups: setup.groups, selected: group, azimuth: current.azimuth)
                     .frame(width: 150, height: 150)
                 VStack(alignment: .leading, spacing: 6) {
-                    Text("Facing").font(.caption).foregroundStyle(.secondary)
+                    Text("Facing").font(.caption).foregroundStyle(Color.muted)
                     Text(Compass.name(setup.groups[group].azimuth).capitalized).font(.title3.weight(.semibold))
-                    Text("Drag the panel around the house.").font(.footnote).foregroundStyle(.secondary)
+                    Text("Drag the panel around the house.").font(.footnote).foregroundStyle(Color.muted)
                         .fixedSize(horizontal: false, vertical: true)
                 }
             }
@@ -270,7 +270,7 @@ struct SolarView: View {
                     HStack {
                         Text("Tilt")
                         Spacer()
-                        Text("\(Int(setup.groups[group].tilt))°").monospacedDigit().foregroundStyle(.secondary)
+                        Text("\(Int(setup.groups[group].tilt))°").monospacedDigit().foregroundStyle(Color.muted)
                     }
                     Slider(value: Binding(get: { setup.groups[group].tilt }, set: { v in
                         let snapped = (v / 5).rounded() * 5
@@ -280,7 +280,7 @@ struct SolarView: View {
                 }
             }
             Text("Most Danish roofs are 25–45°. 0° is flat, 90° is a wall.")
-                .font(.footnote).foregroundStyle(.secondary)
+                .font(.footnote).foregroundStyle(Color.muted)
             if setup.groups.count > 1 {
                 Button(role: .destructive) {
                     withAnimation(.snappy) {
@@ -300,7 +300,7 @@ struct SolarView: View {
                 .frame(height: 140)
                 .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
                 Text("Your home, from the meter's address. Tap the map if the pin is wrong: the sun data comes from this spot.")
-                    .font(.footnote).foregroundStyle(.secondary)
+                    .font(.footnote).foregroundStyle(Color.muted)
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
@@ -364,7 +364,7 @@ struct SolarView: View {
                         .foregroundStyle(Theme.sun.opacity(picked?.month == m.month ? 1 : 0.75))
                         .cornerRadius(4)
                     PointMark(x: .value("Month", Format.monthKey(m.month)), y: .value("Use", m.t.used))
-                        .foregroundStyle(Color.secondary)
+                        .foregroundStyle(Color.muted)
                         .symbolSize(28)
                 }
             }
@@ -382,16 +382,16 @@ struct SolarView: View {
                 }
             }
             .environment(\.timeZone, Time.zone)
-            .dynamicTypeSize(...DynamicTypeSize.xxLarge)
+            .dynamicTypeSize(...DynamicTypeSize.accessibility3)
             .frame(height: 180)
-            .overlay(alignment: .topTrailing) { Text("kWh").font(.caption2).foregroundStyle(.secondary) }
+            .overlay(alignment: .topTrailing) { Text("kWh").font(.caption2).foregroundStyle(Color.muted) }
 
             HStack(spacing: 12) {
                 Legend(color: Theme.saving, text: "Used at home")
                 Legend(color: Theme.sun, text: "Sold")
                 HStack(spacing: 5) {
                     Circle().fill(Color.secondary).frame(width: 7, height: 7)
-                    Text("Your use").font(.caption).foregroundStyle(.secondary)
+                    Text("Your use").font(.caption).foregroundStyle(Color.muted)
                 }
             }
             if let m = picked {
@@ -399,7 +399,7 @@ struct SolarView: View {
                     VStack(alignment: .leading, spacing: 2) {
                         Text(Format.month(m.month).capitalized).font(.subheadline.weight(.semibold))
                         Text("Made \(Format.kWh(m.t.produced)), used \(Format.kWh(m.t.selfUsed)) of it at home")
-                            .font(.footnote.monospacedDigit()).foregroundStyle(.secondary)
+                            .font(.footnote.monospacedDigit()).foregroundStyle(Color.muted)
                     }
                     Spacer()
                     SavingBadge(amount: m.t.gain)
@@ -414,7 +414,7 @@ struct SolarView: View {
             CardTitle(title: title)
             HStack(spacing: 10) {
                 ProgressView()
-                Text("Trying every direction…").font(.subheadline).foregroundStyle(.secondary)
+                Text("Trying every direction…").font(.subheadline).foregroundStyle(Color.muted)
             }
             .frame(maxWidth: .infinity, minHeight: 120)
         }
@@ -437,13 +437,13 @@ struct SolarView: View {
                 VStack(alignment: .leading, spacing: 2) {
                     if batterySize > 0 {
                         Text("+ \(Format.krRound(s.batteryPerYear / 12))")
-                            .font(.system(size: 30, weight: .bold, design: .rounded).monospacedDigit())
-                            .foregroundStyle(Color.teal)
+                            .font(.system(.title, design: .rounded, weight: .bold).monospacedDigit()).lineLimit(1).minimumScaleFactor(0.5)
+                            .foregroundStyle(Color.teal.ink)
                             .contentTransition(.numericText(value: s.batteryPerYear))
                         Text("a month on top of the panels").font(.subheadline.weight(.medium))
                     } else {
                         Text("No battery yet").font(.title3.weight(.semibold))
-                        Text("Slide to add one.").font(.subheadline).foregroundStyle(.secondary)
+                        Text("Slide to add one.").font(.subheadline).foregroundStyle(Color.muted)
                     }
                 }
             }
@@ -453,9 +453,9 @@ struct SolarView: View {
             }), in: 0...15) {
                 Text("Battery size")
             } minimumValueLabel: {
-                Text("None").font(.caption2).foregroundStyle(.secondary)
+                Text("None").font(.caption2).foregroundStyle(Color.muted)
             } maximumValueLabel: {
-                Text("15 kWh").font(.caption2).foregroundStyle(.secondary)
+                Text("15 kWh").font(.caption2).foregroundStyle(Color.muted)
             }
             .tint(.teal)
 
@@ -469,11 +469,11 @@ struct SolarView: View {
             if curve.isEmpty {
                 HStack(spacing: 10) {
                     ProgressView()
-                    Text("Trying every battery size…").font(.subheadline).foregroundStyle(.secondary)
+                    Text("Trying every battery size…").font(.subheadline).foregroundStyle(Color.muted)
                 }
                 .frame(maxWidth: .infinity, minHeight: 80)
             } else {
-                Text("What each battery size adds, kr a month").font(.caption.weight(.semibold)).foregroundStyle(.secondary)
+                Text("What each battery size adds, kr a month").font(.caption.weight(.semibold)).foregroundStyle(Color.muted)
                 Chart {
                     ForEach(curve, id: \.size) { g in
                         LineMark(x: .value("Size", g.size), y: .value("kr", g.withPanels / 12), series: .value("Kind", "with"))
@@ -482,7 +482,7 @@ struct SolarView: View {
                             .interpolationMethod(.monotone)
                             .symbol(.circle)
                         LineMark(x: .value("Size", g.size), y: .value("kr", g.alone / 12), series: .value("Kind", "alone"))
-                            .foregroundStyle(Color.secondary)
+                            .foregroundStyle(Color.muted)
                             .lineStyle(StrokeStyle(lineWidth: 1.5, dash: [5, 3]))
                             .interpolationMethod(.monotone)
                     }
@@ -508,7 +508,7 @@ struct SolarView: View {
                         AxisValueLabel { if let k = v.as(Double.self) { Text(Format.number(k)) } }
                     }
                 }
-                .dynamicTypeSize(...DynamicTypeSize.xxLarge)
+                .dynamicTypeSize(...DynamicTypeSize.accessibility3)
                 .frame(height: 150)
 
                 HStack(spacing: 12) {
@@ -518,11 +518,11 @@ struct SolarView: View {
             }
             if let ten = curve.first(where: { $0.size == 10 }) {
                 Text("A 10 kWh battery adds \(Format.krRound(ten.withPanels / 12)) a month next to these panels, against \(Format.krRound(ten.alone / 12)) on its own.")
-                    .font(.footnote).foregroundStyle(.secondary)
+                    .font(.footnote).foregroundStyle(Color.muted)
                     .fixedSize(horizontal: false, vertical: true)
             }
             Text("Power \(Format.kW(kW)) and round trip \(Format.percent(roundTrip)), as on the Home battery page.")
-                .font(.caption).foregroundStyle(.secondary)
+                .font(.caption).foregroundStyle(Color.muted)
         }
     }
 
@@ -613,7 +613,7 @@ struct SolarView: View {
                 }
                 .frame(height: 50)
                 .timeMarker(moment)
-                .overlay(alignment: .topTrailing) { Text("kr/kWh").font(.caption2).foregroundStyle(.secondary) }
+                .overlay(alignment: .topTrailing) { Text("kr/kWh").font(.caption2).foregroundStyle(Color.muted) }
                 .padding(.bottom, 8)
 
                 Chart {
@@ -665,7 +665,7 @@ struct SolarView: View {
                 .environment(\.timeZone, Time.zone)
                 .frame(height: 160)
                 .timeMarker(moment)
-                .overlay(alignment: .topTrailing) { Text("kWh").font(.caption2).foregroundStyle(.secondary) }
+                .overlay(alignment: .topTrailing) { Text("kWh").font(.caption2).foregroundStyle(Color.muted) }
 
                 if b != nil {
                     Chart {
@@ -686,7 +686,7 @@ struct SolarView: View {
                     }
                     .frame(height: 56)
                     .timeMarker(moment)
-                    .overlay(alignment: .topTrailing) { Text("Battery level").font(.caption2).foregroundStyle(.secondary) }
+                    .overlay(alignment: .topTrailing) { Text("Battery level").font(.caption2).foregroundStyle(Color.muted) }
                 }
             }
             .id(d.day)
@@ -694,15 +694,15 @@ struct SolarView: View {
             LazyVGrid(columns: [GridItem(.flexible(), alignment: .leading), GridItem(.flexible(), alignment: .leading)],
                       alignment: .leading, spacing: 5) { dayLegend }
             Text("Made \(Format.kWh(d.totalProduced)), of which \(Format.kWh(d.totalSelf)) went straight into your own use. Saved \(Format.kr(h.saved)) and sold for \(Format.kr(h.earned)).")
-                .font(.footnote).foregroundStyle(.secondary)
+                .font(.footnote).foregroundStyle(Color.muted)
                 .fixedSize(horizontal: false, vertical: true)
             if let b {
                 Text("The battery stored \(Format.kWh(d.stored)) of sun and gave \(Format.kWh(d.fromBattery)) to your use later, adding \(Format.kr(b.gain)).")
-                    .font(.footnote).foregroundStyle(.secondary)
+                    .font(.footnote).foregroundStyle(Color.muted)
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
-        .dynamicTypeSize(...DynamicTypeSize.xxLarge)
+        .dynamicTypeSize(...DynamicTypeSize.accessibility3)
     }
 
     /// The day as the picture wants it: where the sun's power and the grid's power go, hour by hour.
@@ -802,7 +802,7 @@ struct SolarView: View {
                 Text(batterySize > 0
                      ? "Not counted: panels and battery slowly losing capacity, repairs (an inverter may need replacing), and changing prices."
                      : "Not counted: panels slowly losing power, repairs (an inverter may need replacing), changing prices, and a home battery.")
-                    .font(.footnote).foregroundStyle(.secondary)
+                    .font(.footnote).foregroundStyle(Color.muted)
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
@@ -817,18 +817,18 @@ struct SolarView: View {
                 HStack {
                     Text("System losses")
                     Spacer()
-                    Text(Format.percent(setup.losses)).monospacedDigit().foregroundStyle(.secondary)
+                    Text(Format.percent(setup.losses)).monospacedDigit().foregroundStyle(Color.muted)
                 }
             }
             Stepper(value: $setup.saleFeeOre, in: 0...20, step: 0.5) {
                 HStack {
                     Text("Buyer's fee for surplus")
                     Spacer()
-                    Text("\(Format.number(setup.saleFeeOre, digits: 1)) øre/kWh").monospacedDigit().foregroundStyle(.secondary)
+                    Text("\(Format.number(setup.saleFeeOre, digits: 1)) øre/kWh").monospacedDigit().foregroundStyle(Color.muted)
                 }
             }
             Text("System losses cover cables, the inverter, dirt and shade; 14 % is the usual starting point. Surplus is paid the spot price minus the fee of whoever buys it.")
-                .font(.footnote).foregroundStyle(.secondary)
+                .font(.footnote).foregroundStyle(Color.muted)
                 .fixedSize(horizontal: false, vertical: true)
         }
     }
@@ -902,7 +902,7 @@ struct DirectionDial: View {
                     .frame(width: r * 2, height: r * 2)
                 ForEach(0..<4) { k in
                     let a = Double(k) * .pi / 2
-                    Text(Compass.letters[k]).font(.caption2.weight(.bold)).foregroundStyle(.secondary)
+                    Text(Compass.letters[k]).font(.caption2.weight(.bold)).foregroundStyle(Color.muted)
                         .position(x: c.x + sin(a) * (r + 20), y: c.y - cos(a) * (r + 20))
                 }
                 Image(systemName: "house.fill").font(.system(size: 30)).foregroundStyle(Color(.secondaryLabel))
@@ -987,9 +987,9 @@ struct DirectionRose: View {
                         .rotationEffect(.radians(a))
                         .position(c)
                     VStack(spacing: 0) {
-                        Text(Compass.short(v.azimuth)).font(.system(size: 9, weight: .heavy)).foregroundStyle(on ? Color.orange : Color.secondary)
+                        Text(Compass.short(v.azimuth)).font(.system(size: 9, weight: .heavy)).foregroundStyle(on ? Color.orange.ink : Color.muted)
                         Text(short(v.gain)).font(.caption2.weight(on ? .bold : .medium).monospacedDigit())
-                            .foregroundStyle(on ? Color.primary : Color.secondary)
+                            .foregroundStyle(on ? Color.primary : Color.muted)
                     }
                     .position(x: c.x + sin(a) * (inner + len + 20), y: c.y - cos(a) * (inner + len + 20))
                     // A bigger invisible target for tapping.
@@ -1069,11 +1069,11 @@ struct SolarTeaser: View {
                 VStack(alignment: .leading, spacing: 2) {
                     Text("Would solar panels pay?").font(.headline)
                     Text("Your own year replayed with panels on your roof and the sun that really shone there.")
-                        .font(.subheadline).foregroundStyle(.secondary)
+                        .font(.subheadline).foregroundStyle(Color.muted)
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 Spacer(minLength: 0)
-                Image(systemName: "chevron.right").foregroundStyle(.tertiary)
+                Image(systemName: "chevron.right").foregroundStyle(Color.muted)
             }
         }
         .contentShape(Rectangle())

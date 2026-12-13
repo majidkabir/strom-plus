@@ -104,10 +104,10 @@ struct BatteryView: View {
                 BatteryGlyph(fill: size / (Battery.sizes.last ?? 25), label: sizeText)
                     .frame(width: 92, height: 48)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("With a \(sizeText) battery").font(.subheadline).foregroundStyle(.secondary)
+                    Text("With a \(sizeText) battery").font(.subheadline).foregroundStyle(Color.muted)
                     Text(Format.krRound(perMonth))
-                        .font(.system(size: 40, weight: .bold, design: .rounded).monospacedDigit())
-                        .foregroundStyle(Theme.saving)
+                        .font(.system(.largeTitle, design: .rounded, weight: .bold).monospacedDigit())
+                        .foregroundStyle(Theme.saving.ink)
                         .contentTransition(.numericText(value: perMonth))
                         .lineLimit(1).minimumScaleFactor(0.6)
                     Text("less a month on your electricity").font(.subheadline.weight(.medium))
@@ -119,14 +119,14 @@ struct BatteryView: View {
             }), in: 2.5...25) {
                 Text("Battery size")
             } minimumValueLabel: {
-                Text(verbatim: "2,5").font(.caption2).foregroundStyle(.secondary)
+                Text(verbatim: "2,5").font(.caption2).foregroundStyle(Color.muted)
             } maximumValueLabel: {
-                Text("25 kWh").font(.caption2).foregroundStyle(.secondary)
+                Text("25 kWh").font(.caption2).foregroundStyle(Color.muted)
             }
             .tint(Theme.saving)
 
             VStack(alignment: .leading, spacing: 8) {
-                Text("In total over the \(s.months(size).count) months").font(.caption.weight(.semibold)).foregroundStyle(.secondary)
+                Text("In total over the \(s.months(size).count) months").font(.caption.weight(.semibold)).foregroundStyle(Color.muted)
                 CompareBar(label: "Without battery", value: before, max: before, color: Color(.systemGray3))
                 CompareBar(label: "With battery", value: after, max: before, color: Theme.saving)
             }
@@ -139,7 +139,7 @@ struct BatteryView: View {
             }
             if let first, let last {
                 Text("Your own use and prices, \(Format.month(first)) to \(Format.month(last)). The battery only covers your own use; nothing is sold to the grid.")
-                    .font(.footnote).foregroundStyle(.secondary)
+                    .font(.footnote).foregroundStyle(Color.muted)
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
@@ -162,8 +162,8 @@ struct BatteryView: View {
                         .annotation(position: .top, spacing: 2) {
                             if rows.count <= 12 {
                                 Text(Format.number(m.saving, digits: 0))
-                                    .font(.system(size: 9, weight: .semibold).monospacedDigit())
-                                    .foregroundStyle(Theme.saving)
+                                    .font(.caption2.weight(.semibold).monospacedDigit())
+                                    .foregroundStyle(Theme.saving.ink)
                             }
                         }
                 }
@@ -182,7 +182,7 @@ struct BatteryView: View {
                 }
             }
             .environment(\.timeZone, Time.zone)
-            .dynamicTypeSize(...DynamicTypeSize.xxLarge)
+            .dynamicTypeSize(...DynamicTypeSize.accessibility3)
             .frame(height: 180)
 
             HStack(spacing: 14) {
@@ -194,7 +194,7 @@ struct BatteryView: View {
                     VStack(alignment: .leading, spacing: 2) {
                         Text(Format.month(m.month).capitalized).font(.subheadline.weight(.semibold))
                         Text("\(Format.krRound(m.costBefore)) → \(Format.krRound(m.costAfter)) over \(m.days) days")
-                            .font(.footnote.monospacedDigit()).foregroundStyle(.secondary)
+                            .font(.footnote.monospacedDigit()).foregroundStyle(Color.muted)
                     }
                     Spacer()
                     SavingBadge(amount: m.saving)
@@ -238,7 +238,7 @@ struct BatteryView: View {
                             .font(.caption.weight(.bold).monospacedDigit())
                             .padding(.horizontal, 6).padding(.vertical, 2)
                             .foregroundStyle(.white)
-                            .background(Theme.saving, in: Capsule())
+                            .background(Theme.saving.deep, in: Capsule())
                     }
             }
             .chartXScale(domain: 0...25)
@@ -261,7 +261,7 @@ struct BatteryView: View {
                     AxisValueLabel { if let k = v.as(Double.self) { Text(Format.number(k, digits: 0)) } }
                 }
             }
-            .dynamicTypeSize(...DynamicTypeSize.xxLarge)
+            .dynamicTypeSize(...DynamicTypeSize.accessibility3)
             .frame(height: 170)
             .animation(.snappy, value: size)
 
@@ -272,7 +272,7 @@ struct BatteryView: View {
                     Text("Going up to \(nextText) adds \(Format.krRound(more)) a month.")
                 } icon: {
                     Image(systemName: more < now * 0.05 ? "arrow.right.circle" : "arrow.up.right.circle")
-                        .foregroundStyle(more < now * 0.05 ? Color.secondary : Theme.saving)
+                        .foregroundStyle(more < now * 0.05 ? Color.muted : Theme.saving.ink)
                 }
                 .font(.footnote)
             }
@@ -321,7 +321,7 @@ struct BatteryView: View {
                 .frame(height: 56)
                 .timeMarker(moment)
                 .overlay(alignment: .topTrailing) {
-                    Text("kr/kWh").font(.caption2).foregroundStyle(.secondary)
+                    Text("kr/kWh").font(.caption2).foregroundStyle(Color.muted)
                 }
                 .padding(.bottom, 8)
 
@@ -344,7 +344,7 @@ struct BatteryView: View {
                 }
                 .frame(height: 120)
                 .timeMarker(moment)
-                .overlay(alignment: .topTrailing) { Text("kWh").font(.caption2).foregroundStyle(.secondary) }
+                .overlay(alignment: .topTrailing) { Text("kWh").font(.caption2).foregroundStyle(Color.muted) }
 
                 // Battery level
                 Chart {
@@ -372,7 +372,7 @@ struct BatteryView: View {
                 .environment(\.timeZone, Time.zone)
                 .frame(height: 70)
                 .timeMarker(moment)
-                .overlay(alignment: .topTrailing) { Text("Battery level").font(.caption2).foregroundStyle(.secondary) }
+                .overlay(alignment: .topTrailing) { Text("Battery level").font(.caption2).foregroundStyle(Color.muted) }
             }
             .id(d.day)
 
@@ -385,10 +385,10 @@ struct BatteryView: View {
                     Text("Prices were too even this day for the battery to save anything after its losses.")
                 }
             }
-            .font(.footnote).foregroundStyle(.secondary)
+            .font(.footnote).foregroundStyle(Color.muted)
             .fixedSize(horizontal: false, vertical: true)
         }
-        .dynamicTypeSize(...DynamicTypeSize.xxLarge)
+        .dynamicTypeSize(...DynamicTypeSize.accessibility3)
     }
 
     /// The day as the picture wants it: who gives power to whom, hour by hour.
@@ -460,7 +460,7 @@ struct BatteryView: View {
                 .font(.subheadline)
                 .fixedSize(horizontal: false, vertical: true)
                 Text("Not counted: the battery wearing out, its own standby use, changing prices, and selling to the grid.")
-                    .font(.footnote).foregroundStyle(.secondary)
+                    .font(.footnote).foregroundStyle(Color.muted)
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
@@ -475,18 +475,18 @@ struct BatteryView: View {
                 HStack {
                     Text("Power")
                     Spacer()
-                    Text(Format.kW(kW)).monospacedDigit().foregroundStyle(.secondary)
+                    Text(Format.kW(kW)).monospacedDigit().foregroundStyle(Color.muted)
                 }
             }
             Stepper(value: $roundTrip, in: 0.7...0.98, step: 0.01) {
                 HStack {
                     Text("Round-trip efficiency")
                     Spacer()
-                    Text(Format.percent(roundTrip)).monospacedDigit().foregroundStyle(.secondary)
+                    Text(Format.percent(roundTrip)).monospacedDigit().foregroundStyle(Color.muted)
                 }
             }
             Text("Round-trip efficiency is how much of each kWh you put in comes back out. Power limits how fast it charges and how much of your use it can cover in an hour.")
-                .font(.footnote).foregroundStyle(.secondary)
+                .font(.footnote).foregroundStyle(Color.muted)
                 .fixedSize(horizontal: false, vertical: true)
         }
     }
@@ -511,9 +511,13 @@ struct BatteryGlyph: View {
                         .fill(LinearGradient(colors: [color.opacity(0.75), color], startPoint: .leading, endPoint: .trailing))
                         .frame(width: max(6, (w - 10) * min(1, max(0, fill))))
                         .padding(5)
+                    // A picture of the size, which the text beside it also says: it stays a fixed size.
                     Text(label)
                         .font(.caption.weight(.heavy).monospacedDigit())
                         .foregroundStyle(.primary)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.6)
+                        .dynamicTypeSize(...DynamicTypeSize.xLarge)
                         .padding(.horizontal, 4)
                         .background(Color(.secondarySystemGroupedBackground).opacity(0.85), in: Capsule())
                         .frame(maxWidth: .infinity)
@@ -540,7 +544,7 @@ private struct CompareBar: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 3) {
             HStack {
-                Text(label).font(.caption).foregroundStyle(.secondary)
+                Text(label).font(.caption).foregroundStyle(Color.muted)
                 Spacer()
                 Text(Format.krRound(value)).font(.caption.weight(.semibold).monospacedDigit())
             }
@@ -563,7 +567,7 @@ struct Legend: View {
     var body: some View {
         HStack(spacing: 5) {
             RoundedRectangle(cornerRadius: 2).fill(color).frame(width: 10, height: 10)
-            Text(text).font(.caption).foregroundStyle(.secondary)
+            Text(text).font(.caption).foregroundStyle(Color.muted)
         }
     }
 }
@@ -591,17 +595,17 @@ struct BatteryTeaser: View {
             HStack(spacing: 14) {
                 Image(systemName: "battery.100percent.bolt")
                     .font(.system(size: 30, weight: .semibold))
-                    .foregroundStyle(Theme.saving)
+                    .foregroundStyle(Theme.saving.ink)
                     .frame(width: 48, height: 48)
                     .background(Theme.saving.opacity(0.12), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
                 VStack(alignment: .leading, spacing: 2) {
                     Text("Would a home battery pay?").font(.headline)
                     Text("Your own months replayed with a battery that charges when power is cheap.")
-                        .font(.subheadline).foregroundStyle(.secondary)
+                        .font(.subheadline).foregroundStyle(Color.muted)
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 Spacer(minLength: 0)
-                Image(systemName: "chevron.right").foregroundStyle(.tertiary)
+                Image(systemName: "chevron.right").foregroundStyle(Color.muted)
             }
         }
         .contentShape(Rectangle())

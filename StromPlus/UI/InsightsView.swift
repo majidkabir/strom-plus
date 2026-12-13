@@ -77,7 +77,7 @@ struct InsightsView: View {
                     }
                     Text(summaryText(ins))
                         .font(.subheadline)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Color.muted)
                         .fixedSize(horizontal: false, vertical: true)
                     HStack(spacing: 6) {
                         if let before = ins.previousShare, abs(ins.share - before) >= 0.01 {
@@ -133,7 +133,7 @@ struct InsightsView: View {
             if ins.actionTotal >= 1 {
                 Text("The tips below save **\(Format.krRound(ins.actionTotal))** a month, about \(Format.krRound(ins.actionTotal * 12)) a year.")
                     .font(.subheadline)
-                    .foregroundStyle(Theme.saving)
+                    .foregroundStyle(Theme.saving.ink)
                     .fixedSize(horizontal: false, vertical: true)
             }
             ForEach(ins.actions) { action in
@@ -143,7 +143,7 @@ struct InsightsView: View {
             if ins.events.contains(where: { $0.kind == .cooking }) {
                 Text("Cooking around dinner isn't counted: it happens when you eat.")
                     .font(.caption)
-                    .foregroundStyle(.tertiary)
+                    .foregroundStyle(Color.muted)
             }
         }
     }
@@ -162,7 +162,7 @@ struct InsightsView: View {
                 }
             }
             .font(.subheadline)
-            .foregroundStyle(.secondary)
+            .foregroundStyle(Color.muted)
             .fixedSize(horizontal: false, vertical: true)
         }
     }
@@ -178,7 +178,7 @@ struct InsightsView: View {
             if shown.isEmpty {
                 Label("Nothing to move: your big runs already start at good times.", systemImage: "checkmark.seal.fill")
                     .font(.subheadline)
-                    .foregroundStyle(Theme.saving)
+                    .foregroundStyle(Theme.saving.ink)
             }
             ForEach(shown) { e in
                 LoadRow(event: e)
@@ -225,10 +225,10 @@ struct InsightsView: View {
                         .cornerRadius(2)
                 }
                 RuleMark(y: .value("Even", even))
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color.muted)
                     .lineStyle(StrokeStyle(lineWidth: 1, dash: [4, 3]))
                     .annotation(position: .top, alignment: .trailing, spacing: 1) {
-                        Text("even 33 %").font(.caption2.weight(.semibold)).foregroundStyle(.secondary)
+                        Text("even 33 %").font(.caption2.weight(.semibold)).foregroundStyle(Color.muted)
                             .padding(.horizontal, 4)
                             .background(Color(.secondarySystemGroupedBackground), in: Capsule())
                     }
@@ -246,7 +246,7 @@ struct InsightsView: View {
                 }
             }
             .environment(\.timeZone, Time.zone)
-            .dynamicTypeSize(...DynamicTypeSize.xxLarge)
+            .dynamicTypeSize(...DynamicTypeSize.accessibility3)
             .frame(height: 120)
         }
     }
@@ -262,7 +262,7 @@ struct Chip: View {
             .font(.caption.weight(.semibold))
             .padding(.horizontal, 8)
             .padding(.vertical, 3)
-            .foregroundStyle(color)
+            .foregroundStyle(color.ink)
             .background(color.opacity(0.12), in: Capsule())
             .lineLimit(1)
     }
@@ -284,11 +284,11 @@ struct UsageClock: View {
             .overlay {
                 VStack(spacing: -1) {
                     Text(Format.percent(cheap))
-                        .font(.system(size: 21, weight: .bold, design: .rounded).monospacedDigit())
-                        .foregroundStyle(Level.cheap.color)
+                        .font(.system(.title2, design: .rounded, weight: .bold).monospacedDigit())
+                        .foregroundStyle(Level.cheap.ink)
                         .lineLimit(1)
                         .minimumScaleFactor(0.7)
-                    Text("cheap").font(.caption2).foregroundStyle(.secondary)
+                    Text("cheap").font(.caption2).foregroundStyle(Color.muted)
                 }
                 .frame(maxWidth: 58)
                 .dynamicTypeSize(...DynamicTypeSize.large)
@@ -308,7 +308,7 @@ struct GoalBar: View {
             HStack {
                 Text("Now **\(Format.percent(now))**")
                 Spacer()
-                Text("With the tips below **\(Format.percent(goal))**").foregroundStyle(Theme.saving)
+                Text("With the tips below **\(Format.percent(goal))**").foregroundStyle(Theme.saving.ink)
             }
             .font(.subheadline.monospacedDigit())
             GeometryReader { geo in
@@ -322,7 +322,7 @@ struct GoalBar: View {
             }
             .frame(height: 10)
             GeometryReader { geo in
-                Text("even 33 %").font(.caption2).foregroundStyle(.secondary).fixedSize()
+                Text("even 33 %").font(.caption2).foregroundStyle(Color.muted).fixedSize()
                     .offset(x: geo.size.width / 3 - 24)
             }
             .frame(height: 12)
@@ -338,13 +338,14 @@ struct BillRow: View {
     let top: Double
     let color: Color
     var bold = false
+    @ScaledMetric(relativeTo: .subheadline) private var labelWidth: CGFloat = 104
 
     var body: some View {
         HStack(spacing: 10) {
             Text(label)
                 .font(.subheadline.weight(bold ? .semibold : .regular))
-                .frame(width: 104, alignment: .leading)
-                .lineLimit(1)
+                .frame(width: labelWidth, alignment: .leading)
+                .lineLimit(2)
                 .minimumScaleFactor(0.8)
             GeometryReader { geo in
                 RoundedRectangle(cornerRadius: 5, style: .continuous)
@@ -354,7 +355,7 @@ struct BillRow: View {
             .frame(height: 22)
             Text(Format.krRound(amount))
                 .font(.subheadline.weight(bold ? .bold : .regular).monospacedDigit())
-                .foregroundStyle(color == Theme.saving ? Theme.saving : .primary)
+                .foregroundStyle(color == Theme.saving ? Theme.saving.ink : .primary)
                 .frame(width: 72, alignment: .trailing)
         }
         .accessibilityElement(children: .combine)
@@ -377,12 +378,12 @@ struct ActionRow: View {
                     Spacer(minLength: 6)
                     Text(action.maybe ? "up to \(Format.krRound(action.perMonth))/mo" : "\(Format.krRound(action.perMonth))/mo")
                         .font(.subheadline.weight(.bold).monospacedDigit())
-                        .foregroundStyle(action.maybe ? Color.secondary : Theme.saving)
+                        .foregroundStyle(action.maybe ? Color.muted : Theme.saving.ink)
                         .fixedSize()
                 }
                 Text(action.detail)
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color.muted)
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
@@ -420,7 +421,7 @@ struct WeekHeatmap: View {
             }
             ForEach(0..<7, id: \.self) { d in
                 HStack(spacing: spacing) {
-                    Text(Self.shortDays[d]).font(.caption2.weight(.medium)).foregroundStyle(.secondary)
+                    Text(Self.shortDays[d]).font(.caption2.weight(.medium)).foregroundStyle(Color.muted)
                         .frame(width: labelWidth, alignment: .leading)
                     ForEach(0..<24, id: \.self) { h in
                         let v = ins.week[d][h] / top
@@ -442,7 +443,7 @@ struct WeekHeatmap: View {
                 ForEach(0..<24, id: \.self) { h in
                     Text(h % 6 == 0 ? String(format: "%02d", h) : "")
                         .font(.caption2)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Color.muted)
                         .fixedSize()
                         .frame(maxWidth: .infinity, alignment: .leading)
                 }
@@ -469,19 +470,19 @@ struct LoadRow: View {
                     .font(.subheadline.weight(.semibold).monospacedDigit())
                 Text("\(event.title) · \(Format.kWh(event.kWh)) · \(Format.krWhole(event.cost))")
                     .font(.caption.monospacedDigit())
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color.muted)
                     .lineLimit(1)
                     .minimumScaleFactor(0.8)
                 Text("From \(Format.time(event.bestStart)): \(Format.krWhole(event.bestCost))")
                     .font(.caption.weight(.medium).monospacedDigit())
-                    .foregroundStyle(Theme.saving)
+                    .foregroundStyle(Theme.saving.ink)
             }
             Spacer(minLength: 0)
             VStack(alignment: .trailing, spacing: 0) {
                 Text(event.saving >= 10 ? Format.krRound(event.saving) : Format.kr(event.saving))
                     .font(.subheadline.weight(.bold).monospacedDigit())
-                    .foregroundStyle(Theme.saving)
-                Text("to save").font(.caption2).foregroundStyle(.secondary)
+                    .foregroundStyle(Theme.saving.ink)
+                Text("to save").font(.caption2).foregroundStyle(Color.muted)
             }
         }
         .accessibilityElement(children: .combine)

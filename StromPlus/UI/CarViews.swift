@@ -29,7 +29,7 @@ struct CarsSection: View {
                             Text("Add your electric car").font(.headline)
                             Text("See the exact price of every charge and the cheapest time to plug in.")
                                 .font(.subheadline)
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(Color.muted)
                         }
                     }
                     Button { adding = true } label: {
@@ -57,12 +57,12 @@ struct CarCard: View {
                     HStack {
                         Text(car.name).font(.headline)
                         Spacer()
-                        Image(systemName: "chevron.right").font(.caption.weight(.semibold)).foregroundStyle(.tertiary)
+                        Image(systemName: "chevron.right").font(.caption.weight(.semibold)).foregroundStyle(Color.muted)
                     }
                     BatteryBar(percent: car.batteryPercent, target: car.targetPercent, color: car.color)
                     Text("\(Int(car.batteryPercent)) % · about \(Int(car.rangeNow)) km left")
                         .font(.caption.monospacedDigit())
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Color.muted)
                 }
             }
             if let plan {
@@ -71,7 +71,7 @@ struct CarCard: View {
                     VStack(alignment: .leading, spacing: 2) {
                         Text("To \(Int(car.targetPercent)) % by \(String(format: "%02d:%02d", car.readyBy / 60, car.readyBy % 60))")
                             .font(.caption.weight(.semibold))
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(Color.muted)
                             .textCase(.uppercase)
                         Text(plan.startsNow ? "Charge now"
                              : car.evcc != nil && links.evcc != nil ? "Plug in, evcc starts \(Format.time(plan.start))"
@@ -87,7 +87,7 @@ struct CarCard: View {
             } else if car.batteryPercent >= car.targetPercent {
                 Label("Charged to \(Int(car.targetPercent)) %, nothing to do", systemImage: "checkmark.seal.fill")
                     .font(.subheadline)
-                    .foregroundStyle(Theme.saving)
+                    .foregroundStyle(Theme.saving.ink)
             }
         }
     }
@@ -209,12 +209,12 @@ struct CarDetailView: View {
             HStack(spacing: 14) {
                 CarBadge(car: car, size: 60)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(car.make + " " + car.model).font(.subheadline).foregroundStyle(.secondary)
-                    HStack(alignment: .firstTextBaseline, spacing: 6) {
+                    Text(car.make + " " + car.model).font(.subheadline).foregroundStyle(Color.muted)
+                    AdaptiveStack(spacing: 6) {
                         Text("\(Int(car.batteryPercent)) %")
-                            .font(.system(size: 40, weight: .bold, design: .rounded).monospacedDigit())
+                            .font(.system(.largeTitle, design: .rounded, weight: .bold).monospacedDigit()).lineLimit(1).minimumScaleFactor(0.5)
                             .contentTransition(.numericText())
-                        Text("≈ \(Int(car.rangeNow)) km").font(.title3.weight(.semibold)).foregroundStyle(.secondary)
+                        Text("≈ \(Int(car.rangeNow)) km").font(.title3.weight(.semibold)).foregroundStyle(Color.muted)
                     }
                 }
             }
@@ -223,7 +223,7 @@ struct CarDetailView: View {
                 Label(car.batteryUpdated.map { String(localized: "From evcc, \($0.formatted(.relative(presentation: .named)))") } ?? String(localized: "From evcc"),
                       systemImage: "ev.charger")
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color.muted)
             } else if car.vin != nil {
                 HStack {
                     Button { connecting = true } label: {
@@ -231,7 +231,7 @@ struct CarDetailView: View {
                               ?? String(localized: "From the car"), systemImage: "antenna.radiowaves.left.and.right")
                             .font(.caption)
                     }
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color.muted)
                     .accessibilityHint("Tesla connection")
                     Spacer()
                     Button {
@@ -239,7 +239,7 @@ struct CarDetailView: View {
                     } label: { Image(systemName: "arrow.clockwise") }
                     .accessibilityLabel("Read the battery from the car")
                 }
-                if let carMessage { Text(carMessage).font(.caption).foregroundStyle(.orange) }
+                if let carMessage { Text(carMessage).font(.caption).foregroundStyle(Color.orange.ink) }
             } else {
             VStack(alignment: .leading, spacing: 4) {
                 Text("Battery now").font(.subheadline.weight(.semibold))
@@ -248,7 +248,7 @@ struct CarDetailView: View {
                 Text(car.batteryUpdated.map { String(localized: "Updated \($0.formatted(.relative(presentation: .named))). Set it to what the car shows.") }
                      ?? String(localized: "Set it to what the car shows."))
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color.muted)
             }
             }
         }
@@ -280,7 +280,7 @@ struct CarDetailView: View {
             if kWh <= 0.05 {
                 Label("Already at \(Int(car.targetPercent)) %. Nothing to charge.", systemImage: "checkmark.seal.fill")
                     .font(.subheadline)
-                    .foregroundStyle(Theme.saving)
+                    .foregroundStyle(Theme.saving.ink)
             } else {
                 HStack {
                     Stat(value: Format.kWh(kWh), label: "From the wall")
@@ -293,17 +293,17 @@ struct CarDetailView: View {
                         VStack(alignment: .leading, spacing: 0) {
                             Text(plan.startsNow ? "Start now · done \(Format.time(plan.end))" : "Start \(Time.date(plan.start).relativeDay) · done \(Format.time(plan.end))")
                                 .font(.caption.weight(.semibold))
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(Color.muted)
                                 .textCase(.uppercase)
                             Text(Format.time(plan.start))
-                                .font(.system(size: 38, weight: .bold, design: .rounded).monospacedDigit())
+                                .font(.system(.largeTitle, design: .rounded, weight: .bold).monospacedDigit()).lineLimit(1).minimumScaleFactor(0.5)
                         }
                         Spacer()
                         VStack(alignment: .trailing, spacing: 4) {
                             if plan.saving >= 0.05 { SavingBadge(amount: plan.saving) }
                             Text(Format.kr(plan.cost)).font(.title3.weight(.semibold).monospacedDigit())
                             if let n = plan.nowCost, plan.saving >= 0.05 {
-                                Text("instead of \(Format.kr(n)) now").font(.caption).foregroundStyle(.secondary)
+                                Text("instead of \(Format.kr(n)) now").font(.caption).foregroundStyle(Color.muted)
                             }
                         }
                     }
@@ -315,7 +315,7 @@ struct CarDetailView: View {
                     } else {
                     Text(instructions(car, plan))
                         .font(.footnote)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Color.muted)
                         .fixedSize(horizontal: false, vertical: true)
                     if car.make == "Tesla" {
                         Button { connecting = true } label: {
@@ -346,7 +346,7 @@ struct CarDetailView: View {
                 } else {
                     Text("Not enough prices known yet to fit this charge in before \(String(format: "%02d:%02d", car.readyBy / 60, car.readyBy % 60)). Tomorrow's prices come around 13:00.")
                         .font(.subheadline)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Color.muted)
                 }
             }
         }
@@ -382,18 +382,18 @@ struct CarDetailView: View {
             .disabled(sending)
             .overlay { if sending { ProgressView() } }
             if sent, let p = evccPlan, let s = p.start, let e = p.end, let cost = p.cost(kWh: car.charge.kWh, kW: car.chargeKW, price: { store.price($0) }) {
-                Text("evcc will charge \(Format.time(s))–\(Format.time(e)): \(Format.kr(cost))").font(.caption).foregroundStyle(.secondary)
+                Text("evcc will charge \(Format.time(s))–\(Format.time(e)): \(Format.kr(cost))").font(.caption).foregroundStyle(Color.muted)
                 if cost - plan.cost >= 0.5 {
                     Text("That's \(Format.kr(cost - plan.cost)) more than Strøm+'s plan. Set up your price in evcc under Settings.").font(.caption).foregroundStyle(.orange)
                 }
             } else {
-                Text("evcc picks the cheapest quarters itself and starts the charger.").font(.caption).foregroundStyle(.secondary)
+                Text("evcc picks the cheapest quarters itself and starts the charger.").font(.caption).foregroundStyle(Color.muted)
             }
             if let mode = links.loadpoint(for: car)?.mode, mode == "now" || mode == "off" {
                 Text("evcc is set to \(mode == "now" ? String(localized: "Fast") : String(localized: "Off")), so it won't wait for the plan. Switch it to Solar or Min+Solar.")
-                    .font(.caption).foregroundStyle(.orange)
+                    .font(.caption).foregroundStyle(Color.orange.ink)
             }
-            if let evccError { Text(evccError).font(.caption).foregroundStyle(.orange) }
+            if let evccError { Text(evccError).font(.caption).foregroundStyle(Color.orange.ink) }
         }
     }
 
@@ -426,8 +426,8 @@ struct CarDetailView: View {
             .overlay { if sending { ProgressView() } }
             Text(sending ? "Waking the car and sending… up to a minute." : "Sets the charge limit to \(Int(car.targetPercent)) % and a one-time charging schedule in the car.")
                 .font(.caption)
-                .foregroundStyle(.secondary)
-            if let carMessage { Text(carMessage).font(.caption).foregroundStyle(.orange) }
+                .foregroundStyle(Color.muted)
+            if let carMessage { Text(carMessage).font(.caption).foregroundStyle(Color.orange.ink) }
         }
     }
 
@@ -466,10 +466,10 @@ struct CarDetailView: View {
                 .fixedSize()
             }
             if let s = stats, s.kWh > 0 {
-                HStack(alignment: .firstTextBaseline, spacing: 6) {
+                AdaptiveStack(spacing: 6) {
                     Text(Format.krWhole(s.cost))
-                        .font(.system(size: 36, weight: .bold, design: .rounded).monospacedDigit())
-                    Text("for \(s.sessions.count) charges").font(.headline).foregroundStyle(.secondary)
+                        .font(.system(.largeTitle, design: .rounded, weight: .bold).monospacedDigit()).lineLimit(1).minimumScaleFactor(0.5)
+                    Text("for \(s.sessions.count) charges").font(.headline).foregroundStyle(Color.muted)
                 }
                 LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], alignment: .leading, spacing: 14) {
                     Stat(value: Format.kWh(s.kWh), label: "Energy from the wall")
@@ -483,7 +483,7 @@ struct CarDetailView: View {
                     Label {
                         Text("A petrol car (\(Format.number(garage.petrolLitres, digits: 1)) L/100 km at \(Format.kr(garage.petrolPrice))/L) would have cost **\(Format.krWhole(petrol))**. You saved **\(Format.krWhole(petrol - s.cost))**.")
                     } icon: {
-                        Image(systemName: "fuelpump.slash.fill").foregroundStyle(Theme.saving)
+                        Image(systemName: "fuelpump.slash.fill").foregroundStyle(Theme.saving.ink)
                     }
                     .font(.subheadline)
                 }
@@ -491,14 +491,14 @@ struct CarDetailView: View {
                     Label {
                         Text("Charging at the best times would have cost \(Format.krWhole(s.bestCost)): **\(Format.krWhole(s.saving)) less**.")
                     } icon: {
-                        Image(systemName: "clock.arrow.circlepath").foregroundStyle(Level.normal.color)
+                        Image(systemName: "clock.arrow.circlepath").foregroundStyle(Level.normal.ink)
                     }
                     .font(.subheadline)
                 }
             } else if stats != nil {
                 Text(store.hasToken ? "No home charges found in your meter data for this period." : "Connect Eloverblik in Settings to see what each charge cost.")
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color.muted)
             } else {
                 ProgressView().frame(maxWidth: .infinity)
             }
@@ -542,13 +542,13 @@ struct CarDetailView: View {
             }
             Text("Typical figures for this model. Tap Edit to match your car.")
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Color.muted)
         }
     }
 
     private func spec(_ label: LocalizedStringKey, _ value: String) -> some View {
         GridRow {
-            Text(label).font(.subheadline).foregroundStyle(.secondary)
+            Text(label).font(.subheadline).foregroundStyle(Color.muted)
             Text(value).font(.subheadline.weight(.medium).monospacedDigit())
         }
     }
@@ -566,18 +566,18 @@ struct SessionRow: View {
                     Text("\(Format.shortDay(Time.date(session.start))) · \(Format.span(session.start, session.end))")
                         .font(.subheadline.weight(.semibold).monospacedDigit())
                     if session.exact {
-                        Image(systemName: "ev.charger").font(.caption).foregroundStyle(.secondary).accessibilityLabel("Measured by the charger")
+                        Image(systemName: "ev.charger").font(.caption).foregroundStyle(Color.muted).accessibilityLabel("Measured by the charger")
                     }
                 }
                 Text("\(Format.kWh(session.kWh)) · \(Format.perKWh(session.price)) · +\(Int(car.km(fromGridKWh: session.kWh))) km")
                     .font(.caption.monospacedDigit())
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color.muted)
                 if session.saving >= max(2, session.cost * 0.05) {
                     Text("From \(Format.time(session.bestStart)) it would have been \(Format.kr(session.bestCost))")
                         .font(.caption.monospacedDigit())
-                        .foregroundStyle(Level.normal.color)
+                        .foregroundStyle(Level.normal.ink)
                 } else {
-                    Text("Well timed").font(.caption.weight(.medium)).foregroundStyle(Theme.saving)
+                    Text("Well timed").font(.caption.weight(.medium)).foregroundStyle(Theme.saving.ink)
                 }
             }
             Spacer(minLength: 0)
@@ -636,9 +636,9 @@ struct CarEditor: View {
                         }
                     }
                     .padding(.vertical, 4)
-                } header: {
+                } header: { Group {
                     Text("Car")
-                }
+                }.foregroundStyle(Color.muted) }
                 if let state = links.evcc?.state {
                     Section {
                         Picker("Charges with evcc", selection: $draft.evcc) {
@@ -661,11 +661,11 @@ struct CarEditor: View {
                     Stepper(value: $draft.chargingEfficiency, in: 0.75...0.98, step: 0.01) {
                         LabeledContent("Charging loss", value: Format.percent(1 - draft.chargingEfficiency))
                     }
-                } header: {
+                } header: { Group {
                     Text("Figures")
-                } footer: {
+                }.foregroundStyle(Color.muted) } footer: { Group {
                     Text("Filled in with typical figures for the model. \"Charges at\" is the lower of what the car and your home charger can do (11 kW for most cars on a three-phase charger). About 10 % is lost as heat while charging.")
-                }
+                }.foregroundStyle(Color.muted) }
                 if car != nil {
                     Section {
                         Button("Remove car", role: .destructive) { confirmDelete = true }
