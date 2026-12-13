@@ -29,7 +29,8 @@ jobs:
       - run: pip install --quiet numpy scipy pyproj tifffile matplotlib pillow
       - name: Pick houses
         run: |
-          python3 research/roof/addresses.py /tmp/houses.json 9
+          python3 research/roof/addresses.py /tmp/houses.json 9 2> /tmp/pick.log || { tail -8 /tmp/pick.log | cut -c1-250 | sed 's/^/::notice::/'; exit 1; }
+          tail -16 /tmp/pick.log | sed 's/^/::notice::/'
           mkdir -p /tmp/out && cp /tmp/houses.json /tmp/out/
           python3 -c "import json;h=json.load(open('/tmp/houses.json'));print('::notice::',len(h),'houses picked')"
       - name: Read roofs
