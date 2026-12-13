@@ -1,1 +1,1 @@
-The next 24 hours as a price clock, so you see when it pays to wait. Would solar panels or a home battery pay at your house? Worked out from your own use.
+New: link Home Assistant and evcc. Start the dishwasher or the car at the cheapest hour by itself, and see every hour of your own use and what it cost.

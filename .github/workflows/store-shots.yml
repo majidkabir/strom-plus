@@ -79,6 +79,7 @@ jobs:
             shoot solar "$1-8-solar-directions" directions
             shoot solar "$1-9-solar-day" day
             shoot widgets "$1-10-widgets" "" 18:15 "-clock 18.25"
+            shoot smarthome "$1-11-smarthome"
           }
           LANG_ARGS='-AppleLanguages (da) -AppleLocale da_DK'
           set_shots da
