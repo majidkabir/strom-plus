@@ -249,6 +249,10 @@ def analyse(house, outdir):
     ring = ndimage.binary_dilation(inside, iterations=6) & ~ndimage.binary_dilation(inside, iterations=2)
     ground = np.nanpercentile(z[ring], 20) if np.isfinite(z[ring]).any() else np.nanmin(z)
     valid &= z > ground + 1.8
+    # the house's long side, for laying out panels on flat roofs
+    edges = [(math.hypot(b[0] - a[0], b[1] - a[1]), math.degrees(math.atan2(b[0] - a[0], b[1] - a[1])) % 180)
+             for a, b in zip(poly, poly[1:] + poly[:1])]
+    axis = max(edges)[1] + 90
     nrm = normal(gx, gy)
     lab = grow(valid, nrm)
     # first planes from the clean middle of each side
@@ -302,7 +306,8 @@ def analyse(house, outdir):
         tilt, az = tilt_az(coef[0], coef[1])
         flat = tilt < FLAT
         area = keep.sum() * RES * RES / math.cos(math.radians(tilt))
-        n_p, layout, frame = pack(X[sel][keep], Y[sel][keep], tilt, az)
+        # a flat side gets its panels in rows along the house, not along the noise in its slope
+        n_p, layout, frame = pack(X[sel][keep], Y[sel][keep], tilt, axis if flat else az)
         sides.append({
             "tilt": round(tilt, 1), "azimuth": None if flat else round(az) % 360, "facing": "flat" if flat else facing(az),
             "area_m2": round(float(area), 1), "fit_rms_m": round(err, 3), "panels": n_p, "kwp": round(n_p * PANEL_KW, 2),
