@@ -1,0 +1,14 @@
+{
+ "name": "Smart home",
+ "shots": [
+  "11-smarthome",
+  "2-plan",
+  "3-car",
+  "1-now",
+  "4-usage"
+ ],
+ "promotionalText": {
+  "en-GB": "Link Home Assistant or evcc, and Strøm+ starts the dishwasher, washer or EV charger by itself in the cheapest hour. No account needed.",
+  "da": "Forbind Home Assistant eller evcc, så starter Strøm+ selv opvaskeren, vaskemaskinen eller elbilen i den billigste time. Ingen konto."
+ }
+}

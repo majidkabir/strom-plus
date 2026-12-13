@@ -1,0 +1,15 @@
+{
+ "name": "Solar and battery",
+ "shots": [
+  "9-solar-day",
+  "7-solar",
+  "8-solar-directions",
+  "6-battery",
+  "5-insights",
+  "4-usage"
+ ],
+ "promotionalText": {
+  "en-GB": "Would solar panels or a home battery pay at your house? Strøm+ works it out from your own hourly use, your prices and the weather you really had.",
+  "da": "Kan solceller eller et hjemmebatteri betale sig hos dig? Strøm+ regner på dit eget timeforbrug, dine priser og det vejr, du faktisk havde."
+ }
+}

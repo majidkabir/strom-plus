@@ -1,1 +1,1 @@
-De næste 24 timer som et prisur, så du ser, hvornår det betaler sig at vente. Kan solceller eller et hjemmebatteri betale sig hos dig? Regnet på dit eget forbrug.
+Nyt: forbind Home Assistant og evcc. Start opvaskeren eller bilen selv i den billigste time, og se hver time af dit forbrug og hvad det kostede.

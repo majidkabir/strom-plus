@@ -1,0 +1,21 @@
+{
+ "type": "APP_ENHANCEMENTS",
+ "name": "Strøm+ 1.1.5: runs the home in the cheapest hour",
+ "description": "Strøm+ is a free Danish app that shows the next 24 hours of electricity prices as a price clock, with grid tariff, tax and VAT included, and the user's own hourly use from Eloverblik. Version 1.1.5 connects it to the smart home: through Home Assistant or evcc it starts the dishwasher, washer or EV charger by itself in the cheapest hour, so the saving no longer depends on remembering. It also plans Tesla charging directly, shows what every past hour cost, and works out from the user's own use and weather whether solar panels or a home battery would pay. Everything is in Danish and English, with widgets, dark mode and no account, ads or tracking.",
+ "notes": "Made by one developer in Copenhagen. An In-App Event (Major Update) runs from 17 December. Electricity prices in Denmark swing a lot in winter, which is when moving use to cheap hours matters most.",
+ "publishStartDate": "2026-12-17T07:00:00Z",
+ "deviceFamilies": [
+  "IPHONE"
+ ],
+ "locales": [
+  "da",
+  "en-GB"
+ ],
+ "territories": [
+  "DNK"
+ ],
+ "supplementalMaterialsUris": [
+  "https://majidkabir.github.io/strom/"
+ ],
+ "hasInAppEvents": true
+}

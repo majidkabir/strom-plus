@@ -1,1 +1,1 @@
-elpris,spotpris,strømpris,elforbrug,eloverblik,solceller,hjemmebatteri,elbil,opladning,nettarif
+spotpris,strømpris,elpriser,elforbrug,eloverblik,solceller,hjemmebatteri,elbil,opladning,dag,timepris

@@ -1,3 +1,4 @@
+import StoreKit
 import SwiftUI
 
 @main
@@ -21,6 +22,7 @@ struct StromPlusApp: App {
 struct RootView: View {
     @EnvironmentObject private var store: DataStore
     @Environment(\.scenePhase) private var phase
+    @Environment(\.requestReview) private var requestReview
     @State private var tab: Int
     @State private var onboarding = false
     @AppStorage("onboarded") private var onboarded = false
@@ -67,10 +69,36 @@ struct RootView: View {
                 onboarding = true
             }
             await store.sync()
+            await askForReviewIfDue()
         }
         .onChange(of: phase) { _, new in
             guard new == .active, !Demo.isOn else { return }
-            Task { await store.sync() }
+            Task {
+                await store.sync()
+                await askForReviewIfDue()
+            }
         }
+    }
+}
+
+extension RootView {
+    /// Asks for a rating on a calm moment: on the Now tab, a few seconds after
+    /// opening, once prices are on screen and nothing else is shown.
+    @MainActor
+    func askForReviewIfDue() async {
+        guard !Demo.isOn, !onboarding else { return }
+        var state = Review.load(now: .now)
+        let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? ""
+        let due = Review.opened(&state, now: .now, version: version, hasData: !store.spot.isEmpty)
+        Review.store(state)
+        guard due else { return }
+        try? await Task.sleep(for: .seconds(3))
+        guard tab == 0, phase == .active, !onboarding else {
+            state.lastAsk = nil
+            state.lastVersion = nil
+            Review.store(state)
+            return
+        }
+        requestReview()
     }
 }

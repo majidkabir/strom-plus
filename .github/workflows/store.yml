@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       action:
-        description: "status, apply, screenshots, previews or submit"
+        description: "status, apply, screenshots, previews, event, nominate, accessibility, cpp or submit"
         default: status
       version:
         description: "The App Store version to work on"

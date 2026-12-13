@@ -1,0 +1,28 @@
+{
+ "referenceName": "Smart home: cheapest hour (1.1.5)",
+ "badge": "MAJOR_UPDATE",
+ "purchaseRequirement": "NO_COST_ASSOCIATED",
+ "primaryLocale": "en-GB",
+ "priority": "HIGH",
+ "purpose": "APPROPRIATE_FOR_ALL_USERS",
+ "territories": [
+  "DNK"
+ ],
+ "publishStart": "2026-12-17T07:00:00Z",
+ "eventStart": "2026-12-17T07:00:00Z",
+ "eventEnd": "2027-01-15T22:00:00Z",
+ "localizations": {
+  "en-GB": {
+   "name": "Starts at the cheapest hour",
+   "shortDescription": "Link Home Assistant or evcc to Strøm+",
+   "longDescription": "Strøm+ now starts your dishwasher, washer or EV charger by itself in the cheapest hour, through Home Assistant or evcc."
+  },
+  "da": {
+   "name": "Starter i den billigste time",
+   "shortDescription": "Forbind Home Assistant eller evcc",
+   "longDescription": "Strøm+ starter nu selv opvaskeren, vaskemaskinen eller elbilen i den billigste time via Home Assistant eller evcc."
+  }
+ },
+ "card": "card.png",
+ "details": "details.png"
+}
