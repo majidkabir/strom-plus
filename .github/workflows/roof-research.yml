@@ -2,7 +2,7 @@ name: Roof research
 
 # Reads roof sides (direction, tilt, room for panels) for ~120 houses across Denmark from Danmarks Højdemodel,
 # with an orthophoto picture of each for checking by eye. Results go to the `roof-out` branch.
-# Needs the DATAFORSYNINGEN_TOKEN secret (free); GOOGLE_SOLAR_KEY adds a comparison with Google's Solar API.
+# Needs the DATAFORDELER_APIKEY secret (free, datafordeler.dk); GOOGLE_SOLAR_KEY adds a comparison with Google's Solar API.
 
 on:
   push:
@@ -18,13 +18,13 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     env:
-      DATAFORSYNINGEN_TOKEN: ${{ secrets.DATAFORSYNINGEN_TOKEN }}
+      DATAFORDELER_APIKEY: ${{ secrets.DATAFORDELER_APIKEY }}
       GOOGLE_SOLAR_KEY: ${{ secrets.GOOGLE_SOLAR_KEY }}
     steps:
       - uses: actions/checkout@v4
       - name: Token there?
         run: |
-          if [ -z "$DATAFORSYNINGEN_TOKEN" ]; then echo "::warning::DATAFORSYNINGEN_TOKEN secret is missing: only the houses are picked"; fi
+          if [ -z "$DATAFORDELER_APIKEY" ]; then echo "::warning::DATAFORDELER_APIKEY secret is missing: only the houses are picked"; fi
           [ -n "$GOOGLE_SOLAR_KEY" ] && echo "::notice::Google Solar API key present" || echo "::notice::No Google key: Danish data only"
       - run: pip install --quiet numpy scipy pyproj tifffile matplotlib pillow
       - name: Pick houses
@@ -36,10 +36,10 @@ jobs:
           mkdir -p /tmp/out && cp /tmp/houses.json /tmp/out/
           python3 -c "import json;h=json.load(open('/tmp/houses.json'));print('::notice::',len(h),'houses picked')"
       - name: Probe services
-        if: env.DATAFORSYNINGEN_TOKEN != ''
+        if: env.DATAFORDELER_APIKEY != ''
         run: research/roof/probe.sh
       - name: Read roofs
-        if: env.DATAFORSYNINGEN_TOKEN != ''
+        if: env.DATAFORDELER_APIKEY != ''
         run: |
           mkdir -p /tmp/out
           python3 research/roof/roof.py /tmp/houses.json /tmp/out 2> /tmp/out/log.txt || { tail -30 /tmp/out/log.txt; exit 1; }

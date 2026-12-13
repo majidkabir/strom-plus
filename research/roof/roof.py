@@ -1,6 +1,6 @@
 """Roof sides, their direction and tilt, and how many panels fit, from Danmarks Højdemodel (laser heights, 0.4 m).
 
-  python3 roof.py houses.json out/          (needs DATAFORSYNINGEN_TOKEN; GOOGLE_SOLAR_KEY optional)
+  python3 roof.py houses.json out/          (needs DATAFORDELER_APIKEY; GOOGLE_SOLAR_KEY optional)
 
 For each house: heights over its outline (DHM/Overflade via WCS), the slope of every 0.4 m cell from a 3x3 plane
 fit, cells grown into roof sides of one direction, each side refitted as a plane, then panels (1.134 x 1.722 m,
@@ -14,7 +14,7 @@ import numpy as np
 from pyproj import Transformer
 from scipy import ndimage
 
-TOKEN = os.environ.get("DATAFORSYNINGEN_TOKEN", "")
+TOKEN = os.environ.get("DATAFORDELER_APIKEY", "")   # Datafordeleren API key (DHM and orthophotos live there)
 GKEY = os.environ.get("GOOGLE_SOLAR_KEY", "")
 RES = 0.4                      # DSM cell, m
 PANEL = (1.134, 1.722)         # a common 430 W panel, m
@@ -23,8 +23,8 @@ MARGIN = 0.3                   # kept free along every edge of a roof side, m
 FLAT = 7.0                     # degrees: below this a side counts as flat
 TO_UTM = Transformer.from_crs("EPSG:4326", "EPSG:25832", always_xy=True)
 TO_WGS = Transformer.from_crs("EPSG:25832", "EPSG:4326", always_xy=True)
-WCS = "https://api.dataforsyningen.dk/dhm_wcs_DAF"
-ORTO = "https://api.dataforsyningen.dk/orto_foraar_DAF"
+WCS = "https://wcs.datafordeler.dk/DHMNedboer/dhm_wcs/1.0.0/WCS"
+ORTO = "https://wms.datafordeler.dk/GeoDanmarkOrto/orto_foraar/1.0.0/WMS"
 COVERAGE = None
 
 
@@ -48,9 +48,9 @@ def coverage():
     global COVERAGE
     if COVERAGE:
         return COVERAGE
-    caps = get(f"{WCS}?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCapabilities&token={TOKEN}", binary=False)
+    caps = get(f"{WCS}?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCapabilities&apikey={TOKEN}", binary=False)
     import re
-    names = re.findall(r"<(?:wcs:)?name>([^<]+)</(?:wcs:)?name>", caps)
+    names = re.findall(r"<(?:wcs:)?[Nn]ame>([^<]+)</(?:wcs:)?[Nn]ame>", caps)
     surf = [n for n in names if "overflade" in n.lower()]
     print("WCS coverages:", names, file=sys.stderr)
     COVERAGE = surf[0] if surf else "dhm_overflade"
@@ -61,7 +61,7 @@ def dsm(minx, miny, maxx, maxy):
     import tifffile
     w, h = round((maxx - minx) / RES), round((maxy - miny) / RES)
     url = (f"{WCS}?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE={coverage()}&CRS=EPSG:25832"
-           f"&BBOX={minx},{miny},{maxx},{maxy}&WIDTH={w}&HEIGHT={h}&FORMAT=GTiff&token={TOKEN}")
+           f"&BBOX={minx},{miny},{maxx},{maxy}&WIDTH={w}&HEIGHT={h}&FORMAT=GTiff&apikey={TOKEN}")
     data = get(url)
     if not data.startswith((b"II", b"MM")):
         raise RuntimeError("WCS: " + data[:300].decode(errors="replace"))
@@ -75,7 +75,7 @@ def dsm(minx, miny, maxx, maxy):
 def orto(minx, miny, maxx, maxy, px=0.1):
     w, h = round((maxx - minx) / px), round((maxy - miny) / px)
     url = (f"{ORTO}?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=orto_foraar&STYLES=&SRS=EPSG:25832"
-           f"&BBOX={minx},{miny},{maxx},{maxy}&WIDTH={w}&HEIGHT={h}&FORMAT=image/jpeg&token={TOKEN}")
+           f"&BBOX={minx},{miny},{maxx},{maxy}&WIDTH={w}&HEIGHT={h}&FORMAT=image/jpeg&apikey={TOKEN}")
     from PIL import Image
     return Image.open(io.BytesIO(get(url))).convert("RGB")
 
