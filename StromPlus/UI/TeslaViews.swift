@@ -118,9 +118,9 @@ struct TeslaConnectView: View {
                             for var c in garage.cars where c.vin != nil { c.vin = nil; garage.update(c) }
                             vehicles = []; paired = nil; clientID = ""
                         }
-                    } footer: {
+                    } footer: { Group {
                         Text("Removes the key, the app details and the sign-in from this phone. Also remove the key in the car: Controls → Locks.")
-                    }
+                    }.foregroundStyle(Color.muted) }
                 }
             }
             .navigationTitle("Connect Tesla")

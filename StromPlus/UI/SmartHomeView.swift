@@ -42,9 +42,9 @@ struct SmartHomeView: View {
     var body: some View {
         Form {
             Section {
-            } footer: {
+            } footer: { Group {
                 Text("Strøm+ talks to them only on your own Wi-Fi. Nothing is sent anywhere else.")
-            }
+            }.foregroundStyle(Color.muted) }
             evccSection
             haSection
         }
@@ -90,11 +90,11 @@ struct SmartHomeView: View {
                     .foregroundStyle(Color.muted)
                 ConnectRows(kind: .evcc)
             }
-        } header: {
+        } header: { Group {
             Text(links.evcc?.state.map { [$0.title, $0.version.map { "v\($0)" }].compactMap { $0 }.joined(separator: " · ") }.flatMap { $0.isEmpty ? nil : "evcc · \($0)" } ?? "evcc")
-        } footer: {
+        }.foregroundStyle(Color.muted) } footer: { Group {
             if links.evcc != nil { Text("Link a car to evcc in the car's settings on the Plan page.") }
-        }
+        }.foregroundStyle(Color.muted) }
     }
 
     // MARK: Home Assistant
@@ -132,14 +132,14 @@ struct SmartHomeView: View {
                     .foregroundStyle(Color.muted)
                 ConnectRows(kind: .homeAssistant)
             }
-        } header: {
+        } header: { Group {
             Text(links.ha?.name.map { "Home Assistant · \($0)" } ?? "Home Assistant")
-        } footer: {
+        }.foregroundStyle(Color.muted) } footer: { Group {
             if let h = links.ha {
                 Text("The meter reader's kWh counter gives today's use on the Now page, before Eloverblik has it.") + Text(" ") +
                     Text("To start appliances by themselves, pick what starts each one in its settings on the Plan page (\(h.starters.count) to choose from).")
             }
-        }
+        }.foregroundStyle(Color.muted) }
     }
 }
 

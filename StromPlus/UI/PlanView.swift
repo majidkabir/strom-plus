@@ -183,7 +183,7 @@ struct ApplianceRow: View {
 
     private var savingText: Text {
         guard let plan, plan.saving >= 0.05 else { return Text("") }
-        return Text(verbatim: " · ") + Text("save \(Format.kr(plan.saving))").fontWeight(.bold).foregroundColor(Theme.saving)
+        return Text(verbatim: " · ") + Text("save \(Format.kr(plan.saving))").fontWeight(.bold).foregroundColor(Theme.saving.ink)
     }
 
     /// Same round button as the bell, with a play mark: Home Assistant starts it at the planned minute.
@@ -391,27 +391,27 @@ struct ApplianceEditor: View {
                     Stepper(value: $appliance.runsPerWeek, in: 1...14) {
                         LabeledContent("Times a week", value: "\(appliance.runsPerWeek)")
                     }
-                } footer: {
+                } footer: { Group {
                     Text("Average power \(Format.kW(appliance.kW)). For a car: energy to add ÷ charger power = time. 40 kWh at 11 kW takes about 3 h 40 min.")
-                }
+                }.foregroundStyle(Color.muted) }
                 Section {
                     Toggle("Must be done by", isOn: $hasDeadline)
                     if hasDeadline {
                         DatePicker("Time", selection: $deadline, displayedComponents: .hourAndMinute)
                             .environment(\.locale, Locale(identifier: "en_DK"))
                     }
-                } footer: {
+                } footer: { Group {
                     Text("For the car: when you leave in the morning. Strøm+ then only looks for slots that finish in time.")
-                }
+                }.foregroundStyle(Color.muted) }
                 if let ha = links.ha {
                     Section {
                         Picker("Start with Home Assistant", selection: $appliance.starter) {
                             Text("Not automatic").tag(String?.none)
                             ForEach(ha.starters) { e in Text(e.name).tag(String?.some(e.id)) }
                         }
-                    } footer: {
+                    } footer: { Group {
                         Text("It must be ready to start, for example loaded and set to remote start.")
-                    }
+                    }.foregroundStyle(Color.muted) }
                 }
                 if !isNew {
                     Section {

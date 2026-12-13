@@ -636,9 +636,9 @@ struct CarEditor: View {
                         }
                     }
                     .padding(.vertical, 4)
-                } header: {
+                } header: { Group {
                     Text("Car")
-                }
+                }.foregroundStyle(Color.muted) }
                 if let state = links.evcc?.state {
                     Section {
                         Picker("Charges with evcc", selection: $draft.evcc) {
@@ -661,11 +661,11 @@ struct CarEditor: View {
                     Stepper(value: $draft.chargingEfficiency, in: 0.75...0.98, step: 0.01) {
                         LabeledContent("Charging loss", value: Format.percent(1 - draft.chargingEfficiency))
                     }
-                } header: {
+                } header: { Group {
                     Text("Figures")
-                } footer: {
+                }.foregroundStyle(Color.muted) } footer: { Group {
                     Text("Filled in with typical figures for the model. \"Charges at\" is the lower of what the car and your home charger can do (11 kW for most cars on a three-phase charger). About 10 % is lost as heat while charging.")
-                }
+                }.foregroundStyle(Color.muted) }
                 if car != nil {
                     Section {
                         Button("Remove car", role: .destructive) { confirmDelete = true }

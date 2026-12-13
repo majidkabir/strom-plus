@@ -511,9 +511,13 @@ struct BatteryGlyph: View {
                         .fill(LinearGradient(colors: [color.opacity(0.75), color], startPoint: .leading, endPoint: .trailing))
                         .frame(width: max(6, (w - 10) * min(1, max(0, fill))))
                         .padding(5)
+                    // A picture of the size, which the text beside it also says: it stays a fixed size.
                     Text(label)
                         .font(.caption.weight(.heavy).monospacedDigit())
                         .foregroundStyle(.primary)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.6)
+                        .dynamicTypeSize(...DynamicTypeSize.xLarge)
                         .padding(.horizontal, 4)
                         .background(Color(.secondarySystemGroupedBackground).opacity(0.85), in: Capsule())
                         .frame(maxWidth: .infinity)

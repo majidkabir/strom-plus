@@ -18,11 +18,11 @@ struct SettingsView: View {
                 tariffSection
                 Section {
                     SmartHomeRow()
-                } header: {
+                } header: { Group {
                     Text("Smart home")
-                } footer: {
+                }.foregroundStyle(Color.muted) } footer: { Group {
                     Text("Only if you already run them at home. Strøm+ plans and checks, they switch things on.")
-                }
+                }.foregroundStyle(Color.muted) }
                 dataSection
                 aboutSection
             }
@@ -76,11 +76,11 @@ struct SettingsView: View {
                     Label("Explore with sample data", systemImage: "sparkles")
                 }
             }
-        } header: {
+        } header: { Group {
             Text("Your meter")
-        } footer: {
+        }.foregroundStyle(Color.muted) } footer: { Group {
             Text("Usage comes from DataHub through Eloverblik. The token is kept in the Keychain on this phone and only sent to Eloverblik.")
-        }
+        }.foregroundStyle(Color.muted) }
     }
 
     private enum Amount: Hashable { case addOn, monthly }
@@ -121,11 +121,11 @@ struct SettingsView: View {
             }
             amountRow("Supplier add-on", value: store.setup.supplierOrePerKWh, unit: "øre/kWh", field: .addOn)
             amountRow("Supplier subscription", value: store.setup.supplierMonthly, unit: "kr/month", field: .monthly)
-        } header: {
+        } header: { Group {
             Text("Your electricity deal")
-        } footer: {
+        }.foregroundStyle(Color.muted) } footer: { Group {
             Text("Both with VAT, as on your supplier's price page or bill (for Strømlinet: \"tillæg\" and \"abonnement\"). Strøm+ adds them to the spot price, your grid tariffs, Energinet's tariffs, elafgift and VAT.")
-        }
+        }.foregroundStyle(Color.muted) }
     }
 
     @ViewBuilder private var tariffSection: some View {
@@ -151,11 +151,11 @@ struct SettingsView: View {
             if store.setup.gridMonthlyExVAT > 0 {
                 LabeledContent("Subscriptions", value: String(localized: "\(Format.kr(store.setup.gridMonthlyExVAT * PriceSetup.vat))/month"))
             }
-        } header: {
+        } header: { Group {
             Text("Tariffs and tax")
-        } footer: {
+        }.foregroundStyle(Color.muted) } footer: { Group {
             Text("From your grid company and Energinet through Eloverblik, shown with VAT. Past periods use the oldest tariffs Eloverblik returns.")
-        }
+        }.foregroundStyle(Color.muted) }
     }
 
     private func range(_ t: Tariff) -> String {
@@ -185,9 +185,9 @@ struct SettingsView: View {
                 }
             }
             .disabled(store.state.isWorking)
-        } header: {
+        } header: { Group {
             Text("Data")
-        }
+        }.foregroundStyle(Color.muted) }
     }
 
     private var aboutSection: some View {
@@ -202,11 +202,11 @@ struct SettingsView: View {
                 Label("Privacy policy", systemImage: "hand.raised")
             }
             LabeledContent("Version", value: "\(Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "") (\(Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? ""))")
-        } header: {
+        } header: { Group {
             Text("About")
-        } footer: {
+        }.foregroundStyle(Color.muted) } footer: { Group {
             Text("Unofficial and open source, with no account, ads or tracking. Prices: Energi Data Service (Energinet, CC BY 4.0). Usage and tariffs: DataHub through Eloverblik. Solar: weather from Open-Meteo for your area. Your data stays on your phone.")
-        }
+        }.foregroundStyle(Color.muted) }
     }
 }
 
