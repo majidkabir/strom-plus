@@ -1,0 +1,51 @@
+name: Roof research
+
+# Reads roof sides (direction, tilt, room for panels) for ~120 houses across Denmark from Danmarks Højdemodel,
+# with an orthophoto picture of each for checking by eye. Results go to the `roof-out` branch.
+# Needs the DATAFORSYNINGEN_TOKEN secret (free); GOOGLE_SOLAR_KEY adds a comparison with Google's Solar API.
+
+on:
+  push:
+    branches: ['research/**']
+    paths: ['research/roof/**', '.github/workflows/roof-research.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  roofs:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      DATAFORSYNINGEN_TOKEN: ${{ secrets.DATAFORSYNINGEN_TOKEN }}
+      GOOGLE_SOLAR_KEY: ${{ secrets.GOOGLE_SOLAR_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Token there?
+        run: |
+          if [ -z "$DATAFORSYNINGEN_TOKEN" ]; then echo "::warning::DATAFORSYNINGEN_TOKEN secret is missing: only the houses are picked"; fi
+          [ -n "$GOOGLE_SOLAR_KEY" ] && echo "::notice::Google Solar API key present" || echo "::notice::No Google key: Danish data only"
+      - run: pip install --quiet numpy scipy pyproj tifffile matplotlib pillow
+      - name: Pick houses
+        run: |
+          python3 research/roof/addresses.py /tmp/houses.json 9
+          mkdir -p /tmp/out && cp /tmp/houses.json /tmp/out/
+          python3 -c "import json;h=json.load(open('/tmp/houses.json'));print('::notice::',len(h),'houses picked')"
+      - name: Read roofs
+        if: env.DATAFORSYNINGEN_TOKEN != ''
+        run: |
+          mkdir -p /tmp/out
+          python3 research/roof/roof.py /tmp/houses.json /tmp/out 2> /tmp/out/log.txt || { tail -30 /tmp/out/log.txt; exit 1; }
+          cp /tmp/houses.json /tmp/out/
+          python3 research/roof/summary.py /tmp/out/results.json > /tmp/out/summary.md
+          grep -E "^- " /tmp/out/summary.md | head -10 | sed 's/^/::notice::/'
+      - name: Publish to roof-out
+        if: always()
+        run: |
+          [ -d /tmp/out ] || exit 0
+          cd /tmp/out
+          git init -q -b roof-out
+          git config user.name github-actions; git config user.email github-actions@users.noreply.github.com
+          git add -A && git commit -qm "Roof research ${GITHUB_SHA::7}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" roof-out
