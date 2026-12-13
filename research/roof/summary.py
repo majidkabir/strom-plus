@@ -17,6 +17,15 @@ lines.append(f"- Largest side flat: {len(flat)}")
 g = [r for r in ok if r.get("gable_check")]
 good = [r for r in g if abs(r["gable_check"]["az_diff"] - 180) <= 10 and r["gable_check"]["tilt_diff"] <= 3]
 lines.append(f"- Two biggest sides face opposite ways (±10°) at the same tilt (±3°): {len(good)} of {len(g)} pitched roofs")
+# every pitched side of a gable or hip roof has a twin facing the other way at the same tilt
+pitched = [(r, s) for r in ok for s in r["sides"] if s["area_m2"] >= 10 and s["azimuth"] is not None]
+twin = sum(1 for r, s in pitched if any(
+    t is not s and t["azimuth"] is not None and abs((t["azimuth"] - s["azimuth"]) % 360 - 180) <= 10 and abs(t["tilt"] - s["tilt"]) <= 3
+    for t in r["sides"]))
+lines.append(f"- Pitched sides (10 m² or more) with a twin facing the other way at the same tilt: {twin} of {len(pitched)}")
+rms = sorted(s["fit_rms_m"] for _, s in pitched)
+if rms:
+    lines.append(f"- How flat the found sides are: median {rms[len(rms) // 2] * 100:.1f} cm off a perfect plane, 90% within {rms[int(.9 * len(rms))] * 100:.1f} cm")
 tilts = [r["sides"][0]["tilt"] for r in ok if r["sides"] and r["sides"][0]["facing"] != "flat"]
 if tilts:
     lines.append(f"- Tilt of the biggest side: median {st.median(tilts):.0f}°, range {min(tilts):.0f}–{max(tilts):.0f}°")
