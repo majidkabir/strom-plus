@@ -272,7 +272,7 @@ const NAMES = ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW
 export const facing = (az) => NAMES[Math.floor((az + 11.25) / 22.5) % 16];
 
 // How many panels fit on a side given its cells (ground coords), laid out in the side's own plane.
-function pack(Xs, Ys, tilt, az) {
+function pack(Xs, Ys, tilt, az, blocked = []) {
   const t = ((tilt >= FLAT ? tilt : 0) * Math.PI) / 180;
   const a = (az * Math.PI) / 180;
   const f = [Math.sin(a), Math.cos(a)]; // downhill, horizontal
@@ -302,6 +302,18 @@ function pack(Xs, Ys, tilt, az) {
   for (let k = 0; k < us.length; k++) grid[iv[k] * W + iu[k]] = 1;
   grid = erode(dilate(grid, W, H, 2), W, H, 2);
   grid = fillHoles(grid, W, H);
+  // Skylights stay free (filling the side's small holes must not cover them).
+  for (const [bx, by] of blocked)
+    for (let a1 = 0; a1 < 4; a1++)
+      for (let a2 = 0; a2 < 4; a2++) {
+        const px = bx + sub[a2], py = by + sub[a1];
+        const u = px * hz[0] + py * hz[1], v = (px * f[0] + py * f[1]) / ct;
+        const cu = Math.floor((u - umin) / cell), cv = Math.floor((v - vmin) / cell);
+        for (let dv = -1; dv <= 1; dv++) for (let du = -1; du <= 1; du++) {
+          const r = cv + dv, c = cu + du;
+          if (r >= 0 && r < H && c >= 0 && c < W) grid[r * W + c] = 0;
+        }
+      }
   const m = Math.round(OPTS.margin / cell);
   const free = m ? erode(grid, W, H, m) : grid;
   const frame = { u0: umin, v0: vmin, hz, f, t };
@@ -552,7 +564,7 @@ export function analyse(outline, z, w, h, minx, maxy, debug = null, lum = null) 
   }
 
   const edge = dilate(inside, w, h, 1); // a cell's centre may lie just past the roof's edge line
-  const skylight = lum ? skylights(owner, lum, w, h, planes.length) : new Uint8Array(n);
+  const skylight = lum ? dilate(skylights(owner, lum, w, h, planes.length), w, h, 1) : new Uint8Array(n); // with 40 cm round
   const sides = [];
   const owned = Array.from({ length: planes.length + 1 }, () => []);
   for (let p = 0; p < n; p++) if (owner[p]) owned[owner[p]].push(p);
@@ -569,7 +581,9 @@ export function analyse(outline, z, w, h, minx, maxy, debug = null, lum = null) 
     for (let m = 0; m < idx.length; m++) if (fp.keep[m] && edge[idx[m]] && !skylight[idx[m]]) { kx.push(Xs[m]); ky.push(Ys[m]); }
     const area = (idx.filter((p, m) => fp.keep[m]).length * RES * RES) / Math.cos((tilt * Math.PI) / 180);
     // A flat side gets its panels in rows along the house, not along the noise in its slope.
-    const pk = kx.length ? pack(kx, ky, tilt, flat ? axis : az) : { n: 0, rects: [] };
+    const bx = [], by = [];
+    for (const p of idx) if (skylight[p]) bx.push([X[p], Y[p]]);
+    const pk = kx.length ? pack(kx, ky, tilt, flat ? axis : az, bx) : { n: 0, rects: [] };
     sides.push({
       plane: k + 1,
       tilt: Math.round(tilt * 10) / 10,

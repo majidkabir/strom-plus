@@ -21,9 +21,12 @@ for i in range(o["h"]):
         if k not in o["sidePlanes"]: continue
         c = cols[o["sidePlanes"].index(k) % len(cols)]; dr.rectangle([x0, y0, x1, y1], fill=c + (140,))
 b = base.copy(); dr2 = ImageDraw.Draw(b, "RGBA")
+def north(s):
+    a = s["azimuth"]
+    return a is not None and (a >= 292.5 or a <= 67.5)
 for k, s in enumerate(o["sides"]):
     for q in s["quads"]:
-        dr2.polygon([px(*c) for c in q], fill=cols[k % len(cols)] + (190,), outline=(0, 0, 0, 160))
+        dr2.polygon([px(*c) for c in q], fill=((150, 150, 150) if north(s) else cols[k % len(cols)]) + (190,), outline=(0, 0, 0, 160))
 for im in (a, b):
     dd = ImageDraw.Draw(im)
     for part in o["parts"]:
@@ -37,6 +40,6 @@ y = H * S + 6
 for k, s in enumerate(o["sides"]):
     if k >= 6: break
     dt.rectangle([8 + (k % 3) * 300, y + (k // 3) * 24, 22 + (k % 3) * 300, y + 14 + (k // 3) * 24], fill=cols[k % len(cols)])
-    dt.text((28 + (k % 3) * 300, y + (k // 3) * 24), f"{s['facing']} {s['tilt']:.0f}°, {s['area_m2']:.0f} m², {s['panels']} panels", fill="black", font=f)
-dt.text((8, y + 60), f"total {sum(s['panels'] for s in o['sides'])} panels of {o['panel'][0]} x {o['panel'][1]} m, {round(o['gap']*100)} cm free at the edges", fill="black", font=f)
+    dt.text((28 + (k % 3) * 300, y + (k // 3) * 24), f"{s['facing']} {s['tilt']:.0f}°, {s['area_m2']:.0f} m², {s['panels']} panels" + (" (north: not worth it)" if north(s) and s['panels'] else ""), fill="black", font=f)
+dt.text((8, y + 60), f"{sum(s['panels'] for s in o['sides'] if not north(s))} panels worth it (red = skylight) of {o['panel'][0]} x {o['panel'][1]} m, {round(o['gap']*100)} cm free at the edges", fill="black", font=f)
 out.save(f"{d}/{name}-lab.png")
