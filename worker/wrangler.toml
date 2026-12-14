@@ -1,0 +1,15 @@
+# Strøm+ API: hides the Datafordeler key the roof check needs. Deployed by .github/workflows/worker.yml.
+name = "strom-plus-api"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = false
+routes = [{ pattern = "api.stromplus.dk", custom_domain = true }]
+
+[observability]
+enabled = true
+
+# Per-address limit (requests per minute). Free plan.
+[[ratelimits]]
+name = "LIMITER"
+namespace_id = "1001"
+simple = { limit = 120, period = 60 }
