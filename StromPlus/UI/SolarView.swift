@@ -7,6 +7,10 @@ import MapKit
 struct SolarView: View {
     @EnvironmentObject private var store: DataStore
     @State private var setup = Demo.isOn ? SolarSetup.demo : SolarSetup.load()
+    /// Panels already on the roof, as you placed them.
+    @State private var own = OwnPanels.load()
+    @State private var roof: Roof?
+    @State private var soldYear = SoldYear()
     @AppStorage("solar.price") private var panelPrice = 0.0
     /// A battery next to the panels (0 = none); its power and efficiency are the Home battery page's.
     @AppStorage("solar.battery") private var batterySize = 0.0
@@ -28,6 +32,9 @@ struct SolarView: View {
         ScrollViewReader { proxy in
             ScrollView {
                 VStack(spacing: 14) {
+                    if hasPanels {
+                        OwnSolarCard(roof: roof, own: $own, sold: soldYear).id("own")
+                    }
                     if let study, study.total.days > 0 {
                         heroCard(study)
                     } else if loading || (sun != nil && study == nil && problem == nil) {
@@ -51,7 +58,7 @@ struct SolarView: View {
                         }
                     }
                     if setup.hasPlace {
-                        RoofCard(setup: $setup, sun: sun, yearlyUse: yearlyUse).id("roof")
+                        RoofCard(setup: $setup, sun: sun, yearlyUse: yearlyUse, own: own, onRoof: { roof = $0 }).id("roof")
                     }
                     panelsCard.id("panels")
                     if let study, study.total.days > 0 {
@@ -75,6 +82,8 @@ struct SolarView: View {
         .navigationBarTitleDisplayMode(.inline)
         .scrollDismissesKeyboard(.interactively)
         .onChange(of: setup) { _, s in s.save() }
+        .onChange(of: own) { _, o in o.save() }
+        .task(id: "\(store.revision)-\(setup.saleFeeOre)") { soldYear = SoldYear.from(store, feeOre: setup.saleFeeOre) }
         // Screenshots show the page with a battery.
         .onAppear { if Demo.screenshots && batterySize == 0 { batterySize = 10 } }
         .task(id: "\(setup.latitude ?? 0)-\(setup.longitude ?? 0)-\(store.revision)") { await loadSun() }
@@ -90,6 +99,12 @@ struct SolarView: View {
     private var yearlyUse: Double? {
         guard inputs.count >= 30 else { return nil }
         return inputs.reduce(0) { $0 + $1.use.reduce(0, +) } / Double(inputs.count) * 365
+    }
+
+    /// The home already has panels: BBR has a plant registered, the meter shows power sent to the grid, or you
+    /// placed some on the roof (unless you said there are none).
+    private var hasPanels: Bool {
+        !own.none && (own.total > 0 || roof?.solar != nil || soldYear.kWh >= 1)
     }
 
     private var batterySpec: BatterySpec? { batterySize > 0 ? BatterySpec(kWh: batterySize, kW: kW, roundTrip: roundTrip) : nil }
@@ -178,7 +193,13 @@ struct SolarView: View {
                 PanelGlyph(tilt: setup.groups[0].tilt)
                     .frame(width: 84, height: 64)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("\(setup.panels) panels, \(kWpText), facing \(facingText)")
+                    Group {
+                        if hasPanels {
+                            Text("\(setup.panels) more panels, \(kWpText), facing \(facingText)")
+                        } else {
+                            Text("\(setup.panels) panels, \(kWpText), facing \(facingText)")
+                        }
+                    }
                         .font(.subheadline).foregroundStyle(Color.muted)
                         .fixedSize(horizontal: false, vertical: true)
                     if s.battery != nil {
@@ -239,7 +260,11 @@ struct SolarView: View {
 
     private var panelsCard: some View {
         Card {
-            CardTitle(title: "Your panels", subtitle: "Describe the panels you're thinking of. Everything updates as you change it.", info: Explain.solar)
+            if hasPanels {
+                CardTitle(title: "New panels", subtitle: "Describe the panels you're thinking of adding. Everything updates as you change it.", info: Explain.solar)
+            } else {
+                CardTitle(title: "Your panels", subtitle: "Describe the panels you're thinking of. Everything updates as you change it.", info: Explain.solar)
+            }
             groupPicker
             Stepper(value: current.panels, in: 1...80) {
                 HStack {

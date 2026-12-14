@@ -175,12 +175,20 @@ enum Explain {
     static let roof = String(localized: """
     Every Danish roof has been measured from the air with lasers (Danmarks Højdemodel, a height every 40 cm). Strøm+ finds your building on the map at your home's pin, fits flat planes to those heights and gets each side of the roof: which way it faces and how steep it is.
 
-    Panels of 1.13 × 1.72 m (a common 430 W size) are then fitted on each side in rows, keeping 30 cm free along the edges. On a flat roof they stand on low frames, half facing east and half west at 10°.
+    Panels of 1.13 × 1.72 m (a common 430 W size) are then fitted on each side in one tidy block, keeping 40 cm free along every edge, as mounting makers ask because the wind pulls hardest there (30–50 cm). Skylights seen on the aerial photo are kept free too. On a flat roof panels stand on low frames, half facing east and half west at 10°.
 
     Each side is rated by a year of sun at your home: "Good" makes at least 80 % of the best way to face here (south, 35°), "Fair" 65–80 %, and below that it's not worth it.
 
-    The suggestion takes the best sides first and stops when the panels make about what you use in a year. Since 2024 surplus is sold at the spot price minus a fee, so panels beyond your own use pay back slowest.
+    The suggestion takes the best sides first and stops when the panels make about what you use in a year. Since 2024 surplus is sold at the spot price minus a fee, so panels beyond your own use pay back slowest. Sides with your own panels get no new ones.
 
-    Not checked: shade from trees and neighbours, chimneys, skylights and the roof's condition. Only the house's location is sent, to Strøm+'s server at api.stromplus.dk.
+    Not checked: shade from trees and neighbours, chimneys and the roof's condition. Only the house's location is sent, to Strøm+'s server at api.stromplus.dk.
+    """)
+
+    static let ownSolar = String(localized: """
+    Strøm+ sees that your home has solar panels in three ways: a solar plant registered in BBR, the national building register (what the owner or installer reported, which can be old); power sent to the grid on your meter (from Eloverblik); and the panels you place on the roof.
+
+    Sent to the grid: the meter counts power your panels make that you don't use at once. What you use straight from your panels never reaches the meter, so it isn't in your usage either. Earned: each kWh at the spot price of its quarter hour minus the buyer's fee from "The fine print", before tax.
+
+    Tell Strøm+ where your panels are, and the roof card only suggests new panels on the other sides. Everything below then shows what more panels or a battery would add next to yours, from the power you still buy.
     """)
 }

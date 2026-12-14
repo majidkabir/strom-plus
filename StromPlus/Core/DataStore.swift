@@ -14,6 +14,8 @@ final class DataStore: ObservableObject {
     }
 
     @Published private(set) var usage: [Slot: Double] = [:]
+    /// kWh your own panels sent to the grid, per slot (empty without panels, or when DataHub doesn't show it).
+    @Published private(set) var sold: [Slot: Double] = [:]
     @Published private(set) var spot: [Slot: Double] = [:]
     @Published private(set) var meter: Eloverblik.MeteringPoint?
     @Published private(set) var state: SyncState = .idle
@@ -63,6 +65,7 @@ final class DataStore: ObservableObject {
         // reinstall, which keeps the Keychain, isn't).
         hasToken = Keychain.read("refresh") != nil && meter != nil
         usage = Cache.loadSeries("usage")
+        sold = Cache.loadSeries("sold")
         spot = Cache.loadSeries("spot-\(setup.area.rawValue)")
         lastSync = UserDefaults.standard.object(forKey: "lastSync") as? Date
         revision += 1
@@ -130,6 +133,9 @@ final class DataStore: ObservableObject {
         if meter?.id != point.id {
             usage = [:]
             Cache.saveSeries(usage, "usage")
+            sold = [:]
+            Cache.saveSeries(sold, "sold")
+            UserDefaults.standard.removeObject(forKey: "gridPointCheck")
         }
         meter = point
         Cache.save(point, "meter")
@@ -145,8 +151,11 @@ final class DataStore: ObservableObject {
         hasToken = false
         meter = nil
         usage = [:]
+        sold = [:]
         Cache.remove("meter")
         Cache.saveSeries(usage, "usage")
+        Cache.saveSeries(sold, "sold")
+        UserDefaults.standard.removeObject(forKey: "gridPointCheck")
         revision += 1
     }
 
@@ -251,8 +260,10 @@ final class DataStore: ObservableObject {
             state = .working(ranges.count > 1 ? String(localized: "Fetching your usage… \(i * 100 / ranges.count) %") : String(localized: "Fetching your usage…"))
             let newest = to >= today
             let part: [Slot: Double]
+            let partSold: [Slot: Double]
             do {
-                part = try await client.usage(meter: meter, from: from, to: to)
+                let both = try await client.series(meter: meter, from: from, to: to)
+                part = both.bought; partSold = both.sold
             } catch Eloverblik.Failure.service {
                 // E.g. a period before you moved in: skip it, keep the rest (a hole is tried again tomorrow).
                 continue
@@ -264,12 +275,44 @@ final class DataStore: ObservableObject {
             }
             // Another meter was chosen (or it was disconnected) meanwhile: this is the old one's data.
             guard gen == generation, self.meter?.id == meter else { return }
+            if !partSold.isEmpty {
+                sold.merge(partSold) { _, new in new }
+                Cache.saveSeries(sold, "sold")
+            }
             guard !part.isEmpty else { continue }
             usage.merge(part) { _, new in new }
             Cache.saveSeries(usage, "usage")
             revision += 1
         }
         if holes { UserDefaults.standard.set(Date(), forKey: "lastHoleCheck") }
+        await syncSold(client, meter: meter, gen: gen)
+    }
+
+    /// Power sent to the grid, from the meter's own "supply to grid" point when DataHub has one (households with
+    /// panels). Looked for once a week; never stops the rest of the sync.
+    private func syncSold(_ client: Eloverblik, meter: String, gen: Int) async {
+        let d = UserDefaults.standard
+        var point = d.string(forKey: "gridPoint")
+        let checked = d.object(forKey: "gridPointCheck") as? Date
+        if checked == nil || Date().timeIntervalSince(checked!) > 7 * 86400 {
+            let found: String?
+            do { found = try await client.gridPoint(of: meter) } catch { return }
+            point = found ?? ""
+            d.set(point, forKey: "gridPoint")
+            d.set(Date(), forKey: "gridPointCheck")
+        }
+        guard let point, !point.isEmpty else { return }
+        let today = Time.startOfDay(.now)
+        let ranges = UsageGaps.ranges(sold.keys, historyStart: Time.addDays(-370, to: today), today: today, holes: true)
+        for (from, to) in ranges {
+            guard let part = try? await client.series(meter: point, from: from, to: to, allSold: true) else { continue }
+            guard gen == generation, self.meter?.id == meter else { return }
+            let all = part.sold
+            guard !all.isEmpty else { continue }
+            sold.merge(all) { _, new in new }
+            Cache.saveSeries(sold, "sold")
+            revision += 1
+        }
     }
 
     // MARK: - Demo
@@ -296,6 +339,7 @@ final class DataStore: ObservableObject {
 
     func load(demoUsage: [Slot: Double], spot: [Slot: Double], setup: PriceSetup, meter: Eloverblik.MeteringPoint) {
         usage = demoUsage
+        sold = [:]
         self.spot = spot
         self.setup = setup
         pricer = Pricer(setup)

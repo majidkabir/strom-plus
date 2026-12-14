@@ -2,7 +2,8 @@ import Foundation
 
 /// The roof of your home, measured: Strøm+'s own server (api.stromplus.dk) finds the building at the home's pin on
 /// GeoDanmark's map and fits the national laser heights (Danmarks Højdemodel, 0.4 m) to it, giving each side of the
-/// roof, which way it faces, its tilt, and how many panels fit with 30 cm kept free along its edges.
+/// roof, which way it faces, its tilt, and how many of today's panels fit in a tidy block with 40 cm kept free along
+/// its edges and around skylights. It also says whether BBR has a solar plant registered on the house.
 struct Roof: Codable, Equatable, Sendable {
     struct Building: Codable, Equatable, Sendable {
         /// Corners as fractions of the photo (0…1 from the top left): the main part, and every part of the house.
@@ -22,6 +23,15 @@ struct Roof: Codable, Equatable, Sendable {
         var width_m: Double
         var height_m: Double
         var watt: Double
+        /// Kept free along every edge of a side (metres).
+        var edge_m: Double?
+    }
+    /// Solar plants BBR (the national building register) has on the house: what the owner or installer reported.
+    struct Registered: Codable, Equatable, Sendable {
+        var plants: Int
+        var kw: Double?
+        var area_m2: Double?
+        var year: Int?
     }
     struct Side: Codable, Equatable, Sendable {
         /// Compass point the side faces ("S", "WSW"), or "flat".
@@ -35,6 +45,8 @@ struct Roof: Codable, Equatable, Sendable {
         var quads: [[[Double]]]
 
         var isFlat: Bool { azimuth == nil }
+        /// Names this side across fetches of the same roof (for "your panels are here").
+        var key: String { "\(facing)-\(Int((azimuth ?? -1).rounded()))-\(Int((tilt).rounded()))-\(Int((area_m2 / 5).rounded()))" }
         /// Strøm+'s own convention: degrees from south, west positive.
         var fromSouth: Double {
             guard let a = azimuth else { return 0 }
@@ -49,11 +61,14 @@ struct Roof: Codable, Equatable, Sendable {
     var photo: Photo
     var panel: Panel
     var sides: [Side]
+    var solar: Registered?
+    /// The server's way of measuring; an older one on the phone is fetched again.
+    var version = 1
     /// Where it was asked for (to know when the pin moved).
     var latitude: Double = 0
     var longitude: Double = 0
 
-    private enum CodingKeys: String, CodingKey { case building, photo, panel, sides, latitude, longitude }
+    private enum CodingKeys: String, CodingKey { case version, building, photo, panel, sides, solar, latitude, longitude }
 
     init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
@@ -61,12 +76,18 @@ struct Roof: Codable, Equatable, Sendable {
         photo = try c.decode(Photo.self, forKey: .photo)
         panel = try c.decode(Panel.self, forKey: .panel)
         sides = try c.decode([Side].self, forKey: .sides)
+        solar = try c.decodeIfPresent(Registered.self, forKey: .solar)
+        version = try c.decodeIfPresent(Int.self, forKey: .version) ?? 1
         latitude = try c.decodeIfPresent(Double.self, forKey: .latitude) ?? 0
         longitude = try c.decodeIfPresent(Double.self, forKey: .longitude) ?? 0
     }
 
     /// Sides with room for at least one panel, biggest first.
     var usable: [Side] { sides.filter { $0.panels > 0 } }
+    /// Sides big enough to hold panels of any kind (where yours can be), biggest first.
+    var roofSides: [Side] { sides.filter { $0.area_m2 >= 4 }.sorted { $0.area_m2 > $1.area_m2 } }
+    /// Panels' edge gap, in cm.
+    var edgeCm: Int { Int(((panel.edge_m ?? 0.4) * 100).rounded()) }
     var photoURL: URL? { photo.path.isEmpty ? nil : URL(string: RoofCheck.base + photo.path) }
     var aspect: Double {
         let b = photo.bbox
@@ -85,8 +106,32 @@ struct Roof: Codable, Equatable, Sendable {
     }()
 }
 
+/// Panels already on the roof, as you tell the app (how many on each side). New panels are only suggested on the
+/// sides without any: mixing new panels into an old row rarely pays, and the old ones need their place.
+struct OwnPanels: Codable, Equatable, Sendable {
+    /// Side key → panels there.
+    var perSide: [String: Int] = [:]
+    /// You said there are none (a BBR registration can be old or wrong).
+    var none = false
+
+    var total: Int { perSide.values.reduce(0, +) }
+    func on(_ side: Roof.Side) -> Int { perSide[side.key] ?? 0 }
+
+    static func load() -> OwnPanels {
+        guard !Demo.isOn, let data = UserDefaults.standard.data(forKey: "solar.own"),
+              let o = try? JSONDecoder().decode(OwnPanels.self, from: data) else { return OwnPanels() }
+        return o
+    }
+    func save() {
+        guard !Demo.isOn else { return }
+        UserDefaults.standard.set(try? JSONEncoder().encode(self), forKey: "solar.own")
+    }
+}
+
 enum RoofCheck {
     static let base = "https://api.stromplus.dk"
+    /// The server's current way of measuring (40 cm edges, blocks, skylights, BBR's solar plants).
+    static let current = 4
 
     enum Failure: LocalizedError, Equatable {
         case noBuilding, tooBig, busy, network
@@ -103,7 +148,7 @@ enum RoofCheck {
     /// The roof at a place; kept on the phone, so it is only asked for again when the pin moves.
     static func fetch(lat: Double, lon: Double) async throws -> Roof {
         if Demo.isOn { return Roof.demo }
-        if let cached = Cache.load(Roof.self, "roof"), cached.isFor(lat, lon) { return cached }
+        if let cached = Cache.load(Roof.self, "roof"), cached.isFor(lat, lon), cached.version >= current { return cached }
         var c = URLComponents(string: base + "/v1/roof")!
         c.queryItems = [.init(name: "lat", value: String(format: "%.6f", lat)), .init(name: "lon", value: String(format: "%.6f", lon))]
         var req = URLRequest(url: c.url!)
@@ -217,9 +262,9 @@ enum RoofCheck {
     /// The sides worth panels, best first, until the panels make about your own use in a year: the last side gets only
     /// the panels needed (at least `minPanels` in all). Since 2024 surplus is only sold at the spot price minus a fee,
     /// so panels beyond your own use pay back slowest. At most four groups (the page's limit).
-    static func suggest(_ roof: Roof, _ rated: [Assessment], yearlyUse: Double?) -> Suggestion? {
+    static func suggest(_ roof: Roof, _ rated: [Assessment], yearlyUse: Double?, own: OwnPanels = OwnPanels()) -> Suggestion? {
         let sides = roof.usable
-        let worth = rated.filter { $0.rating != .poor }.sorted { $0.share > $1.share }
+        let worth = rated.filter { $0.rating != .poor && own.on(sides[$0.side]) == 0 }.sorted { $0.share > $1.share }
         guard !worth.isEmpty else { return nil }
         var picked: [Int] = [], counts: [Int] = [], groups: [PanelGroup] = []
         var kWh = 0.0, known = true, trimmed = false

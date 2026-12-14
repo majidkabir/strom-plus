@@ -8,6 +8,10 @@ struct RoofCard: View {
     var sun: SunData?
     /// kWh you used in the last 12 months, when known.
     var yearlyUse: Double?
+    /// Panels already on the roof: those sides get no new ones.
+    var own = OwnPanels()
+    /// Tells the page which roof was measured (for "Your solar panels").
+    var onRoof: (Roof) -> Void = { _ in }
 
     @State private var roof: Roof?
     @State private var problem: RoofCheck.Failure?
@@ -21,28 +25,35 @@ struct RoofCard: View {
             content
         }
         .task(id: "\(setup.latitude ?? 0)-\(setup.longitude ?? 0)") { await load() }
-        .task(id: RateKey(roof: roof, sunHours: sun?.count ?? 0, losses: setup.losses, use: yearlyUse ?? 0)) { await rate() }
+        .task(id: RateKey(roof: roof, sunHours: sun?.count ?? 0, losses: setup.losses, use: yearlyUse ?? 0, own: own)) { await rate() }
     }
 
-    private struct RateKey: Equatable { var roof: Roof?; var sunHours: Int; var losses: Double; var use: Double }
+    private struct RateKey: Equatable { var roof: Roof?; var sunHours: Int; var losses: Double; var use: Double; var own: OwnPanels }
 
     @ViewBuilder private var content: some View {
         if let roof {
             RoofPicture(roof: roof, colors: colors(roof), used: used(roof))
-            if roof.usable.isEmpty {
-                Text("No side of this roof has room for a panel.")
+            let full = fullSides(roof)
+            if roof.usable.isEmpty && full.isEmpty {
+                Text("No side of this roof has room for today's panels.")
                     .font(.subheadline).foregroundStyle(Color.muted)
             } else {
                 VStack(spacing: 0) {
                     ForEach(Array(roof.usable.enumerated()), id: \.offset) { k, side in
                         if k > 0 { Divider().padding(.leading, 30) }
-                        SideRow(side: side, color: colors(roof)[k], assessment: rated.first { $0.side == k })
+                        SideRow(side: side, color: colors(roof)[k], assessment: rated.first { $0.side == k }, yours: own.on(side))
+                    }
+                    // Sides with your panels and no room for today's.
+                    ForEach(full, id: \.key) { side in
+                        Divider().padding(.leading, 30)
+                        SideRow(side: side, color: Theme.spot.opacity(0.8), assessment: nil, yours: own.on(side))
                     }
                 }
-                roomLine(roof)
+                if !roof.usable.filter({ own.on($0) == 0 }).isEmpty { roomLine(roof) }
                 if let suggestion { suggestionBox(suggestion) }
             }
-            Text("Trees, chimneys and skylights aren't checked here: an installer measures before giving a price.")
+            noRoomLine(roof)
+            Text("Trees and chimneys aren't checked here: an installer measures before giving a price.")
                 .font(.footnote).foregroundStyle(Color.muted)
                 .fixedSize(horizontal: false, vertical: true)
             Text(Demo.isOn ? "Example roof (demo)." : "Outline, heights and photo: Klimadatastyrelsen (GeoDanmark).")
@@ -68,6 +79,29 @@ struct RoofCard: View {
         }
     }
 
+    /// Sides with your panels on them and no room for today's (shown so the count isn't lost).
+    private func fullSides(_ roof: Roof) -> [Roof.Side] {
+        roof.roofSides.filter { $0.panels == 0 && own.on($0) > 0 }
+    }
+
+    /// Sides big enough for panels where today's don't fit and you have none: said once, so a side is never just missing.
+    @ViewBuilder private func noRoomLine(_ roof: Roof) -> some View {
+        let n = roof.roofSides.filter { $0.panels == 0 && own.on($0) == 0 }.count
+        if n > 0 {
+            let size = "\(Format.number(roof.panel.width_m, digits: 2)) × \(Format.number(roof.panel.height_m, digits: 2)) m"
+            let edge = Format.number(Double(roof.edgeCm))
+            Group {
+                if n == 1 {
+                    Text("One more side has no room for today's panels (\(size), \(edge) cm free at the edges). Smaller or older panels can still fit there.")
+                } else {
+                    Text("\(Format.number(Double(n))) more sides have no room for today's panels (\(size), \(edge) cm free at the edges). Smaller or older panels can still fit there.")
+                }
+            }
+            .font(.footnote).foregroundStyle(Color.muted)
+            .fixedSize(horizontal: false, vertical: true)
+        }
+    }
+
     /// Suggested sides get the colour of the panel group they become; the rest are grey.
     private func colors(_ roof: Roof) -> [Color] {
         var out = Array(repeating: Color.gray.opacity(0.75), count: roof.usable.count)
@@ -76,19 +110,22 @@ struct RoofCard: View {
             out[k] = PanelGroup.color(group)
             group += RoofCheck.directions(roof.usable[k]).count
         }
+        for (k, side) in roof.usable.enumerated() where own.on(side) > 0 { out[k] = Theme.spot.opacity(0.8) }
         return out
     }
 
-    /// How many of each side's panels the suggestion uses (all of them when it isn't in it, drawn grey).
+    /// How many of each side's panels the suggestion uses (all of them when it isn't in it, drawn grey; none on a
+    /// side with your panels, which aren't drawn: their place isn't known).
     private func used(_ roof: Roof) -> [Int] {
-        var out = roof.usable.map(\.panels)
+        var out = roof.usable.map { own.on($0) > 0 ? -1 : $0.panels }
         if let s = suggestion { for (k, n) in zip(s.sides, s.counts) { out[k] = n } }
         return out
     }
 
     private func roomLine(_ roof: Roof) -> some View {
-        let worth = rated.filter { $0.rating != .poor }.map { roof.usable[$0.side].panels }.reduce(0, +)
-        let all = roof.usable.map(\.panels).reduce(0, +)
+        let free = { (k: Int) in own.on(roof.usable[k]) == 0 }
+        let worth = rated.filter { $0.rating != .poor && free($0.side) }.map { roof.usable[$0.side].panels }.reduce(0, +)
+        let all = roof.usable.indices.filter(free).map { roof.usable[$0].panels }.reduce(0, +)
         return Group {
             if rated.isEmpty {
                 Text("Room for \(Format.number(Double(all))) panels in all.")
@@ -125,7 +162,7 @@ struct RoofCard: View {
             .font(.footnote).foregroundStyle(Color.muted)
             .fixedSize(horizontal: false, vertical: true)
             if inUse {
-                Label("In use in “Your panels” below", systemImage: "checkmark.circle.fill")
+                Label(own.total > 0 || roof?.solar != nil ? LocalizedStringKey("In use in “New panels” below") : LocalizedStringKey("In use in “Your panels” below"), systemImage: "checkmark.circle.fill")
                     .font(.footnote.weight(.semibold))
                     .foregroundStyle(Theme.saving)
             } else {
@@ -168,6 +205,7 @@ struct RoofCard: View {
         do {
             let r = try await RoofCheck.fetch(lat: lat, lon: lon)
             withAnimation(.snappy) { roof = r }
+            onRoof(r)
         } catch let f as RoofCheck.Failure {
             roof = nil; problem = f
         } catch {}
@@ -175,11 +213,11 @@ struct RoofCard: View {
 
     private func rate() async {
         guard let roof else { rated = []; suggestion = nil; return }
-        let (sun, losses, use) = (sun, setup.losses, yearlyUse)
+        let (sun, losses, use, own) = (sun, setup.losses, yearlyUse, own)
         let r = await Task.detached(priority: .userInitiated) { RoofCheck.assess(roof, sun: sun, losses: losses) }.value
         guard !Task.isCancelled else { return }
         rated = r
-        suggestion = RoofCheck.suggest(roof, r, yearlyUse: use)
+        suggestion = RoofCheck.suggest(roof, r, yearlyUse: use, own: own)
     }
 }
 
@@ -188,6 +226,8 @@ private struct SideRow: View {
     let side: Roof.Side
     let color: Color
     let assessment: RoofCheck.Assessment?
+    /// Your own panels on this side.
+    var yours = 0
 
     @Environment(\.dynamicTypeSize) private var typeSize
 
@@ -211,8 +251,13 @@ private struct SideRow: View {
     private var names: some View {
         VStack(alignment: .leading, spacing: 2) {
             Text(title).font(.subheadline.weight(.semibold))
-            Text("Room for \(Format.number(Double(side.panels))) panels · \(Format.number(side.area_m2)) m²")
-                .font(.footnote).foregroundStyle(Color.muted)
+            if yours > 0 {
+                Text("\(Format.number(Double(yours))) of your panels · \(Format.number(side.area_m2)) m²")
+                    .font(.footnote.weight(.semibold)).foregroundStyle(Theme.spot.ink)
+            } else {
+                Text("Room for \(Format.number(Double(side.panels))) panels · \(Format.number(side.area_m2)) m²")
+                    .font(.footnote).foregroundStyle(Color.muted)
+            }
         }
     }
 
@@ -275,7 +320,7 @@ struct RoofPicture: View {
                     outline.closeSubpath()
                 }
                 if roof.photoURL == nil { ctx.fill(outline, with: .color(Color(white: 0.55))) }
-                for (k, side) in roof.usable.enumerated() {
+                for (k, side) in roof.usable.enumerated() where used[k] >= 0 {
                     for (n, q) in side.quads.enumerated() where q.count == 4 {
                         var p = Path()
                         p.move(to: pt(q[0])); for c in q.dropFirst() { p.addLine(to: pt(c)) }; p.closeSubpath()
