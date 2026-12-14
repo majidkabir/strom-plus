@@ -22,11 +22,13 @@ jobs:
       WRANGLER_SEND_METRICS: "false"
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - name: Test
-        run: node src/index.test.mjs
+        run: node src/index.test.mjs && node src/roof.test.mjs
       - name: Zones
         run: |
           for z in stromplus.dk xn--strmplus-74a.dk; do
@@ -84,3 +86,18 @@ jobs:
             r=$(curl -s -o /dev/null -m 20 -w '%{http_code} %{size_download}' "https://stromplus.dk$p" || echo "no answer")
             echo "::notice title=stromplus.dk$p::$r"
           done
+          # The roof check on the research houses (their outline centres), twice: the second answers come from the cache.
+          git show origin/research/roof:research/roof/houses.json > /tmp/houses.json
+          node -e '
+            const H = JSON.parse(require("fs").readFileSync("/tmp/houses.json")).slice(0, 60);
+            (async () => {
+              const c = {}; let panels = 0, sides = 0;
+              for (const h of H) {
+                const lon = h.polygon.reduce((s, p) => s + p[0], 0) / h.polygon.length, lat = h.polygon.reduce((s, p) => s + p[1], 0) / h.polygon.length;
+                const r = await fetch(`https://api.stromplus.dk/v1/roof?lat=${lat.toFixed(6)}&lon=${lon.toFixed(6)}`);
+                c[r.status] = (c[r.status] || 0) + 1;
+                if (r.ok) { const d = await r.json(); for (const s of d.sides) if (s.area_m2 >= 10) { sides++; panels += s.panels; } }
+                else console.log(r.status, h.address, (await r.text()).slice(0, 120));
+              }
+              console.log(`::notice title=Roof live::${JSON.stringify(c)}; big sides ${sides}, panels ${panels} (research Python: 236 sides, 2220 panels)`);
+            })();'

@@ -6,11 +6,15 @@
 //
 //   GET /v1/dsm?bbox=minx,miny,maxx,maxy    surface heights, GeoTIFF float32, 0.4 m cells
 //   GET /v1/ortho?bbox=minx,miny,maxx,maxy  aerial photo (spring), JPEG, 0.1 m pixels
+//   GET /v1/roof?lat=..&lon=..             the building at that point: roof sides, tilt, room for panels (JSON)
 //   GET /health
 //
 // bbox is in EPSG:25832 (ETRS89 / UTM 32N) metres, at most MAX_SIDE m on each side, inside Denmark.
 // It is snapped outwards to the cell grid; the snapped box is returned in the X-Bbox header.
 
+import { analyse, pickBuilding, toUtm, readTiff, RES, PANEL, PANEL_W } from "./roof.js";
+
+const OVERPASS = ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter"];
 const WCS = "https://wcs.datafordeler.dk/DHMNedboer/dhm_wcs/1.0.0/WCS";
 const WMS = "https://wms.datafordeler.dk/GeoDanmarkOrto/orto_foraar/1.0.0/WMS";
 const MAX_SIDE = 120; // metres: a house with its garden
@@ -42,6 +46,8 @@ export default {
     if (request.method !== "GET" && request.method !== "HEAD") return text(405, "Only GET.");
     if (url.pathname === "/health") return json(200, { ok: true, key: Boolean(env.DATAFORDELER_APIKEY) });
     if (url.pathname === "/") return text(200, "Strøm+ API. See https://stromplus.dk");
+
+    if (url.pathname === "/v1/roof") return roof(url, request, env, ctx);
 
     const m = url.pathname.match(/^\/v1\/(dsm|ortho)$/);
     if (!m) return text(404, "Not found.");
@@ -93,6 +99,121 @@ export default {
   },
 };
 
+// The roof of the building at a point: footprint from OpenStreetMap, heights from Danmarks Højdemodel.
+async function roof(url, request, env, ctx) {
+  const lat = Number(url.searchParams.get("lat")), lon = Number(url.searchParams.get("lon"));
+  if (!Number.isFinite(lat) || !Number.isFinite(lon) || lat < 54.4 || lat > 57.9 || lon < 7.8 || lon > 15.3)
+    return json(400, { error: "bad_place", message: "lat and lon must be a place in Denmark." });
+  const cacheKey = new Request(`https://api.stromplus.dk/v1/roof?lat=${lat.toFixed(5)}&lon=${lon.toFixed(5)}&v=${ROOF_VERSION}`);
+  const cache = caches.default;
+  const hit = await cache.match(cacheKey);
+  if (hit) return hit;
+  if (env.LIMITER) {
+    const { success } = await env.LIMITER.limit({ key: request.headers.get("CF-Connecting-IP") || "unknown" });
+    if (!success) return json(429, { error: "busy", message: "Too many requests. Try again in a minute." }, { "Retry-After": "60" });
+  }
+  if (!env.DATAFORDELER_APIKEY) return json(503, { error: "not_configured" });
+
+  const keep = (res, seconds) => {
+    const out = new Response(res.body, res);
+    out.headers.set("Cache-Control", `public, max-age=${seconds}`);
+    ctx.waitUntil(cache.put(cacheKey, out.clone()));
+    return out;
+  };
+
+  // Buildings near the point.
+  let buildings;
+  try {
+    buildings = await osmBuildings(lat, lon);
+  } catch {
+    return json(502, { error: "map_unavailable", message: "The building map didn't answer. Try again in a moment." });
+  }
+  const [x, y] = toUtm(lat, lon);
+  const poly = pickBuilding(buildings, x, y);
+  if (!poly) return keep(json(404, { error: "no_building", message: "No building found at this spot." }), 24 * 3600);
+
+  const xs = poly.map((p) => p[0]), ys = poly.map((p) => p[1]);
+  const box = (pad) => [
+    Number((Math.floor((Math.min(...xs) - pad) / RES) * RES).toFixed(1)),
+    Number((Math.floor((Math.min(...ys) - pad) / RES) * RES).toFixed(1)),
+    Number((Math.ceil((Math.max(...xs) + pad) / RES) * RES).toFixed(1)),
+    Number((Math.ceil((Math.max(...ys) + pad) / RES) * RES).toFixed(1)),
+  ];
+  const d = box(3);
+  if (d[2] - d[0] > MAX_SIDE || d[3] - d[1] > MAX_SIDE)
+    return keep(json(422, { error: "too_big", message: "This building is too big to check here." }), 24 * 3600);
+
+  const w = Math.round((d[2] - d[0]) / RES), h = Math.round((d[3] - d[1]) / RES);
+  let grid;
+  try {
+    const res = await fetch(KINDS.dsm.upstream(d, w, h, env.DATAFORDELER_APIKEY));
+    const bytes = new Uint8Array(await res.arrayBuffer());
+    if (!res.ok || !KINDS.dsm.ok(bytes)) throw new Error(`dsm ${res.status}`);
+    grid = readTiff(bytes);
+  } catch (e) {
+    console.log(`roof dsm: ${e.message}`);
+    return json(502, { error: "heights_unavailable", message: "The height data didn't answer. Try again in a moment." });
+  }
+  const sides = analyse(poly, grid.z, grid.w, grid.h, d[0], d[3]);
+
+  // Everything drawn on the photo is given as fractions of it (0..1 from the top left).
+  const p = box(6);
+  const photo = p[2] - p[0] > MAX_SIDE || p[3] - p[1] > MAX_SIDE ? d : p;
+  const norm = ([px, py]) => [
+    Math.round(((px - photo[0]) / (photo[2] - photo[0])) * 10000) / 10000,
+    Math.round(((photo[3] - py) / (photo[3] - photo[1])) * 10000) / 10000,
+  ];
+  const body = {
+    version: ROOF_VERSION,
+    building: { outline: poly.map(norm), area_m2: Math.round(area(poly) * 10) / 10 },
+    photo: { bbox: photo, path: `/v1/ortho?bbox=${photo.join(",")}`, width_m: Math.round((photo[2] - photo[0]) * 10) / 10 },
+    panel: { width_m: PANEL[0], height_m: PANEL[1], watt: PANEL_W },
+    sides: sides.map((s) => ({
+      facing: s.facing, azimuth: s.azimuth, tilt: s.tilt, area_m2: s.area_m2, panels: s.panels,
+      quads: s.quads.map((q) => q.map(norm)),
+    })),
+    sources: "Heights and photo: Danmarks Højdemodel and GeoDanmark Ortofoto, Klimadatastyrelsen. Outline: © OpenStreetMap contributors (ODbL).",
+  };
+  return keep(json(200, body), CACHE_SECONDS);
+}
+
+const ROOF_VERSION = 1;
+
+async function osmBuildings(lat, lon) {
+  const q = `[out:json][timeout:10];way["building"](around:40,${lat},${lon});out geom;`;
+  let last;
+  for (const url of OVERPASS) {
+    try {
+      const res = await fetch(url, {
+        method: "POST",
+        body: "data=" + encodeURIComponent(q),
+        headers: { "Content-Type": "application/x-www-form-urlencoded", "User-Agent": "Strom+ (https://stromplus.dk)" },
+      });
+      if (!res.ok) throw new Error(`overpass ${res.status}`);
+      const data = await res.json();
+      return (data.elements || [])
+        .filter((e) => e.type === "way" && Array.isArray(e.geometry))
+        .map((e) => {
+          const pts = e.geometry.map((g) => toUtm(g.lat, g.lon));
+          if (pts.length > 1 && pts[0][0] === pts.at(-1)[0] && pts[0][1] === pts.at(-1)[1]) pts.pop();
+          return pts;
+        });
+    } catch (e) {
+      last = e;
+    }
+  }
+  throw last;
+}
+
+function area(poly) {
+  let s = 0;
+  for (let k = 0; k < poly.length; k++) {
+    const [x1, y1] = poly[k], [x2, y2] = poly[(k + 1) % poly.length];
+    s += x1 * y2 - x2 * y1;
+  }
+  return Math.abs(s) / 2;
+}
+
 // Returns [minx, miny, maxx, maxy] snapped outwards to the cell grid, or an error text.
 export function parseBox(s, cell) {
   if (!s) return "bbox is required: minx,miny,maxx,maxy in EPSG:25832 metres.";
@@ -116,6 +237,6 @@ function text(status, body, headers = {}) {
   return new Response(body + "\n", { status, headers: { "Content-Type": "text/plain; charset=utf-8", ...headers } });
 }
 
-function json(status, body) {
-  return new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json" } });
+function json(status, body, headers = {}) {
+  return new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json", ...headers } });
 }

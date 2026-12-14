@@ -1,0 +1,45 @@
+# Checks the Worker's roof analysis (worker/src/roof.js) against the research Python (research/roof/roof.py) on the
+# research houses: same inputs, compare sides, tilt, direction and panels, and time the JS.
+name: Roof compare
+
+on:
+  push:
+    branches: ["feature/roof*"]
+    paths: ["worker/src/roof.js", "worker/test/**", ".github/workflows/roof-compare.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Research files
+        run: |
+          mkdir -p /tmp/r
+          git show origin/research/roof:research/roof/roof.py > /tmp/r/roof.py
+          git show origin/research/roof:research/roof/houses.json > /tmp/r/houses.json
+          pip install -q numpy scipy pyproj tifffile matplotlib pillow
+      - name: Python
+        env:
+          DATAFORDELER_APIKEY: ${{ secrets.DATAFORDELER_APIKEY }}
+        run: python3 worker/test/prepare.py /tmp/r/roof.py /tmp/r/houses.json /tmp/out 60 2>&1 | tail -3
+      - name: Compare
+        run: |
+          node worker/test/compare.mjs /tmp/out
+          while read -r l; do echo "::notice title=Roof::$l"; done < /tmp/out/summary.txt
+      - name: Keep the data (branch roof-cmp)
+        run: |
+          cd /tmp/out && git init -q -b roof-cmp && git add -A
+          git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -qm "roof compare data ${{ github.sha }}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" roof-cmp
