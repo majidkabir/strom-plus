@@ -171,4 +171,16 @@ enum Explain {
 
     The battery starts and ends each day empty, covers only your own use, and sells nothing to the grid.
     """)
+
+    static let roof = String(localized: """
+    Every Danish roof has been measured from the air with lasers (Danmarks Højdemodel, a height every 40 cm). Strøm+ finds your building on the map at your home's pin, fits flat planes to those heights and gets each side of the roof: which way it faces and how steep it is.
+
+    Panels of 1.13 × 1.72 m (a common 430 W size) are then fitted on each side in rows, keeping 30 cm free along the edges. On a flat roof they stand on low frames, half facing east and half west at 10°.
+
+    Each side is rated by a year of sun at your home: "Good" makes at least 80 % of the best way to face here (south, 35°), "Fair" 65–80 %, and below that it's not worth it.
+
+    The suggestion takes the best sides first and stops when the panels make about what you use in a year. Since 2024 surplus is sold at the spot price minus a fee, so panels beyond your own use pay back slowest.
+
+    Not checked: shade from trees and neighbours, chimneys, skylights and the roof's condition. Only the house's location is sent, to Strøm+'s server at api.stromplus.dk.
+    """)
 }

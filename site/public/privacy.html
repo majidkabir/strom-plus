@@ -15,13 +15,14 @@
   <nav><a href="./">Support</a><a href="https://github.com/majidkabir/strom-plus">Kildekode</a></nav>
 </header>
 
-<p><small>Gælder fra 10. december 2026.</small></p>
+<p><small>Gælder fra 14. december 2026.</small></p>
 
 <h2>Hvem står bag</h2>
 <p>Strøm+ er lavet af Majid Ghafouri som privatperson. Appen er gratis og open source. Den er ikke lavet af Energinet, dit netselskab eller dit elselskab.</p>
 
 <h2>Hvad vi indsamler</h2>
-<p>Intet. Strøm+ har ingen server. Udvikleren modtager ingen af dine data, og appen indeholder ingen statistik, reklamer eller sporing.</p>
+<p>Intet. Udvikleren modtager ingen af dine data, og appen indeholder ingen statistik, reklamer eller sporing.</p>
+<p>Strøm+ har én lille server, api.stromplus.dk, som kun bruges til at måle dit tag på solcellesiden. Den får husets placering (ikke adressen, navn eller andet) og svarer med tagets sider. Den gemmer ingen log over, hvem der spurgte. Svaret gemmes op til 30 dage under placeringen, så næste opslag går hurtigt. Serveren drives hos Cloudflare, som ser din IP-adresse som ved ethvert websted.</p>
 
 <h2>Hvad der gemmes på din telefon</h2>
 <ul>
@@ -41,6 +42,7 @@
   <tr><td>Eloverblik / DataHub (Energinet)</td><td>Din egen Eloverblik-nøgle</td><td>Dit forbrug og dine tariffer</td></tr>
   <tr><td>Open-Meteo</td><td>Dit område, afrundet til ca. 1 km, og datoer</td><td>Tidligere solskin til solcellesiden</td></tr>
   <tr><td>Apple</td><td>Målerens adresse, og kortvisning</td><td>At finde dit hus på kortet på solcellesiden</td></tr>
+  <tr><td>Strøm+'s server (api.stromplus.dk, hos Cloudflare)</td><td>Husets placering</td><td>At måle dit tag. Serveren slår bygningens omrids, højder og luftfoto op hos Klimadatastyrelsen; de ser kun serveren, ikke dig</td></tr>
   <tr><td>Tesla (kun hvis du selv forbinder)</td><td>Dit Tesla-login og kommandoer til din bil</td><td>At sende en ladeplan til bilen</td></tr>
   <tr><td>Din egen Home Assistant og evcc (kun hvis du selv forbinder, på dit eget netværk)</td><td>Dit Home Assistant-login, ladeplaner og automationer, når du beder om dem</td><td>Dagens forbrug fra din måleraflæser, at starte apparater og opladning på det billigste tidspunkt</td></tr>
 </table>
@@ -56,13 +58,14 @@
 
 <h1 id="english">Strøm<span>+</span> – privacy policy</h1>
 <p class="lead">In short: your data stays on your phone. There is no account, no ads and no tracking.</p>
-<p><small>In effect from 10 December 2026.</small></p>
+<p><small>In effect from 14 December 2026.</small></p>
 
 <h2>Who is behind it</h2>
 <p>Strøm+ is made by Majid Ghafouri as a private person. The app is free and open source. It is not made by Energinet, your grid company or your electricity supplier.</p>
 
 <h2>What we collect</h2>
-<p>Nothing. Strøm+ has no server. The developer receives none of your data, and the app contains no analytics, ads or tracking.</p>
+<p>Nothing. The developer receives none of your data, and the app contains no analytics, ads or tracking.</p>
+<p>Strøm+ has one small server, api.stromplus.dk, used only to measure your roof on the solar page. It gets the house's position (not the address, a name or anything else) and answers with the roof's sides. It keeps no log of who asked. The answer is kept for up to 30 days under the position, so the next look-up is quick. The server runs at Cloudflare, which sees your IP address as with any website.</p>
 
 <h2>What is kept on your phone</h2>
 <ul>
@@ -82,6 +85,7 @@
   <tr><td>Eloverblik / DataHub (Energinet)</td><td>Your own Eloverblik key</td><td>Your use and tariffs</td></tr>
   <tr><td>Open-Meteo</td><td>Your area, rounded to about 1 km, and dates</td><td>Past sunshine for the solar page</td></tr>
   <tr><td>Apple</td><td>The meter's address, and map display</td><td>Finding your house on the solar page's map</td></tr>
+  <tr><td>Strøm+'s server (api.stromplus.dk, at Cloudflare)</td><td>The house's position</td><td>Measuring your roof. The server looks up the building's outline, heights and aerial photo at Klimadatastyrelsen; they only see the server, not you</td></tr>
   <tr><td>Tesla (only if you connect)</td><td>Your Tesla sign-in and commands to your car</td><td>Sending a charging plan to the car</td></tr>
   <tr><td>Your own Home Assistant and evcc (only if you connect, on your own network)</td><td>Your Home Assistant sign-in, charging plans and automations when you ask for them</td><td>Today's use from your meter reader, starting appliances and charging at the cheapest time</td></tr>
 </table>

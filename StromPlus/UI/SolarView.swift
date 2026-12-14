@@ -50,6 +50,9 @@ struct SolarView: View {
                                       text: "Connect Eloverblik in Settings, and Strøm+ replays your own year with solar panels.")
                         }
                     }
+                    if setup.hasPlace {
+                        RoofCard(setup: $setup, sun: sun, yearlyUse: yearlyUse).id("roof")
+                    }
                     panelsCard.id("panels")
                     if let study, study.total.days > 0 {
                         monthsCard(study).id("months")
@@ -81,6 +84,12 @@ struct SolarView: View {
     private struct StudyKey: Equatable {
         var setup: SolarSetup; var sunHours: Int; var days: Int; var focus: Int
         var battery: Double; var kW: Double; var roundTrip: Double
+    }
+
+    /// kWh used in a year, from the replayed months (nil with less than a month).
+    private var yearlyUse: Double? {
+        guard inputs.count >= 30 else { return nil }
+        return inputs.reduce(0) { $0 + $1.use.reduce(0, +) } / Double(inputs.count) * 365
     }
 
     private var batterySpec: BatterySpec? { batterySize > 0 ? BatterySpec(kWh: batterySize, kW: kW, roundTrip: roundTrip) : nil }

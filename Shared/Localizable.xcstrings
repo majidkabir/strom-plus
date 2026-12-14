@@ -8339,6 +8339,358 @@
           }
         }
       }
+    },
+    "Your roof": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dit tag"
+          }
+        }
+      }
+    },
+    "Measured from Denmark's laser scan of every roof.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Målt ud fra Danmarks laserscanning af alle tage."
+          }
+        }
+      }
+    },
+    "No side of this roof has room for a panel.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ingen side af taget har plads til et panel."
+          }
+        }
+      }
+    },
+    "Trees, chimneys and skylights aren't checked here: an installer measures before giving a price.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Træer, skorstene og ovenlysvinduer tjekkes ikke her: en installatør måler op, før du får en pris."
+          }
+        }
+      }
+    },
+    "Example roof (demo).": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eksempeltag (demo)."
+          }
+        }
+      }
+    },
+    "Roof not measured": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Taget er ikke målt"
+          }
+        }
+      }
+    },
+    "Measuring your roof…": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Måler dit tag…"
+          }
+        }
+      }
+    },
+    "Room for %@ panels in all.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plads til %@ paneler i alt."
+          }
+        }
+      }
+    },
+    "Room for %@ panels on the sides worth using (%@ peak).": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plads til %@ paneler på de sider, der er værd at bruge (%@ peak)."
+          }
+        }
+      }
+    },
+    "Suggested: %@ panels on %@.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forslag: %@ paneler på %@."
+          }
+        }
+      }
+    },
+    "About %@ a year, less than the %@ you use, so every side worth using is in.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cirka %@ om året, mindre end de %@ du bruger, så alle sider, der er værd at bruge, er med."
+          }
+        }
+      }
+    },
+    "About %@ a year, close to the %@ you use. Surplus is only sold at the spot price, so more panels pay back slower.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cirka %@ om året, tæt på de %@ du bruger. Overskud sælges kun til spotprisen, så flere paneler tjener sig langsommere hjem."
+          }
+        }
+      }
+    },
+    "About %@ a year.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cirka %@ om året."
+          }
+        }
+      }
+    },
+    "Every side worth using. Connect Eloverblik to fit the size to your own use.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle sider, der er værd at bruge. Forbind Eloverblik for at tilpasse størrelsen til dit eget forbrug."
+          }
+        }
+      }
+    },
+    "In use in “Your panels” below": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I brug under “Dine solceller” nedenfor"
+          }
+        }
+      }
+    },
+    "Use these panels": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brug disse paneler"
+          }
+        }
+      }
+    },
+    "the flat roof": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "det flade tag"
+          }
+        }
+      }
+    },
+    "the %@ side": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@siden"
+          }
+        }
+      }
+    },
+    "Room for %@ panels · %@ m²": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plads til %@ paneler · %@ m²"
+          }
+        }
+      }
+    },
+    "per panel a year": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "pr. panel om året"
+          }
+        }
+      }
+    },
+    "Flat roof": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fladt tag"
+          }
+        }
+      }
+    },
+    "Facing %@, %@°": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vender mod %@, %@°"
+          }
+        }
+      }
+    },
+    "Good": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "God"
+          }
+        }
+      }
+    },
+    "Fair": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nogenlunde"
+          }
+        }
+      }
+    },
+    "Not worth it": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ikke det værd"
+          }
+        }
+      }
+    },
+    "Aerial photo of the roof with room for %@ panels drawn on it": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luftfoto af taget med plads til %@ paneler tegnet ind"
+          }
+        }
+      }
+    },
+    "There's no building at the pin. Move the pin onto your house on the map below.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der er ingen bygning ved nålen. Flyt nålen hen på dit hus på kortet nedenfor."
+          }
+        }
+      }
+    },
+    "This building is too big to measure here.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bygningen er for stor til at blive målt her."
+          }
+        }
+      }
+    },
+    "Too many roofs measured at once. Try again in a minute.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der måles for mange tage lige nu. Prøv igen om et minut."
+          }
+        }
+      }
+    },
+    "Couldn't reach the roof service. Check the connection and try again.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kunne ikke nå tag-tjenesten. Tjek forbindelsen, og prøv igen."
+          }
+        }
+      }
+    },
+    "Every Danish roof has been measured from the air with lasers (Danmarks Højdemodel, a height every 40 cm). Strøm+ finds your building on the map at your home's pin, fits flat planes to those heights and gets each side of the roof: which way it faces and how steep it is.\n\nPanels of 1.13 × 1.72 m (a common 430 W size) are then fitted on each side in rows, keeping 30 cm free along the edges. On a flat roof they stand on low frames, half facing east and half west at 10°.\n\nEach side is rated by a year of sun at your home: \"Good\" makes at least 80 % of the best way to face here (south, 35°), \"Fair\" 65–80 %, and below that it's not worth it.\n\nThe suggestion takes the best sides first and stops when the panels make about what you use in a year. Since 2024 surplus is sold at the spot price minus a fee, so panels beyond your own use pay back slowest.\n\nNot checked: shade from trees and neighbours, chimneys, skylights and the roof's condition. Only the house's location is sent, to Strøm+'s server at api.stromplus.dk.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle danske tage er målt fra luften med laser (Danmarks Højdemodel, en højde for hver 40 cm). Strøm+ finder din bygning på kortet ved dit hjems nål, lægger plane flader ind i højderne og får hver side af taget: hvilken vej den vender, og hvor stejl den er.\n\nDerefter lægges paneler på 1,13 × 1,72 m (en almindelig størrelse på 430 W) i rækker på hver side, med 30 cm fri langs kanterne. På et fladt tag står de på lave stativer, halvdelen mod øst og halvdelen mod vest i 10°.\n\nHver side vurderes ud fra et års sol ved dit hjem: \"God\" giver mindst 80 % af den bedste retning her (syd, 35°), \"Nogenlunde\" 65–80 %, og derunder er det ikke det værd.\n\nForslaget tager de bedste sider først og stopper, når panelerne giver cirka det, du bruger på et år. Siden 2024 sælges overskud til spotprisen minus et gebyr, så paneler ud over dit eget forbrug er længst om at tjene sig hjem.\n\nIkke tjekket: skygge fra træer og naboer, skorstene, ovenlysvinduer og tagets stand. Kun husets placering sendes, til Strøm+'s server på api.stromplus.dk."
+          }
+        }
+      }
+    },
+    "Outline, heights and photo: Klimadatastyrelsen (GeoDanmark).": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Omrids, højder og foto: Klimadatastyrelsen (GeoDanmark)."
+          }
+        }
+      }
     }
   }
 }

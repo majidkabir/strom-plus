@@ -18,7 +18,8 @@ Optional: a Tesla owner can connect their own car with their own Tesla developer
 - Open-Meteo (historical-forecast-api.open-meteo.com): past hourly sunshine for the Solar panels page. The position sent is rounded to about 1 km.
 - Apple's geocoder (CoreLocation): turns the meter's address into that position. The app does not ask for location permission.
 - Tesla Fleet API: only if the user connects a car (optional).
-There is no server of our own, no analytics, no advertising and no tracking. Data is stored on the device.
+- Strøm+'s own server (api.stromplus.dk, a Cloudflare Worker): measures the roof for the Solar panels page. It gets only the house's position and answers with the roof's sides; it looks up the building outline, laser heights and aerial photos from the Danish agency Klimadatastyrelsen, whose key stays on the server. No request logs are kept.
+There are no analytics, no advertising and no tracking. Data is stored on the device.
 
 5. REGIONS
 The app is offered in Denmark only and works the same everywhere in Denmark. The user's price area (DK1 West, DK2 East) is a setting. Languages: Danish and English.
