@@ -94,32 +94,43 @@ export function readTiff(bytes) {
 // ---------------------------------------------------------------------------------------------------------------
 // Boolean grids (Uint8Array, row-major) with scipy-like morphology: cross neighbourhood, outside = 0.
 
+// Repeating a cross-shaped dilation k times is a diamond of radius k, so both come straight from the city-block
+// distance (two passes), whatever k is. Erosion treats everything outside the grid as empty, like scipy.
+function cityBlock(target, w, h, borderIsTarget) {
+  const INF = 1 << 29, d = new Int32Array(w * h);
+  for (let i = 0; i < h; i++)
+    for (let j = 0; j < w; j++) {
+      const p = i * w + j;
+      let v = target[p] ? 0 : INF;
+      if (borderIsTarget) v = Math.min(v, i + 1, j + 1);
+      if (i > 0 && d[p - w] + 1 < v) v = d[p - w] + 1;
+      if (j > 0 && d[p - 1] + 1 < v) v = d[p - 1] + 1;
+      d[p] = v;
+    }
+  for (let i = h - 1; i >= 0; i--)
+    for (let j = w - 1; j >= 0; j--) {
+      const p = i * w + j;
+      let v = d[p];
+      if (borderIsTarget) v = Math.min(v, h - i, w - j);
+      if (i < h - 1 && d[p + w] + 1 < v) v = d[p + w] + 1;
+      if (j < w - 1 && d[p + 1] + 1 < v) v = d[p + 1] + 1;
+      d[p] = v;
+    }
+  return d;
+}
+
 function dilate(g, w, h, it = 1) {
-  let a = g;
-  for (let t = 0; t < it; t++) {
-    const b = new Uint8Array(a.length);
-    for (let i = 0; i < h; i++)
-      for (let j = 0; j < w; j++) {
-        const p = i * w + j;
-        b[p] = a[p] || (j > 0 && a[p - 1]) || (j < w - 1 && a[p + 1]) || (i > 0 && a[p - w]) || (i < h - 1 && a[p + w]) ? 1 : 0;
-      }
-    a = b;
-  }
-  return a;
+  const d = cityBlock(g, w, h, false), out = new Uint8Array(g.length);
+  for (let p = 0; p < g.length; p++) out[p] = d[p] <= it ? 1 : 0;
+  return out;
 }
 
 function erode(g, w, h, it = 1) {
-  let a = g;
-  for (let t = 0; t < it; t++) {
-    const b = new Uint8Array(a.length);
-    for (let i = 0; i < h; i++)
-      for (let j = 0; j < w; j++) {
-        const p = i * w + j;
-        b[p] = a[p] && j > 0 && a[p - 1] && j < w - 1 && a[p + 1] && i > 0 && a[p - w] && i < h - 1 && a[p + w] ? 1 : 0;
-      }
-    a = b;
-  }
-  return a;
+  const empty = new Uint8Array(g.length);
+  for (let p = 0; p < g.length; p++) empty[p] = g[p] ? 0 : 1;
+  const d = cityBlock(empty, w, h, true), out = new Uint8Array(g.length);
+  for (let p = 0; p < g.length; p++) out[p] = d[p] > it ? 1 : 0;
+  return out;
 }
 
 function fillHoles(g, w, h) {
@@ -219,14 +230,15 @@ function pack(Xs, Ys, tilt, az) {
   const f = [Math.sin(a), Math.cos(a)]; // downhill, horizontal
   const hz = [Math.cos(a), -Math.sin(a)]; // along the side, horizontal
   const sub = [0, 1, 2, 3].map((k) => ((k + 0.5) / 4) * RES - RES / 2);
-  const us = [], vs = [];
-  let umin = Infinity, vmin = Infinity;
+  const us = new Float64Array(Xs.length * 16), vs = new Float64Array(Xs.length * 16);
+  let umin = Infinity, vmin = Infinity, q = 0;
+  const ct = Math.cos(t);
   for (let k = 0; k < Xs.length; k++)
-    for (const sy of sub)
-      for (const sx of sub) {
-        const px = Xs[k] + sx, py = Ys[k] + sy;
-        const u = px * hz[0] + py * hz[1], v = (px * f[0] + py * f[1]) / Math.cos(t);
-        us.push(u); vs.push(v);
+    for (let a1 = 0; a1 < 4; a1++)
+      for (let a2 = 0; a2 < 4; a2++) {
+        const px = Xs[k] + sub[a2], py = Ys[k] + sub[a1];
+        const u = px * hz[0] + py * hz[1], v = (px * f[0] + py * f[1]) / ct;
+        us[q] = u; vs[q++] = v;
         if (u < umin) umin = u;
         if (v < vmin) vmin = v;
       }
@@ -292,34 +304,49 @@ export function analyse(poly, z, w, h, minx, maxy) {
   const n = w * h;
   const X = new Float64Array(n), Y = new Float64Array(n);
   const inside = new Uint8Array(n);
-  for (let i = 0; i < h; i++)
-    for (let j = 0; j < w; j++) {
-      const p = i * w + j;
-      X[p] = minx + (j + 0.5) * RES;
-      Y[p] = maxy - (i + 0.5) * RES;
-      inside[p] = inPolygon(X[p], Y[p], poly) ? 1 : 0;
+  for (let i = 0; i < h; i++) {
+    const y = maxy - (i + 0.5) * RES;
+    for (let j = 0; j < w; j++) { X[i * w + j] = minx + (j + 0.5) * RES; Y[i * w + j] = y; }
+    // Cells whose centre is inside (even-odd, same rule as inPolygon): crossings of this row with the outline.
+    const xs = [];
+    for (let a = 0, b = poly.length - 1; a < poly.length; b = a++) {
+      const [xa, ya] = poly[a], [xb, yb] = poly[b];
+      if (ya > y !== yb > y) xs.push(((xb - xa) * (y - ya)) / (yb - ya) + xa);
     }
+    xs.sort((p, q) => p - q);
+    for (let k = 0; k + 1 < xs.length; k += 2) {
+      // centre x = minx + (j + 0.5) RES must satisfy xs[k] < x < xs[k+1] ... inPolygon counts x < crossing.
+      const j0 = Math.max(0, Math.floor((xs[k] - minx) / RES - 0.5) + 1);
+      const j1 = Math.min(w - 1, Math.ceil((xs[k + 1] - minx) / RES - 0.5) - 1);
+      for (let j = j0; j <= j1; j++) inside[i * w + j] = 1;
+    }
+  }
   const inner = erode(inside, w, h, 1);
 
   // Slope and fit error of a plane through each 3x3 block (edge-padded), NaN-aware like nanmean.
   const gx = new Float64Array(n), gy = new Float64Array(n), rms = new Float64Array(n);
-  const at = (i, j) => z[Math.min(h - 1, Math.max(0, i)) * w + Math.min(w - 1, Math.max(0, j))];
+  const v = new Float64Array(9);
+  const DJ = [-1, 0, 1, -1, 0, 1, -1, 0, 1], DI = [-1, -1, -1, 0, 0, 0, 1, 1, 1];
   for (let i = 0; i < h; i++)
     for (let j = 0; j < w; j++) {
       let s = 0, c = 0;
-      const v = [];
-      for (let di = -1; di <= 1; di++) for (let dj = -1; dj <= 1; dj++) { const q = at(i + di, j + dj); v.push(q); if (!Number.isNaN(q)) { s += q; c++; } }
+      for (let k = 0; k < 9; k++) {
+        const ii = Math.min(h - 1, Math.max(0, i + DI[k])), jj = Math.min(w - 1, Math.max(0, j + DJ[k]));
+        const q = z[ii * w + jj];
+        v[k] = q;
+        if (q === q) { s += q; c++; }
+      }
       const p = i * w + j;
       if (!c) { gx[p] = gy[p] = rms[p] = NaN; continue; }
       const mean = s / c;
-      let ax = 0, ay = 0, k = 0;
-      for (let di = -1; di <= 1; di++) for (let dj = -1; dj <= 1; dj++, k++) { const d = v[k] - mean; ax += dj * RES * d; ay += -di * RES * d; }
-      gx[p] = ax / (6 * RES * RES); gy[p] = ay / (6 * RES * RES);
+      let ax = 0, ay = 0;
+      for (let k = 0; k < 9; k++) { const d = v[k] - mean; ax += DJ[k] * RES * d; ay += -DI[k] * RES * d; }
+      const a = ax / (6 * RES * RES), b = ay / (6 * RES * RES);
+      gx[p] = a; gy[p] = b;
       let e = 0, ce = 0;
-      k = 0;
-      for (let di = -1; di <= 1; di++) for (let dj = -1; dj <= 1; dj++, k++) {
-        if (Number.isNaN(v[k])) continue;
-        const pr = mean + gx[p] * dj * RES + gy[p] * -di * RES;
+      for (let k = 0; k < 9; k++) {
+        if (v[k] !== v[k]) continue;
+        const pr = mean + a * DJ[k] * RES - b * DI[k] * RES;
         e += (v[k] - pr) ** 2; ce++;
       }
       rms[p] = Math.sqrt(e / ce);
@@ -353,7 +380,9 @@ export function analyse(poly, z, w, h, minx, maxy) {
   // Grow sides: neighbours join while their normal is within 12° of the side's mean normal. Flattest seeds first.
   const lab = new Int32Array(n);
   const cosLim = Math.cos((12 * Math.PI) / 180);
-  const order = Array.from({ length: n }, (_, p) => p).sort((a, b) => (valid[b] ? nz[b] : 0) - (valid[a] ? nz[a] : 0));
+  const order = [];
+  for (let p = 0; p < n; p++) if (valid[p]) order.push(p);
+  order.sort((a, b) => nz[b] - nz[a] || a - b);
   let K = 0;
   for (const p0 of order) {
     if (!valid[p0] || lab[p0]) continue;
@@ -376,15 +405,21 @@ export function analyse(poly, z, w, h, minx, maxy) {
   }
 
   // First planes from the clean middle of each side.
+  const byLabel = Array.from({ length: K + 1 }, () => []);
+  for (let p = 0; p < n; p++) if (lab[p]) byLabel[lab[p]].push(p);
   let planes = [];
   for (let k = 1; k <= K; k++) {
-    const idx = [];
-    for (let p = 0; p < n; p++) if (lab[p] === k) idx.push(p);
+    const idx = byLabel[k];
     if (idx.length * RES * RES < 3.0) continue;
     const fp = fitPlane(idx.map((p) => X[p]), idx.map((p) => Y[p]), idx.map((p) => z[p]));
     const sel = new Uint8Array(n);
-    for (const p of idx) sel[p] = 1;
-    planes.push({ sel, coef: fp.coef, mx: fp.mx, my: fp.my });
+    let i0 = h, i1 = 0, j0 = w, j1 = 0;
+    for (const p of idx) {
+      sel[p] = 1;
+      const i = (p / w) | 0, j = p % w;
+      if (i < i0) i0 = i; if (i > i1) i1 = i; if (j < j0) j0 = j; if (j > j1) j1 = j;
+    }
+    planes.push({ sel, coef: fp.coef, mx: fp.mx, my: fp.my, box: [Math.max(0, i0 - 3), Math.min(h - 1, i1 + 3), Math.max(0, j0 - 3), Math.min(w - 1, j1 + 3)] });
   }
 
   // Then every roof cell (edges, ridge and eaves too, a little past the outline for the overhang) goes to the
@@ -401,7 +436,8 @@ export function analyse(poly, z, w, h, minx, maxy) {
       const l = Math.sqrt(pl.coef[0] ** 2 + pl.coef[1] ** 2 + 1);
       const pn = [-pl.coef[0] / l, -pl.coef[1] / l, 1 / l];
       const cos25 = Math.cos((25 * Math.PI) / 180);
-      for (let p = 0; p < n; p++) {
+      const [i0, i1, j0, j1] = pl.box;
+      for (let i = i0; i <= i1; i++) for (let p = i * w + j0, pe = i * w + j1; p <= pe; p++) {
         if (!near[p] || !cand[p]) continue;
         const res = residual(pl, p);
         const agree = nx[p] * pn[0] + ny[p] * pn[1] + nz[p] * pn[2] > cos25 || res < 0.06;
@@ -433,9 +469,10 @@ export function analyse(poly, z, w, h, minx, maxy) {
   }
 
   const sides = [];
+  const owned = Array.from({ length: planes.length + 1 }, () => []);
+  for (let p = 0; p < n; p++) if (owner[p]) owned[owner[p]].push(p);
   planes.forEach((_, k) => {
-    const idx = [];
-    for (let p = 0; p < n; p++) if (owner[p] === k + 1) idx.push(p);
+    const idx = owned[k + 1];
     if (idx.length * RES * RES < 4.0) return;
     const Xs = idx.map((p) => X[p]), Ys = idx.map((p) => Y[p]);
     const fp = fitPlane(Xs, Ys, idx.map((p) => z[p]));
