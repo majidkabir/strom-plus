@@ -1,0 +1,6 @@
+houses 60; same sides and panels 60
+utm vs pyproj max 0.000 m, round trip max 0.001 m
+big sides found 236/236; tilt diff median 0.00 max 2.60; azimuth diff median 0 max 1
+panels python 2220, js 2220
+js time per house median 3.0 ms, 90% 12.7 ms, max 33.7 ms
+most different: Kløckersvej 8B, 2820 Gentofte 6/44p vs 6/44p; Bregnevej 14, 2820 Gentofte 2/24p vs 2/24p; Gentoftegade 67, 2820 Gentofte 3/34p vs 3/34p; Skolevej 18, 2820 Gentofte 4/9p vs 4/9p
