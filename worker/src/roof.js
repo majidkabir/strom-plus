@@ -1,0 +1,481 @@
+// Roof sides from Danmarks Højdemodel surface heights (0.4 m cells): which way each side faces, its tilt,
+// its area and how many panels fit on it.
+//
+// A port of research/roof/roof.py (checked on 126 Danish houses): the slope of every cell from a 3x3 plane fit,
+// cells grown into sides of one direction, each side refitted as a plane, every roof cell given to the plane it
+// fits best, ridge-only "sides" dropped, then panels (1.134 x 1.722 m, 30 cm from the side's edges) packed in the
+// side's own plane. Morphology follows scipy.ndimage (cross-shaped neighbourhood, outside counts as empty).
+
+export const RES = 0.4; // DSM cell, m
+export const PANEL = [1.134, 1.722]; // a common 430 W panel, m
+export const PANEL_W = 430;
+const MARGIN = 0.3; // kept free along every edge of a side, m
+const FLAT = 7.0; // degrees: below this a side counts as flat
+
+// ---------------------------------------------------------------------------------------------------------------
+// WGS84 <-> ETRS89 / UTM zone 32N (EPSG:25832). Krüger series; well under a centimetre in Denmark.
+
+const A = 6378137.0;
+const F = 1 / 298.257222101; // GRS80
+const K0 = 0.9996;
+const LON0 = (9 * Math.PI) / 180;
+const N_ = F / (2 - F);
+const AA = (A / (1 + N_)) * (1 + N_ ** 2 / 4 + N_ ** 4 / 64);
+const ALPHA = [N_ / 2 - (2 / 3) * N_ ** 2 + (5 / 16) * N_ ** 3, (13 / 48) * N_ ** 2 - (3 / 5) * N_ ** 3, (61 / 240) * N_ ** 3];
+const BETA = [N_ / 2 - (2 / 3) * N_ ** 2 + (37 / 96) * N_ ** 3, (1 / 48) * N_ ** 2 + (1 / 15) * N_ ** 3, (17 / 480) * N_ ** 3];
+const DELTA = [2 * N_ - (2 / 3) * N_ ** 2 - 2 * N_ ** 3, (7 / 3) * N_ ** 2 - (8 / 5) * N_ ** 3, (56 / 15) * N_ ** 3];
+
+export function toUtm(lat, lon) {
+  const phi = (lat * Math.PI) / 180;
+  const lam = (lon * Math.PI) / 180 - LON0;
+  const e = (2 * Math.sqrt(N_)) / (1 + N_);
+  const t = Math.sinh(Math.atanh(Math.sin(phi)) - e * Math.atanh(e * Math.sin(phi)));
+  const xi = Math.atan2(t, Math.cos(lam));
+  const eta = Math.atanh(Math.sin(lam) / Math.sqrt(1 + t * t));
+  let x = eta, y = xi;
+  for (let j = 1; j <= 3; j++) {
+    x += ALPHA[j - 1] * Math.cos(2 * j * xi) * Math.sinh(2 * j * eta);
+    y += ALPHA[j - 1] * Math.sin(2 * j * xi) * Math.cosh(2 * j * eta);
+  }
+  return [500000 + K0 * AA * x, K0 * AA * y];
+}
+
+export function toWgs(E, Nn) {
+  const xi = Nn / (K0 * AA);
+  const eta = (E - 500000) / (K0 * AA);
+  let xp = xi, ep = eta;
+  for (let j = 1; j <= 3; j++) {
+    xp -= BETA[j - 1] * Math.sin(2 * j * xi) * Math.cosh(2 * j * eta);
+    ep -= BETA[j - 1] * Math.cos(2 * j * xi) * Math.sinh(2 * j * eta);
+  }
+  const chi = Math.asin(Math.sin(xp) / Math.cosh(ep));
+  let phi = chi;
+  for (let j = 1; j <= 3; j++) phi += DELTA[j - 1] * Math.sin(2 * j * chi);
+  const lam = LON0 + Math.atan2(Math.sinh(ep), Math.cos(xp));
+  return [(phi * 180) / Math.PI, (lam * 180) / Math.PI];
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// Uncompressed single-band float32 GeoTIFF (what the Datafordeler WCS sends) -> Float32Array, NaN where unknown.
+
+export function readTiff(bytes) {
+  const dv = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  const le = bytes[0] === 0x49;
+  if (!le && bytes[0] !== 0x4d) throw new Error("not a TIFF");
+  const u16 = (o) => dv.getUint16(o, le);
+  const u32 = (o) => dv.getUint32(o, le);
+  const ifd = u32(4);
+  const n = u16(ifd);
+  const tags = {};
+  for (let k = 0; k < n; k++) {
+    const o = ifd + 2 + k * 12;
+    const tag = u16(o), type = u16(o + 2), count = u32(o + 4);
+    const size = { 3: 2, 4: 4 }[type] || 1;
+    const at = count * size > 4 ? u32(o + 8) : o + 8;
+    const vals = [];
+    for (let i = 0; i < Math.min(count, 100000); i++) vals.push(type === 3 ? u16(at + i * 2) : type === 4 ? u32(at + i * 4) : bytes[at + i]);
+    tags[tag] = vals;
+  }
+  const w = tags[256][0], h = tags[257][0];
+  const bits = (tags[258] || [32])[0], format = (tags[339] || [1])[0], comp = (tags[259] || [1])[0];
+  const spp = (tags[277] || [1])[0];
+  if (comp !== 1 || bits !== 32 || format !== 3 || spp !== 1) throw new Error(`unsupported TIFF ${comp}/${bits}/${format}/${spp}`);
+  const offsets = tags[273], counts = tags[279];
+  if (!offsets) throw new Error("tiled TIFF not supported");
+  const out = new Float32Array(w * h);
+  let k = 0;
+  for (let s = 0; s < offsets.length; s++) {
+    for (let b = 0; b < counts[s] && k < out.length; b += 4) out[k++] = dv.getFloat32(offsets[s] + b, le);
+  }
+  for (let i = 0; i < out.length; i++) if (!(out[i] > -100 && out[i] < 500)) out[i] = NaN;
+  return { z: out, w, h };
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// Boolean grids (Uint8Array, row-major) with scipy-like morphology: cross neighbourhood, outside = 0.
+
+function dilate(g, w, h, it = 1) {
+  let a = g;
+  for (let t = 0; t < it; t++) {
+    const b = new Uint8Array(a.length);
+    for (let i = 0; i < h; i++)
+      for (let j = 0; j < w; j++) {
+        const p = i * w + j;
+        b[p] = a[p] || (j > 0 && a[p - 1]) || (j < w - 1 && a[p + 1]) || (i > 0 && a[p - w]) || (i < h - 1 && a[p + w]) ? 1 : 0;
+      }
+    a = b;
+  }
+  return a;
+}
+
+function erode(g, w, h, it = 1) {
+  let a = g;
+  for (let t = 0; t < it; t++) {
+    const b = new Uint8Array(a.length);
+    for (let i = 0; i < h; i++)
+      for (let j = 0; j < w; j++) {
+        const p = i * w + j;
+        b[p] = a[p] && j > 0 && a[p - 1] && j < w - 1 && a[p + 1] && i > 0 && a[p - w] && i < h - 1 && a[p + w] ? 1 : 0;
+      }
+    a = b;
+  }
+  return a;
+}
+
+function fillHoles(g, w, h) {
+  // Empty cells not reachable from the border (cross steps) are holes.
+  const seen = new Uint8Array(g.length);
+  const q = [];
+  const push = (p) => { if (!g[p] && !seen[p]) { seen[p] = 1; q.push(p); } };
+  for (let j = 0; j < w; j++) { push(j); push((h - 1) * w + j); }
+  for (let i = 0; i < h; i++) { push(i * w); push(i * w + w - 1); }
+  while (q.length) {
+    const p = q.pop(), i = (p / w) | 0, j = p % w;
+    if (j > 0) push(p - 1);
+    if (j < w - 1) push(p + 1);
+    if (i > 0) push(p - w);
+    if (i < h - 1) push(p + w);
+  }
+  const out = new Uint8Array(g.length);
+  for (let p = 0; p < g.length; p++) out[p] = g[p] || !seen[p] ? 1 : 0;
+  return out;
+}
+
+function inPolygon(x, y, poly) {
+  let inside = false;
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    const [xi, yi] = poly[i], [xj, yj] = poly[j];
+    if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) inside = !inside;
+  }
+  return inside;
+}
+
+// numpy's default (linear) percentile of the finite values.
+function percentile(vals, q) {
+  const v = vals.filter(Number.isFinite).sort((a, b) => a - b);
+  if (!v.length) return NaN;
+  const r = (q / 100) * (v.length - 1), lo = Math.floor(r), hi = Math.ceil(r);
+  return v[lo] + (v[hi] - v[lo]) * (r - lo);
+}
+
+// Least-squares plane z = a (x - mx) + b (y - my) + c with two rounds of dropping outliers, like fit_plane.
+function fitPlane(X, Y, Z) {
+  const n = X.length;
+  let mx = 0, my = 0;
+  for (let k = 0; k < n; k++) { mx += X[k]; my += Y[k]; }
+  mx /= n; my /= n;
+  let keep = new Uint8Array(n).fill(1);
+  let coef = [0, 0, 0], res = new Float64Array(n), err = 0;
+  for (let round = 0; round < 3; round++) {
+    let sxx = 0, sxy = 0, sx = 0, syy = 0, sy = 0, s1 = 0, sxz = 0, syz = 0, sz = 0;
+    for (let k = 0; k < n; k++) {
+      if (!keep[k]) continue;
+      const x = X[k] - mx, y = Y[k] - my, z = Z[k];
+      sxx += x * x; sxy += x * y; sx += x; syy += y * y; sy += y; s1 += 1; sxz += x * z; syz += y * z; sz += z;
+    }
+    coef = solve3([[sxx, sxy, sx], [sxy, syy, sy], [sx, sy, s1]], [sxz, syz, sz]) || coef;
+    const kept = [];
+    for (let k = 0; k < n; k++) {
+      res[k] = Math.abs(coef[0] * (X[k] - mx) + coef[1] * (Y[k] - my) + coef[2] - Z[k]);
+      if (keep[k]) kept.push(res[k]);
+    }
+    kept.sort((a, b) => a - b);
+    const med = kept.length % 2 ? kept[(kept.length - 1) / 2] : (kept[kept.length / 2 - 1] + kept[kept.length / 2]) / 2;
+    const lim = Math.max(0.12, 2.5 * med);
+    keep = new Uint8Array(n);
+    for (let k = 0; k < n; k++) keep[k] = res[k] < lim ? 1 : 0;
+  }
+  let ss = 0, cnt = 0;
+  for (let k = 0; k < n; k++) if (keep[k]) { ss += res[k] * res[k]; cnt++; }
+  err = cnt ? Math.sqrt(ss / cnt) : 0;
+  return { coef, keep, err, mx, my };
+}
+
+function solve3(M, b) {
+  const [[a, b1, c], [d, e, f], [g, h, i]] = M;
+  const det = a * (e * i - f * h) - b1 * (d * i - f * g) + c * (d * h - e * g);
+  if (Math.abs(det) < 1e-12) return null;
+  const inv = [
+    [(e * i - f * h) / det, (c * h - b1 * i) / det, (b1 * f - c * e) / det],
+    [(f * g - d * i) / det, (a * i - c * g) / det, (c * d - a * f) / det],
+    [(d * h - e * g) / det, (b1 * g - a * h) / det, (a * e - b1 * d) / det],
+  ];
+  return inv.map((r) => r[0] * b[0] + r[1] * b[1] + r[2] * b[2]);
+}
+
+function tiltAz(gx, gy) {
+  const tilt = (Math.atan(Math.hypot(gx, gy)) * 180) / Math.PI;
+  const az = ((Math.atan2(-gx, -gy) * 180) / Math.PI + 360) % 360; // the way the side faces (downhill), 0 = north
+  return [tilt, az];
+}
+
+const NAMES = ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW"];
+export const facing = (az) => NAMES[Math.floor((az + 11.25) / 22.5) % 16];
+
+// How many panels fit on a side given its cells (ground coords), laid out in the side's own plane.
+function pack(Xs, Ys, tilt, az) {
+  const t = ((tilt >= FLAT ? tilt : 0) * Math.PI) / 180;
+  const a = (az * Math.PI) / 180;
+  const f = [Math.sin(a), Math.cos(a)]; // downhill, horizontal
+  const hz = [Math.cos(a), -Math.sin(a)]; // along the side, horizontal
+  const sub = [0, 1, 2, 3].map((k) => ((k + 0.5) / 4) * RES - RES / 2);
+  const us = [], vs = [];
+  let umin = Infinity, vmin = Infinity;
+  for (let k = 0; k < Xs.length; k++)
+    for (const sy of sub)
+      for (const sx of sub) {
+        const px = Xs[k] + sx, py = Ys[k] + sy;
+        const u = px * hz[0] + py * hz[1], v = (px * f[0] + py * f[1]) / Math.cos(t);
+        us.push(u); vs.push(v);
+        if (u < umin) umin = u;
+        if (v < vmin) vmin = v;
+      }
+  const cell = 0.1;
+  let W = 0, H = 0;
+  const iu = new Int32Array(us.length), iv = new Int32Array(us.length);
+  for (let k = 0; k < us.length; k++) {
+    iu[k] = Math.floor((us[k] - umin) / cell); iv[k] = Math.floor((vs[k] - vmin) / cell);
+    if (iu[k] + 1 > W) W = iu[k] + 1;
+    if (iv[k] + 1 > H) H = iv[k] + 1;
+  }
+  let grid = new Uint8Array(W * H);
+  for (let k = 0; k < us.length; k++) grid[iv[k] * W + iu[k]] = 1;
+  grid = erode(dilate(grid, W, H, 2), W, H, 2);
+  grid = fillHoles(grid, W, H);
+  const m = Math.round(MARGIN / cell);
+  const free = m ? erode(grid, W, H, m) : grid;
+  const frame = { u0: umin, v0: vmin, hz, f, t };
+  if (!free.some(Boolean)) return { n: 0, rects: [], frame };
+  const S = new Int32Array((W + 1) * (H + 1)); // summed-area table
+  for (let i = 0; i < H; i++) {
+    let row = 0;
+    for (let j = 0; j < W; j++) {
+      row += free[i * W + j];
+      S[(i + 1) * (W + 1) + j + 1] = S[i * (W + 1) + j + 1] + row;
+    }
+  }
+  let best = 0, bestRects = [];
+  for (const [pw, ph] of [PANEL, [PANEL[1], PANEL[0]]]) {
+    const w = Math.round(pw / cell), h = Math.round(ph / cell);
+    if (w > W || h > H) continue;
+    for (let ov = 0; ov < h; ov += 2)
+      for (let ou = 0; ou < w; ou += 2) {
+        const rects = [];
+        for (let r0 = ov; r0 <= H - h; r0 += h)
+          for (let c0 = ou; c0 <= W - w; c0 += w) {
+            const s = S[(r0 + h) * (W + 1) + c0 + w] - S[r0 * (W + 1) + c0 + w] - S[(r0 + h) * (W + 1) + c0] + S[r0 * (W + 1) + c0];
+            if (s === w * h) rects.push([c0 * cell, r0 * cell, w * cell, h * cell]);
+          }
+        if (rects.length > best) { best = rects.length; bestRects = rects; }
+      }
+  }
+  return { n: best, rects: bestRects, frame };
+}
+
+// A packed panel back to ground coordinates (four corners).
+function toGround(rect, frame) {
+  const { u0, v0, hz, f, t } = frame;
+  const [c0, r0, w, h] = rect;
+  return [[0, 0], [w, 0], [w, h], [0, h]].map(([du, dv]) => {
+    const u = u0 + c0 + du, v = v0 + r0 + dv, d = v * Math.cos(t);
+    return [u * hz[0] + d * f[0], u * hz[1] + d * f[1]];
+  });
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+
+/**
+ * poly: the building's outline in EPSG:25832 metres. z/w/h: the DSM over [minx, maxy] (row 0 = north).
+ * Returns the sides, biggest first, with panel corners in ground metres.
+ */
+export function analyse(poly, z, w, h, minx, maxy) {
+  const n = w * h;
+  const X = new Float64Array(n), Y = new Float64Array(n);
+  const inside = new Uint8Array(n);
+  for (let i = 0; i < h; i++)
+    for (let j = 0; j < w; j++) {
+      const p = i * w + j;
+      X[p] = minx + (j + 0.5) * RES;
+      Y[p] = maxy - (i + 0.5) * RES;
+      inside[p] = inPolygon(X[p], Y[p], poly) ? 1 : 0;
+    }
+  const inner = erode(inside, w, h, 1);
+
+  // Slope and fit error of a plane through each 3x3 block (edge-padded), NaN-aware like nanmean.
+  const gx = new Float64Array(n), gy = new Float64Array(n), rms = new Float64Array(n);
+  const at = (i, j) => z[Math.min(h - 1, Math.max(0, i)) * w + Math.min(w - 1, Math.max(0, j))];
+  for (let i = 0; i < h; i++)
+    for (let j = 0; j < w; j++) {
+      let s = 0, c = 0;
+      const v = [];
+      for (let di = -1; di <= 1; di++) for (let dj = -1; dj <= 1; dj++) { const q = at(i + di, j + dj); v.push(q); if (!Number.isNaN(q)) { s += q; c++; } }
+      const p = i * w + j;
+      if (!c) { gx[p] = gy[p] = rms[p] = NaN; continue; }
+      const mean = s / c;
+      let ax = 0, ay = 0, k = 0;
+      for (let di = -1; di <= 1; di++) for (let dj = -1; dj <= 1; dj++, k++) { const d = v[k] - mean; ax += dj * RES * d; ay += -di * RES * d; }
+      gx[p] = ax / (6 * RES * RES); gy[p] = ay / (6 * RES * RES);
+      let e = 0, ce = 0;
+      k = 0;
+      for (let di = -1; di <= 1; di++) for (let dj = -1; dj <= 1; dj++, k++) {
+        if (Number.isNaN(v[k])) continue;
+        const pr = mean + gx[p] * dj * RES + gy[p] * -di * RES;
+        e += (v[k] - pr) ** 2; ce++;
+      }
+      rms[p] = Math.sqrt(e / ce);
+    }
+
+  // The roof, not a tree or a car beside the wall: above the ground around the house.
+  const ring = dilate(inside, w, h, 6), ringIn = dilate(inside, w, h, 2);
+  const ringVals = [];
+  for (let p = 0; p < n; p++) if (ring[p] && !ringIn[p]) ringVals.push(z[p]);
+  let ground = percentile(ringVals, 20);
+  if (!Number.isFinite(ground)) ground = Math.min(...Array.from(z).filter(Number.isFinite));
+  const valid = new Uint8Array(n);
+  for (let p = 0; p < n; p++) valid[p] = inner[p] && Number.isFinite(z[p]) && rms[p] < 0.08 && z[p] > ground + 1.8 ? 1 : 0;
+
+  // The house's long side, for laying out panels on flat roofs.
+  let longest = -1, axis = 0;
+  for (let k = 0; k < poly.length; k++) {
+    const a = poly[k], b = poly[(k + 1) % poly.length];
+    const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    if (len > longest) { longest = len; axis = (((Math.atan2(b[0] - a[0], b[1] - a[1]) * 180) / Math.PI) % 180 + 180) % 180; }
+  }
+  axis += 90;
+
+  // Unit normals.
+  const nx = new Float64Array(n), ny = new Float64Array(n), nz = new Float64Array(n);
+  for (let p = 0; p < n; p++) {
+    const l = Math.sqrt(gx[p] ** 2 + gy[p] ** 2 + 1);
+    nx[p] = -gx[p] / l; ny[p] = -gy[p] / l; nz[p] = 1 / l;
+  }
+
+  // Grow sides: neighbours join while their normal is within 12° of the side's mean normal. Flattest seeds first.
+  const lab = new Int32Array(n);
+  const cosLim = Math.cos((12 * Math.PI) / 180);
+  const order = Array.from({ length: n }, (_, p) => p).sort((a, b) => (valid[b] ? nz[b] : 0) - (valid[a] ? nz[a] : 0));
+  let K = 0;
+  for (const p0 of order) {
+    if (!valid[p0] || lab[p0]) continue;
+    lab[p0] = ++K;
+    let sx = nx[p0], sy = ny[p0], sz = nz[p0];
+    const q = [p0];
+    for (let qi = 0; qi < q.length; qi++) {
+      const p = q[qi], i = (p / w) | 0, j = p % w;
+      for (const [di, dj] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+        const c = i + di, d = j + dj;
+        if (c < 0 || c >= h || d < 0 || d >= w) continue;
+        const r = c * w + d;
+        if (!valid[r] || lab[r]) continue;
+        const l = Math.sqrt(sx * sx + sy * sy + sz * sz);
+        if (nx[r] * (sx / l) + ny[r] * (sy / l) + nz[r] * (sz / l) >= cosLim) {
+          lab[r] = K; sx += nx[r]; sy += ny[r]; sz += nz[r]; q.push(r);
+        }
+      }
+    }
+  }
+
+  // First planes from the clean middle of each side.
+  let planes = [];
+  for (let k = 1; k <= K; k++) {
+    const idx = [];
+    for (let p = 0; p < n; p++) if (lab[p] === k) idx.push(p);
+    if (idx.length * RES * RES < 3.0) continue;
+    const fp = fitPlane(idx.map((p) => X[p]), idx.map((p) => Y[p]), idx.map((p) => z[p]));
+    const sel = new Uint8Array(n);
+    for (const p of idx) sel[p] = 1;
+    planes.push({ sel, coef: fp.coef, mx: fp.mx, my: fp.my });
+  }
+
+  // Then every roof cell (edges, ridge and eaves too, a little past the outline for the overhang) goes to the
+  // plane it fits best, if one fits within 15 cm close to where that plane was found.
+  const candBase = dilate(inside, w, h, 2);
+  const cand = new Uint8Array(n);
+  for (let p = 0; p < n; p++) cand[p] = candBase[p] && Number.isFinite(z[p]) && z[p] > ground + 1.8 ? 1 : 0;
+  const residual = (pl, p) => Math.abs(z[p] - (pl.coef[0] * (X[p] - pl.mx) + pl.coef[1] * (Y[p] - pl.my) + pl.coef[2]));
+  const assign = (pls) => {
+    const best = new Float64Array(n).fill(Infinity);
+    const owner = new Int32Array(n);
+    pls.forEach((pl, k) => {
+      const near = dilate(pl.sel, w, h, 3);
+      const l = Math.sqrt(pl.coef[0] ** 2 + pl.coef[1] ** 2 + 1);
+      const pn = [-pl.coef[0] / l, -pl.coef[1] / l, 1 / l];
+      const cos25 = Math.cos((25 * Math.PI) / 180);
+      for (let p = 0; p < n; p++) {
+        if (!near[p] || !cand[p]) continue;
+        const res = residual(pl, p);
+        const agree = nx[p] * pn[0] + ny[p] * pn[1] + nz[p] * pn[2] > cos25 || res < 0.06;
+        if (res < 0.15 && agree && res < best[p]) { best[p] = res; owner[p] = k + 1; }
+      }
+    });
+    return owner;
+  };
+  let owner = assign(planes);
+
+  // A small "side" that is only the ridge or an edge of bigger sides (its cells fit them too) is not a side.
+  const sizes = planes.map((_, k) => { let c = 0; for (let p = 0; p < n; p++) if (owner[p] === k + 1) c++; return c; });
+  const drop = new Set();
+  planes.forEach((pl, k) => {
+    if (!sizes[k] || sizes[k] * RES * RES >= 10) return;
+    const others = planes.filter((_, m) => m !== k && sizes[m] > sizes[k]);
+    if (!others.length) return;
+    let mine = 0, fits = 0;
+    for (let p = 0; p < n; p++) {
+      if (owner[p] !== k + 1) continue;
+      mine++;
+      if (Math.min(...others.map((o) => residual(o, p))) < 0.25) fits++;
+    }
+    if (fits / mine > 0.7) drop.add(k);
+  });
+  if (drop.size) {
+    planes = planes.filter((_, k) => !drop.has(k));
+    owner = assign(planes);
+  }
+
+  const sides = [];
+  planes.forEach((_, k) => {
+    const idx = [];
+    for (let p = 0; p < n; p++) if (owner[p] === k + 1) idx.push(p);
+    if (idx.length * RES * RES < 4.0) return;
+    const Xs = idx.map((p) => X[p]), Ys = idx.map((p) => Y[p]);
+    const fp = fitPlane(Xs, Ys, idx.map((p) => z[p]));
+    const [tilt, az] = tiltAz(fp.coef[0], fp.coef[1]);
+    const flat = tilt < FLAT;
+    const kx = [], ky = [];
+    for (let m = 0; m < idx.length; m++) if (fp.keep[m]) { kx.push(Xs[m]); ky.push(Ys[m]); }
+    const area = (kx.length * RES * RES) / Math.cos((tilt * Math.PI) / 180);
+    // A flat side gets its panels in rows along the house, not along the noise in its slope.
+    const pk = pack(kx, ky, tilt, flat ? axis : az);
+    sides.push({
+      tilt: Math.round(tilt * 10) / 10,
+      azimuth: flat ? null : Math.round(az) % 360,
+      facing: flat ? "flat" : facing(az),
+      area_m2: Math.round(area * 10) / 10,
+      fit_rms_m: Math.round(fp.err * 1000) / 1000,
+      panels: pk.n,
+      quads: pk.rects.map((r) => toGround(r, pk.frame)),
+    });
+  });
+  sides.sort((a, b) => b.area_m2 - a.area_m2);
+  return sides;
+}
+
+/** The building to use: the one around the point, else the nearest within 25 m. Outlines in UTM metres. */
+export function pickBuilding(buildings, x, y) {
+  let best = null, bestD = Infinity;
+  for (const b of buildings) {
+    if (b.length < 3) continue;
+    if (inPolygon(x, y, b)) return b;
+    for (let k = 0; k < b.length; k++) {
+      const d = segDist(x, y, b[k], b[(k + 1) % b.length]);
+      if (d < bestD) { bestD = d; best = b; }
+    }
+  }
+  return bestD <= 25 ? best : null;
+}
+
+function segDist(x, y, [ax, ay], [bx, by]) {
+  const dx = bx - ax, dy = by - ay, l = dx * dx + dy * dy;
+  const t = l ? Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / l)) : 0;
+  return Math.hypot(x - (ax + t * dx), y - (ay + t * dy));
+}

@@ -26,7 +26,7 @@ jobs:
         with:
           node-version: 22
       - name: Test
-        run: node src/index.test.mjs
+        run: node src/index.test.mjs && node src/roof.test.mjs
       - name: Zones
         run: |
           for z in stromplus.dk xn--strmplus-74a.dk; do
