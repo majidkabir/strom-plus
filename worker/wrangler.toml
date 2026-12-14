@@ -5,8 +5,9 @@ compatibility_date = "2026-12-01"
 workers_dev = false
 routes = [{ pattern = "api.stromplus.dk", custom_domain = true }]
 
+# No request logs: the roof check gets home positions, and none are kept.
 [observability]
-enabled = true
+enabled = false
 
 # Per-address limit (requests per minute). Free plan.
 [[ratelimits]]
