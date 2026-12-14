@@ -198,7 +198,7 @@ struct SettingsView: View {
             Link(destination: URL(string: "https://eloverblik.dk")!) {
                 Label("eloverblik.dk", systemImage: "safari")
             }
-            Link(destination: URL(string: "https://majidkabir.github.io/strom/privacy.html")!) {
+            Link(destination: URL(string: "https://stromplus.dk/privacy")!) {
                 Label("Privacy policy", systemImage: "hand.raised")
             }
             LabeledContent("Version", value: "\(Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "") (\(Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? ""))")
