@@ -9,7 +9,7 @@
 export const RES = 0.4; // DSM cell, m
 export const PANEL = [1.134, 1.722]; // a common 430 W panel, m
 export const PANEL_W = 430;
-const MARGIN = 0.3; // kept free along every edge of a side, m
+export const OPTS = { panel: PANEL, margin: 0.15, minRun: 2, minSide: 4 }; // panel size and the gap kept free along every edge of a side, m
 const FLAT = 7.0; // degrees: below this a side counts as flat
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -89,6 +89,54 @@ export function readTiff(bytes) {
   }
   for (let i = 0; i < out.length; i++) if (!(out[i] > -100 && out[i] < 500)) out[i] = NaN;
   return { z: out, w, h };
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// The aerial photo as a PNG over the same box as the heights, at twice their resolution -> brightness per cell.
+
+export async function readPngLuminance(bytes, cellsW, cellsH) {
+  const dv = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  if (dv.getUint32(0) !== 0x89504e47) throw new Error("not a PNG");
+  let o = 8, W = 0, H = 0, depth = 0, type = 0, palette = null;
+  const idat = [];
+  while (o < bytes.length) {
+    const len = dv.getUint32(o), kind = String.fromCharCode(...bytes.subarray(o + 4, o + 8));
+    const data = bytes.subarray(o + 8, o + 8 + len);
+    if (kind === "IHDR") { W = dv.getUint32(o + 8); H = dv.getUint32(o + 12); depth = data[8]; type = data[9]; if (data[12]) throw new Error("interlaced PNG"); }
+    else if (kind === "PLTE") palette = data;
+    else if (kind === "IDAT") idat.push(data);
+    else if (kind === "IEND") break;
+    o += 12 + len;
+  }
+  if (depth !== 8 || ![2, 3, 6].includes(type)) throw new Error(`PNG type ${type}/${depth}`);
+  const raw = new Uint8Array(await new Response(new Blob(idat).stream().pipeThrough(new DecompressionStream("deflate"))).arrayBuffer());
+  const bpp = type === 2 ? 3 : type === 6 ? 4 : 1, stride = W * bpp, img = new Uint8Array(H * stride);
+  for (let y = 0; y < H; y++) {
+    const f = raw[y * (stride + 1)], src = raw.subarray(y * (stride + 1) + 1, (y + 1) * (stride + 1)), row = img.subarray(y * stride, (y + 1) * stride);
+    const up = y ? img.subarray((y - 1) * stride, y * stride) : null;
+    for (let x = 0; x < stride; x++) {
+      const a = x >= bpp ? row[x - bpp] : 0, b = up ? up[x] : 0, c = up && x >= bpp ? up[x - bpp] : 0;
+      let v = src[x];
+      if (f === 1) v += a; else if (f === 2) v += b; else if (f === 3) v += (a + b) >> 1;
+      else if (f === 4) { const p = a + b - c, pa = Math.abs(p - a), pb = Math.abs(p - b), pc = Math.abs(p - c); v += pa <= pb && pa <= pc ? a : pb <= pc ? b : c; }
+      row[x] = v & 255;
+    }
+  }
+  const lum = new Float32Array(cellsW * cellsH).fill(NaN);
+  const sx = W / cellsW, sy = H / cellsH;
+  for (let i = 0; i < cellsH; i++)
+    for (let j = 0; j < cellsW; j++) {
+      let sum = 0, n = 0;
+      for (let y = Math.floor(i * sy); y < Math.floor((i + 1) * sy); y++)
+        for (let x = Math.floor(j * sx); x < Math.floor((j + 1) * sx); x++) {
+          let r, g, b;
+          if (type === 3) { const k = img[y * stride + x] * 3; r = palette[k]; g = palette[k + 1]; b = palette[k + 2]; }
+          else { const k = y * stride + x * bpp; r = img[k]; g = img[k + 1]; b = img[k + 2]; }
+          sum += 0.299 * r + 0.587 * g + 0.114 * b; n++;
+        }
+      if (n) lum[i * cellsW + j] = sum / n;
+    }
+  return lum;
 }
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -254,7 +302,7 @@ function pack(Xs, Ys, tilt, az) {
   for (let k = 0; k < us.length; k++) grid[iv[k] * W + iu[k]] = 1;
   grid = erode(dilate(grid, W, H, 2), W, H, 2);
   grid = fillHoles(grid, W, H);
-  const m = Math.round(MARGIN / cell);
+  const m = Math.round(OPTS.margin / cell);
   const free = m ? erode(grid, W, H, m) : grid;
   const frame = { u0: umin, v0: vmin, hz, f, t };
   if (!free.some(Boolean)) return { n: 0, rects: [], frame };
@@ -266,21 +314,51 @@ function pack(Xs, Ys, tilt, az) {
       S[(i + 1) * (W + 1) + j + 1] = S[i * (W + 1) + j + 1] + row;
     }
   }
+  // How an installer lays panels: on one grid of rows and columns, as one block per side. A row only gets panels in
+  // stretches of at least two (no lone panels), the rows of the block touch each other (a hip end becomes a
+  // staircase, a skylight a hole in the block), and a side whose block has fewer than four panels gets none.
+  // Tried for both ways of turning the panels and every grid offset in 10 cm steps; the most panels win.
+  const fits = (r0, c0, w, h) => S[(r0 + h) * (W + 1) + c0 + w] - S[r0 * (W + 1) + c0 + w] - S[(r0 + h) * (W + 1) + c0] + S[r0 * (W + 1) + c0] === w * h;
   let best = 0, bestRects = [];
-  for (const [pw, ph] of [PANEL, [PANEL[1], PANEL[0]]]) {
+  for (const [pw, ph] of [OPTS.panel, [OPTS.panel[1], OPTS.panel[0]]]) {
     const w = Math.round(pw / cell), h = Math.round(ph / cell);
     if (w > W || h > H) continue;
-    for (let ov = 0; ov < h; ov += 2)
-      for (let ou = 0; ou < w; ou += 2) {
-        const rects = [];
-        for (let r0 = ov; r0 <= H - h; r0 += h)
-          for (let c0 = ou; c0 <= W - w; c0 += w) {
-            const s = S[(r0 + h) * (W + 1) + c0 + w] - S[r0 * (W + 1) + c0 + w] - S[(r0 + h) * (W + 1) + c0] + S[r0 * (W + 1) + c0];
-            if (s === w * h) rects.push([c0 * cell, r0 * cell, w * cell, h * cell]);
+    for (let ov = 0; ov < h; ov++)
+      for (let ou = 0; ou < w; ou++) {
+        // Runs of free grid places in each row: [row, firstCol, lastCol].
+        const runs = [];
+        for (let r = 0, r0 = ov; r0 + h <= H; r++, r0 += h) {
+          let start = -1, k = 0;
+          for (let c0 = ou; ; c0 += w, k++) {
+            const free = c0 + w <= W && fits(r0, c0, w, h);
+            if (free && start < 0) start = k;
+            if (!free && start >= 0) { if (k - start >= OPTS.minRun) runs.push([r, start, k - 1]); start = -1; }
+            if (c0 + w > W) break;
           }
-        if (rects.length > best) { best = rects.length; bestRects = rects; }
+        }
+        if (!runs.length) continue;
+        // The biggest block of runs that touch (next row, overlapping columns).
+        const group = runs.map((_, i) => i);
+        const find = (i) => (group[i] === i ? i : (group[i] = find(group[i])));
+        for (let i = 0; i < runs.length; i++)
+          for (let j = i + 1; j < runs.length; j++) {
+            const [ra, a0, a1] = runs[i], [rb, b0, b1] = runs[j];
+            if ((Math.abs(ra - rb) === 1 && a0 <= b1 && b0 <= a1) || (ra === rb)) group[find(i)] = find(j);
+          }
+        const size = new Map();
+        runs.forEach((r, i) => size.set(find(i), (size.get(find(i)) || 0) + r[2] - r[1] + 1));
+        let top = -1, n = 0;
+        for (const [g, c] of size) if (c > n) { n = c; top = g; }
+        if (n <= best) continue;
+        best = n;
+        bestRects = [];
+        runs.forEach(([r, c0, c1], i) => {
+          if (find(i) !== top) return;
+          for (let c = c0; c <= c1; c++) bestRects.push([(ou + c * w) * cell, (ov + r * h) * cell, w * cell, h * cell]);
+        });
       }
   }
+  if (best < OPTS.minSide) { best = 0; bestRects = []; }
   return { n: best, rects: bestRects, frame };
 }
 
@@ -300,7 +378,7 @@ function toGround(rect, frame) {
  * poly: the building's outline in EPSG:25832 metres. z/w/h: the DSM over [minx, maxy] (row 0 = north).
  * Returns the sides, biggest first, with panel corners in ground metres.
  */
-export function analyse(outline, z, w, h, minx, maxy) {
+export function analyse(outline, z, w, h, minx, maxy, debug = null, lum = null) {
   // One outline, or the parts of one house (the main part first).
   const parts = Array.isArray(outline[0][0]) ? outline : [outline];
   const poly = parts[0];
@@ -473,6 +551,8 @@ export function analyse(outline, z, w, h, minx, maxy) {
     owner = assign(planes);
   }
 
+  const edge = dilate(inside, w, h, 1); // a cell's centre may lie just past the roof's edge line
+  const skylight = lum ? skylights(owner, lum, w, h, planes.length) : new Uint8Array(n);
   const sides = [];
   const owned = Array.from({ length: planes.length + 1 }, () => []);
   for (let p = 0; p < n; p++) if (owner[p]) owned[owner[p]].push(p);
@@ -483,12 +563,15 @@ export function analyse(outline, z, w, h, minx, maxy) {
     const fp = fitPlane(Xs, Ys, idx.map((p) => z[p]));
     const [tilt, az] = tiltAz(fp.coef[0], fp.coef[1]);
     const flat = tilt < FLAT;
+    // Panels go on the side's cells inside the outline (GeoDanmark draws it at the roof's edge), so the free gap
+    // is measured from the real edge.
     const kx = [], ky = [];
-    for (let m = 0; m < idx.length; m++) if (fp.keep[m]) { kx.push(Xs[m]); ky.push(Ys[m]); }
-    const area = (kx.length * RES * RES) / Math.cos((tilt * Math.PI) / 180);
+    for (let m = 0; m < idx.length; m++) if (fp.keep[m] && edge[idx[m]] && !skylight[idx[m]]) { kx.push(Xs[m]); ky.push(Ys[m]); }
+    const area = (idx.filter((p, m) => fp.keep[m]).length * RES * RES) / Math.cos((tilt * Math.PI) / 180);
     // A flat side gets its panels in rows along the house, not along the noise in its slope.
-    const pk = pack(kx, ky, tilt, flat ? axis : az);
+    const pk = kx.length ? pack(kx, ky, tilt, flat ? axis : az) : { n: 0, rects: [] };
     sides.push({
+      plane: k + 1,
       tilt: Math.round(tilt * 10) / 10,
       azimuth: flat ? null : Math.round(az) % 360,
       facing: flat ? "flat" : facing(az),
@@ -499,7 +582,49 @@ export function analyse(outline, z, w, h, minx, maxy) {
     });
   });
   sides.sort((a, b) => b.area_m2 - a.area_m2);
+  if (debug) { debug.owner = owner; debug.sidePlanes = sides.map((s) => s.plane); debug.skylight = skylight; }
+  for (const s of sides) delete s.plane;
   return sides;
+}
+
+/**
+ * Skylights and roof windows: flush with the roof, so the heights don't show them, but on the photo they are bright
+ * patches on the side. A patch counts when it is much brighter than the side (more than 40 grey levels and five
+ * times the side's usual spread above its median), lies inside the side without touching its edge (sunlit ridges and
+ * edges are bright too), and is 0.3 to 6 m².
+ */
+function skylights(owner, lum, w, h, planes) {
+  const n = w * h, out = new Uint8Array(n);
+  for (let k = 1; k <= planes; k++) {
+    const vals = [];
+    for (let p = 0; p < n; p++) if (owner[p] === k && Number.isFinite(lum[p])) vals.push(lum[p]);
+    if (vals.length < 20) continue;
+    vals.sort((a, b) => a - b);
+    const med = vals[vals.length >> 1];
+    const dev = vals.map((v) => Math.abs(v - med)).sort((a, b) => a - b)[vals.length >> 1] + 1;
+    const bright = new Uint8Array(n);
+    for (let p = 0; p < n; p++) if (owner[p] === k && lum[p] > med + Math.max(40, 5 * dev)) bright[p] = 1;
+    const seen = new Uint8Array(n);
+    for (let p0 = 0; p0 < n; p0++) {
+      if (!bright[p0] || seen[p0]) continue;
+      const blob = [p0];
+      seen[p0] = 1;
+      let touches = false;
+      for (let q = 0; q < blob.length; q++) {
+        const p = blob[q], i = (p / w) | 0, j = p % w;
+        for (const [di, dj] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+          const c = i + di, d = j + dj;
+          if (c < 0 || c >= h || d < 0 || d >= w) { touches = true; continue; }
+          const r = c * w + d;
+          if (owner[r] !== k) touches = true;
+          else if (bright[r] && !seen[r]) { seen[r] = 1; blob.push(r); }
+        }
+      }
+      const m2 = blob.length * RES * RES;
+      if (!touches && m2 >= 0.3 && m2 <= 6) for (const p of blob) out[p] = 1;
+    }
+  }
+  return out;
 }
 
 /** Parts under this many m² (an annex, a porch, a flat-roofed extension) count as part of a house they touch. */

@@ -27,6 +27,8 @@ for (const line of fs.readFileSync(list, "utf8").split("\n")) {
   const tif = await (await fetch(`${WCS}?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=dhm_overflade&CRS=EPSG:25832&BBOX=${d.join(",")}&WIDTH=${w}&HEIGHT=${h}&FORMAT=GTiff&apikey=${key}`)).arrayBuffer();
   const p = box(6, RES), pw = Math.round((p[2] - p[0]) / 0.1), ph = Math.round((p[3] - p[1]) / 0.1);
   const jpg = await (await fetch(`${WMS}?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=orto_foraar&STYLES=&SRS=EPSG:25832&BBOX=${p.join(",")}&WIDTH=${pw}&HEIGHT=${ph}&FORMAT=image/jpeg&apikey=${key}`)).arrayBuffer();
+  const png = await (await fetch(`${WMS}?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=orto_foraar&STYLES=&SRS=EPSG:25832&BBOX=${d.join(",")}&WIDTH=${w * 2}&HEIGHT=${h * 2}&FORMAT=image/png&apikey=${key}`)).arrayBuffer();
+  fs.writeFileSync(`${out}/${name}.png`, Buffer.from(png));
   fs.writeFileSync(`${out}/${name}.tif`, Buffer.from(tif));
   fs.writeFileSync(`${out}/${name}.jpg`, Buffer.from(jpg));
   fs.writeFileSync(`${out}/${name}.json`, JSON.stringify({ lat: +lat, lon: +lon, parts, dsm: d, photo: p, near: buildings }));
