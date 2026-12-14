@@ -1,0 +1,25 @@
+# Roof lab: fetches the raw inputs of the roof check for worker/lab/places.txt to branch roof-lab-data.
+name: Roof lab
+on:
+  push:
+    branches: ["lab/roof"]
+    paths: ["worker/lab/**", ".github/workflows/roof-lab.yml"]
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Fetch
+        env:
+          DATAFORDELER_APIKEY: ${{ secrets.DATAFORDELER_APIKEY }}
+        run: node worker/lab/fetch.mjs worker/lab/places.txt /tmp/lab | while read -r l; do echo "::notice title=Lab::$l"; done
+      - name: Keep
+        run: |
+          cd /tmp/lab && git init -q -b roof-lab-data && git add -A
+          git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -qm "roof lab data ${{ github.sha }}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" roof-lab-data
