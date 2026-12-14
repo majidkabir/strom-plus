@@ -29,3 +29,11 @@ for (const [name, id] of Object.entries(ids)) {
 fs.mkdirSync(out, { recursive: true });
 fs.writeFileSync(`${out}/bbr.txt`, log.join("\n\n") + "\n");
 console.log(log.map((l) => l.slice(0, 200)).join("\n"));
+// Which classification codes carry power and area like home solar plants?
+for (const code of ["1230", "1235", "1240", "1250", "1220"]) {
+  const [s, t] = await gql(`{ BBR_TekniskAnlaeg(first: 40, virkningstid: "${now}", where: { tek020Klassifikation: { eq: "${code}" } }) { nodes { tek039Effekt tek037Areal tek024Etableringsaar } } }`);
+  let rows = []; try { rows = JSON.parse(t).data.BBR_TekniskAnlaeg.nodes; } catch { }
+  const eff = rows.map((r) => r.tek039Effekt).filter((v) => v != null), ar = rows.map((r) => r.tek037Areal).filter((v) => v != null);
+  say("code", code, s, rows.length, "rows; kW", eff.slice(0, 20).join(","), "; m2", ar.slice(0, 20).join(","), "; years", rows.slice(0, 10).map((r) => r.tek024Etableringsaar).join(","));
+}
+fs.writeFileSync(`${out}/bbr.txt`, log.join("\n\n") + "\n");
