@@ -1,0 +1,58 @@
+# Deploys the Strøm+ API Worker (worker/) to Cloudflare and checks it answers.
+# Needs repository secrets CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID and DATAFORDELER_APIKEY.
+name: Worker
+
+on:
+  push:
+    branches: [main]
+    paths: ["worker/**", ".github/workflows/worker.yml"]
+  workflow_dispatch:
+
+concurrency: worker
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: worker
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      WRANGLER_SEND_METRICS: "false"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Test
+        run: node src/index.test.mjs
+      - name: Zones
+        run: |
+          for z in stromplus.dk xn--strmplus-74a.dk; do
+            s=$(curl -s -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "https://api.cloudflare.com/client/v4/zones?name=$z" | jq -r '.result[0].status // ("not readable: " + ((.errors // []) | map(.message) | join("; "))))')
+            echo "::notice title=Zone $z::$s"
+          done
+      - name: Deploy
+        run: |
+          set -o pipefail
+          npx --yes wrangler@4.173.1 deploy 2>&1 | tee /tmp/deploy.log || {
+            grep -iE "error|✘" /tmp/deploy.log | head -5 | while read -r l; do echo "::error title=Deploy::$l"; done; exit 1; }
+          grep -E "api\.stromplus\.dk|Current Version" /tmp/deploy.log | head -3 | while read -r l; do echo "::notice title=Deploy::$l"; done
+      - name: Key
+        env:
+          KEY: ${{ secrets.DATAFORDELER_APIKEY }}
+        run: printf '%s' "$KEY" | npx --yes wrangler@4.173.1 secret put DATAFORDELER_APIKEY > /dev/null
+      - name: Check
+        working-directory: .
+        run: |
+          sleep 20
+          h=$(curl -s -m 20 https://api.stromplus.dk/health || echo "no answer")
+          echo "::notice title=Health::$h"
+          # A house in Valby (EPSG:25832), 20 x 20 m.
+          code=$(curl -s -m 60 -o /tmp/d.tif -D /tmp/d.h -w '%{http_code}' "https://api.stromplus.dk/v1/dsm?bbox=721100,6174240,721120,6174260" || echo 000)
+          echo "::notice title=DSM::HTTP $code, $(stat -c %s /tmp/d.tif 2>/dev/null || echo 0) bytes, magic $(head -c 2 /tmp/d.tif 2>/dev/null | od -An -c | tr -d ' '), $(grep -i '^x-size' /tmp/d.h | tr -d '\r')"
+          code=$(curl -s -m 60 -o /tmp/o.jpg -w '%{http_code}' "https://api.stromplus.dk/v1/ortho?bbox=721100,6174240,721120,6174260" || echo 000)
+          echo "::notice title=Ortho::HTTP $code, $(stat -c %s /tmp/o.jpg 2>/dev/null || echo 0) bytes"
+          bad=$(curl -s -o /dev/null -w '%{http_code}' "https://api.stromplus.dk/v1/dsm?bbox=1,2,3,4" || echo 000)
+          echo "::notice title=Refusal::outside Denmark -> HTTP $bad"
