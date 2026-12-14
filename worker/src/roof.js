@@ -9,7 +9,7 @@
 export const RES = 0.4; // DSM cell, m
 export const PANEL = [1.134, 1.722]; // a common 430 W panel, m
 export const PANEL_W = 430;
-export const OPTS = { panel: PANEL, margin: 0.15, minRun: 2, minSide: 4 }; // panel size and the gap kept free along every edge of a side, m
+export const OPTS = { panel: PANEL, margin: 0.4, minRun: 2, minSide: 4 }; // panel size and the gap kept free along every edge of a side, m
 const FLAT = 7.0; // degrees: below this a side counts as flat
 
 // ---------------------------------------------------------------------------------------------------------------
