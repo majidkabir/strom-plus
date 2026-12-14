@@ -8,6 +8,9 @@ on:
     paths: ["worker/src/roof.js", "worker/test/**", ".github/workflows/roof-compare.yml"]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   compare:
     runs-on: ubuntu-latest
@@ -35,3 +38,8 @@ jobs:
         run: |
           node worker/test/compare.mjs /tmp/out
           while read -r l; do echo "::notice title=Roof::$l"; done < /tmp/out/summary.txt
+      - name: Keep the data (branch roof-cmp)
+        run: |
+          cd /tmp/out && git init -q -b roof-cmp && git add -A
+          git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -qm "roof compare data ${{ github.sha }}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" roof-cmp
