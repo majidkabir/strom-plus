@@ -8977,6 +8977,17 @@
           }
         }
       }
+    },
+    "%@ more panels, %@, facing %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ paneler mere, %@, vendt mod %@"
+          }
+        }
+      }
     }
   }
 }
