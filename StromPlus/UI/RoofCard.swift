@@ -253,9 +253,10 @@ struct RoofPicture: View {
             Canvas { ctx, size in
                 func pt(_ p: [Double]) -> CGPoint { CGPoint(x: p[0] * size.width, y: p[1] * size.height) }
                 var outline = Path()
-                if let first = roof.building.outline.first {
+                for part in roof.building.parts {
+                    guard let first = part.first else { continue }
                     outline.move(to: pt(first))
-                    for p in roof.building.outline.dropFirst() { outline.addLine(to: pt(p)) }
+                    for p in part.dropFirst() { outline.addLine(to: pt(p)) }
                     outline.closeSubpath()
                 }
                 if roof.photoURL == nil { ctx.fill(outline, with: .color(Color(white: 0.55))) }

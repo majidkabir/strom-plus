@@ -5,9 +5,11 @@ import Foundation
 /// roof, which way it faces, its tilt, and how many panels fit with 30 cm kept free along its edges.
 struct Roof: Codable, Equatable, Sendable {
     struct Building: Codable, Equatable, Sendable {
-        /// Corners as fractions of the photo (0…1 from the top left).
+        /// Corners as fractions of the photo (0…1 from the top left): the main part, and every part of the house.
         var outline: [[Double]]
+        var outlines: [[[Double]]]?
         var area_m2: Double
+        var parts: [[[Double]]] { outlines ?? [outline] }
     }
     struct Photo: Codable, Equatable, Sendable {
         /// EPSG:25832 metres: minx, miny, maxx, maxy.
