@@ -189,28 +189,43 @@ private struct SideRow: View {
     let color: Color
     let assessment: RoofCheck.Assessment?
 
+    @Environment(\.dynamicTypeSize) private var typeSize
+
     var body: some View {
         HStack(alignment: .firstTextBaseline, spacing: 10) {
             RoundedRectangle(cornerRadius: 3).fill(color).frame(width: 16, height: 16)
                 .alignmentGuide(.firstTextBaseline) { $0[.bottom] - 3 }
-            VStack(alignment: .leading, spacing: 2) {
-                Text(title).font(.subheadline.weight(.semibold))
-                Text("Room for \(Format.number(Double(side.panels))) panels · \(Format.number(side.area_m2)) m²")
-                    .font(.footnote).foregroundStyle(Color.muted)
-            }
-            Spacer(minLength: 8)
-            if let a = assessment {
-                VStack(alignment: .trailing, spacing: 2) {
-                    if let k = a.kWhPerPanel {
-                        Text("\(Format.number(k)) kWh").font(.subheadline.weight(.semibold).monospacedDigit())
-                        Text("per panel a year").font(.caption).foregroundStyle(Color.muted)
-                    }
-                    rating(a.rating)
-                }
+            if typeSize.isAccessibilitySize {
+                // Very large text: the figures go under the name instead of beside it.
+                VStack(alignment: .leading, spacing: 4) { names; figures(.leading) }
+            } else {
+                names
+                Spacer(minLength: 8)
+                figures(.trailing)
             }
         }
         .padding(.vertical, 8)
         .accessibilityElement(children: .combine)
+    }
+
+    private var names: some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text(title).font(.subheadline.weight(.semibold))
+            Text("Room for \(Format.number(Double(side.panels))) panels · \(Format.number(side.area_m2)) m²")
+                .font(.footnote).foregroundStyle(Color.muted)
+        }
+    }
+
+    @ViewBuilder private func figures(_ align: HorizontalAlignment) -> some View {
+        if let a = assessment {
+            VStack(alignment: align, spacing: 2) {
+                if let k = a.kWhPerPanel {
+                    Text("\(Format.number(k)) kWh").font(.subheadline.weight(.semibold).monospacedDigit())
+                    Text("per panel a year").font(.caption).foregroundStyle(Color.muted)
+                }
+                rating(a.rating)
+            }
+        }
     }
 
     private var title: String {
