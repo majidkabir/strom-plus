@@ -8362,28 +8362,6 @@
         }
       }
     },
-    "No side of this roof has room for a panel.": {
-      "extractionState": "manual",
-      "localizations": {
-        "da": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ingen side af taget har plads til et panel."
-          }
-        }
-      }
-    },
-    "Trees, chimneys and skylights aren't checked here: an installer measures before giving a price.": {
-      "extractionState": "manual",
-      "localizations": {
-        "da": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Træer, skorstene og ovenlysvinduer tjekkes ikke her: en installatør måler op, før du får en pris."
-          }
-        }
-      }
-    },
     "Example roof (demo).": {
       "extractionState": "manual",
       "localizations": {
@@ -8670,17 +8648,6 @@
         }
       }
     },
-    "Every Danish roof has been measured from the air with lasers (Danmarks Højdemodel, a height every 40 cm). Strøm+ finds your building on the map at your home's pin, fits flat planes to those heights and gets each side of the roof: which way it faces and how steep it is.\n\nPanels of 1.13 × 1.72 m (a common 430 W size) are then fitted on each side in rows, keeping 30 cm free along the edges. On a flat roof they stand on low frames, half facing east and half west at 10°.\n\nEach side is rated by a year of sun at your home: \"Good\" makes at least 80 % of the best way to face here (south, 35°), \"Fair\" 65–80 %, and below that it's not worth it.\n\nThe suggestion takes the best sides first and stops when the panels make about what you use in a year. Since 2024 surplus is sold at the spot price minus a fee, so panels beyond your own use pay back slowest.\n\nNot checked: shade from trees and neighbours, chimneys, skylights and the roof's condition. Only the house's location is sent, to Strøm+'s server at api.stromplus.dk.": {
-      "extractionState": "manual",
-      "localizations": {
-        "da": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Alle danske tage er målt fra luften med laser (Danmarks Højdemodel, en højde for hver 40 cm). Strøm+ finder din bygning på kortet ved dit hjems nål, lægger plane flader ind i højderne og får hver side af taget: hvilken vej den vender, og hvor stejl den er.\n\nDerefter lægges paneler på 1,13 × 1,72 m (en almindelig størrelse på 430 W) i rækker på hver side, med 30 cm fri langs kanterne. På et fladt tag står de på lave stativer, halvdelen mod øst og halvdelen mod vest i 10°.\n\nHver side vurderes ud fra et års sol ved dit hjem: \"God\" giver mindst 80 % af den bedste retning her (syd, 35°), \"Nogenlunde\" 65–80 %, og derunder er det ikke det værd.\n\nForslaget tager de bedste sider først og stopper, når panelerne giver cirka det, du bruger på et år. Siden 2024 sælges overskud til spotprisen minus et gebyr, så paneler ud over dit eget forbrug er længst om at tjene sig hjem.\n\nIkke tjekket: skygge fra træer og naboer, skorstene, ovenlysvinduer og tagets stand. Kun husets placering sendes, til Strøm+'s server på api.stromplus.dk."
-          }
-        }
-      }
-    },
     "Outline, heights and photo: Klimadatastyrelsen (GeoDanmark).": {
       "extractionState": "manual",
       "localizations": {
@@ -8688,6 +8655,336 @@
           "stringUnit": {
             "state": "translated",
             "value": "Omrids, højder og foto: Klimadatastyrelsen (GeoDanmark)."
+          }
+        }
+      }
+    },
+    "%@ more sides have no room for today's panels (%@, %@ cm free at the edges). Smaller or older panels can still fit there.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ sider mere har ikke plads til nutidens paneler (%@, %@ cm fri langs kanterne). Mindre eller ældre paneler kan stadig passe der."
+          }
+        }
+      }
+    },
+    "%@ of your panels · %@ m²": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ af dine paneler · %@ m²"
+          }
+        }
+      }
+    },
+    "%@ panels · %@ m²": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ paneler · %@ m²"
+          }
+        }
+      }
+    },
+    "%lld more panels, %@, facing %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld paneler mere, %@, vendt mod %@"
+          }
+        }
+      }
+    },
+    "BBR has a solar plant registered here. Turn this on if it's gone or was never built.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BBR har et solcelleanlæg registreret her. Slå dette til, hvis det er fjernet eller aldrig blev sat op."
+          }
+        }
+      }
+    },
+    "BBR: %@ kW": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BBR: %@ kW"
+          }
+        }
+      }
+    },
+    "BBR: %@ kW, set up %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BBR: %@ kW, sat op %@"
+          }
+        }
+      }
+    },
+    "BBR: set up %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BBR: sat op %@"
+          }
+        }
+      }
+    },
+    "Below: what more panels or a battery would add next to yours, from the power you still buy.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nedenfor: hvad flere solceller eller et batteri ville give oveni dine, ud fra den strøm, du stadig køber."
+          }
+        }
+      }
+    },
+    "Change where they are": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ret, hvor de sidder"
+          }
+        }
+      }
+    },
+    "Describe the panels you're thinking of adding. Everything updates as you change it.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beskriv de solceller, du overvejer at sætte op oveni. Alt opdateres, mens du ændrer det."
+          }
+        }
+      }
+    },
+    "earned for it at the spot price": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "tjent på det til spotpris"
+          }
+        }
+      }
+    },
+    "Every Danish roof has been measured from the air with lasers (Danmarks Højdemodel, a height every 40 cm). Strøm+ finds your building on the map at your home's pin, fits flat planes to those heights and gets each side of the roof: which way it faces and how steep it is.\n\nPanels of 1.13 × 1.72 m (a common 430 W size) are then fitted on each side in one tidy block, keeping 40 cm free along every edge, as mounting makers ask because the wind pulls hardest there (30–50 cm). Skylights seen on the aerial photo are kept free too. On a flat roof panels stand on low frames, half facing east and half west at 10°.\n\nEach side is rated by a year of sun at your home: \"Good\" makes at least 80 % of the best way to face here (south, 35°), \"Fair\" 65–80 %, and below that it's not worth it.\n\nThe suggestion takes the best sides first and stops when the panels make about what you use in a year. Since 2024 surplus is sold at the spot price minus a fee, so panels beyond your own use pay back slowest. Sides with your own panels get no new ones.\n\nNot checked: shade from trees and neighbours, chimneys and the roof's condition. Only the house's location is sent, to Strøm+'s server at api.stromplus.dk.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle danske tage er målt fra luften med laser (Danmarks Højdemodel, en højde for hver 40 cm). Strøm+ finder din bygning på kortet ved dit hjems nål, lægger plane flader ind i højderne og får hver side af taget: hvilken vej den vender, og hvor stejl den er.\n\nDerefter lægges paneler på 1,13 × 1,72 m (en almindelig størrelse på 430 W) i én samlet blok på hver side, med 40 cm fri langs alle kanter, som producenterne af monteringssystemer kræver, fordi vinden trækker hårdest der (30–50 cm). Ovenlysvinduer, der kan ses på luftfotoet, holdes også fri. På et fladt tag står panelerne på lave stativer, halvdelen mod øst og halvdelen mod vest i 10°.\n\nHver side vurderes ud fra et års sol ved dit hjem: \"God\" giver mindst 80 % af den bedste retning her (syd, 35°), \"Nogenlunde\" 65–80 %, og derunder er det ikke det værd.\n\nForslaget tager de bedste sider først og stopper, når panelerne giver cirka det, du bruger på et år. Siden 2024 sælges overskud til spotprisen minus et gebyr, så paneler ud over dit eget forbrug er længst om at tjene sig hjem. Sider med dine egne solceller får ingen nye.\n\nIkke tjekket: skygge fra træer og naboer, skorstene og tagets stand. Kun husets placering sendes, til Strøm+'s server på api.stromplus.dk."
+          }
+        }
+      }
+    },
+    "How many panels are on each side?": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hvor mange paneler sidder der på hver side?"
+          }
+        }
+      }
+    },
+    "In use in “New panels” below": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I brug under “Nye solceller” nedenfor"
+          }
+        }
+      }
+    },
+    "Last sent power to the grid: %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sendte sidst strøm ud på nettet: %@"
+          }
+        }
+      }
+    },
+    "New panels": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nye solceller"
+          }
+        }
+      }
+    },
+    "New panels are then only suggested on the sides without yours.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Så foreslås nye paneler kun på de sider, hvor dine ikke sidder."
+          }
+        }
+      }
+    },
+    "No side of this roof has room for today's panels.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ingen side af taget har plads til nutidens paneler."
+          }
+        }
+      }
+    },
+    "On the roof: %@.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "På taget: %@."
+          }
+        }
+      }
+    },
+    "One more side has no room for today's panels (%@, %@ cm free at the edges). Smaller or older panels can still fit there.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En side mere har ikke plads til nutidens paneler (%@, %@ cm fri langs kanterne). Mindre eller ældre paneler kan stadig passe der."
+          }
+        }
+      }
+    },
+    "Registered in BBR": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Registreret i BBR"
+          }
+        }
+      }
+    },
+    "sent to the grid in a year": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "sendt ud på nettet på et år"
+          }
+        }
+      }
+    },
+    "Show where they are": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vis, hvor de sidder"
+          }
+        }
+      }
+    },
+    "Strøm+ sees that your home has solar panels in three ways: a solar plant registered in BBR, the national building register (what the owner or installer reported, which can be old); power sent to the grid on your meter (from Eloverblik); and the panels you place on the roof.\n\nSent to the grid: the meter counts power your panels make that you don't use at once. What you use straight from your panels never reaches the meter, so it isn't in your usage either. Earned: each kWh at the spot price of its quarter hour minus the buyer's fee from \"The fine print\", before tax.\n\nTell Strøm+ where your panels are, and the roof card only suggests new panels on the other sides. Everything below then shows what more panels or a battery would add next to yours, from the power you still buy.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Strøm+ kan se, at dit hjem har solceller, på tre måder: et solcelleanlæg registreret i BBR, Bygnings- og Boligregistret (det, ejeren eller installatøren har indberettet, som kan være gammelt); strøm sendt ud på nettet på din måler (fra Eloverblik); og de paneler, du placerer på taget.\n\nSendt ud på nettet: måleren tæller den strøm, dine solceller laver, som du ikke bruger med det samme. Det, du bruger direkte fra dine solceller, når aldrig måleren, så det er heller ikke med i dit forbrug. Tjent: hver kWh til spotprisen i sit kvarter minus køberens gebyr fra \"Det med småt\", før skat.\n\nFortæl Strøm+, hvor dine paneler sidder, så foreslår tagkortet kun nye paneler på de andre sider. Alt nedenfor viser så, hvad flere solceller eller et batteri ville give oveni dine, ud fra den strøm, du stadig køber."
+          }
+        }
+      }
+    },
+    "There are no panels on this house": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der er ingen solceller på dette hus"
+          }
+        }
+      }
+    },
+    "Trees and chimneys aren't checked here: an installer measures before giving a price.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Træer og skorstene tjekkes ikke her: en installatør måler op, før du får en pris."
+          }
+        }
+      }
+    },
+    "Your meter data shows no power sent to the grid. Some homes with panels are settled in a way DataHub doesn't show here.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dine målerdata viser ingen strøm sendt ud på nettet. Nogle hjem med solceller afregnes på en måde, som DataHub ikke viser her."
+          }
+        }
+      }
+    },
+    "Your solar panels": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dine solceller"
+          }
+        }
+      }
+    },
+    "%@ more panels, %@, facing %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ paneler mere, %@, vendt mod %@"
           }
         }
       }

@@ -75,17 +75,28 @@ actor Eloverblik {
         return points
     }
 
-    /// kWh per slot. Hourly readings are spread evenly over their four quarters.
+    /// kWh per slot: what you bought (consumption) and what went to the grid (production series on the same meter).
+    struct Series {
+        var bought: [Slot: Double] = [:]
+        var sold: [Slot: Double] = [:]
+    }
+
+    /// kWh you bought per slot. Hourly readings are spread evenly over their four quarters.
     func usage(meter: String, from: Date, to: Date) async throws -> [Slot: Double] {
+        try await series(meter: meter, from: from, to: to).bought
+    }
+
+    /// Both directions. On a consumption meter, a production series (A01) is power from your own panels sent to the
+    /// grid; on a "supply to grid" point every series is.
+    func series(meter: String, from: Date, to: Date, allSold: Bool = false) async throws -> Series {
         let path = "meterdata/gettimeseries/\(Self.day.string(from: from))/\(Self.day.string(from: to))/Actual"
         let json = try await call(path, body: Self.body(meter))
-        var out: [Slot: Double] = [:]
+        var out = Series()
         for result in json["result"] as? [[String: Any]] ?? [] {
             try Self.check(result)
             guard let doc = result["MyEnergyData_MarketDocument"] as? [String: Any] else { continue }
             for series in doc["TimeSeries"] as? [[String: Any]] ?? [] {
-                // A01 is production (solar); this app is about what you buy.
-                if (series["businessType"] as? String) == "A01" { continue }
+                let sold = allSold || (series["businessType"] as? String) == "A01"
                 for period in series["Period"] as? [[String: Any]] ?? [] {
                     let step: Int
                     switch period["resolution"] as? String {
@@ -102,12 +113,30 @@ actor Eloverblik {
                         // A02 means "not available".
                         if (point["out_Quantity.quality"] as? String) == "A02" { continue }
                         let slot = first + (pos - 1) * step
-                        for s in slot..<(slot + step) { out[s] = qty / Double(step) }
+                        for s in slot..<(slot + step) {
+                            if sold { out.sold[s, default: 0] += qty / Double(step) } else { out.bought[s] = qty / Double(step) }
+                        }
                     }
                 }
             }
         }
         return out
+    }
+
+    /// Types of metering point that count power sent to the grid: D06 "leveret til net", D04 surplus production (group 6).
+    static let toGrid: Set<String> = ["D06", "D04"]
+
+    /// The point under your meter that counts power your panels send to the grid, if DataHub has one.
+    func gridPoint(of meter: String) async throws -> String? {
+        let json = try await call("meteringpoints/meteringpoints?includeAll=true", body: nil)
+        for r in json["result"] as? [[String: Any]] ?? [] {
+            if (r["meteringPointId"] as? String) == meter,
+               let kid = (r["childMeteringPoints"] as? [[String: Any]] ?? []).first(where: { Self.toGrid.contains($0["typeOfMP"] as? String ?? "") }),
+               let id = kid["meteringPointId"] as? String { return id }
+            if (r["parentMeteringPointId"] as? String) == meter, Self.toGrid.contains(r["typeOfMP"] as? String ?? ""),
+               let id = r["meteringPointId"] as? String { return id }
+        }
+        return nil
     }
 
     func charges(meter: String) async throws -> Charges {
