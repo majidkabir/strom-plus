@@ -30,7 +30,7 @@ jobs:
       - name: Zones
         run: |
           for z in stromplus.dk xn--strmplus-74a.dk; do
-            s=$(curl -s -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "https://api.cloudflare.com/client/v4/zones?name=$z" | jq -r '.result[0].status // ("not readable: " + ((.errors // []) | map(.message) | join("; "))))')
+            s=$(curl -s -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "https://api.cloudflare.com/client/v4/zones?name=$z" | jq -r '.result[0].status // ("not readable: " + ((.errors // []) | map(.message) | join("; ")))')
             echo "::notice title=Zone $z::$s"
           done
       - name: Deploy
