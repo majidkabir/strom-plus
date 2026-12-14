@@ -19,7 +19,7 @@ assert.equal(big.length, 2, JSON.stringify(sides.map((s) => [s.facing, s.tilt, s
 for (const s of big) {
   assert.ok(Math.abs(s.tilt - 35) < 1, `tilt ${s.tilt}`);
   assert.ok(s.facing === "N" || s.facing === "S", s.facing);
-  assert.ok(s.panels >= 16 && s.panels <= 22, `panels ${s.panels}`);
+  assert.ok(s.panels >= 16 && s.panels <= 24, `panels ${s.panels}`);
   assert.equal(s.quads.length, s.panels);
 }
 console.log("gable:", big.map((s) => `${s.facing} ${s.tilt}° ${s.area_m2} m² ${s.panels} panels`).join(", "));

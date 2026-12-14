@@ -72,6 +72,9 @@ jobs:
                 else console.log(r.status, h.address, (await r.text()).slice(0, 120));
               }
               console.log(`::notice title=Roof live::${JSON.stringify(c)}; big sides ${sides}, panels ${panels} (research Python: 236 sides, 2220 panels)`);
+              // A known house: Kålagervej 24 (BBR lists a 5 kW solar plant from 2012).
+              const k = await (await fetch("https://api.stromplus.dk/v1/roof?lat=55.638921&lon=12.596145")).json();
+              console.log(`::notice title=Roof Kålagervej 24::v${k.version} ${k.sides.map((s) => s.facing + " " + s.panels).join(", ")}; solar ${JSON.stringify(k.solar || null)}; edge ${k.panel.edge_m} m`);
             })();'
 
   site:

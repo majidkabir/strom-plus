@@ -1,0 +1,5 @@
+# lat lon name   (the roof lab fetches the raw data for these)
+55.638921 12.596145 kaalagervej24
+55.707683 11.704617 holbaek-parts
+55.467457 12.170088 koege-parts
+55.746017 12.544838 gentofte-villa

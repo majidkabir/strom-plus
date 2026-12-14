@@ -6,17 +6,19 @@
 //
 //   GET /v1/dsm?bbox=minx,miny,maxx,maxy    surface heights, GeoTIFF float32, 0.4 m cells
 //   GET /v1/ortho?bbox=minx,miny,maxx,maxy  aerial photo (spring), JPEG, 0.1 m pixels
-//   GET /v1/roof?lat=..&lon=..             the building at that point: roof sides, tilt, room for panels (JSON)
+//   GET /v1/roof?lat=..&lon=..             the building at that point: roof sides, tilt, room for panels, and any
+//                                          solar plant BBR has registered on it (JSON)
 //   GET /health
 //
 // bbox is in EPSG:25832 (ETRS89 / UTM 32N) metres, at most MAX_SIDE m on each side, inside Denmark.
 // It is snapped outwards to the cell grid; the snapped box is returned in the X-Bbox header.
 
-import { analyse, pickHouse, area, toUtm, readTiff, RES, PANEL, PANEL_W } from "./roof.js";
+import { analyse, pickHouse, area, toUtm, readTiff, readPngLuminance, RES, PANEL, PANEL_W, OPTS } from "./roof.js";
 
 const GDK = "https://wfs.datafordeler.dk/GEODKV/GEODKV_WFS/1.0.0/WFS";
 const WCS = "https://wcs.datafordeler.dk/DHMNedboer/dhm_wcs/1.0.0/WCS";
 const WMS = "https://wms.datafordeler.dk/GeoDanmarkOrto/orto_foraar/1.0.0/WMS";
+const BBR = "https://graphql.datafordeler.dk/BBR/v2";
 const MAX_SIDE = 120; // metres: a house with its garden
 const DK = { minx: 400000, miny: 6030000, maxx: 900000, maxy: 6420000 }; // Denmark incl. Bornholm, EPSG:25832
 const CACHE_SECONDS = 30 * 24 * 3600;
@@ -145,17 +147,30 @@ async function roof(url, request, env, ctx) {
     return keep(json(422, { error: "too_big", message: "This building is too big to check here." }), 24 * 3600);
 
   const w = Math.round((d[2] - d[0]) / RES), h = Math.round((d[3] - d[1]) / RES);
-  let grid;
-  try {
-    const res = await fetch(KINDS.dsm.upstream(d, w, h, env.DATAFORDELER_APIKEY));
-    const bytes = new Uint8Array(await res.arrayBuffer());
-    if (!res.ok || !KINDS.dsm.ok(bytes)) throw new Error(`dsm ${res.status}`);
-    grid = readTiff(bytes);
-  } catch (e) {
-    console.log(`roof dsm: ${e.message}`);
+  const key = env.DATAFORDELER_APIKEY;
+  // Heights, the photo for skylights (as PNG over the same box) and BBR's solar plants, side by side.
+  const [heights, light, plants] = await Promise.all([
+    (async () => {
+      const res = await fetch(KINDS.dsm.upstream(d, w, h, key));
+      const bytes = new Uint8Array(await res.arrayBuffer());
+      if (!res.ok || !KINDS.dsm.ok(bytes)) throw new Error(`dsm ${res.status}`);
+      return readTiff(bytes);
+    })().catch((e) => e),
+    (async () => {
+      const url = `${WMS}?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=orto_foraar&STYLES=&SRS=EPSG:25832` +
+        `&BBOX=${d.join(",")}&WIDTH=${w * 2}&HEIGHT=${h * 2}&FORMAT=image/png&apikey=${encodeURIComponent(key)}`;
+      const res = await fetch(url);
+      if (!res.ok) return null;
+      return readPngLuminance(new Uint8Array(await res.arrayBuffer()), w, h);
+    })().catch(() => null),
+    bbrSolar(parts.map((p) => p.bbr).filter(Boolean), key).catch((e) => { console.log(`roof bbr: ${e.message}`); return null; }),
+  ]);
+  if (heights instanceof Error) {
+    console.log(`roof dsm: ${heights.message}`);
     return json(502, { error: "heights_unavailable", message: "The height data didn't answer. Try again in a moment." });
   }
-  const sides = analyse(parts, grid.z, grid.w, grid.h, d[0], d[3]);
+  const grid = heights;
+  const sides = analyse(parts, grid.z, grid.w, grid.h, d[0], d[3], null, light);
 
   // Everything drawn on the photo is given as fractions of it (0..1 from the top left).
   const p = box(6);
@@ -172,17 +187,19 @@ async function roof(url, request, env, ctx) {
       area_m2: Math.round(parts.reduce((a, p) => a + area(p), 0) * 10) / 10,
     },
     photo: { bbox: photo, path: `/v1/ortho?bbox=${photo.join(",")}`, width_m: Math.round((photo[2] - photo[0]) * 10) / 10 },
-    panel: { width_m: PANEL[0], height_m: PANEL[1], watt: PANEL_W },
+    panel: { width_m: PANEL[0], height_m: PANEL[1], watt: PANEL_W, edge_m: OPTS.margin },
+    ...(plants ? { solar: plants } : {}),
     sides: sides.map((s) => ({
       facing: s.facing, azimuth: s.azimuth, tilt: s.tilt, area_m2: s.area_m2, panels: s.panels,
       quads: s.quads.map((q) => q.map(norm)),
     })),
-    sources: "Outline, heights and photo: GeoDanmark, Danmarks Højdemodel and GeoDanmark Ortofoto, Klimadatastyrelsen.",
+    sources: "Outline, heights and photo: GeoDanmark, Danmarks Højdemodel and GeoDanmark Ortofoto, Klimadatastyrelsen." +
+      (plants ? " Solar plant: BBR (Bygnings- og Boligregistret)." : ""),
   };
   return keep(json(200, body), CACHE_SECONDS);
 }
 
-const ROOF_VERSION = 3;
+const ROOF_VERSION = 4;
 
 // GeoDanmark building outlines (drawn at the roof's edge) within 40 m of a point, in EPSG:25832 metres.
 async function gdkBuildings(x, y, key) {
@@ -200,10 +217,45 @@ async function gdkBuildings(x, y, key) {
     for (const rings of polys) {
       const pts = (rings[0] || []).map((c) => [c[0], c[1]]);
       if (pts.length > 1 && pts[0][0] === pts.at(-1)[0] && pts[0][1] === pts.at(-1)[1]) pts.pop();
+      // BBR's id of the building, to find what BBR has registered on it.
+      if (f.properties && f.properties.BBRUUID) pts.bbr = String(f.properties.BBRUUID).toLowerCase();
       if (pts.length >= 3) out.push(pts);
     }
   }
   return out;
+}
+
+// Solar plants BBR has registered on these buildings ("tekniske anlæg" classified 1230, solcelleanlæg): power in kW,
+// the year it was set up and its area when given. Null when there are none.
+const SOLAR_PV = "1230";
+async function bbrSolar(ids, key) {
+  if (!ids.length) return null;
+  const at = new Date().toISOString();
+  const lists = await Promise.all([...new Set(ids)].map(async (id) => {
+    if (!/^[0-9a-f-]{36}$/.test(id)) return [];
+    const query = `{ BBR_TekniskAnlaeg(first: 50, virkningstid: "${at}", where: { bygning: { eq: "${id}" } }) ` +
+      `{ nodes { id_lokalId tek020Klassifikation tek024Etableringsaar tek037Areal tek039Effekt tek110Driftstatus } } }`;
+    const res = await fetch(`${BBR}?apiKey=${encodeURIComponent(key)}`, {
+      method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ query }),
+    });
+    if (!res.ok) throw new Error(`bbr ${res.status}`);
+    const data = await res.json();
+    return data?.data?.BBR_TekniskAnlaeg?.nodes || [];
+  }));
+  return solarFrom(lists.flat());
+}
+
+// One entry per plant (BBR returns a row per registration), in use, solar cells only.
+export function solarFrom(rows) {
+  const seen = new Map();
+  for (const r of rows) {
+    if (r && r.tek020Klassifikation === SOLAR_PV && r.id_lokalId && !seen.has(r.id_lokalId)) seen.set(r.id_lokalId, r);
+  }
+  const plants = [...seen.values()].filter((r) => r.tek110Driftstatus == null || String(r.tek110Driftstatus) === "1");
+  if (!plants.length) return null;
+  const sum = (k) => plants.some((p) => Number(p[k]) > 0) ? plants.reduce((a, p) => a + (Number(p[k]) > 0 ? Number(p[k]) : 0), 0) : null;
+  const years = plants.map((p) => Number(p.tek024Etableringsaar)).filter((y) => y > 1980);
+  return { plants: plants.length, kw: sum("tek039Effekt"), area_m2: sum("tek037Areal"), year: years.length ? Math.min(...years) : null };
 }
 
 // Returns [minx, miny, maxx, maxy] snapped outwards to the cell grid, or an error text.
