@@ -12,7 +12,7 @@
 // bbox is in EPSG:25832 (ETRS89 / UTM 32N) metres, at most MAX_SIDE m on each side, inside Denmark.
 // It is snapped outwards to the cell grid; the snapped box is returned in the X-Bbox header.
 
-import { analyse, pickBuilding, toUtm, readTiff, RES, PANEL, PANEL_W } from "./roof.js";
+import { analyse, pickHouse, area, toUtm, readTiff, RES, PANEL, PANEL_W } from "./roof.js";
 
 const GDK = "https://wfs.datafordeler.dk/GEODKV/GEODKV_WFS/1.0.0/WFS";
 const WCS = "https://wcs.datafordeler.dk/DHMNedboer/dhm_wcs/1.0.0/WCS";
@@ -130,10 +130,10 @@ async function roof(url, request, env, ctx) {
     console.log(`roof outline: ${e.message}`);
     return json(502, { error: "map_unavailable", message: "The building map didn't answer. Try again in a moment." });
   }
-  const poly = pickBuilding(buildings, x, y);
-  if (!poly) return keep(json(404, { error: "no_building", message: "No building found at this spot." }), 24 * 3600);
+  const parts = pickHouse(buildings, x, y);
+  if (!parts) return keep(json(404, { error: "no_building", message: "No building found at this spot." }), 24 * 3600);
 
-  const xs = poly.map((p) => p[0]), ys = poly.map((p) => p[1]);
+  const xs = parts.flat().map((p) => p[0]), ys = parts.flat().map((p) => p[1]);
   const box = (pad) => [
     Number((Math.floor((Math.min(...xs) - pad) / RES) * RES).toFixed(1)),
     Number((Math.floor((Math.min(...ys) - pad) / RES) * RES).toFixed(1)),
@@ -155,7 +155,7 @@ async function roof(url, request, env, ctx) {
     console.log(`roof dsm: ${e.message}`);
     return json(502, { error: "heights_unavailable", message: "The height data didn't answer. Try again in a moment." });
   }
-  const sides = analyse(poly, grid.z, grid.w, grid.h, d[0], d[3]);
+  const sides = analyse(parts, grid.z, grid.w, grid.h, d[0], d[3]);
 
   // Everything drawn on the photo is given as fractions of it (0..1 from the top left).
   const p = box(6);
@@ -166,7 +166,11 @@ async function roof(url, request, env, ctx) {
   ];
   const body = {
     version: ROOF_VERSION,
-    building: { outline: poly.map(norm), area_m2: Math.round(area(poly) * 10) / 10 },
+    building: {
+      outline: parts[0].map(norm),
+      outlines: parts.map((p) => p.map(norm)),
+      area_m2: Math.round(parts.reduce((a, p) => a + area(p), 0) * 10) / 10,
+    },
     photo: { bbox: photo, path: `/v1/ortho?bbox=${photo.join(",")}`, width_m: Math.round((photo[2] - photo[0]) * 10) / 10 },
     panel: { width_m: PANEL[0], height_m: PANEL[1], watt: PANEL_W },
     sides: sides.map((s) => ({
@@ -178,7 +182,7 @@ async function roof(url, request, env, ctx) {
   return keep(json(200, body), CACHE_SECONDS);
 }
 
-const ROOF_VERSION = 2;
+const ROOF_VERSION = 3;
 
 // GeoDanmark building outlines (drawn at the roof's edge) within 40 m of a point, in EPSG:25832 metres.
 async function gdkBuildings(x, y, key) {
@@ -200,15 +204,6 @@ async function gdkBuildings(x, y, key) {
     }
   }
   return out;
-}
-
-function area(poly) {
-  let s = 0;
-  for (let k = 0; k < poly.length; k++) {
-    const [x1, y1] = poly[k], [x2, y2] = poly[(k + 1) % poly.length];
-    s += x1 * y2 - x2 * y1;
-  }
-  return Math.abs(s) / 2;
 }
 
 // Returns [minx, miny, maxx, maxy] snapped outwards to the cell grid, or an error text.

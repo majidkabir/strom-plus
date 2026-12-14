@@ -1,1 +1,3 @@
-Easier to read: stronger contrast for grey and coloured text, text that grows with your text size setting (up to the largest accessibility sizes), and bigger buttons.
+New: measure your roof. On the solar page Strøm+ finds your roof in Denmark's laser scan, shows which way each side faces and how steep it is, draws the panels that fit on the aerial photo, rates each side by a year of sun at your home, and suggests how many panels to put where. One tap fills it in.
+
+Also easier to read: stronger contrast, text that grows with your text size, and bigger buttons.

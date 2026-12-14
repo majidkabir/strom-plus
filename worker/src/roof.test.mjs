@@ -47,3 +47,18 @@ assert.ok(Math.abs(la - 55.6637) < 1e-7 && Math.abs(lo - 12.5157) < 1e-7);
 assert.equal(pickBuilding([poly], x0 + 5, y0 + 5), poly);
 assert.equal(pickBuilding([poly], x0 + 100, y0 + 100), null);
 console.log("roof ok");
+
+// A house in parts: a small flat extension on a big main part joins it; a terraced neighbour (big) stays apart.
+{
+  const { pickHouse } = await import("./roof.js");
+  const sq = (x, y, w, h) => [[x, y], [x + w, y], [x + w, y + h], [x, y + h]];
+  const mainPart = sq(0, 0, 14, 12), ext = sq(14, 2, 6, 6), neighbour = sq(-12, 0, 12, 12), shed = sq(30, 30, 3, 3);
+  const all = [neighbour, ext, mainPart, shed];
+  const onExt = pickHouse(all, 17, 5);
+  assert.equal(onExt[0], mainPart);
+  assert.ok(onExt.includes(ext) && !onExt.includes(neighbour) && !onExt.includes(shed));
+  const onMain = pickHouse(all, 5, 5);
+  assert.deepEqual(onMain, [mainPart, ext]);
+  assert.deepEqual(pickHouse(all, -5, 5), [neighbour]);
+  console.log("house parts ok");
+}

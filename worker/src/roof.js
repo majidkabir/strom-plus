@@ -300,17 +300,21 @@ function toGround(rect, frame) {
  * poly: the building's outline in EPSG:25832 metres. z/w/h: the DSM over [minx, maxy] (row 0 = north).
  * Returns the sides, biggest first, with panel corners in ground metres.
  */
-export function analyse(poly, z, w, h, minx, maxy) {
+export function analyse(outline, z, w, h, minx, maxy) {
+  // One outline, or the parts of one house (the main part first).
+  const parts = Array.isArray(outline[0][0]) ? outline : [outline];
+  const poly = parts[0];
   const n = w * h;
   const X = new Float64Array(n), Y = new Float64Array(n);
   const inside = new Uint8Array(n);
   for (let i = 0; i < h; i++) {
     const y = maxy - (i + 0.5) * RES;
     for (let j = 0; j < w; j++) { X[i * w + j] = minx + (j + 0.5) * RES; Y[i * w + j] = y; }
-    // Cells whose centre is inside (even-odd, same rule as inPolygon): crossings of this row with the outline.
+    // Cells whose centre is inside (even-odd, same rule as inPolygon): crossings of this row with each outline.
+    for (const part of parts) {
     const xs = [];
-    for (let a = 0, b = poly.length - 1; a < poly.length; b = a++) {
-      const [xa, ya] = poly[a], [xb, yb] = poly[b];
+    for (let a = 0, b = part.length - 1; a < part.length; b = a++) {
+      const [xa, ya] = part[a], [xb, yb] = part[b];
       if (ya > y !== yb > y) xs.push(((xb - xa) * (y - ya)) / (yb - ya) + xa);
     }
     xs.sort((p, q) => p - q);
@@ -319,6 +323,7 @@ export function analyse(poly, z, w, h, minx, maxy) {
       const j0 = Math.max(0, Math.floor((xs[k] - minx) / RES - 0.5) + 1);
       const j1 = Math.min(w - 1, Math.ceil((xs[k + 1] - minx) / RES - 0.5) - 1);
       for (let j = j0; j <= j1; j++) inside[i * w + j] = 1;
+    }
     }
   }
   const inner = erode(inside, w, h, 1);
@@ -497,6 +502,24 @@ export function analyse(poly, z, w, h, minx, maxy) {
   return sides;
 }
 
+/** Parts under this many m² (an annex, a porch, a flat-roofed extension) count as part of a house they touch. */
+const SMALL_PART = 60;
+
+export function area(poly) {
+  let s = 0;
+  for (let k = 0; k < poly.length; k++) {
+    const [x1, y1] = poly[k], [x2, y2] = poly[(k + 1) % poly.length];
+    s += x1 * y2 - x2 * y1;
+  }
+  return Math.abs(s) / 2;
+}
+
+function touches(a, b, gap = 0.5) {
+  for (const p of a) for (let k = 0; k < b.length; k++) if (segDist(p[0], p[1], b[k], b[(k + 1) % b.length]) <= gap) return true;
+  for (const p of b) for (let k = 0; k < a.length; k++) if (segDist(p[0], p[1], a[k], a[(k + 1) % a.length]) <= gap) return true;
+  return false;
+}
+
 /** The building to use: the one around the point, else the nearest within 25 m. Outlines in UTM metres. */
 export function pickBuilding(buildings, x, y) {
   let best = null, bestD = Infinity;
@@ -509,6 +532,30 @@ export function pickBuilding(buildings, x, y) {
     }
   }
   return bestD <= 25 ? best : null;
+}
+
+/**
+ * The house at a point, as the parts GeoDanmark draws it in: the building there, the big part it is attached to when
+ * it is itself only a small part, and the small parts touching it. Two big parts are never joined, so terraced
+ * neighbours stay apart. Main part first.
+ */
+export function pickHouse(buildings, x, y) {
+  let main = pickBuilding(buildings, x, y);
+  if (!main) return null;
+  const big = (b) => area(b) >= SMALL_PART;
+  if (!big(main)) {
+    const host = buildings.filter((b) => b !== main && big(b) && touches(main, b)).sort((a, b) => area(b) - area(a))[0];
+    if (host) main = host;
+  }
+  const parts = [main];
+  for (let grew = true; grew; ) {
+    grew = false;
+    for (const b of buildings) {
+      if (parts.includes(b) || big(b)) continue;
+      if (parts.some((p) => touches(p, b))) { parts.push(b); grew = true; }
+    }
+  }
+  return parts;
 }
 
 function segDist(x, y, [ax, ay], [bx, by]) {

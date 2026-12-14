@@ -7,6 +7,7 @@
     "5-insights",
     "6-battery",
     "7-solar",
+    "12-roof",
     "8-solar-directions"
   ],
   "en-GB": {
@@ -50,6 +51,10 @@
     "11-smarthome": [
       "Works with Home Assistant and evcc",
       "Starts machines and the car in the cheap hour"
+    ],
+    "12-roof": [
+      "Measure your roof",
+      "Every side, its tilt and the panels that fit"
     ]
   },
   "da": {
@@ -93,6 +98,10 @@
     "11-smarthome": [
       "Virker med Home Assistant og evcc",
       "Starter maskiner og elbil i den billige time"
+    ],
+    "12-roof": [
+      "Mål dit tag",
+      "Hver side, hældningen og de paneler, der kan ligge"
     ]
   }
 }

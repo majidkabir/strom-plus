@@ -11,10 +11,12 @@ final class AccessibilityAuditTests: XCTestCase {
     func testInsights() { audit("insights") }
     func testBattery() { audit("battery") }
     func testSolar() { audit("solar") }
+    func testRoof() { audit("solar", section: "roof") }
     func testSettings() { audit("settings") }
     func testSmartHome() { audit("smarthome") }
 
-    private func audit(_ screen: String) {
+    private func audit(_ screen: String, section: String? = nil) {
+        let name = section ?? screen
         var report: [String] = []
         let all: [(String, XCUIAccessibilityAuditType)] = [
             ("contrast", .contrast), ("dynamicType", .dynamicType), ("elementDetection", .elementDetection),
@@ -30,27 +32,27 @@ final class AccessibilityAuditTests: XCTestCase {
         for (look, appearance, extra, types) in passes {
             XCUIDevice.shared.appearance = appearance
             let app = XCUIApplication()
-            app.launchArguments = ["-demo", "YES", "-screen", screen] + extra
+            app.launchArguments = ["-demo", "YES", "-screen", screen] + (section.map { ["-section", $0] } ?? []) + extra
             app.launch()
-            sleep(4)
-            for (name, type) in types {
+            sleep(section == nil ? 4 : 9)
+            for (kind, type) in types {
                 var count = 0
                 do {
                     try app.performAccessibilityAudit(for: type) { issue in
                         count += 1
                         let el = issue.element.map { "\($0.elementType.rawValue) '\($0.label.prefix(40))'" } ?? "-"
-                        report.append("ISSUE \(look) \(screen) \(name): \(issue.compactDescription) | \(el)")
+                        report.append("ISSUE \(look) \(name) \(kind): \(issue.compactDescription) | \(el)")
                         return true
                     }
                 } catch {
-                    report.append("ERROR \(look) \(screen) \(name): \(error)")
+                    report.append("ERROR \(look) \(name) \(kind): \(error)")
                 }
-                report.append("COUNT \(look) \(screen) \(name) \(count)")
+                report.append("COUNT \(look) \(name) \(kind) \(count)")
             }
-            try? app.screenshot().pngRepresentation.write(to: URL(fileURLWithPath: "/tmp/uitest-audit-\(look)-\(screen).png"))
+            try? app.screenshot().pngRepresentation.write(to: URL(fileURLWithPath: "/tmp/uitest-audit-\(look)-\(name).png"))
             app.terminate()
         }
         XCUIDevice.shared.appearance = .light
-        try? report.joined(separator: "\n").write(toFile: "/tmp/uitest-audit-\(screen).txt", atomically: true, encoding: .utf8)
+        try? report.joined(separator: "\n").write(toFile: "/tmp/uitest-audit-\(name).txt", atomically: true, encoding: .utf8)
     }
 }
