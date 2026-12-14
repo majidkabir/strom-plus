@@ -9,15 +9,15 @@ async function gql(query) {
   return [r.status, await r.text()];
 }
 let fields = ["id_lokalId", "status", "bygning", "grund", "husnummer", "tek020Klassifikation", "tek021FabrikatType", "tek024Etableringsaar",
-  "tek025TilOmbygAar", "tek026Placering", "tek032Stoerrelse", "tek033Type", "tek104FabrikatSolcelleanlaegSolvarme", "tek109Koordinat",
-  "tek110Driftstatus", "tek500Notatlinjer", "tek027Placering", "tek102FabrikatVindmoelle", "tek066Ejerforhold"];
+  "tek025TilOmbygAar", "tek026Placering", "tek032Stoerrelse", "tek033Type", "tek104FabrikatSolcelleanlaegSolvarme", 
+  "tek110Driftstatus", "tek500Notatlinjer", "tek027Placering", "tek102FabrikatVindmoelle", "tek066Ejerforhold", "tek034IndvendigBeklaedning", "tek067Fabrikationsnummer", "tek068Materiale", "tek007Anlaegsnummer"];
 const now = new Date().toISOString();
 const ids = { kaalagervej24: "b16ddf17-f28f-474b-ace7-cffc06c019ec" };
 for (const [name, id] of Object.entries(ids)) {
   for (const where of [`bygning: { eq: "${id}" }`, `bygning: { eq: "${id.toUpperCase()}" }`]) {
     for (let i = 0; i < 25; i++) {
       const [s, t] = await gql(`{ BBR_TekniskAnlaeg(first: 20, virkningstid: "${now}", registreringstid: "${now}", where: { ${where} }) { nodes { ${fields.join(" ")} } } }`);
-      const bad = [...t.matchAll(/field `(\w+)` does not exist|`(\w+)`[^"]*does not exist|argument `(\w+)` does not exist/gi)].map((m) => m[1] || m[2] || m[3]);
+      const bad = [...t.matchAll(/field `(\w+)` does not exist|`(\w+)`[^"]*does not exist|argument `(\w+)` does not exist|Field \\"(\w+)\\" of type/gi)].map((m) => m[1] || m[2] || m[3] || m[4]);
       if (s === 200 && !t.includes("\"errors\"")) { say(name, where, s, t.slice(0, 3000)); break; }
       if (!bad.length) { say(name, where, "ERR", s, t.slice(0, 1500)); break; }
       say("drop", bad.join(","));
