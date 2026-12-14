@@ -1,0 +1,13 @@
+# Strøm+ website (stromplus.dk): static files in public/. Deployed by .github/workflows/worker.yml.
+name = "strom-plus-site"
+compatibility_date = "2026-12-01"
+workers_dev = false
+routes = [
+  { pattern = "stromplus.dk", custom_domain = true },
+  { pattern = "www.stromplus.dk", custom_domain = true },
+]
+
+[assets]
+directory = "./public"
+html_handling = "drop-trailing-slash"
+not_found_handling = "404-page"

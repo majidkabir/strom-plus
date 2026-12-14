@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Strøm+</title>
+<body style="font:17px -apple-system,system-ui,sans-serif;max-width:32rem;margin:3rem auto;padding:0 1rem">
+<p>Returning to Strøm+…</p>
+<p><a id="back" href="stromplus://tesla/callback">Open Strøm+</a></p>
+<script>
+  // Hands Tesla's sign-in result (code and state) back to the app. Nothing is stored or sent anywhere else.
+  var u = "stromplus://tesla/callback" + location.search;
+  document.getElementById("back").href = u;
+  location.replace(u);
+</script>
+</body>
+</html>
