@@ -14,7 +14,7 @@
 
 import { analyse, pickBuilding, toUtm, readTiff, RES, PANEL, PANEL_W } from "./roof.js";
 
-const OVERPASS = ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter"];
+const GDK = "https://wfs.datafordeler.dk/GEODKV/GEODKV_WFS/1.0.0/WFS";
 const WCS = "https://wcs.datafordeler.dk/DHMNedboer/dhm_wcs/1.0.0/WCS";
 const WMS = "https://wms.datafordeler.dk/GeoDanmarkOrto/orto_foraar/1.0.0/WMS";
 const MAX_SIDE = 120; // metres: a house with its garden
@@ -99,7 +99,7 @@ export default {
   },
 };
 
-// The roof of the building at a point: footprint from OpenStreetMap, heights from Danmarks Højdemodel.
+// The roof of the building at a point: outline from GeoDanmark, heights from Danmarks Højdemodel.
 async function roof(url, request, env, ctx) {
   const lat = Number(url.searchParams.get("lat")), lon = Number(url.searchParams.get("lon"));
   if (!Number.isFinite(lat) || !Number.isFinite(lon) || lat < 54.4 || lat > 57.9 || lon < 7.8 || lon > 15.3)
@@ -122,13 +122,14 @@ async function roof(url, request, env, ctx) {
   };
 
   // Buildings near the point.
+  const [x, y] = toUtm(lat, lon);
   let buildings;
   try {
-    buildings = await osmBuildings(lat, lon);
-  } catch {
+    buildings = await gdkBuildings(x, y, env.DATAFORDELER_APIKEY);
+  } catch (e) {
+    console.log(`roof outline: ${e.message}`);
     return json(502, { error: "map_unavailable", message: "The building map didn't answer. Try again in a moment." });
   }
-  const [x, y] = toUtm(lat, lon);
   const poly = pickBuilding(buildings, x, y);
   if (!poly) return keep(json(404, { error: "no_building", message: "No building found at this spot." }), 24 * 3600);
 
@@ -172,37 +173,33 @@ async function roof(url, request, env, ctx) {
       facing: s.facing, azimuth: s.azimuth, tilt: s.tilt, area_m2: s.area_m2, panels: s.panels,
       quads: s.quads.map((q) => q.map(norm)),
     })),
-    sources: "Heights and photo: Danmarks Højdemodel and GeoDanmark Ortofoto, Klimadatastyrelsen. Outline: © OpenStreetMap contributors (ODbL).",
+    sources: "Outline, heights and photo: GeoDanmark, Danmarks Højdemodel and GeoDanmark Ortofoto, Klimadatastyrelsen.",
   };
   return keep(json(200, body), CACHE_SECONDS);
 }
 
-const ROOF_VERSION = 1;
+const ROOF_VERSION = 2;
 
-async function osmBuildings(lat, lon) {
-  const q = `[out:json][timeout:10];way["building"](around:40,${lat},${lon});out geom;`;
-  let last;
-  for (const url of OVERPASS) {
-    try {
-      const res = await fetch(url, {
-        method: "POST",
-        body: "data=" + encodeURIComponent(q),
-        headers: { "Content-Type": "application/x-www-form-urlencoded", "User-Agent": "Strom+ (https://stromplus.dk)" },
-      });
-      if (!res.ok) throw new Error(`overpass ${res.status}`);
-      const data = await res.json();
-      return (data.elements || [])
-        .filter((e) => e.type === "way" && Array.isArray(e.geometry))
-        .map((e) => {
-          const pts = e.geometry.map((g) => toUtm(g.lat, g.lon));
-          if (pts.length > 1 && pts[0][0] === pts.at(-1)[0] && pts[0][1] === pts.at(-1)[1]) pts.pop();
-          return pts;
-        });
-    } catch (e) {
-      last = e;
+// GeoDanmark building outlines (drawn at the roof's edge) within 40 m of a point, in EPSG:25832 metres.
+async function gdkBuildings(x, y, key) {
+  const bbox = [x - 40, y - 40, x + 40, y + 40].map((v) => v.toFixed(1)).join(",");
+  const url = `${GDK}?service=WFS&version=2.0.0&request=GetFeature&typeNames=bygning_current&srsName=EPSG:25832` +
+    `&bbox=${bbox},EPSG:25832&count=200&outputFormat=application/json&apikey=${encodeURIComponent(key)}`;
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`gdk ${res.status}`);
+  const data = await res.json();
+  const out = [];
+  for (const f of data.features || []) {
+    const g = f.geometry;
+    if (!g) continue;
+    const polys = g.type === "Polygon" ? [g.coordinates] : g.type === "MultiPolygon" ? g.coordinates : [];
+    for (const rings of polys) {
+      const pts = (rings[0] || []).map((c) => [c[0], c[1]]);
+      if (pts.length > 1 && pts[0][0] === pts.at(-1)[0] && pts[0][1] === pts.at(-1)[1]) pts.pop();
+      if (pts.length >= 3) out.push(pts);
     }
   }
-  throw last;
+  return out;
 }
 
 function area(poly) {
