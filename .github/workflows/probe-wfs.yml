@@ -1,0 +1,31 @@
+name: Probe WFS
+on:
+  push:
+    branches: ["probe/wfs"]
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Probe
+        env:
+          K: ${{ secrets.DATAFORDELER_APIKEY }}
+        run: |
+          W="https://wfs.datafordeler.dk/GEODKV/GEODKV_WFS/1.0.0/WFS"
+          for c in "669929.0 6176860.8" "700385.0 6151380.3"; do
+            set -- $c
+            B="$(echo "$1-20" | bc),$(echo "$2-20" | bc),$(echo "$1+20" | bc),$(echo "$2+20" | bc)"
+            curl -s "$W?service=WFS&version=2.0.0&request=GetFeature&typeNames=bygning_current&srsName=EPSG:25832&bbox=$B,EPSG:25832&count=50&outputFormat=application/json&apikey=$K" > /tmp/f.json
+            python3 - "$1" "$2" <<'PY'
+          import json, sys
+          x, y = float(sys.argv[1]), float(sys.argv[2])
+          d = json.load(open('/tmp/f.json'))
+          def area(r):
+              return abs(sum(r[i][0]*r[(i+1)%len(r)][1]-r[(i+1)%len(r)][0]*r[i][1] for i in range(len(r))))/2
+          for f in d['features']:
+              g = f['geometry']; r = g['coordinates'][0] if g['type'] == 'Polygon' else g['coordinates'][0][0]
+              p = f['properties']
+              keep = {k: v for k, v in p.items() if v not in (None, '') and k not in ('feltliste', 'id_namespace', 'registreringsspecifikation', 'dataansvar')}
+              cx = sum(c[0] for c in r)/len(r); cy = sum(c[1] for c in r)/len(r)
+              print(f"::notice title={x:.0f}::area {area(r):.0f} m2 dist {((cx-x)**2+(cy-y)**2)**.5:.0f} m {json.dumps(keep, ensure_ascii=False)[:600]}")
+          PY
+          done
