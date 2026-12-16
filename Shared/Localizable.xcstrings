@@ -8791,17 +8791,6 @@
         }
       }
     },
-    "Every Danish roof has been measured from the air with lasers (Danmarks Højdemodel, a height every 40 cm). Strøm+ finds your building on the map at your home's pin, fits flat planes to those heights and gets each side of the roof: which way it faces and how steep it is.\n\nPanels of 1.13 × 1.72 m (a common 430 W size) are then fitted on each side in one tidy block, keeping 40 cm free along every edge, as mounting makers ask because the wind pulls hardest there (30–50 cm). Skylights seen on the aerial photo are kept free too. On a flat roof panels stand on low frames, half facing east and half west at 10°.\n\nEach side is rated by a year of sun at your home: \"Good\" makes at least 80 % of the best way to face here (south, 35°), \"Fair\" 65–80 %, and below that it's not worth it.\n\nThe suggestion takes the best sides first and stops when the panels make about what you use in a year. Since 2024 surplus is sold at the spot price minus a fee, so panels beyond your own use pay back slowest. Sides with your own panels get no new ones.\n\nNot checked: shade from trees and neighbours, chimneys and the roof's condition. Only the house's location is sent, to Strøm+'s server at api.stromplus.dk.": {
-      "extractionState": "manual",
-      "localizations": {
-        "da": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Alle danske tage er målt fra luften med laser (Danmarks Højdemodel, en højde for hver 40 cm). Strøm+ finder din bygning på kortet ved dit hjems nål, lægger plane flader ind i højderne og får hver side af taget: hvilken vej den vender, og hvor stejl den er.\n\nDerefter lægges paneler på 1,13 × 1,72 m (en almindelig størrelse på 430 W) i én samlet blok på hver side, med 40 cm fri langs alle kanter, som producenterne af monteringssystemer kræver, fordi vinden trækker hårdest der (30–50 cm). Ovenlysvinduer, der kan ses på luftfotoet, holdes også fri. På et fladt tag står panelerne på lave stativer, halvdelen mod øst og halvdelen mod vest i 10°.\n\nHver side vurderes ud fra et års sol ved dit hjem: \"God\" giver mindst 80 % af den bedste retning her (syd, 35°), \"Nogenlunde\" 65–80 %, og derunder er det ikke det værd.\n\nForslaget tager de bedste sider først og stopper, når panelerne giver cirka det, du bruger på et år. Siden 2024 sælges overskud til spotprisen minus et gebyr, så paneler ud over dit eget forbrug er længst om at tjene sig hjem. Sider med dine egne solceller får ingen nye.\n\nIkke tjekket: skygge fra træer og naboer, skorstene og tagets stand. Kun husets placering sendes, til Strøm+'s server på api.stromplus.dk."
-          }
-        }
-      }
-    },
     "How many panels are on each side?": {
       "extractionState": "manual",
       "localizations": {
@@ -8923,17 +8912,6 @@
         }
       }
     },
-    "Strøm+ sees that your home has solar panels in three ways: a solar plant registered in BBR, the national building register (what the owner or installer reported, which can be old); power sent to the grid on your meter (from Eloverblik); and the panels you place on the roof.\n\nSent to the grid: the meter counts power your panels make that you don't use at once. What you use straight from your panels never reaches the meter, so it isn't in your usage either. Earned: each kWh at the spot price of its quarter hour minus the buyer's fee from \"The fine print\", before tax.\n\nTell Strøm+ where your panels are, and the roof card only suggests new panels on the other sides. Everything below then shows what more panels or a battery would add next to yours, from the power you still buy.": {
-      "extractionState": "manual",
-      "localizations": {
-        "da": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Strøm+ kan se, at dit hjem har solceller, på tre måder: et solcelleanlæg registreret i BBR, Bygnings- og Boligregistret (det, ejeren eller installatøren har indberettet, som kan være gammelt); strøm sendt ud på nettet på din måler (fra Eloverblik); og de paneler, du placerer på taget.\n\nSendt ud på nettet: måleren tæller den strøm, dine solceller laver, som du ikke bruger med det samme. Det, du bruger direkte fra dine solceller, når aldrig måleren, så det er heller ikke med i dit forbrug. Tjent: hver kWh til spotprisen i sit kvarter minus køberens gebyr fra \"Det med småt\", før skat.\n\nFortæl Strøm+, hvor dine paneler sidder, så foreslår tagkortet kun nye paneler på de andre sider. Alt nedenfor viser så, hvad flere solceller eller et batteri ville give oveni dine, ud fra den strøm, du stadig køber."
-          }
-        }
-      }
-    },
     "There are no panels on this house": {
       "extractionState": "manual",
       "localizations": {
@@ -8985,6 +8963,842 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ paneler mere, %@, vendt mod %@"
+          }
+        }
+      }
+    },
+    "What solar panels would save you": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Det ville solceller spare dig"
+          }
+        }
+      }
+    },
+    "What more panels would add": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Det ville flere solceller give"
+          }
+        }
+      }
+    },
+    "No room for more panels": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ikke plads til flere paneler"
+          }
+        }
+      }
+    },
+    "No panels in your plan": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ingen paneler i din plan"
+          }
+        }
+      }
+    },
+    "Every side worth using has your panels already. A battery can still help: see Home battery.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle sider, der er værd at bruge, har allerede dine paneler. Et batteri kan stadig hjælpe: se Hjemmebatteri."
+          }
+        }
+      }
+    },
+    "Add panels to a side in your plan below.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Læg paneler på en side i din plan nedenfor."
+          }
+        }
+      }
+    },
+    "What would panels save you?": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hvad ville solceller spare dig?"
+          }
+        }
+      }
+    },
+    "Connect Eloverblik in Settings, and Strøm+ replays your own year with these panels.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forbind Eloverblik under Indstillinger, så genspiller Strøm+ dit eget år med disse paneler."
+          }
+        }
+      }
+    },
+    "Your plan for more panels": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Din plan for flere paneler"
+          }
+        }
+      }
+    },
+    "Panels on each side of your roof, starting with the best sides, until they make about what you use in a year.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paneler på hver side af dit tag, de bedste sider først, indtil de laver omtrent det, du bruger på et år."
+          }
+        }
+      }
+    },
+    "The panels you describe. Change them, and everything above and below updates.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De paneler, du beskriver. Ændr dem, så opdateres alt over og under."
+          }
+        }
+      }
+    },
+    "No side of your roof has room for more of today's panels.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ingen side af dit tag har plads til flere af nutidens paneler."
+          }
+        }
+      }
+    },
+    "Back to the suggestion": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tilbage til forslaget"
+          }
+        }
+      }
+    },
+    "Direction, tilt or panel size": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retning, hældning eller panelstørrelse"
+          }
+        }
+      }
+    },
+    "Change the panels": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ret panelerne"
+          }
+        }
+      }
+    },
+    "Use my roof": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brug mit tag"
+          }
+        }
+      }
+    },
+    "How it adds up": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sådan hænger det sammen"
+          }
+        }
+      }
+    },
+    "Which way to face": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hvilken vej de skal vende"
+          }
+        }
+      }
+    },
+    "Battery sizes": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Batteristørrelser"
+          }
+        }
+      }
+    },
+    "Year by year": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "År for år"
+          }
+        }
+      }
+    },
+    "Never pays for itself at these savings.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tjener sig aldrig hjem med disse besparelser."
+          }
+        }
+      }
+    },
+    "What it assumes": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Det regnes der med"
+          }
+        }
+      }
+    },
+    "Open": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Åben"
+          }
+        }
+      }
+    },
+    "Closed": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lukket"
+          }
+        }
+      }
+    },
+    "Hides the detail": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skjuler detaljerne"
+          }
+        }
+      }
+    },
+    "Shows the detail": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Viser detaljerne"
+          }
+        }
+      }
+    },
+    "At these savings it never pays for itself.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Med disse besparelser tjener det sig aldrig hjem."
+          }
+        }
+      }
+    },
+    "Type the price from a quote": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skriv prisen fra et tilbud"
+          }
+        }
+      }
+    },
+    "Set each group of panels by hand: how many, how big, which way and how steep. Everything on the page follows.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sæt hver gruppe paneler i hånden: hvor mange, hvor store, hvilken vej og hvor stejle. Alt på siden følger med."
+          }
+        }
+      }
+    },
+    "a year on top of the panels": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "om året oven i panelerne"
+          }
+        }
+      }
+    },
+    "What each battery size adds, kr a year": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hvad hver batteristørrelse giver, kr om året"
+          }
+        }
+      }
+    },
+    "Your roof decides the way in your plan. Tap a direction to try it by hand.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dit tag bestemmer retningen i din plan. Tryk på en retning for at prøve den i hånden."
+          }
+        }
+      }
+    },
+    "Tap a direction to try it.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tryk på en retning for at prøve den."
+          }
+        }
+      }
+    },
+    "The savings added up year by year, against the price you typed.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Besparelserne lagt sammen år for år, mod den pris, du skrev."
+          }
+        }
+      }
+    },
+    "Your home, from the meter's address. Tap the map if the pin is wrong: the roof and the sun data come from this spot.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dit hjem, fra målerens adresse. Tryk på kortet, hvis nålen sidder forkert: taget og soldata kommer fra dette sted."
+          }
+        }
+      }
+    },
+    "Change where your panels are": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ret, hvor dine paneler sidder"
+          }
+        }
+      }
+    },
+    "Already have panels? Show where": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Har du allerede solceller? Vis hvor"
+          }
+        }
+      }
+    },
+    "One side has no room for today's panels. Smaller or older panels can still fit there.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Én side har ikke plads til nutidens paneler. Mindre eller ældre paneler kan stadig passe der."
+          }
+        }
+      }
+    },
+    "What the panels made: green you used at once, yellow was sold. The dots are your own use. Tap a month.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hvad panelerne lavede: grønt brugte du med det samme, gult blev solgt. Prikkerne er dit eget forbrug. Tryk på en måned."
+          }
+        }
+      }
+    },
+    "a year, about %@ a month": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "om året, cirka %@ om måneden"
+          }
+        }
+      }
+    },
+    "Where the %@ they make a year go": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hvor de %@, de laver om året, går hen"
+          }
+        }
+      }
+    },
+    "%@ panels (%@) facing %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ paneler (%@) mod %@"
+          }
+        }
+      }
+    },
+    "%@ more panels (%@) facing %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ paneler mere (%@) mod %@"
+          }
+        }
+      }
+    },
+    "%@ and a %@ battery": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ og et batteri på %@"
+          }
+        }
+      }
+    },
+    "Pays for itself in about **%@ years** at %@.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tjener sig hjem på cirka **%@ år** til %@."
+          }
+        }
+      }
+    },
+    "Pays for itself in 10 years if it costs under **%@** installed.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tjener sig hjem på 10 år, hvis det koster under **%@** installeret."
+          }
+        }
+      }
+    },
+    "Together %@ panels, %@.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I alt %@ paneler, %@."
+          }
+        }
+      }
+    },
+    "Most in %@ (%@), least in %@ (%@).": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mest i %@ (%@), mindst i %@ (%@)."
+          }
+        }
+      }
+    },
+    "Hour by hour on %@: sun, battery and your use.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Time for time %@: sol, batteri og dit forbrug."
+          }
+        }
+      }
+    },
+    "%@ is the best way here.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ er den bedste retning her."
+          }
+        }
+      }
+    },
+    "The %@ battery adds %@ a year.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Batteriet på %@ giver %@ mere om året."
+          }
+        }
+      }
+    },
+    "A 10 kWh battery would add %@ a year.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Et batteri på 10 kWh ville give %@ mere om året."
+          }
+        }
+      }
+    },
+    "Paid back after about %@ years.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tjent hjem efter cirka %@ år."
+          }
+        }
+      }
+    },
+    "%@ sides, %@ worth using. Measured from Denmark's laser scan.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ sider, %@ værd at bruge. Målt fra Danmarks laserscanning."
+          }
+        }
+      }
+    },
+    "Your home's pin, %@ losses, buyer's fee %@ øre/kWh.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dit hjems nål, %@ tab, køberens gebyr %@ øre/kWh."
+          }
+        }
+      }
+    },
+    "Panels of %@ × %@ m, %@ cm free at every edge and around skylights. Trees and chimneys aren't checked: an installer measures before giving a price.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paneler på %@ × %@ m, %@ cm fri langs alle kanter og rundt om ovenlysvinduer. Træer og skorstene tjekkes ikke: en installatør måler op, før du får en pris."
+          }
+        }
+      }
+    },
+    "%@ sides have no room for today's panels. Smaller or older panels can still fit there.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ sider har ikke plads til nutidens paneler. Mindre eller ældre paneler kan stadig passe der."
+          }
+        }
+      }
+    },
+    "A 10 kWh battery adds %@ a year next to these panels, against %@ on its own.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Et batteri på 10 kWh giver %@ om året sammen med disse paneler, mod %@ alene."
+          }
+        }
+      }
+    },
+    "%@ of %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ af %@"
+          }
+        }
+      }
+    },
+    "%@ kWh a panel a year": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ kWh pr. panel om året"
+          }
+        }
+      }
+    },
+    "Room for %@ panels": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plads til %@ paneler"
+          }
+        }
+      }
+    },
+    "Your own use and prices over the last %lld months, with the sun that shone on your home. The panels cover %@ of your use.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dit eget forbrug og dine priser de seneste %lld måneder, med den sol, der skinnede på dit hjem. Panelerne dækker %@ af dit forbrug."
+          }
+        }
+      }
+    },
+    "Your own use and prices over the last %@ months, with the sun that shone on your home. The panels cover %@ of your use.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dit eget forbrug og dine priser de seneste %@ måneder, med den sol, der skinnede på dit hjem. Panelerne dækker %@ af dit forbrug."
+          }
+        }
+      }
+    },
+    "What all your panels would bring in a year if the %lld panels now facing %@ faced each way.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hvad alle dine paneler ville give på et år, hvis de %lld paneler, der nu vender mod %@, vendte hver vej."
+          }
+        }
+      }
+    },
+    "What all your panels would bring in a year if the %@ panels now facing %@ faced each way.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hvad alle dine paneler ville give på et år, hvis de %@ paneler, der nu vender mod %@, vendte hver vej."
+          }
+        }
+      }
+    },
+    "What the same panels would bring in a year, facing each way at %lld°.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hvad de samme paneler ville give på et år, vendt hver vej i %lld°."
+          }
+        }
+      }
+    },
+    "What the same panels would bring in a year, facing each way at %@°.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hvad de samme paneler ville give på et år, vendt hver vej i %@°."
+          }
+        }
+      }
+    },
+    "%lld° · %@ W each": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld° · %@ W hver"
+          }
+        }
+      }
+    },
+    "%@° · %@ W each": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@° · %@ W hver"
+          }
+        }
+      }
+    },
+    "Not measured": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ikke målt"
+          }
+        }
+      }
+    },
+    "Panels %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paneler %@"
+          }
+        }
+      }
+    },
+    "5 kWh": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "5 kWh"
+          }
+        }
+      }
+    },
+    "10 kWh": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "10 kWh"
+          }
+        }
+      }
+    },
+    "Your plan": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Din plan"
+          }
+        }
+      }
+    },
+    "Every Danish roof has been measured from the air with lasers (Danmarks Højdemodel, a height every 40 cm). Strøm+ finds your building on the map at your home's pin, fits flat planes to those heights and gets each side of the roof: which way it faces and how steep it is.\n\nPanels of 1.13 × 1.72 m (a common 430 W size) are then fitted on each side in one tidy block, keeping 40 cm free along every edge, as mounting makers ask because the wind pulls hardest there (30–50 cm). Skylights seen on the aerial photo are kept free too. On a flat roof panels stand on low frames, half facing east and half west at 10°.\n\nEach side is rated by a year of sun at your home: \"Good\" makes at least 80 % of the best way to face here (south, 35°), \"Fair\" 65–80 %, and below that it's not worth it.\n\nYour plan starts with the best sides and stops when the panels make about what you use in a year; change any side's count as you like. Since 2024 surplus is sold at the spot price minus a fee, so panels beyond your own use pay back slowest. Sides with your own panels get no new ones.\n\nNot checked: shade from trees and neighbours, chimneys and the roof's condition. Only the house's location is sent, to Strøm+'s server at api.stromplus.dk.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle danske tage er målt fra luften med laser (Danmarks Højdemodel, en højde for hver 40 cm). Strøm+ finder din bygning på kortet ved dit hjems nål, lægger plane flader ind i højderne og får hver side af taget: hvilken vej den vender, og hvor stejl den er.\n\nDerefter lægges paneler på 1,13 × 1,72 m (en almindelig størrelse på 430 W) i én samlet blok på hver side, med 40 cm fri langs alle kanter, som producenterne af monteringssystemer kræver, fordi vinden trækker hårdest der (30–50 cm). Ovenlysvinduer, der kan ses på luftfotoet, holdes også fri. På et fladt tag står panelerne på lave stativer, halvdelen mod øst og halvdelen mod vest i 10°.\n\nHver side vurderes ud fra et års sol ved dit hjem: \"God\" giver mindst 80 % af den bedste retning her (syd, 35°), \"Nogenlunde\" 65–80 %, og derunder er det ikke det værd.\n\nDin plan tager de bedste sider først og stopper, når panelerne giver cirka det, du bruger på et år; ret gerne tallet på hver side. Siden 2024 sælges overskud til spotprisen minus et gebyr, så paneler ud over dit eget forbrug er længst om at tjene sig hjem. Sider med dine egne solceller får ingen nye.\n\nIkke tjekket: skygge fra træer og naboer, skorstene og tagets stand. Kun husets placering sendes, til Strøm+'s server på api.stromplus.dk."
+          }
+        }
+      }
+    },
+    "Strøm+ sees that your home has solar panels in three ways: a solar plant registered in BBR, the national building register (what the owner or installer reported, which can be old); power sent to the grid on your meter (from Eloverblik); and the panels you place on the roof.\n\nSent to the grid: the meter counts power your panels make that you don't use at once. What you use straight from your panels never reaches the meter, so it isn't in your usage either. Earned: each kWh at the spot price of its quarter hour minus the buyer's fee from \"The fine print\", before tax.\n\nTell Strøm+ where your panels are, and your plan only puts new panels on the other sides. Everything below then shows what more panels or a battery would add next to yours, from the power you still buy.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Strøm+ kan se, at dit hjem har solceller, på tre måder: et solcelleanlæg registreret i BBR, Bygnings- og Boligregistret (det, ejeren eller installatøren har indberettet, som kan være gammelt); strøm sendt ud på nettet på din måler (fra Eloverblik); og de paneler, du placerer på taget.\n\nSendt ud på nettet: måleren tæller den strøm, dine solceller laver, som du ikke bruger med det samme. Det, du bruger direkte fra dine solceller, når aldrig måleren, så det er heller ikke med i dit forbrug. Tjent: hver kWh til spotprisen i sit kvarter minus køberens gebyr fra \"Det med småt\", før skat.\n\nFortæl Strøm+, hvor dine paneler sidder, så lægger din plan kun nye paneler på de andre sider. Alt nedenfor viser så, hvad flere solceller eller et batteri ville give oveni dine, ud fra den strøm, du stadig køber."
           }
         }
       }
