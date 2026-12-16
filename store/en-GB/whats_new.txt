@@ -1,5 +1,3 @@
-New: measure your roof. On the solar page Strøm+ finds your roof in Denmark's laser scan, shows which way each side faces and how steep it is, draws the panels that fit on the aerial photo, rates each side by a year of sun at your home, and suggests how many panels to put where. One tap fills it in.
+New solar page, easier to read: the answer first (what panels on your roof would save you a year, and when they pay back), then your plan, side by side on your own roof, with a battery in one tap. Months, a day, directions and battery sizes fold out when you want them.
 
-Already have panels? Strøm+ finds them in BBR, shows what they sent to the grid, and only suggests new panels on the sides without yours.
-
-Also easier to read: stronger contrast, text that grows with your text size, and bigger buttons.
+Already have panels? Strøm+ finds them in BBR, shows what they sent to the grid, and plans only the sides without yours.

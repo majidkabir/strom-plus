@@ -20,7 +20,7 @@ Screenshots use built-in sample data.
 - **Plan:** the cheapest start for each appliance, with "ready by" for the car, the delay to dial into a delay-start timer, what you save, and a reminder when it's time
 - **Usage:** your meter data per 15 minutes, hour, day, month and year, coloured by the price you paid, with the price line above
 - **Insights:** a timing score, what you could save a month, your big loads (EV, dryer, dishwasher) and what each would have cost at the best time, your usage by hour of day against price, and always-on use
-- **Home battery and solar panels:** your own past year replayed with a battery or with panels you describe (several directions, real weather for your area), with a moving picture of each day: sun, panels, battery and grid
+- **Home battery and solar panels:** your own past year replayed with a battery or with panels on your own roof (measured from Denmark's laser scan, best sides first, or set by hand), real weather for your area, what it saves a year and when it pays back, and a moving picture of each day: sun, panels, battery and grid
 - **Widgets:** the price clock on the home screen and the lock screen, with the cheapest hour to wait for
 - **Home Assistant and evcc** (only if you already run them): sends evcc the car's charging goal and your exact price (a formula built from your own tariffs, checked against evcc's own price), prices each charge evcc records, lets Home Assistant start an appliance at its cheapest minute, and shows today's use from your meter reader before Eloverblik has it. Found on the Wi-Fi with Bonjour; Home Assistant sign-in on its own page
 - Works without an Eloverblik token too: live prices and the planner
