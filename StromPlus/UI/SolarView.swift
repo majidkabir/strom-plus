@@ -21,6 +21,8 @@ struct SolarView: View {
     @State private var sun: SunData?
     @State private var inputs: [Solar.DayInput] = []
     @State private var study: Solar.Study?
+    /** What the shown study was worked out for; when it differs from now, the numbers are being redone. */
+    @State private var studyKey: StudyKey?
     @State private var dayIndex: Int?
     /// The panel group being edited (and turned by the direction compass).
     @State private var selected = 0
@@ -93,7 +95,11 @@ struct SolarView: View {
         }
         .onChange(of: setup.plan) { _, _ in followRoof() }
         .onChange(of: setup.mode) { _, _ in followRoof() }
-        .task(id: StudyKey(setup: setup, sunHours: sun?.count ?? 0, days: inputs.count, focus: group, battery: batterySize, kW: kW, roundTrip: roundTrip)) { await runStudy() }
+        .task(id: currentKey) { await runStudy() }
+    }
+
+    private var currentKey: StudyKey {
+        StudyKey(setup: setup, sunHours: sun?.count ?? 0, days: inputs.count, focus: group, battery: batterySize, kW: kW, roundTrip: roundTrip)
     }
 
     private struct StudyKey: Equatable {
@@ -194,6 +200,8 @@ struct SolarView: View {
                                           : "Add panels to a side in your plan below.")
             } else if let study, study.total.days > 0 {
                 answer(study)
+                    .opacity(studyKey == currentKey ? 1 : 0.4)
+                    .animation(.easeOut(duration: 0.2), value: studyKey == currentKey)
             } else if loading || (sun != nil && study == nil && problem == nil) || (setup.mode == .roof && roofs.loading) {
                 HStack(spacing: 10) {
                     ProgressView()
@@ -663,6 +671,7 @@ struct SolarView: View {
     private func runStudy() async {
         guard let sun, !inputs.isEmpty else { return }
         let (days, s, b, kW, rt, focus) = (inputs, setup, batterySpec, kW, roundTrip, group)
+        let key = currentKey
         // The answer first; the compass and the battery curve follow.
         let quick = await Task.detached(priority: .userInitiated) { Solar.study(days, sun, s, focus: focus, battery: b, kW: kW, roundTrip: rt, full: false) }.value
         guard !Task.isCancelled else { return }
@@ -671,6 +680,7 @@ struct SolarView: View {
             kept.directions = study!.directions; kept.batteryCurve = study!.batteryCurve
             study = kept
         }
+        studyKey = key
         let result = await Task.detached(priority: .userInitiated) { Solar.study(days, sun, s, focus: focus, battery: b, kW: kW, roundTrip: rt) }.value
         guard !Task.isCancelled else { return }
         study = result
