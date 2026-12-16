@@ -1,0 +1,9 @@
+solar solar-top -
+solar solar-plan plan
+solar solar-months months
+solar solar-battery battery
+solar solar-roof roof
+solar solar-assume assumptions
+solar solar-own - -demoOwn YES
+solar solar-ownplan plan -demoOwn YES
+solar solar-xl plan -UIPreferredContentSizeCategoryName UICTContentSizeCategoryAccessibilityXL
