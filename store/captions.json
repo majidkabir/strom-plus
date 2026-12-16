@@ -37,8 +37,8 @@
       "Worked out from your own months"
     ],
     "7-solar": [
-      "Solar with your own sunshine",
-      "The weather your home really had"
+      "What solar would save you",
+      "Your roof, your use, your weather"
     ],
     "8-solar-directions": [
       "Which way should panels face?",
@@ -53,8 +53,8 @@
       "Starts machines and the car in the cheap hour"
     ],
     "12-roof": [
-      "Measure your roof",
-      "Every side, its tilt and the panels that fit"
+      "Plan your panels side by side",
+      "Every side of your roof, rated by a year of sun"
     ]
   },
   "da": {
@@ -84,8 +84,8 @@
       "Regnet på dine egne måneder"
     ],
     "7-solar": [
-      "Solceller med din egen sol",
-      "Det vejr, der faktisk var hos dig"
+      "Det ville solceller spare dig",
+      "Dit tag, dit forbrug, dit vejr"
     ],
     "8-solar-directions": [
       "Hvilken vej skal panelerne vende?",
@@ -100,8 +100,8 @@
       "Starter maskiner og elbil i den billige time"
     ],
     "12-roof": [
-      "Mål dit tag",
-      "Hver side, hældningen og de paneler, der kan ligge"
+      "Planlæg panelerne side for side",
+      "Hver side af taget, vurderet ud fra et års sol"
     ]
   }
 }
