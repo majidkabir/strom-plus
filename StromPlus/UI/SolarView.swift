@@ -124,7 +124,8 @@ struct SolarView: View {
 
     /// Panels on each side: what you chose, else the roof's suggestion.
     private var plan: [String: Int] {
-        if let p = setup.plan { return p }
+        // Your counts, unless the roof was measured anew and none of its sides are the ones you counted.
+        if let p = setup.plan, roofs.roof.map({ r in r.usable.contains { p[$0.key] != nil } }) ?? true { return p }
         if let roof = roofs.roof, let s = roofs.suggestion { return RoofCheck.plan(roof, s) }
         return [:]
     }
@@ -136,7 +137,7 @@ struct SolarView: View {
 
     /// In roof mode the panel groups are the plan's.
     private func followRoof() {
-        guard setup.mode == .roof, let roof = roofs.roof, setup.plan != nil || roofs.suggestion != nil else { return }
+        guard setup.mode == .roof, let roof = roofs.roof, setup.plan != nil || roofs.suggestion != nil || !roofs.rated.isEmpty else { return }
         var g = RoofCheck.groups(roof, plan: plan)
         if g.isEmpty { var none = PanelGroup(); none.panels = 0; g = [none] }
         let same = g.count == setup.groups.count && zip(g, setup.groups).allSatisfy {
