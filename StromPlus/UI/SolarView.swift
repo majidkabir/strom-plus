@@ -8,8 +8,8 @@ struct SolarView: View {
     @EnvironmentObject private var store: DataStore
     @State private var setup = Demo.isOn ? SolarSetup.demo : SolarSetup.load()
     /// Panels already on the roof, as you placed them.
-    @State private var own = OwnPanels.load()
-    @State private var roof: Roof?
+    @State private var own = Demo.ownPanels ? OwnPanels.demo : OwnPanels.load()
+    @StateObject private var roofs = RoofModel()
     @State private var soldYear = SoldYear()
     @AppStorage("solar.price") private var panelPrice = 0.0
     /// A battery next to the panels (0 = none); its power and efficiency are the Home battery page's.
@@ -21,54 +21,51 @@ struct SolarView: View {
     @State private var sun: SunData?
     @State private var inputs: [Solar.DayInput] = []
     @State private var study: Solar.Study?
+    /** What the shown study was worked out for; when it differs from now, the numbers are being redone. */
+    @State private var studyKey: StudyKey?
     @State private var dayIndex: Int?
     /// The panel group being edited (and turned by the direction compass).
     @State private var selected = 0
     @State private var pickedMonth: String?
     @State private var problem: String?
     @State private var loading = false
+    /// Open sections under "How it adds up" (a screenshot can ask for one).
+    @State private var open: Set<String> = Demo.section.map { [$0] } ?? []
+    @State private var tuning = false
+    @State private var placingOwn = false
+    @State private var typingPrice = false
 
     var body: some View {
         ScrollViewReader { proxy in
             ScrollView {
                 VStack(spacing: 14) {
                     if hasPanels {
-                        OwnSolarCard(roof: roof, own: $own, sold: soldYear).id("own")
+                        OwnSolarCard(roof: roofs.roof, own: $own, sold: soldYear).id("own")
                     }
+                    answerCard.id("answer")
+                    planCard.id("plan")
+                    Text("How it adds up")
+                        .font(.title3.weight(.semibold))
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(.top, 6)
+                        .accessibilityAddTraits(.isHeader)
                     if let study, study.total.days > 0 {
-                        heroCard(study)
-                    } else if loading || (sun != nil && study == nil && problem == nil) {
-                        Card {
-                            VStack(spacing: 10) {
-                                Image(systemName: "sun.max.fill")
-                                    .font(.system(size: 40))
-                                    .foregroundStyle(Theme.sun)
-                                    .symbolEffect(.pulse)
-                                Text(sun == nil ? "Getting a year of sunshine for your home…" : "Working out your year with panels…")
-                                    .font(.subheadline).foregroundStyle(Color.muted)
-                            }
-                            .frame(maxWidth: .infinity).padding(.vertical, 24)
+                        fold("months", "Month by month", symbol: "chart.bar.fill", summary: monthsSummary(study)) { monthsContent(study) }
+                        fold("day", "A day with the panels", symbol: "sun.horizon.fill", summary: daySummary) {
+                            if let d = currentDay { dayContent(d) }
                         }
-                    } else if let problem {
-                        Card { EmptyNote(symbol: "sun.max", title: "No sun data yet", text: LocalizedStringKey(problem)) }
-                    } else if store.usage.isEmpty {
-                        Card {
-                            EmptyNote(symbol: "sun.max", title: "Nothing to replay yet",
-                                      text: "Connect Eloverblik in Settings, and Strøm+ replays your own year with solar panels.")
+                        fold("directions", "Which way to face", symbol: "safari", summary: directionsSummary(study)) {
+                            if study.directions.isEmpty { working("Trying every direction…") } else { directionsContent(study) }
+                        }
+                        fold("battery", "Battery sizes", symbol: "battery.75percent", summary: batterySummary(study)) { batteryContent(study) }
+                        if price > 0 {
+                            fold("payback", "Year by year", symbol: "chart.line.uptrend.xyaxis", summary: paybackSummary(study)) { paybackContent(study) }
                         }
                     }
-                    if setup.hasPlace {
-                        RoofCard(setup: $setup, sun: sun, yearlyUse: yearlyUse, own: own, onRoof: { roof = $0 }).id("roof")
+                    if roofs.roof != nil || roofs.problem != nil {
+                        fold("roof", "Your roof", symbol: "house.fill", summary: roofSummary) { roofContent }
                     }
-                    panelsCard.id("panels")
-                    if let study, study.total.days > 0 {
-                        monthsCard(study).id("months")
-                        batteryCard(study).id("battery")
-                        if study.directions.isEmpty { workingCard(title: "Which way should they face?") } else { directionsCard(study).id("directions") }
-                        if let d = currentDay { dayCard(d).id("day") }
-                        paybackCard(study).id("payback")
-                    }
-                    moreCard.id("more")
+                    fold("assumptions", "What it assumes", symbol: "slider.horizontal.3", summary: assumptionsSummary) { assumptionsContent }
                     Text("Weather data by Open-Meteo.com (CC BY 4.0).")
                         .font(.caption2).foregroundStyle(Color.muted)
                 }
@@ -81,19 +78,36 @@ struct SolarView: View {
         .navigationTitle("Solar panels")
         .navigationBarTitleDisplayMode(.inline)
         .scrollDismissesKeyboard(.interactively)
+        .sheet(isPresented: $tuning) { tuneSheet }
+        .sheet(isPresented: $placingOwn) {
+            if let roof = roofs.roof { OwnPanelsSheet(roof: roof, own: $own) }
+        }
         .onChange(of: setup) { _, s in s.save() }
         .onChange(of: own) { _, o in o.save() }
         .task(id: "\(store.revision)-\(setup.saleFeeOre)") { soldYear = SoldYear.from(store, feeOre: setup.saleFeeOre) }
         // Screenshots show the page with a battery.
         .onAppear { if Demo.screenshots && batterySize == 0 { batterySize = 10 } }
         .task(id: "\(setup.latitude ?? 0)-\(setup.longitude ?? 0)-\(store.revision)") { await loadSun() }
-        .task(id: StudyKey(setup: setup, sunHours: sun?.count ?? 0, days: inputs.count, focus: group, battery: batterySize, kW: kW, roundTrip: roundTrip)) { await runStudy() }
+        .task(id: "\(setup.latitude ?? 0)-\(setup.longitude ?? 0)") { await roofs.load(lat: setup.latitude, lon: setup.longitude) }
+        .task(id: RoofKey(roof: roofs.roof, sunHours: sun?.count ?? 0, losses: setup.losses, use: yearlyUse ?? 0, own: own)) {
+            await roofs.rate(sun: sun, losses: setup.losses, yearlyUse: yearlyUse, own: own)
+            followRoof()
+        }
+        .onChange(of: setup.plan) { _, _ in followRoof() }
+        .onChange(of: setup.mode) { _, _ in followRoof() }
+        .task(id: currentKey) { await runStudy() }
+    }
+
+    private var currentKey: StudyKey {
+        StudyKey(setup: setup, sunHours: sun?.count ?? 0, days: inputs.count, focus: group, battery: batterySize, kW: kW, roundTrip: roundTrip)
     }
 
     private struct StudyKey: Equatable {
         var setup: SolarSetup; var sunHours: Int; var days: Int; var focus: Int
         var battery: Double; var kW: Double; var roundTrip: Double
     }
+
+    private struct RoofKey: Equatable { var roof: Roof?; var sunHours: Int; var losses: Double; var use: Double; var own: OwnPanels }
 
     /// kWh used in a year, from the replayed months (nil with less than a month).
     private var yearlyUse: Double? {
@@ -104,10 +118,537 @@ struct SolarView: View {
     /// The home already has panels: BBR has a plant registered, the meter shows power sent to the grid, or you
     /// placed some on the roof (unless you said there are none).
     private var hasPanels: Bool {
-        !own.none && (own.total > 0 || roof?.solar != nil || soldYear.kWh >= 1)
+        !own.none && (own.total > 0 || roofs.roof?.solar != nil || soldYear.kWh >= 1)
     }
 
     private var batterySpec: BatterySpec? { batterySize > 0 ? BatterySpec(kWh: batterySize, kW: kW, roundTrip: roundTrip) : nil }
+
+    // MARK: - Roof plan
+
+    /// The roof is measured and the panels follow it (not set by hand).
+    private var onRoof: Bool { setup.mode == .roof && roofs.roof != nil }
+
+    /// Panels on each side: what you chose, else the roof's suggestion.
+    private var plan: [String: Int] {
+        // Your counts, unless the roof was measured anew and none of its sides are the ones you counted.
+        if let p = setup.plan, roofs.roof.map({ r in r.usable.contains { p[$0.key] != nil } }) ?? true { return p }
+        if let roof = roofs.roof, let s = roofs.suggestion { return RoofCheck.plan(roof, s) }
+        return [:]
+    }
+
+    /// The plan is known: set by hand, chosen per side, or the roof has been rated.
+    private var planReady: Bool {
+        !onRoof || setup.plan != nil || roofs.suggestion != nil || !roofs.rated.isEmpty || roofs.roof?.usable.isEmpty == true
+    }
+
+    /// In roof mode the panel groups are the plan's.
+    private func followRoof() {
+        guard setup.mode == .roof, let roof = roofs.roof, setup.plan != nil || roofs.suggestion != nil || !roofs.rated.isEmpty else { return }
+        var g = RoofCheck.groups(roof, plan: plan)
+        if g.isEmpty { var none = PanelGroup(); none.panels = 0; g = [none] }
+        let same = g.count == setup.groups.count && zip(g, setup.groups).allSatisfy {
+            $0.panels == $1.panels && $0.azimuth == $1.azimuth && $0.tilt == $1.tilt && $0.wattPeak == $1.wattPeak
+        }
+        if !same { setup.groups = g; selected = 0 }
+    }
+
+    /// Sides you can put new panels on (none of yours there), best first.
+    private var planSides: [Roof.Side] {
+        guard let roof = roofs.roof else { return [] }
+        return roof.usable.filter { own.on($0) == 0 }.sorted {
+            (roofs.assessment($0)?.share ?? 0) > (roofs.assessment($1)?.share ?? 0)
+        }
+    }
+
+    /// The roof's sides, best first: the order of the plan, then sides too small or too shaded.
+    private func roofOrder(_ roof: Roof) -> [Roof.Side] {
+        roof.roofSides.enumerated().sorted { a, b in
+            let x = roofs.assessment(a.element)?.share ?? -1, y = roofs.assessment(b.element)?.share ?? -1
+            return x != y ? x > y : a.offset < b.offset
+        }.map(\.element)
+    }
+
+    /// A side's colour: the colour of the first panel group on it, grey when it has none.
+    private func sideColor(_ side: Roof.Side) -> Color {
+        guard let roof = roofs.roof else { return .gray }
+        var k = 0
+        for s in roof.usable {
+            let n = min(s.panels, plan[s.key] ?? 0)
+            if s == side { return n > 0 ? PanelGroup.color(k) : Color.gray.opacity(0.75) }
+            if n > 0 { k += RoofCheck.directions(s).count }
+        }
+        return .gray
+    }
+
+    private func planCount(_ side: Roof.Side) -> Binding<Int> {
+        Binding {
+            min(side.panels, plan[side.key] ?? 0)
+        } set: { v in
+            var p = plan
+            p[side.key] = max(0, min(side.panels, v))
+            setup.plan = p
+        }
+    }
+
+    // MARK: - The answer
+
+    @ViewBuilder private var answerCard: some View {
+        Card {
+            CardTitle(title: hasPanels ? "What more panels would add" : "What solar panels would save you")
+            if !planReady {
+                HStack(spacing: 10) {
+                    ProgressView()
+                    Text("Measuring your roof…").font(.subheadline).foregroundStyle(Color.muted)
+                }
+                .frame(maxWidth: .infinity, minHeight: 60)
+                .accessibilityElement(children: .combine)
+            } else if onRoof && setup.panels == 0 {
+                EmptyNote(symbol: "square.grid.3x3", title: hasPanels ? "No room for more panels" : "No panels in your plan",
+                          text: hasPanels ? "Every side worth using has your panels already. A battery can still help: see Home battery."
+                                          : "Add panels to a side in your plan below.")
+            } else if let study, study.total.days > 0 {
+                answer(study)
+                    .opacity(studyKey == currentKey ? 1 : 0.4)
+                    .animation(.easeOut(duration: 0.2), value: studyKey == currentKey)
+            } else if loading || (sun != nil && study == nil && problem == nil) || (setup.mode == .roof && roofs.loading) {
+                HStack(spacing: 10) {
+                    ProgressView()
+                    Text(roofs.loading ? "Measuring your roof…" : sun == nil ? "Getting a year of sunshine for your home…" : "Working out your year with panels…")
+                        .font(.subheadline).foregroundStyle(Color.muted)
+                }
+                .frame(maxWidth: .infinity, minHeight: 60)
+                .accessibilityElement(children: .combine)
+            } else if let problem {
+                EmptyNote(symbol: "sun.max", title: "No sun data yet", text: LocalizedStringKey(problem))
+            } else if store.usage.isEmpty {
+                EmptyNote(symbol: "sun.max", title: "What would panels save you?",
+                          text: "Connect Eloverblik in Settings, and Strøm+ replays your own year with these panels.")
+            }
+        }
+    }
+
+    /// The roof from above with the planned panels, or a panel when the roof isn't measured or set by hand.
+    @ViewBuilder private var picture: some View {
+        if onRoof, let roof = roofs.roof {
+            VStack(alignment: .leading, spacing: 6) {
+                RoofPicture(roof: roof, colors: roof.usable.map { own.on($0) > 0 ? Theme.spot.opacity(0.8) : sideColor($0) },
+                            used: roof.usable.map { own.on($0) > 0 ? min($0.panels, own.on($0)) : min($0.panels, plan[$0.key] ?? 0) })
+                    .frame(maxHeight: 200)
+                if own.total > 0 {
+                    HStack(spacing: 14) {
+                        Label { Text("Yours") } icon: { RoundedRectangle(cornerRadius: 2).fill(Theme.spot.opacity(0.8)).frame(width: 10, height: 10) }
+                        Label { Text("New panels") } icon: { RoundedRectangle(cornerRadius: 2).fill(planSides.first.map(sideColor) ?? .gray).frame(width: 10, height: 10) }
+                    }
+                    .font(.caption).foregroundStyle(Color.muted)
+                    .accessibilityElement(children: .combine)
+                }
+            }
+        }
+    }
+
+    private func answer(_ s: Solar.Study) -> some View {
+        let t = s.total
+        let perMonth = s.perYear / 12
+        let ownShare = t.produced > 0 ? t.selfUsed / t.produced : 0
+        let storedShare = s.battery != nil && s.producedPerYear > 0 ? min(1 - ownShare, s.storedPerYear / s.producedPerYear) : 0
+        let soldShare = max(0, 1 - ownShare - storedShare)
+        let covers = t.used > 0 ? min(1, (t.selfUsed + s.fromBatteryPerYear / 365 * Double(t.days)) / t.used) : 0
+        return VStack(alignment: .leading, spacing: 14) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(Format.krRound(s.perYear))
+                    .font(.system(.largeTitle, design: .rounded, weight: .bold).monospacedDigit())
+                    .foregroundStyle(Theme.saving.ink)
+                    .contentTransition(.numericText(value: s.perYear))
+                    .lineLimit(1).minimumScaleFactor(0.6)
+                Text("a year, about \(Format.krRound(perMonth)) a month").font(.subheadline.weight(.medium))
+                Text(planLine).font(.subheadline).foregroundStyle(Color.muted)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(.top, 2)
+            }
+            .accessibilityElement(children: .combine)
+
+            picture
+
+            VStack(alignment: .leading, spacing: 6) {
+                GeometryReader { geo in
+                    HStack(spacing: 2) {
+                        RoundedRectangle(cornerRadius: 4).fill(Theme.saving.gradient)
+                            .frame(width: max(4, geo.size.width * ownShare))
+                        if storedShare > 0.001 {
+                            RoundedRectangle(cornerRadius: 4).fill(Color.teal.gradient)
+                                .frame(width: max(4, geo.size.width * storedShare))
+                        }
+                        RoundedRectangle(cornerRadius: 4).fill(Theme.sun.gradient)
+                    }
+                }
+                .frame(height: 12)
+                .animation(.snappy, value: storedShare)
+                .accessibilityHidden(true)
+                Text("Where the \(Format.kWh(s.producedPerYear)) they make a year go").font(.caption.weight(.semibold)).foregroundStyle(Color.muted)
+                    .fixedSize(horizontal: false, vertical: true)
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: 12) { flowLegend(ownShare, storedShare, soldShare) }
+                    VStack(alignment: .leading, spacing: 4) { flowLegend(ownShare, storedShare, soldShare) }
+                }
+            }
+
+            payback(s)
+
+            Text("Your own use and prices over the last \(s.months.count) months, with the sun that shone on your home. The panels cover \(Format.percent(covers)) of your use.")
+                .font(.caption).foregroundStyle(Color.muted)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+    }
+
+    @ViewBuilder private func flowLegend(_ own: Double, _ stored: Double, _ sold: Double) -> some View {
+        Legend(color: Theme.saving, text: "Used at once \(Format.percent(own))")
+        if stored > 0.001 { Legend(color: .teal, text: "Stored \(Format.percent(stored))") }
+        Legend(color: Theme.sun, text: "Sold \(Format.percent(sold))")
+    }
+
+    /// "16 panels facing south and west, and a 10 kWh battery, would have:"
+    private var planLine: String {
+        let panels = setup.panels
+        let base = hasPanels
+            ? String(localized: "\(Format.number(Double(panels))) more panels (\(kWpText)) facing \(facingText)")
+            : String(localized: "\(Format.number(Double(panels))) panels (\(kWpText)) facing \(facingText)")
+        return batterySize > 0 ? String(localized: "\(base) and a \(batteryText) battery") : base
+    }
+
+    /// Does it pay: from your price when you typed one, else the price at which it pays back in ten years.
+    @ViewBuilder private func payback(_ s: Solar.Study) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            if price > 0, let years = PaybackChart(perYear: s.perYear, price: price).years {
+                Label {
+                    Text("Pays for itself in about **\(Format.number(years, digits: 1)) years** at \(Format.krRound(price)).")
+                } icon: { Image(systemName: "checkmark.seal.fill").foregroundStyle(Theme.saving) }
+            } else if price > 0 {
+                Label("At these savings it never pays for itself.", systemImage: "xmark.seal")
+            } else if s.perYear > 100 {
+                Label {
+                    Text("Pays for itself in 10 years if it costs under **\(Format.krRound((s.perYear * 10 / 1000).rounded(.down) * 1000))** installed.")
+                } icon: { Image(systemName: "seal").foregroundStyle(Theme.saving) }
+            }
+            if typingPrice || panelPrice > 0 || batteryPrice > 0 {
+                KrField(label: "Panels installed", value: $panelPrice)
+                if batterySize > 0 { KrField(label: "Battery installed", value: $batteryPrice) }
+            } else {
+                Button("Type the price from a quote") { withAnimation(.snappy) { typingPrice = true } }
+                    .font(.subheadline.weight(.semibold))
+            }
+        }
+        .font(.subheadline)
+        .fixedSize(horizontal: false, vertical: true)
+    }
+
+    // MARK: - Your plan
+
+    @ViewBuilder private var planCard: some View {
+        Card {
+            CardTitle(title: hasPanels ? "Your plan for more panels" : "Your plan",
+                      subtitle: onRoof
+                        ? "Panels on each side of your roof, starting with the best sides, until they make about what you use in a year."
+                        : "The panels you describe. Change them, and everything above and below updates.",
+                      info: onRoof ? Explain.roof : Explain.solar)
+            if onRoof {
+                if planSides.isEmpty {
+                    Text("No side of your roof has room for more of today's panels.")
+                        .font(.subheadline).foregroundStyle(Color.muted)
+                } else {
+                    VStack(spacing: 0) {
+                        ForEach(Array(planSides.enumerated()), id: \.element.key) { k, side in
+                            if k > 0 { Divider().padding(.leading, 26) }
+                            PlanRow(side: side, color: sideColor(side), assessment: roofs.assessment(side), count: planCount(side))
+                        }
+                    }
+                }
+                if setup.panels > 0 {
+                    Text("Together \(Format.number(Double(setup.panels))) panels, \(kWpText).")
+                        .font(.footnote).foregroundStyle(Color.muted)
+                }
+                if setup.plan != nil, roofs.suggestion != nil {
+                    Button {
+                        withAnimation(.snappy) { setup.plan = nil }
+                        Haptics.tap()
+                    } label: {
+                        Label("Back to the suggestion", systemImage: "arrow.uturn.backward")
+                    }
+                    .font(.subheadline.weight(.semibold))
+                }
+            } else {
+                VStack(spacing: 0) {
+                    ForEach(Array(setup.groups.enumerated()), id: \.element.id) { k, g in
+                        if k > 0 { Divider().padding(.leading, 26) }
+                        HStack(spacing: 10) {
+                            Circle().fill(PanelGroup.color(k)).frame(width: 12, height: 12)
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text("\(Format.number(Double(g.panels))) panels facing \(Compass.name(g.azimuth))").font(.subheadline.weight(.semibold))
+                                Text("\(Int(g.tilt))° · \(Format.number(g.wattPeak)) W each").font(.footnote).foregroundStyle(Color.muted)
+                            }
+                            Spacer()
+                        }
+                        .padding(.vertical, 8)
+                        .accessibilityElement(children: .combine)
+                    }
+                }
+            }
+            Divider()
+            batteryRow
+            Divider()
+            HStack(spacing: 10) {
+                Button {
+                    if setup.mode == .roof { setup.mode = .manual }
+                    tuning = true
+                } label: {
+                    Label(onRoof ? "Direction, tilt or panel size" : "Change the panels", systemImage: "slider.horizontal.3")
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.bordered)
+                if setup.mode == .manual && roofs.roof != nil {
+                    Button {
+                        withAnimation(.snappy) { setup.mode = .roof; setup.plan = nil }
+                        Haptics.tap()
+                    } label: {
+                        Label("Use my roof", systemImage: "house").frame(maxWidth: .infinity)
+                    }
+                    .buttonStyle(.bordered)
+                }
+            }
+            .font(.subheadline.weight(.semibold))
+        }
+    }
+
+    /// A home battery next to the panels: none or a common size.
+    private var batteryRow: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("Home battery").font(.subheadline.weight(.semibold))
+            Picker("Home battery", selection: Binding(get: { [0, 5, 10, 15].min { abs($0 - batterySize) < abs($1 - batterySize) } ?? 0 },
+                                                      set: { batterySize = $0; Haptics.tap() })) {
+                Text("None").tag(0.0)
+                Text("5 kWh").tag(5.0)
+                Text("10 kWh").tag(10.0)
+                Text("15 kWh").tag(15.0)
+            }
+            .pickerStyle(.segmented)
+            .accessibilityLabel(Text("Home battery"))
+        }
+    }
+
+    // MARK: - Your roof
+
+    @ViewBuilder private var roofContent: some View {
+        if let roof = roofs.roof {
+            VStack(alignment: .leading, spacing: 12) {
+                VStack(spacing: 0) {
+                    ForEach(Array(roofOrder(roof).enumerated()), id: \.offset) { k, side in
+                        if k > 0 { Divider().padding(.leading, 26) }
+                        SideRow(side: side, color: own.on(side) > 0 ? Theme.spot.opacity(0.8) : (roof.usable.contains(side) ? sideColor(side) : Color.gray.opacity(0.5)), assessment: roofs.assessment(side), yours: own.on(side))
+                    }
+                }
+                if let line = noRoomLine(roof) {
+                    Text(line).font(.footnote).foregroundStyle(Color.muted).fixedSize(horizontal: false, vertical: true)
+                }
+                Button {
+                    placingOwn = true
+                } label: {
+                    Label(own.total > 0 ? "Change where your panels are" : "Already have panels? Show where", systemImage: "square.grid.3x3.fill")
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.bordered)
+                .font(.subheadline.weight(.semibold))
+                Text("Panels of \(Format.number(roof.panel.width_m, digits: 2)) × \(Format.number(roof.panel.height_m, digits: 2)) m, \(Format.number(Double(roof.edgeCm))) cm free at every edge and around skylights. Trees and chimneys aren't checked: an installer measures before giving a price.")
+                    .font(.footnote).foregroundStyle(Color.muted)
+                    .fixedSize(horizontal: false, vertical: true)
+                Text(Demo.isOn ? "Example roof (demo)." : "Outline, heights and photo: Klimadatastyrelsen (GeoDanmark).")
+                    .font(.caption2).foregroundStyle(Color.muted)
+            }
+        } else if let problem = roofs.problem {
+            EmptyNote(symbol: problem == .noBuilding ? "house" : "wifi.exclamationmark", title: "Roof not measured",
+                      text: LocalizedStringKey(problem.localizedDescription))
+            if problem != .noBuilding && problem != .tooBig {
+                Button("Try again") { Task { await roofs.load(lat: setup.latitude, lon: setup.longitude, force: true) } }
+                    .buttonStyle(.bordered)
+                    .frame(maxWidth: .infinity)
+            }
+        }
+    }
+
+    /// Sides with no room for today's panels and none of yours, said once.
+    private func noRoomLine(_ roof: Roof) -> String? {
+        let n = roof.roofSides.filter { $0.panels == 0 && own.on($0) == 0 }.count
+        guard n > 0 else { return nil }
+        return n == 1
+            ? String(localized: "One side has no room for today's panels. Smaller or older panels can still fit there.")
+            : String(localized: "\(Format.number(Double(n))) sides have no room for today's panels. Smaller or older panels can still fit there.")
+    }
+
+    // MARK: - Fine-tuning
+
+    private var tuneSheet: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 14) {
+                    Text("Set each group of panels by hand: how many, how big, which way and how steep. Everything on the page follows.")
+                        .font(.subheadline).foregroundStyle(Color.muted)
+                        .fixedSize(horizontal: false, vertical: true)
+                    groupPicker
+                    Stepper(value: current.panels, in: 1...80) {
+                        HStack {
+                            Text("Panels")
+                            Spacer()
+                            Text("\(setup.groups[group].panels)").monospacedDigit().foregroundStyle(Color.muted)
+                        }
+                    }
+                    Stepper(value: current.wattPeak, in: 200...700, step: 10) {
+                        HStack {
+                            Text("Each panel")
+                            Spacer()
+                            Text("\(Format.number(setup.groups[group].wattPeak)) W").monospacedDigit().foregroundStyle(Color.muted)
+                        }
+                    }
+                    Text("Together \(setup.panels) panels, \(kWpText). The watt figure is on the panel's data sheet (often 400–450 W).")
+                        .font(.footnote).foregroundStyle(Color.muted)
+                    Divider()
+                    HStack(alignment: .center, spacing: 18) {
+                        DirectionDial(groups: setup.groups, selected: group, azimuth: current.azimuth)
+                            .frame(width: 150, height: 150)
+                        VStack(alignment: .leading, spacing: 6) {
+                            Text("Facing").font(.caption).foregroundStyle(Color.muted)
+                            Text(Compass.name(setup.groups[group].azimuth).capitalized).font(.title3.weight(.semibold))
+                            Text("Drag the panel around the house.").font(.footnote).foregroundStyle(Color.muted)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
+                    }
+                    .frame(maxWidth: .infinity)
+                    Divider()
+                    HStack(spacing: 14) {
+                        PanelGlyph(tilt: setup.groups[group].tilt)
+                            .frame(width: 70, height: 50)
+                        VStack(alignment: .leading, spacing: 2) {
+                            HStack {
+                                Text("Tilt")
+                                Spacer()
+                                Text("\(Int(setup.groups[group].tilt))°").monospacedDigit().foregroundStyle(Color.muted)
+                            }
+                            Slider(value: Binding(get: { setup.groups[group].tilt }, set: { v in
+                                let snapped = (v / 5).rounded() * 5
+                                if snapped != setup.groups[group].tilt { setup.groups[group].tilt = snapped; Haptics.tap() }
+                            }), in: 0...90)
+                            .tint(Theme.sun)
+                            .accessibilityLabel(Text("Tilt"))
+                        }
+                    }
+                    Text("Most Danish roofs are 25–45°. 0° is flat, 90° is a wall.")
+                        .font(.footnote).foregroundStyle(Color.muted)
+                    if setup.groups.count > 1 {
+                        Button(role: .destructive) {
+                            withAnimation(.snappy) {
+                                setup.groups.remove(at: group)
+                                selected = max(0, group - 1)
+                            }
+                        } label: {
+                            Label("Remove these panels", systemImage: "trash").font(.footnote)
+                        }
+                    }
+                }
+                .padding()
+            }
+            .background(Color(.systemGroupedBackground))
+            .navigationTitle("Change the panels")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) { Button("Done") { tuning = false } }
+            }
+        }
+        .onAppear { if setup.groups.allSatisfy({ $0.panels == 0 }) { setup.groups = [PanelGroup()] } }
+    }
+
+    // MARK: - How it adds up
+
+    /// One section under "How it adds up": its name and a one-line answer; tap to see the detail.
+    private func fold<Content: View>(_ id: String, _ title: LocalizedStringKey, symbol: String, summary: String?,
+                                     @ViewBuilder content: () -> Content) -> some View {
+        let isOpen = open.contains(id)
+        return Card {
+            Button {
+                withAnimation(.snappy) { if isOpen { open.remove(id) } else { open.insert(id) } }
+                Haptics.tap()
+            } label: {
+                HStack(spacing: 12) {
+                    Image(systemName: symbol).font(.body.weight(.semibold)).foregroundStyle(Theme.sun.ink)
+                        .frame(width: 28)
+                        .accessibilityHidden(true)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(title).font(.headline).foregroundStyle(Color.primary)
+                        if let summary {
+                            Text(summary).font(.subheadline).foregroundStyle(Color.muted)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
+                    }
+                    Spacer(minLength: 8)
+                    Image(systemName: "chevron.down")
+                        .font(.subheadline.weight(.semibold)).foregroundStyle(Color.muted)
+                        .rotationEffect(.degrees(isOpen ? 180 : 0))
+                        .accessibilityHidden(true)
+                }
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityElement(children: .combine)
+            .accessibilityValue(Text(isOpen ? "Open" : "Closed"))
+            .accessibilityHint(Text(isOpen ? "Hides the detail" : "Shows the detail"))
+            if isOpen { content() }
+        }
+        .id(id)
+    }
+
+    private func working(_ text: LocalizedStringKey) -> some View {
+        HStack(spacing: 10) {
+            ProgressView()
+            Text(text).font(.subheadline).foregroundStyle(Color.muted)
+        }
+        .frame(maxWidth: .infinity, minHeight: 100)
+    }
+
+    private func monthsSummary(_ s: Solar.Study) -> String? {
+        guard let best = s.months.max(by: { $0.t.produced < $1.t.produced }), let low = s.months.min(by: { $0.t.produced < $1.t.produced }) else { return nil }
+        return String(localized: "Most in \(Format.monthName(best.month)) (\(Format.kWh(best.t.produced))), least in \(Format.monthName(low.month)) (\(Format.kWh(low.t.produced))).")
+    }
+
+    private var daySummary: String? {
+        guard let d = currentDay else { return nil }
+        return String(localized: "Hour by hour on \(Format.day(d.day)): sun, battery and your use.")
+    }
+
+    private func directionsSummary(_ s: Solar.Study) -> String? {
+        guard let best = s.directions.max(by: { $0.gain < $1.gain }) else { return String(localized: "Trying every direction…") }
+        return String(localized: "\(Compass.name(best.azimuth).capitalized) is the best way here.")
+    }
+
+    private func batterySummary(_ s: Solar.Study) -> String? {
+        if batterySize > 0 {
+            return String(localized: "The \(batteryText) battery adds \(Format.krRound(s.batteryPerYear)) a year.")
+        }
+        if let ten = s.batteryCurve.first(where: { $0.size == 10 }) {
+            return String(localized: "A 10 kWh battery would add \(Format.krRound(ten.withPanels)) a year.")
+        }
+        return String(localized: "Trying every battery size…")
+    }
+
+    private func paybackSummary(_ s: Solar.Study) -> String? {
+        guard let years = PaybackChart(perYear: s.perYear, price: price).years else { return String(localized: "Never pays for itself at these savings.") }
+        return String(localized: "Paid back after about \(Format.number(years, digits: 1)) years.")
+    }
+
+    private var roofSummary: String? {
+        guard let roof = roofs.roof else { return String(localized: "Not measured") }
+        let worth = roofs.rated.filter { $0.rating != .poor }.count
+        return String(localized: "\(Format.number(Double(roof.roofSides.count))) sides, \(Format.number(Double(worth))) worth using. Measured from Denmark's laser scan.")
+    }
+
+    private var assumptionsSummary: String? {
+        String(localized: "Your home's pin, \(Format.percent(setup.losses)) losses, buyer's fee \(Format.number(setup.saleFeeOre, digits: 1)) øre/kWh.")
+    }
 
     // MARK: - Work
 
@@ -148,6 +689,7 @@ struct SolarView: View {
     private func runStudy() async {
         guard let sun, !inputs.isEmpty else { return }
         let (days, s, b, kW, rt, focus) = (inputs, setup, batterySpec, kW, roundTrip, group)
+        let key = currentKey
         // The answer first; the compass and the battery curve follow.
         let quick = await Task.detached(priority: .userInitiated) { Solar.study(days, sun, s, focus: focus, battery: b, kW: kW, roundTrip: rt, full: false) }.value
         guard !Task.isCancelled else { return }
@@ -156,6 +698,7 @@ struct SolarView: View {
             kept.directions = study!.directions; kept.batteryCurve = study!.batteryCurve
             study = kept
         }
+        studyKey = key
         let result = await Task.detached(priority: .userInitiated) { Solar.study(days, sun, s, focus: focus, battery: b, kW: kW, roundTrip: rt) }.value
         guard !Task.isCancelled else { return }
         study = result
@@ -180,165 +723,6 @@ struct SolarView: View {
 
     private var kWpText: String { Format.number(setup.kWp, digits: 1) + "\u{00A0}kWp" }
 
-    // MARK: - The answer
-
-    private func heroCard(_ s: Solar.Study) -> some View {
-        let t = s.total
-        let perMonth = s.perYear / 365 * 30.4
-        let ownShare = t.produced > 0 ? t.selfUsed / t.produced : 0
-        let storedShare = s.battery != nil && s.producedPerYear > 0 ? min(1 - ownShare, s.storedPerYear / s.producedPerYear) : 0
-        let soldShare = max(0, 1 - ownShare - storedShare)
-        return Card {
-            HStack(alignment: .center, spacing: 16) {
-                PanelGlyph(tilt: setup.groups[0].tilt)
-                    .frame(width: 84, height: 64)
-                VStack(alignment: .leading, spacing: 2) {
-                    Group {
-                        if hasPanels {
-                            Text("\(setup.panels) more panels, \(kWpText), facing \(facingText)")
-                        } else {
-                            Text("\(setup.panels) panels, \(kWpText), facing \(facingText)")
-                        }
-                    }
-                        .font(.subheadline).foregroundStyle(Color.muted)
-                        .fixedSize(horizontal: false, vertical: true)
-                    if s.battery != nil {
-                        Text("and a \(batteryText) battery").font(.subheadline.weight(.semibold)).foregroundStyle(Color.teal.ink)
-                    }
-                    Text(Format.krRound(perMonth))
-                        .font(.system(.largeTitle, design: .rounded, weight: .bold).monospacedDigit())
-                        .foregroundStyle(Theme.saving.ink)
-                        .contentTransition(.numericText(value: perMonth))
-                        .lineLimit(1).minimumScaleFactor(0.6)
-                    Text("less a month on your electricity").font(.subheadline.weight(.medium))
-                }
-            }
-
-            VStack(alignment: .leading, spacing: 6) {
-                Text("Where the power goes").font(.caption.weight(.semibold)).foregroundStyle(Color.muted)
-                GeometryReader { geo in
-                    HStack(spacing: 2) {
-                        RoundedRectangle(cornerRadius: 4).fill(Theme.saving.gradient)
-                            .frame(width: max(4, geo.size.width * ownShare))
-                        if storedShare > 0.001 {
-                            RoundedRectangle(cornerRadius: 4).fill(Color.teal.gradient)
-                                .frame(width: max(4, geo.size.width * storedShare))
-                        }
-                        RoundedRectangle(cornerRadius: 4).fill(Theme.sun.gradient)
-                    }
-                }
-                .frame(height: 14)
-                .animation(.snappy, value: storedShare)
-                HStack {
-                    Legend(color: Theme.saving, text: "Used at once \(Format.percent(ownShare))")
-                    if storedShare > 0.001 {
-                        Spacer()
-                        Legend(color: .teal, text: "Stored \(Format.percent(storedShare))")
-                    }
-                    Spacer()
-                    Legend(color: Theme.sun, text: "Sold \(Format.percent(soldShare))")
-                }
-            }
-
-            HStack(spacing: 12) {
-                Stat(value: Format.kWh(s.producedPerYear), label: "Made a year")
-                if s.battery != nil {
-                    Stat(value: Format.krRound(s.panelsPerYear), label: "Panels a year", tint: Theme.saving)
-                    Stat(value: Format.krRound(s.batteryPerYear), label: "Battery a year", tint: .teal)
-                } else {
-                    Stat(value: Format.krRound(t.days > 0 ? t.saved / Double(t.days) * 365 : 0), label: "Saved a year", tint: Theme.saving)
-                    Stat(value: Format.krRound(t.days > 0 ? t.earned / Double(t.days) * 365 : 0), label: "Sold a year")
-                }
-            }
-            Text("Covers \(Format.percent(t.used > 0 ? min(1, (t.selfUsed + s.fromBatteryPerYear / 365 * Double(t.days)) / t.used) : 0)) of your own use. Your use and prices, with the sun that shone on your home over the same \(s.months.count) months.")
-                .font(.footnote).foregroundStyle(Color.muted)
-                .fixedSize(horizontal: false, vertical: true)
-        }
-    }
-
-    // MARK: - The panels
-
-    private var panelsCard: some View {
-        Card {
-            if hasPanels {
-                CardTitle(title: "New panels", subtitle: "Describe the panels you're thinking of adding. Everything updates as you change it.", info: Explain.solar)
-            } else {
-                CardTitle(title: "Your panels", subtitle: "Describe the panels you're thinking of. Everything updates as you change it.", info: Explain.solar)
-            }
-            groupPicker
-            Stepper(value: current.panels, in: 1...80) {
-                HStack {
-                    Text("Panels")
-                    Spacer()
-                    Text("\(setup.groups[group].panels)").monospacedDigit().foregroundStyle(Color.muted)
-                }
-            }
-            Stepper(value: current.wattPeak, in: 200...700, step: 10) {
-                HStack {
-                    Text("Each panel")
-                    Spacer()
-                    Text("\(Format.number(setup.groups[group].wattPeak)) W").monospacedDigit().foregroundStyle(Color.muted)
-                }
-            }
-            Text("Together \(setup.panels) panels, \(kWpText). The watt figure is on the panel's data sheet (often 400–450 W).")
-                .font(.footnote).foregroundStyle(Color.muted)
-
-            Divider()
-            HStack(alignment: .center, spacing: 18) {
-                DirectionDial(groups: setup.groups, selected: group, azimuth: current.azimuth)
-                    .frame(width: 150, height: 150)
-                VStack(alignment: .leading, spacing: 6) {
-                    Text("Facing").font(.caption).foregroundStyle(Color.muted)
-                    Text(Compass.name(setup.groups[group].azimuth).capitalized).font(.title3.weight(.semibold))
-                    Text("Drag the panel around the house.").font(.footnote).foregroundStyle(Color.muted)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-            }
-            .frame(maxWidth: .infinity)
-
-            Divider()
-            HStack(spacing: 14) {
-                PanelGlyph(tilt: setup.groups[group].tilt)
-                    .frame(width: 70, height: 50)
-                VStack(alignment: .leading, spacing: 2) {
-                    HStack {
-                        Text("Tilt")
-                        Spacer()
-                        Text("\(Int(setup.groups[group].tilt))°").monospacedDigit().foregroundStyle(Color.muted)
-                    }
-                    Slider(value: Binding(get: { setup.groups[group].tilt }, set: { v in
-                        let snapped = (v / 5).rounded() * 5
-                        if snapped != setup.groups[group].tilt { setup.groups[group].tilt = snapped; Haptics.tap() }
-                    }), in: 0...90)
-                    .tint(Theme.sun)
-                }
-            }
-            Text("Most Danish roofs are 25–45°. 0° is flat, 90° is a wall.")
-                .font(.footnote).foregroundStyle(Color.muted)
-            if setup.groups.count > 1 {
-                Button(role: .destructive) {
-                    withAnimation(.snappy) {
-                        setup.groups.remove(at: group)
-                        selected = max(0, group - 1)
-                    }
-                } label: {
-                    Label("Remove these panels", systemImage: "trash").font(.footnote)
-                }
-            }
-
-            if let lat = setup.latitude, let lon = setup.longitude {
-                Divider()
-                HomeMap(latitude: lat, longitude: lon) { c in
-                    setup.latitude = c.latitude; setup.longitude = c.longitude
-                }
-                .frame(height: 140)
-                .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
-                Text("Your home, from the meter's address. Tap the map if the pin is wrong: the sun data comes from this spot.")
-                    .font(.footnote).foregroundStyle(Color.muted)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-        }
-    }
 
     /// One chip per group, plus one to add a group.
     private var groupPicker: some View {
@@ -385,11 +769,12 @@ struct SolarView: View {
 
     // MARK: - Month by month
 
-    private func monthsCard(_ s: Solar.Study) -> some View {
+    private func monthsContent(_ s: Solar.Study) -> some View {
         let rows = s.months
         let picked = rows.first { Format.monthKey($0.month) == pickedMonth } ?? rows.last
-        return Card {
-            CardTitle(title: "Month by month", subtitle: "What the panels made: green you used at once, yellow was sold. The dots are your own use.")
+        return VStack(alignment: .leading, spacing: 12) {
+            Text(s.battery != nil ? LocalizedStringKey("What the panels made: green you used at once, yellow went to the battery or was sold. The dots are your own use. Tap a month.") : "What the panels made: green you used at once, yellow was sold. The dots are your own use. Tap a month.")
+                .font(.footnote).foregroundStyle(Color.muted).fixedSize(horizontal: false, vertical: true)
             Chart {
                 ForEach(rows) { m in
                     BarMark(x: .value("Month", Format.monthKey(m.month)), y: .value("kWh", m.t.selfUsed))
@@ -421,8 +806,8 @@ struct SolarView: View {
             .overlay(alignment: .topTrailing) { Text("kWh").font(.caption2).foregroundStyle(Color.muted) }
 
             HStack(spacing: 12) {
-                Legend(color: Theme.saving, text: "Used at home")
-                Legend(color: Theme.sun, text: "Sold")
+                Legend(color: Theme.saving, text: "Used at once")
+                Legend(color: Theme.sun, text: s.battery != nil ? "Stored or sold" : "Sold")
                 HStack(spacing: 5) {
                     Circle().fill(Color.secondary).frame(width: 7, height: 7)
                     Text("Your use").font(.caption).foregroundStyle(Color.muted)
@@ -432,7 +817,7 @@ struct SolarView: View {
                 HStack {
                     VStack(alignment: .leading, spacing: 2) {
                         Text(Format.month(m.month).capitalized).font(.subheadline.weight(.semibold))
-                        Text("Made \(Format.kWh(m.t.produced)), used \(Format.kWh(m.t.selfUsed)) of it at home")
+                        Text("Made \(Format.kWh(m.t.produced)), used \(Format.kWh(m.t.selfUsed)) of it at once")
                             .font(.footnote.monospacedDigit()).foregroundStyle(Color.muted)
                     }
                     Spacer()
@@ -442,39 +827,31 @@ struct SolarView: View {
         }
     }
 
-    /// A card that says it's still working, where a slower result will appear.
-    private func workingCard(title: LocalizedStringKey) -> some View {
-        Card {
-            CardTitle(title: title)
-            HStack(spacing: 10) {
-                ProgressView()
-                Text("Trying every direction…").font(.subheadline).foregroundStyle(Color.muted)
-            }
-            .frame(maxWidth: .infinity, minHeight: 120)
-        }
-    }
-
     // MARK: - With a battery
 
     private var batteryText: String {
         Format.number(batterySize, digits: batterySize.truncatingRemainder(dividingBy: 1) == 0 ? 0 : 1) + "\u{00A0}kWh"
     }
 
-    private func batteryCard(_ s: Solar.Study) -> some View {
+    private func batteryContent(_ s: Solar.Study) -> some View {
         let curve = s.batteryCurve
         let chosen = curve.first { abs($0.size - batterySize) < 0.01 }
-        return Card {
-            CardTitle(title: "Add a home battery", subtitle: "It keeps surplus sun for the evening instead of selling it cheap, and charges from the grid when that pays.", info: Explain.solarBattery)
+        return VStack(alignment: .leading, spacing: 12) {
+            HStack(alignment: .firstTextBaseline) {
+                Text("It keeps surplus sun for the evening instead of selling it cheap, and charges from the grid when that pays.")
+                    .font(.footnote).foregroundStyle(Color.muted).fixedSize(horizontal: false, vertical: true)
+                InfoButton(title: "Battery sizes", text: Explain.solarBattery)
+            }
             HStack(alignment: .center, spacing: 16) {
                 BatteryGlyph(fill: batterySize / 15, label: batterySize > 0 ? batteryText : String(localized: "None"), color: .teal)
                     .frame(width: 92, height: 48)
                 VStack(alignment: .leading, spacing: 2) {
                     if batterySize > 0 {
-                        Text("+ \(Format.krRound(s.batteryPerYear / 12))")
+                        Text("+ \(Format.krRound(s.batteryPerYear))")
                             .font(.system(.title, design: .rounded, weight: .bold).monospacedDigit()).lineLimit(1).minimumScaleFactor(0.5)
                             .foregroundStyle(Color.teal.ink)
                             .contentTransition(.numericText(value: s.batteryPerYear))
-                        Text("a month on top of the panels").font(.subheadline.weight(.medium))
+                        Text("a year on top of the panels").font(.subheadline.weight(.medium))
                     } else {
                         Text("No battery yet").font(.title3.weight(.semibold))
                         Text("Slide to add one.").font(.subheadline).foregroundStyle(Color.muted)
@@ -507,15 +884,15 @@ struct SolarView: View {
                 }
                 .frame(maxWidth: .infinity, minHeight: 80)
             } else {
-                Text("What each battery size adds, kr a month").font(.caption.weight(.semibold)).foregroundStyle(Color.muted)
+                Text("What each battery size adds, kr a year").font(.caption.weight(.semibold)).foregroundStyle(Color.muted)
                 Chart {
                     ForEach(curve, id: \.size) { g in
-                        LineMark(x: .value("Size", g.size), y: .value("kr", g.withPanels / 12), series: .value("Kind", "with"))
+                        LineMark(x: .value("Size", g.size), y: .value("kr", g.withPanels), series: .value("Kind", "with"))
                             .foregroundStyle(Color.teal)
                             .lineStyle(StrokeStyle(lineWidth: 2.5, lineCap: .round))
                             .interpolationMethod(.monotone)
                             .symbol(.circle)
-                        LineMark(x: .value("Size", g.size), y: .value("kr", g.alone / 12), series: .value("Kind", "alone"))
+                        LineMark(x: .value("Size", g.size), y: .value("kr", g.alone), series: .value("Kind", "alone"))
                             .foregroundStyle(Color.muted)
                             .lineStyle(StrokeStyle(lineWidth: 1.5, dash: [5, 3]))
                             .interpolationMethod(.monotone)
@@ -524,7 +901,7 @@ struct SolarView: View {
                         RuleMark(x: .value("Chosen", chosen.size))
                             .foregroundStyle(Color.teal.opacity(0.35))
                             .lineStyle(StrokeStyle(lineWidth: 1, dash: [4, 3]))
-                        PointMark(x: .value("Chosen", chosen.size), y: .value("kr", chosen.withPanels / 12))
+                        PointMark(x: .value("Chosen", chosen.size), y: .value("kr", chosen.withPanels))
                             .symbolSize(140)
                             .foregroundStyle(Color.teal)
                     }
@@ -551,7 +928,7 @@ struct SolarView: View {
                 }
             }
             if let ten = curve.first(where: { $0.size == 10 }) {
-                Text("A 10 kWh battery adds \(Format.krRound(ten.withPanels / 12)) a month next to these panels, against \(Format.krRound(ten.alone / 12)) on its own.")
+                Text("A 10 kWh battery adds \(Format.krRound(ten.withPanels)) a year next to these panels, against \(Format.krRound(ten.alone)) on its own.")
                     .font(.footnote).foregroundStyle(Color.muted)
                     .fixedSize(horizontal: false, vertical: true)
             }
@@ -567,19 +944,24 @@ struct SolarView: View {
 
     // MARK: - Which way
 
-    private func directionsCard(_ s: Solar.Study) -> some View {
+    private func directionsContent(_ s: Solar.Study) -> some View {
         let best = s.directions.max { $0.gain < $1.gain }
         let focus = min(group, setup.groups.count - 1)
         let az = setup.groups[focus].azimuth
         let mine = s.directions.min { abs(angleGap($0.azimuth, az)) < abs(angleGap($1.azimuth, az)) }
-        return Card {
-            if setup.groups.count > 1 {
-                CardTitle(title: "Which way should they face?", subtitle: "What all your panels would bring in a year if the \(setup.groups[focus].panels) panels now facing \(Compass.name(az)) faced each way. Tap a direction to try it.")
-            } else {
-                CardTitle(title: "Which way should they face?", subtitle: "What the same panels would bring in a year, facing each way at \(Int(setup.groups[focus].tilt))°. Tap a direction to try it.")
+        return VStack(alignment: .leading, spacing: 12) {
+            Group {
+                if setup.groups.count > 1 {
+                    Text("What all your panels would bring in a year if the \(setup.groups[focus].panels) panels now facing \(Compass.name(az)) faced each way.")
+                } else {
+                    Text("What the same panels would bring in a year, facing each way at \(Int(setup.groups[focus].tilt))°.")
+                }
             }
+            .font(.footnote).foregroundStyle(Color.muted).fixedSize(horizontal: false, vertical: true)
+            Text(onRoof ? "Your roof decides the way in your plan. Tap a direction to try it by hand." : "Tap a direction to try it.")
+                .font(.footnote).foregroundStyle(Color.muted).fixedSize(horizontal: false, vertical: true)
             DirectionRose(values: s.directions, chosen: az) { new in
-                withAnimation(.snappy) { setup.groups[focus].azimuth = new }
+                withAnimation(.snappy) { setup.mode = .manual; setup.groups[focus].azimuth = new }
                 Haptics.tap()
             }
             .frame(height: 270)
@@ -608,7 +990,7 @@ struct SolarView: View {
 
     // MARK: - A day
 
-    private func dayCard(_ d: Solar.Day) -> some View {
+    private func dayContent(_ d: Solar.Day) -> some View {
         let end = Time.addDays(1, to: d.day)
         let h = d.h, b = d.battery
         let rows = h.starts.indices.map {
@@ -616,9 +998,9 @@ struct SolarView: View {
                    battery: b?.toHome[$0] ?? 0, gridCharge: b?.fromGrid[$0] ?? 0, stored: b?.stored[$0] ?? 0)
         }
         let scene = energyDay(d)
-        return Card {
+        return VStack(alignment: .leading, spacing: 12) {
             HStack {
-                CardTitle(title: "A day with the panels", subtitle: "\(Format.day(d.day).capitalized)")
+                Text(Format.day(d.day).capitalized).font(.subheadline.weight(.semibold))
                 Spacer()
                 dayButton("chevron.left", step: -1, label: "Previous day")
                 dayButton("chevron.right", step: 1, label: "Next day")
@@ -815,13 +1197,12 @@ struct SolarView: View {
         return panels + battery
     }
 
-    private func paybackCard(_ s: Solar.Study) -> some View {
+    private func paybackContent(_ s: Solar.Study) -> some View {
         let perYear = s.perYear
         let chart = PaybackChart(perYear: perYear, price: price)
-        return Card {
-            CardTitle(title: "Does it pay?", subtitle: "Type what the panels cost installed. Strøm+ adds up the savings year by year.")
-            KrField(label: "Panels installed", value: $panelPrice)
-            if batterySize > 0 { KrField(label: "Battery installed", value: $batteryPrice) }
+        return VStack(alignment: .leading, spacing: 12) {
+            Text("The savings added up year by year, against the price you typed.")
+                .font(.footnote).foregroundStyle(Color.muted).fixedSize(horizontal: false, vertical: true)
             if price > 0 {
                 chart
                 Group {
@@ -844,9 +1225,19 @@ struct SolarView: View {
 
     // MARK: - More settings
 
-    private var moreCard: some View {
-        Card {
-            CardTitle(title: "The fine print", subtitle: "Change these if you know better.")
+    @ViewBuilder private var assumptionsContent: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            if let lat = setup.latitude, let lon = setup.longitude {
+                HomeMap(latitude: lat, longitude: lon) { c in
+                    setup.latitude = c.latitude; setup.longitude = c.longitude
+                }
+                .frame(height: 160)
+                .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                Text("Your home, from the meter's address. Tap the map if the pin is wrong: the roof and the sun data come from this spot.")
+                    .font(.footnote).foregroundStyle(Color.muted)
+                    .fixedSize(horizontal: false, vertical: true)
+                Divider()
+            }
             Stepper(value: $setup.losses, in: 0.05...0.30, step: 0.01) {
                 HStack {
                     Text("System losses")

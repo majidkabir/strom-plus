@@ -31,6 +31,13 @@ struct SolarSetup: Codable, Equatable, Sendable {
     var saleFeeOre = 0.0
     var latitude: Double?
     var longitude: Double?
+    /// How the panels were chosen. `.roof`: from the measured roof, `plan` panels on each side (the roof's own
+    /// suggestion until you change a count). `.manual`: the groups as you set them (direction, tilt, size).
+    var mode = Mode.roof
+    /// Roof mode: panels on each side of the roof, by side key. Nil: follow the roof's suggestion.
+    var plan: [String: Int]?
+
+    enum Mode: String, Codable, Sendable { case roof, manual }
 
     var kWp: Double { groups.reduce(0) { $0 + $1.kWp } }
     var panels: Int { groups.reduce(0) { $0 + $1.panels } }
@@ -39,7 +46,7 @@ struct SolarSetup: Codable, Equatable, Sendable {
     init() {}
 
     private enum Keys: String, CodingKey {
-        case groups, losses, saleFeeOre, latitude, longitude
+        case groups, losses, saleFeeOre, latitude, longitude, mode, plan
         // Before groups: one way only.
         case panels, wattPeak, azimuth, tilt
     }
@@ -60,6 +67,16 @@ struct SolarSetup: Codable, Equatable, Sendable {
         saleFeeOre = try c.decodeIfPresent(Double.self, forKey: .saleFeeOre) ?? saleFeeOre
         latitude = try c.decodeIfPresent(Double.self, forKey: .latitude)
         longitude = try c.decodeIfPresent(Double.self, forKey: .longitude)
+        plan = try c.decodeIfPresent([String: Int].self, forKey: .plan)
+        if let m = try c.decodeIfPresent(Mode.self, forKey: .mode) {
+            mode = m
+        } else {
+            // Saved before modes: panels you changed by hand stay as they are; the untouched default follows the roof.
+            let d = PanelGroup()
+            let untouched = groups.count == 1 && groups[0].panels == d.panels && groups[0].wattPeak == d.wattPeak
+                && groups[0].azimuth == d.azimuth && groups[0].tilt == d.tilt
+            mode = untouched ? .roof : .manual
+        }
     }
 
     func encode(to encoder: Encoder) throws {
@@ -69,6 +86,8 @@ struct SolarSetup: Codable, Equatable, Sendable {
         try c.encode(saleFeeOre, forKey: .saleFeeOre)
         try c.encodeIfPresent(latitude, forKey: .latitude)
         try c.encodeIfPresent(longitude, forKey: .longitude)
+        try c.encode(mode, forKey: .mode)
+        try c.encodeIfPresent(plan, forKey: .plan)
     }
 
     private static let key = "solar.setup"

@@ -179,7 +179,7 @@ enum Explain {
 
     Each side is rated by a year of sun at your home: "Good" makes at least 80 % of the best way to face here (south, 35°), "Fair" 65–80 %, and below that it's not worth it.
 
-    The suggestion takes the best sides first and stops when the panels make about what you use in a year. Since 2024 surplus is sold at the spot price minus a fee, so panels beyond your own use pay back slowest. Sides with your own panels get no new ones.
+    Your plan starts with the best sides and stops when the panels make about what you use in a year; change any side's count as you like. Since 2024 surplus is sold at the spot price minus a fee, so panels beyond your own use pay back slowest. Sides with your own panels get no new ones.
 
     Not checked: shade from trees and neighbours, chimneys and the roof's condition. Only the house's location is sent, to Strøm+'s server at api.stromplus.dk.
     """)
@@ -189,6 +189,6 @@ enum Explain {
 
     Sent to the grid: the meter counts power your panels make that you don't use at once. What you use straight from your panels never reaches the meter, so it isn't in your usage either. Earned: each kWh at the spot price of its quarter hour minus the buyer's fee from "The fine print", before tax.
 
-    Tell Strøm+ where your panels are, and the roof card only suggests new panels on the other sides. Everything below then shows what more panels or a battery would add next to yours, from the power you still buy.
+    Tell Strøm+ where your panels are, and your plan only puts new panels on the other sides. Everything below then shows what more panels or a battery would add next to yours, from the power you still buy.
     """)
 }

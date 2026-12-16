@@ -20,6 +20,8 @@ enum Demo {
     static var smart: Bool { screenshots && UserDefaults.standard.bool(forKey: "smart") }
     /// Recording an App Store preview (`-video YES`): things move and play by themselves.
     static var video: Bool { screenshots && UserDefaults.standard.bool(forKey: "video") }
+    /// A home that already has panels (`-demoOwn YES`): BBR lists a plant, 12 panels on the west side.
+    static var ownPanels: Bool { isOn && UserDefaults.standard.bool(forKey: "demoOwn") }
     /// The time of day a day's picture opens on (hours since midnight), for screenshots.
     static let hour = UserDefaults.standard.string(forKey: "hour").flatMap { Double($0) }
 
