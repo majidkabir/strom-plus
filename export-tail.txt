@@ -1,0 +1,60 @@
+2026-12-16 09:42:11 --- WARNING: Users/runner/work/strom-plus/strom-plus/StromPlus/UI/TeslaViews.swift:186:22:5 Skipping extraction of localizable string with non-literal key
+2026-12-16 09:42:11 --- WARNING: Users/runner/work/strom-plus/strom-plus/StromPlus/UI/TeslaViews.swift:199:25:5 Skipping extraction of localizable string with non-literal key
+2026-12-16 09:42:11 --- WARNING: Users/runner/work/strom-plus/strom-plus/StromPlus/UI/UsageView.swift:37:65:8 Skipping extraction of localizable string with non-literal key
+2026-12-16 09:42:11 --- WARNING: Users/runner/work/strom-plus/strom-plus/StromPlus/UI/UsageView.swift:53:69:11 Skipping extraction of localizable string with non-literal key
+2026-12-16 09:42:11 --- WARNING: Users/runner/work/strom-plus/strom-plus/StromPlus/UI/UsageView.swift:120:22:5 Skipping extraction of localizable string with non-literal key
+2026-12-16 09:42:11 --- WARNING: Users/runner/work/strom-plus/strom-plus/StromPlus/UI/UsageView.swift:143:46:5 Skipping extraction of localizable string with non-literal key
+2026-12-16 09:42:11 --- WARNING: Users/runner/work/strom-plus/strom-plus/StromPlus/UI/UsageView.swift:265:76:27 Skipping extraction of localizable string with non-literal key
+2026-12-16 09:42:11 --- WARNING: Users/runner/work/strom-plus/strom-plus/StromPlus/UI/UsageView.swift:275:61:75 Skipping extraction of localizable string with non-literal key
+2026-12-16 09:42:11 --- WARNING: Users/runner/work/strom-plus/strom-plus/StromPlus/UI/UsageView.swift:320:18:45 Skipping extraction of localizable string with non-literal key
+2026-12-16 09:42:11 --- WARNING: Users/runner/work/strom-plus/strom-plus/StromPlus/UI/UsageView.swift:325:22:55 Skipping extraction of localizable string with non-literal key
+2026-12-16 09:42:11 --- WARNING: Users/runner/work/strom-plus/strom-plus/StromPlus/UI/UsageView.swift:330:22:55 Skipping extraction of localizable string with non-literal key
+2026-12-16 09:42:11 --- WARNING: Users/runner/work/strom-plus/strom-plus/StromPlus/UI/UsageView.swift:399:34:133 Skipping extraction of localizable string with non-literal key
+2026-12-16 09:42:11 --- WARNING: Users/runner/work/strom-plus/strom-plus/StromPlus/UI/UsageView.swift:401:34:174 Skipping extraction of localizable string with non-literal key
+2026-12-16 09:42:11 --- WARNING: Users/runner/work/strom-plus/strom-plus/StromPlus/UI/UsageView.swift:431:42:8 Skipping extraction of localizable string with non-literal key
+2026-12-16 09:42:11 --- WARNING: Users/runner/work/strom-plus/strom-plus/StromPlus/UI/UsageView.swift:435:46:22 Skipping extraction of localizable string with non-literal key
+2026-12-16 09:42:11 --- WARNING: Users/runner/work/strom-plus/strom-plus/StromPlus/UI/UsageView.swift:436:46:79 Skipping extraction of localizable string with non-literal key
+2026-12-16 09:42:11 --- WARNING: Users/runner/work/strom-plus/strom-plus/StromPlus/UI/SmartHomeView.swift:10:18:4 Skipping extraction of localizable string with non-literal key
+2026-12-16 09:42:11 --- WARNING: Users/runner/work/strom-plus/strom-plus/StromPlus/UI/SmartHomeView.swift:27:22:92 Skipping extraction of localizable string with non-literal key
+2026-12-16 09:42:11 --- WARNING: Users/runner/work/strom-plus/strom-plus/StromPlus/UI/SmartHomeView.swift:94:18:166 Skipping extraction of localizable string with non-literal key
+2026-12-16 09:42:11 --- WARNING: Users/runner/work/strom-plus/strom-plus/StromPlus/UI/SmartHomeView.swift:113:48:7 Skipping extraction of localizable string with non-literal key
+2026-12-16 09:42:11 --- WARNING: Users/runner/work/strom-plus/strom-plus/StromPlus/UI/SmartHomeView.swift:117:46:7 Skipping extraction of localizable string with non-literal key
+2026-12-16 09:42:11 --- WARNING: Users/runner/work/strom-plus/strom-plus/StromPlus/UI/SmartHomeView.swift:136:18:68 Skipping extraction of localizable string with non-literal key
+2026-12-16 09:42:11 --- WARNING: Users/runner/work/strom-plus/strom-plus/StromPlus/UI/SmartHomeView.swift:169:30:6 Skipping extraction of localizable string with non-literal key
+2026-12-16 09:42:11 --- WARNING: Users/runner/work/strom-plus/strom-plus/StromPlus/UI/SmartHomeView.swift:170:30:9 Skipping extraction of localizable string with non-literal key
+2026-12-16 09:42:11 --- WARNING: Users/runner/work/strom-plus/strom-plus/StromPlus/UI/SmartHomeView.swift:185:26:59 Skipping extraction of localizable string with non-literal key
+2026-12-16 09:42:11 --- WARNING: Users/runner/work/strom-plus/strom-plus/StromPlus/UI/SmartHomeView.swift:243:26:1 Skipping extraction of localizable string with non-literal key
+2026-12-16 09:42:11 --- WARNING: Users/runner/work/strom-plus/strom-plus/StromPlus/UI/SolarView.swift:199:26:142 Skipping extraction of localizable string with non-literal key
+2026-12-16 09:42:11 --- WARNING: Users/runner/work/strom-plus/strom-plus/StromPlus/UI/SolarView.swift:231:22:25 Skipping extraction of localizable string with non-literal key
+2026-12-16 09:42:11 --- WARNING: Users/runner/work/strom-plus/strom-plus/StromPlus/UI/SolarView.swift:237:22:8 Skipping extraction of localizable string with non-literal key
+2026-12-16 09:42:11 --- WARNING: Users/runner/work/strom-plus/strom-plus/StromPlus/UI/SolarView.swift:422:26:4 Skipping extraction of localizable string with non-literal key
+2026-12-16 09:42:11 --- WARNING: Users/runner/work/strom-plus/strom-plus/StromPlus/UI/SolarView.swift:435:22:99 Skipping extraction of localizable string with non-literal key
+2026-12-16 09:42:11 --- WARNING: Users/runner/work/strom-plus/strom-plus/StromPlus/UI/SolarView.swift:490:34:53 Skipping extraction of localizable string with non-literal key
+2026-12-16 09:42:11 --- WARNING: Users/runner/work/strom-plus/strom-plus/StromPlus/UI/SolarView.swift:555:30:5 Skipping extraction of localizable string with non-literal key
+2026-12-16 09:42:11 --- WARNING: Users/runner/work/strom-plus/strom-plus/StromPlus/UI/SolarView.swift:557:34:7 Skipping extraction of localizable string with non-literal key
+2026-12-16 09:42:11 --- WARNING: Users/runner/work/strom-plus/strom-plus/StromPlus/UI/SolarView.swift:571:38:26 Skipping extraction of localizable string with non-literal key
+2026-12-16 09:42:11 --- WARNING: Users/runner/work/strom-plus/strom-plus/StromPlus/UI/SolarView.swift:572:37:48 Skipping extraction of localizable string with non-literal key
+2026-12-16 09:42:11 --- WARNING: Users/runner/work/strom-plus/strom-plus/StromPlus/UI/SolarView.swift:581:18:4 Skipping extraction of localizable string with non-literal key
+2026-12-16 09:42:11 --- WARNING: Users/runner/work/strom-plus/strom-plus/StromPlus/UI/SolarView.swift:765:74:16 Skipping extraction of localizable string with non-literal key
+2026-12-16 09:42:11 --- WARNING: Users/runner/work/strom-plus/strom-plus/StromPlus/UI/SolarView.swift:771:137:26 Skipping extraction of localizable string with non-literal key
+2026-12-16 09:42:11 --- WARNING: Users/runner/work/strom-plus/strom-plus/StromPlus/UI/SolarView.swift:790:30:33 Skipping extraction of localizable string with non-literal key
+2026-12-16 09:42:11 --- WARNING: Users/runner/work/strom-plus/strom-plus/StromPlus/UI/SolarView.swift:890:78:16 Skipping extraction of localizable string with non-literal key
+2026-12-16 09:42:11 --- WARNING: Users/runner/work/strom-plus/strom-plus/StromPlus/UI/SolarView.swift:932:18:116 Skipping extraction of localizable string with non-literal key
+2026-12-16 09:42:11 --- WARNING: Users/runner/work/strom-plus/strom-plus/StromPlus/UI/SolarView.swift:974:22:29 Skipping extraction of localizable string with non-literal key
+2026-12-16 09:42:11 --- WARNING: Users/runner/work/strom-plus/strom-plus/StromPlus/UI/SolarView.swift:998:85:27 Skipping extraction of localizable string with non-literal key
+2026-12-16 09:42:11 --- WARNING: Users/runner/work/strom-plus/strom-plus/StromPlus/UI/SolarView.swift:1043:85:40 Skipping extraction of localizable string with non-literal key
+2026-12-16 09:42:11 --- WARNING: Users/runner/work/strom-plus/strom-plus/StromPlus/UI/SolarView.swift:1049:76:27 Skipping extraction of localizable string with non-literal key
+2026-12-16 09:42:11 --- WARNING: Users/runner/work/strom-plus/strom-plus/StromPlus/UI/SolarView.swift:1159:34:5 Skipping extraction of localizable string with non-literal key
+2026-12-16 09:42:11 --- WARNING: Users/runner/work/strom-plus/strom-plus/StromPlus/UI/SolarView.swift:1188:22:123 Skipping extraction of localizable string with non-literal key
+2026-12-16 09:42:11 --- WARNING: Users/runner/work/strom-plus/strom-plus/StromPlus/UI/SolarView.swift:1216:26:28 Skipping extraction of localizable string with non-literal key
+2026-12-16 09:42:11 --- WARNING: Users/runner/work/strom-plus/strom-plus/StromPlus/UI/SolarView.swift:1301:26:18 Skipping extraction of localizable string with non-literal key
+2026-12-16 09:42:11 --- WARNING: Users/runner/work/strom-plus/strom-plus/StromPlus/UI/SolarView.swift:1386:30:24 Skipping extraction of localizable string with non-literal key
+2026-12-16 09:42:11 --- WARNING: Users/runner/work/strom-plus/strom-plus/StromPlus/UI/SolarView.swift:1387:30:13 Skipping extraction of localizable string with non-literal key
+2026-12-16 09:42:12 Extracting strings from localizable files
+2026-12-16 09:42:12 Copying source language files
+2026-12-16 09:42:12 Exporting StromPlus/InfoPlist.xcstrings to da.xliff...
+2026-12-16 09:42:12 Exporting StromPlus/Resources/Assets.xcassets to da.xcloc...
+2026-12-16 09:42:12 Exporting StromPlusWidget/en.lproj/InfoPlist.strings to da.xliff...
+2026-12-16 09:42:12 Exporting Shared/Localizable.xcstrings to da.xliff...
+2026-12-16 09:42:12 Writing
+2026-12-16 09:42:12 An xcloc was created at /Users/runner/work/strom-plus/strom-plus/out/da.xcloc
