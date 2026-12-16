@@ -9605,17 +9605,6 @@
         }
       }
     },
-    "%@ of %@": {
-      "extractionState": "manual",
-      "localizations": {
-        "da": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ af %@"
-          }
-        }
-      }
-    },
     "%@ kWh a panel a year": {
       "extractionState": "manual",
       "localizations": {
@@ -9799,6 +9788,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Strøm+ kan se, at dit hjem har solceller, på tre måder: et solcelleanlæg registreret i BBR, Bygnings- og Boligregistret (det, ejeren eller installatøren har indberettet, som kan være gammelt); strøm sendt ud på nettet på din måler (fra Eloverblik); og de paneler, du placerer på taget.\n\nSendt ud på nettet: måleren tæller den strøm, dine solceller laver, som du ikke bruger med det samme. Det, du bruger direkte fra dine solceller, når aldrig måleren, så det er heller ikke med i dit forbrug. Tjent: hver kWh til spotprisen i sit kvarter minus køberens gebyr fra \"Det med småt\", før skat.\n\nFortæl Strøm+, hvor dine paneler sidder, så lægger din plan kun nye paneler på de andre sider. Alt nedenfor viser så, hvad flere solceller eller et batteri ville give oveni dine, ud fra den strøm, du stadig køber."
+          }
+        }
+      }
+    },
+    "%@ of %@ that fit": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ af %@ mulige"
           }
         }
       }
