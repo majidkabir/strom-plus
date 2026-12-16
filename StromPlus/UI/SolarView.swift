@@ -237,7 +237,7 @@ struct SolarView: View {
                 if own.total > 0 {
                     HStack(spacing: 14) {
                         Label { Text("Yours") } icon: { RoundedRectangle(cornerRadius: 2).fill(Theme.spot.opacity(0.8)).frame(width: 10, height: 10) }
-                        Label { Text("New") } icon: { RoundedRectangle(cornerRadius: 2).fill(planSides.first.map(sideColor) ?? .gray).frame(width: 10, height: 10) }
+                        Label { Text("New panels") } icon: { RoundedRectangle(cornerRadius: 2).fill(planSides.first.map(sideColor) ?? .gray).frame(width: 10, height: 10) }
                     }
                     .font(.caption).foregroundStyle(Color.muted)
                     .accessibilityElement(children: .combine)

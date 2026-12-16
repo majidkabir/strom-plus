@@ -9814,17 +9814,6 @@
         }
       }
     },
-    "New": {
-      "extractionState": "manual",
-      "localizations": {
-        "da": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nye"
-          }
-        }
-      }
-    },
     "Used at once": {
       "extractionState": "manual",
       "localizations": {
