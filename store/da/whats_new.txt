@@ -1,3 +1,5 @@
 Nyt: mål dit tag. På solcellesiden finder Strøm+ dit tag i Danmarks laserscanning, viser hvilken vej hver side vender og hvor stejl den er, tegner de paneler, der kan ligge, på luftfotoet, vurderer hver side ud fra et års sol ved dit hjem og foreslår, hvor mange paneler der skal ligge hvor. Ét tryk, så er det udfyldt.
 
+Har du allerede solceller? Strøm+ finder anlægget i BBR, viser hvad det har sendt ud på nettet, og foreslår kun nye paneler på de sider, hvor dine ikke sidder.
+
 Også lettere at læse: stærkere kontrast, tekst der vokser med din tekststørrelse, og større knapper.
