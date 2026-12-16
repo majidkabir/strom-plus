@@ -28,8 +28,8 @@ struct PlanRow: View {
                 Stepper(value: $count, in: 0...max(0, side.panels)) { Text(title) }
                     .labelsHidden()
                     .accessibilityLabel(Text("Panels \(title.lowercased())"))
-                    .accessibilityValue(Text("\(Format.number(Double(count))) of \(Format.number(Double(side.panels)))"))
-                Text("\(Format.number(Double(count))) of \(Format.number(Double(side.panels)))")
+                    .accessibilityValue(Text("\(Format.number(Double(count))) of \(Format.number(Double(side.panels))) that fit"))
+                Text("\(Format.number(Double(count))) of \(Format.number(Double(side.panels))) that fit")
                     .font(.footnote.weight(.semibold).monospacedDigit())
                     .foregroundStyle(count > 0 ? Color.primary : Color.muted)
                     .accessibilityHidden(true)
