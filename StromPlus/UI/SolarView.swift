@@ -179,7 +179,7 @@ struct SolarView: View {
 
     @ViewBuilder private var answerCard: some View {
         Card {
-            picture
+            CardTitle(title: hasPanels ? "What more panels would add" : "What solar panels would save you")
             if !planReady {
                 HStack(spacing: 10) {
                     ProgressView()
@@ -215,7 +215,7 @@ struct SolarView: View {
         if onRoof, let roof = roofs.roof {
             RoofPicture(roof: roof, colors: roof.usable.map { own.on($0) > 0 ? Theme.spot.opacity(0.8) : sideColor($0) },
                         used: roof.usable.map { own.on($0) > 0 ? -1 : min($0.panels, plan[$0.key] ?? 0) })
-                .frame(maxHeight: 260)
+                .frame(maxHeight: 200)
         }
     }
 
@@ -228,16 +228,19 @@ struct SolarView: View {
         let covers = t.used > 0 ? min(1, (t.selfUsed + s.fromBatteryPerYear / 365 * Double(t.days)) / t.used) : 0
         return VStack(alignment: .leading, spacing: 14) {
             VStack(alignment: .leading, spacing: 2) {
-                Text(planLine).font(.subheadline).foregroundStyle(Color.muted)
-                    .fixedSize(horizontal: false, vertical: true)
                 Text(Format.krRound(s.perYear))
                     .font(.system(.largeTitle, design: .rounded, weight: .bold).monospacedDigit())
                     .foregroundStyle(Theme.saving.ink)
                     .contentTransition(.numericText(value: s.perYear))
                     .lineLimit(1).minimumScaleFactor(0.6)
-                Text("saved a year, about \(Format.krRound(perMonth)) a month").font(.subheadline.weight(.medium))
+                Text("a year, about \(Format.krRound(perMonth)) a month").font(.subheadline.weight(.medium))
+                Text(planLine).font(.subheadline).foregroundStyle(Color.muted)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(.top, 2)
             }
             .accessibilityElement(children: .combine)
+
+            picture
 
             VStack(alignment: .leading, spacing: 6) {
                 GeometryReader { geo in
@@ -254,11 +257,12 @@ struct SolarView: View {
                 .frame(height: 12)
                 .animation(.snappy, value: storedShare)
                 .accessibilityHidden(true)
-                Text(storedShare > 0.001
-                     ? "Of the \(Format.kWh(s.producedPerYear)) they make a year, you use \(Format.percent(ownShare)) at once, \(Format.percent(storedShare)) later from the battery, and sell \(Format.percent(soldShare))."
-                     : "Of the \(Format.kWh(s.producedPerYear)) they make a year, you use \(Format.percent(ownShare)) at once and sell \(Format.percent(soldShare)).")
-                    .font(.footnote).foregroundStyle(Color.muted)
+                Text("Where the \(Format.kWh(s.producedPerYear)) they make a year go").font(.caption.weight(.semibold)).foregroundStyle(Color.muted)
                     .fixedSize(horizontal: false, vertical: true)
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: 12) { flowLegend(ownShare, storedShare, soldShare) }
+                    VStack(alignment: .leading, spacing: 4) { flowLegend(ownShare, storedShare, soldShare) }
+                }
             }
 
             payback(s)
@@ -267,6 +271,12 @@ struct SolarView: View {
                 .font(.caption).foregroundStyle(Color.muted)
                 .fixedSize(horizontal: false, vertical: true)
         }
+    }
+
+    @ViewBuilder private func flowLegend(_ own: Double, _ stored: Double, _ sold: Double) -> some View {
+        Legend(color: Theme.saving, text: "Used at once \(Format.percent(own))")
+        if stored > 0.001 { Legend(color: .teal, text: "Stored \(Format.percent(stored))") }
+        Legend(color: Theme.sun, text: "Sold \(Format.percent(sold))")
     }
 
     /// "16 panels facing south and west, and a 10 kWh battery, would have:"
@@ -310,7 +320,7 @@ struct SolarView: View {
         Card {
             CardTitle(title: hasPanels ? "Your plan for more panels" : "Your plan",
                       subtitle: onRoof
-                        ? "Panels on each side of your roof. It starts with the best sides, until they make about what you use in a year."
+                        ? "Panels on each side of your roof, starting with the best sides, until they make about what you use in a year."
                         : "The panels you describe. Change them, and everything above and below updates.",
                       info: onRoof ? Explain.roof : Explain.solar)
             if onRoof {
@@ -324,6 +334,10 @@ struct SolarView: View {
                             PlanRow(side: side, color: sideColor(side), assessment: roofs.assessment(side), count: planCount(side))
                         }
                     }
+                }
+                if setup.panels > 0 {
+                    Text("Together \(Format.number(Double(setup.panels))) panels, \(kWpText).")
+                        .font(.footnote).foregroundStyle(Color.muted)
                 }
                 if setup.plan != nil, roofs.suggestion != nil {
                     Button {
@@ -571,7 +585,7 @@ struct SolarView: View {
 
     private func monthsSummary(_ s: Solar.Study) -> String? {
         guard let best = s.months.max(by: { $0.t.produced < $1.t.produced }), let low = s.months.min(by: { $0.t.produced < $1.t.produced }) else { return nil }
-        return String(localized: "Most in \(Format.month(best.month)) (\(Format.kWh(best.t.produced))), least in \(Format.month(low.month)) (\(Format.kWh(low.t.produced))).")
+        return String(localized: "Most in \(Format.monthName(best.month)) (\(Format.kWh(best.t.produced))), least in \(Format.monthName(low.month)) (\(Format.kWh(low.t.produced))).")
     }
 
     private var daySummary: String? {
@@ -804,11 +818,11 @@ struct SolarView: View {
                     .frame(width: 92, height: 48)
                 VStack(alignment: .leading, spacing: 2) {
                     if batterySize > 0 {
-                        Text("+ \(Format.krRound(s.batteryPerYear / 12))")
+                        Text("+ \(Format.krRound(s.batteryPerYear))")
                             .font(.system(.title, design: .rounded, weight: .bold).monospacedDigit()).lineLimit(1).minimumScaleFactor(0.5)
                             .foregroundStyle(Color.teal.ink)
                             .contentTransition(.numericText(value: s.batteryPerYear))
-                        Text("a month on top of the panels").font(.subheadline.weight(.medium))
+                        Text("a year on top of the panels").font(.subheadline.weight(.medium))
                     } else {
                         Text("No battery yet").font(.title3.weight(.semibold))
                         Text("Slide to add one.").font(.subheadline).foregroundStyle(Color.muted)
@@ -841,15 +855,15 @@ struct SolarView: View {
                 }
                 .frame(maxWidth: .infinity, minHeight: 80)
             } else {
-                Text("What each battery size adds, kr a month").font(.caption.weight(.semibold)).foregroundStyle(Color.muted)
+                Text("What each battery size adds, kr a year").font(.caption.weight(.semibold)).foregroundStyle(Color.muted)
                 Chart {
                     ForEach(curve, id: \.size) { g in
-                        LineMark(x: .value("Size", g.size), y: .value("kr", g.withPanels / 12), series: .value("Kind", "with"))
+                        LineMark(x: .value("Size", g.size), y: .value("kr", g.withPanels), series: .value("Kind", "with"))
                             .foregroundStyle(Color.teal)
                             .lineStyle(StrokeStyle(lineWidth: 2.5, lineCap: .round))
                             .interpolationMethod(.monotone)
                             .symbol(.circle)
-                        LineMark(x: .value("Size", g.size), y: .value("kr", g.alone / 12), series: .value("Kind", "alone"))
+                        LineMark(x: .value("Size", g.size), y: .value("kr", g.alone), series: .value("Kind", "alone"))
                             .foregroundStyle(Color.muted)
                             .lineStyle(StrokeStyle(lineWidth: 1.5, dash: [5, 3]))
                             .interpolationMethod(.monotone)
@@ -858,7 +872,7 @@ struct SolarView: View {
                         RuleMark(x: .value("Chosen", chosen.size))
                             .foregroundStyle(Color.teal.opacity(0.35))
                             .lineStyle(StrokeStyle(lineWidth: 1, dash: [4, 3]))
-                        PointMark(x: .value("Chosen", chosen.size), y: .value("kr", chosen.withPanels / 12))
+                        PointMark(x: .value("Chosen", chosen.size), y: .value("kr", chosen.withPanels))
                             .symbolSize(140)
                             .foregroundStyle(Color.teal)
                     }
@@ -885,7 +899,7 @@ struct SolarView: View {
                 }
             }
             if let ten = curve.first(where: { $0.size == 10 }) {
-                Text("A 10 kWh battery adds \(Format.krRound(ten.withPanels / 12)) a month next to these panels, against \(Format.krRound(ten.alone / 12)) on its own.")
+                Text("A 10 kWh battery adds \(Format.krRound(ten.withPanels)) a year next to these panels, against \(Format.krRound(ten.alone)) on its own.")
                     .font(.footnote).foregroundStyle(Color.muted)
                     .fixedSize(horizontal: false, vertical: true)
             }
