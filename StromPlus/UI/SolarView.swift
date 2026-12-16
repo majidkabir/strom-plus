@@ -160,6 +160,14 @@ struct SolarView: View {
         }
     }
 
+    /// The roof's sides, best first: the order of the plan, then sides too small or too shaded.
+    private func roofOrder(_ roof: Roof) -> [Roof.Side] {
+        roof.roofSides.enumerated().sorted { a, b in
+            let x = roofs.assessment(a.element)?.share ?? -1, y = roofs.assessment(b.element)?.share ?? -1
+            return x != y ? x > y : a.offset < b.offset
+        }.map(\.element)
+    }
+
     /// A side's colour: the colour of the first panel group on it, grey when it has none.
     private func sideColor(_ side: Roof.Side) -> Color {
         guard let roof = roofs.roof else { return .gray }
@@ -222,9 +230,19 @@ struct SolarView: View {
     /// The roof from above with the planned panels, or a panel when the roof isn't measured or set by hand.
     @ViewBuilder private var picture: some View {
         if onRoof, let roof = roofs.roof {
-            RoofPicture(roof: roof, colors: roof.usable.map { own.on($0) > 0 ? Theme.spot.opacity(0.8) : sideColor($0) },
-                        used: roof.usable.map { own.on($0) > 0 ? -1 : min($0.panels, plan[$0.key] ?? 0) })
-                .frame(maxHeight: 200)
+            VStack(alignment: .leading, spacing: 6) {
+                RoofPicture(roof: roof, colors: roof.usable.map { own.on($0) > 0 ? Theme.spot.opacity(0.8) : sideColor($0) },
+                            used: roof.usable.map { own.on($0) > 0 ? min($0.panels, own.on($0)) : min($0.panels, plan[$0.key] ?? 0) })
+                    .frame(maxHeight: 200)
+                if own.total > 0 {
+                    HStack(spacing: 14) {
+                        Label { Text("Yours") } icon: { RoundedRectangle(cornerRadius: 2).fill(Theme.spot.opacity(0.8)).frame(width: 10, height: 10) }
+                        Label { Text("New") } icon: { RoundedRectangle(cornerRadius: 2).fill(planSides.first.map(sideColor) ?? .gray).frame(width: 10, height: 10) }
+                    }
+                    .font(.caption).foregroundStyle(Color.muted)
+                    .accessibilityElement(children: .combine)
+                }
+            }
         }
     }
 
@@ -422,7 +440,7 @@ struct SolarView: View {
         if let roof = roofs.roof {
             VStack(alignment: .leading, spacing: 12) {
                 VStack(spacing: 0) {
-                    ForEach(Array(roof.roofSides.enumerated()), id: \.offset) { k, side in
+                    ForEach(Array(roofOrder(roof).enumerated()), id: \.offset) { k, side in
                         if k > 0 { Divider().padding(.leading, 26) }
                         SideRow(side: side, color: own.on(side) > 0 ? Theme.spot.opacity(0.8) : (roof.usable.contains(side) ? sideColor(side) : Color.gray.opacity(0.5)), assessment: roofs.assessment(side), yours: own.on(side))
                     }
@@ -755,7 +773,7 @@ struct SolarView: View {
         let rows = s.months
         let picked = rows.first { Format.monthKey($0.month) == pickedMonth } ?? rows.last
         return VStack(alignment: .leading, spacing: 12) {
-            Text("What the panels made: green you used at once, yellow was sold. The dots are your own use. Tap a month.")
+            Text(s.battery != nil ? LocalizedStringKey("What the panels made: green you used at once, yellow went to the battery or was sold. The dots are your own use. Tap a month.") : "What the panels made: green you used at once, yellow was sold. The dots are your own use. Tap a month.")
                 .font(.footnote).foregroundStyle(Color.muted).fixedSize(horizontal: false, vertical: true)
             Chart {
                 ForEach(rows) { m in
@@ -788,8 +806,8 @@ struct SolarView: View {
             .overlay(alignment: .topTrailing) { Text("kWh").font(.caption2).foregroundStyle(Color.muted) }
 
             HStack(spacing: 12) {
-                Legend(color: Theme.saving, text: "Used at home")
-                Legend(color: Theme.sun, text: "Sold")
+                Legend(color: Theme.saving, text: "Used at once")
+                Legend(color: Theme.sun, text: s.battery != nil ? "Stored or sold" : "Sold")
                 HStack(spacing: 5) {
                     Circle().fill(Color.secondary).frame(width: 7, height: 7)
                     Text("Your use").font(.caption).foregroundStyle(Color.muted)
@@ -799,7 +817,7 @@ struct SolarView: View {
                 HStack {
                     VStack(alignment: .leading, spacing: 2) {
                         Text(Format.month(m.month).capitalized).font(.subheadline.weight(.semibold))
-                        Text("Made \(Format.kWh(m.t.produced)), used \(Format.kWh(m.t.selfUsed)) of it at home")
+                        Text("Made \(Format.kWh(m.t.produced)), used \(Format.kWh(m.t.selfUsed)) of it at once")
                             .font(.footnote.monospacedDigit()).foregroundStyle(Color.muted)
                     }
                     Spacer()

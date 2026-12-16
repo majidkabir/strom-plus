@@ -91,12 +91,14 @@ jobs:
             shoot battery "$1-battery-day" day
             shoot battery "$1-battery-payback" payback
             shoot solar "$1-solar"
-            shoot solar "$1-solar-panels" panels
+            shoot solar "$1-solar-plan" plan
             shoot solar "$1-solar-months" months
             shoot solar "$1-solar-directions" directions
             shoot solar "$1-solar-day" day
             shoot solar "$1-solar-battery" battery
             shoot solar "$1-solar-payback" payback
+            shoot solar "$1-solar-roof" roof
+            shoot solar "$1-solar-assume" assumptions
             shoot settings "$1-settings"
             shoot onboarding "$1-onboarding"
           }

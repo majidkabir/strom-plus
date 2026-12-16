@@ -9802,6 +9802,72 @@
           }
         }
       }
+    },
+    "Yours": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dine"
+          }
+        }
+      }
+    },
+    "New": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nye"
+          }
+        }
+      }
+    },
+    "Used at once": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brugt med det samme"
+          }
+        }
+      }
+    },
+    "Stored or sold": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gemt eller solgt"
+          }
+        }
+      }
+    },
+    "Made %@, used %@ of it at once": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Produceret %@, heraf brugt %@ med det samme"
+          }
+        }
+      }
+    },
+    "What the panels made: green you used at once, yellow went to the battery or was sold. The dots are your own use. Tap a month.": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hvad panelerne lavede: grønt brugte du med det samme, gult gik til batteriet eller blev solgt. Prikkerne er dit eget forbrug. Tryk på en måned."
+          }
+        }
+      }
     }
   }
 }
