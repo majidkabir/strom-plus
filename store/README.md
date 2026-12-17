@@ -8,6 +8,7 @@ Everything on the product page, per language (`en-GB`, `da`):
 - `previews/`: the app preview video and its poster frame. Raw clips come from the Store previews workflow (push
   `preview/**`); `preview/make.py <clips> store` cuts them.
 - `header.png`: the product page header (3840x1646), from `header/header.py`. Upload it in App Store Connect
+- `event/`, `event-solar/`: In-App Events (texts, schedule, art from `event.py`). Workflow App Store, action `event` with `event` = the folder, then `submitevents` sends them to App Review on their own.
   (Header and Search Results); the API has no call for it.
 
 The App Store workflow applies texts (`apply`), screenshots (`screenshots`) and previews (`previews`) to the

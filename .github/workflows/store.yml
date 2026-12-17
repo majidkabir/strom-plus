@@ -6,8 +6,11 @@ on:
   workflow_dispatch:
     inputs:
       action:
-        description: "status, apply, screenshots, previews, event, nominate, accessibility, cpp or submit"
+        description: "status, apply, screenshots, previews, event, submitevents, nominate, accessibility, cpp or submit"
         default: status
+      event:
+        description: "For event: the folder under store/ (event, event-solar)"
+        default: "event"
       version:
         description: "The App Store version to work on"
         default: "1.0"
@@ -23,6 +26,7 @@ jobs:
       ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
       ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
       VERSION: ${{ inputs.version }}
+      EVENT: ${{ inputs.event }}
     steps:
       - uses: actions/checkout@v4
       - name: API key
