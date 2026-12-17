@@ -18,6 +18,10 @@ jobs:
         env:
           DATAFORDELER_APIKEY: ${{ secrets.DATAFORDELER_APIKEY }}
         run: node worker/lab/fetch.mjs worker/lab/places.txt /tmp/lab | while read -r l; do echo "::notice title=Lab::$l"; done
+      - name: Event photo
+        env:
+          DATAFORDELER_APIKEY: ${{ secrets.DATAFORDELER_APIKEY }}
+        run: node worker/lab/event-photo.mjs 55.638921 12.596145 /tmp/lab | while read -r l; do echo "::notice title=Photo::$l"; done
       - name: BBR probe
         env:
           DATAFORDELER_APIKEY: ${{ secrets.DATAFORDELER_APIKEY }}
