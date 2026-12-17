@@ -1,140 +1,63 @@
-"""In-app event art for the solar page: the app's own roof seen from above, panels on its best
-sides, with the sun's light falling on them and the year's power split below (used, stored, sold).
-No words, so one picture serves every language. The day version of the smart-home event's night.
+"""In-app event art for the solar page: the real aerial photo of the owner's own house (SDFI GeoDanmark
+orthophoto 2026, 10 cm, fetched by worker/lab/event-photo.mjs), warmed by sunlight, its roof traced in gold.
 
-  python3 event.py <out folder>   → card.png (1920x1080) and details.png (1080x1920)"""
-import os
-import random
-import sys
+  python3 event.py <photo prefix> <roof lab json> <out>   (prefix: .../event-geodanmark_2026_10cm)
+  -> card.png (1920x1080) and details.png (1080x1920)"""
+import json, math, sys
+from PIL import Image, ImageDraw, ImageFilter, ImageEnhance, ImageChops
 
-SUN = "#ffc83d"
-SOUTH = "#f2b51d"   # the plan's south colour
-WEST = "#ef7a2a"    # the plan's west colour
-USED, STORED, SOLD = "#22b86f", "#27c3d6", "#f2b51d"
+def utm(lat, lon):
+    a=6378137; f=1/298.257222101; k0=0.9996; e2=f*(2-f); ep2=e2/(1-e2)
+    p=math.radians(lat); l=math.radians(lon); l0=math.radians(9)
+    N=a/math.sqrt(1-e2*math.sin(p)**2); T=math.tan(p)**2; C=ep2*math.cos(p)**2; A=math.cos(p)*(l-l0)
+    M=a*((1-e2/4-3*e2**2/64-5*e2**3/256)*p-(3*e2/8+3*e2**2/32+45*e2**3/1024)*math.sin(2*p)+(15*e2**2/256+45*e2**3/1024)*math.sin(4*p)-(35*e2**3/3072)*math.sin(6*p))
+    x=500000+k0*N*(A+(1-T+C)*A**3/6+(5-18*T+T*T+72*C-58*ep2)*A**5/120)
+    y=k0*(M+N*math.tan(p)*(A*A/2+(5-T+9*C+4*C*C)*A**4/24+(61-58*T+T*T+600*C-330*ep2)*A**6/720))
+    return x,y
 
+LAT, LON = 55.638921, 12.596145
+X0, Y0 = utm(LAT, LON)
+parts = json.load(open(sys.argv[2]))['parts']
 
-def sky(w, h, sx, sy):
-    """Deep brand blue, warmed where the sun is."""
-    return ('background:radial-gradient(%dpx %dpx at %dpx %dpx,#ffe9a3 0%%,#f6b84a 9%%,#2f6bc4 34%%,#1a4a9a 62%%,#10295f 100%%)'
-            % (w * 1.1, h * 1.1, sx, sy))
+def make(src, wm, hm, crop, out_size, out):
+    im = Image.open(src).convert('RGB'); W, H = im.size
+    def px(X, Y): return ((X-(X0-wm/2))/wm*W, ((Y0+hm/2)-Y)/hm*H)
+    l, t, cw, ch = crop
+    s = out_size[0]/cw
+    tr = lambda p: ((p[0]-l)*s, (p[1]-t)*s)
+    im = im.crop((l, t, l+cw, t+ch)).resize(out_size, Image.LANCZOS)
+    im = im.filter(ImageFilter.UnsharpMask(radius=2, percent=60, threshold=2))
+    im = ImageEnhance.Color(im).enhance(1.22); im = ImageEnhance.Contrast(im).enhance(1.12); im = ImageEnhance.Brightness(im).enhance(1.04)
+    w, h = out_size
+    # warm sunlight from the top right
+    light = Image.new('RGB', out_size, (255, 196, 90))
+    mask = Image.new('L', out_size, 0); d = ImageDraw.Draw(mask)
+    cx, cy = w*1.02, -h*0.05
+    R = max(w, h)*0.85
+    for i in range(60, 0, -1):
+        r = R*i/60; d.ellipse((cx-r, cy-r, cx+r, cy+r), fill=int(150*(1-i/60)**1.6))
+    im = Image.composite(ImageChops.screen(im, light), im, mask)
+    # dark lower left for Apple's title
+    shade = Image.new('L', out_size, 0); d = ImageDraw.Draw(shade)
+    for yy in range(h):
+        v = max(0, (yy/h-0.45)/0.55)
+        d.line([(0, yy), (w, yy)], fill=int(175*v**1.4))
+    side = Image.linear_gradient('L').rotate(90).resize(out_size)  # dark on the left
+    shade = ImageChops.multiply(shade, Image.eval(side, lambda v: 255 - int(v*0.55)))
+    im = Image.composite(Image.new('RGB', out_size, (8, 20, 52)), im, shade)
+    # the house, traced: soft golden glow, then a clean line
+    glow = Image.new('L', out_size, 0); g = ImageDraw.Draw(glow)
+    for part in parts:
+        pts = [tr(px(*p)) for p in part]
+        g.line(pts+[pts[0]], fill=255, width=int(18*s/1.1), joint='curve')
+    glow = glow.filter(ImageFilter.GaussianBlur(14*s))
+    im = Image.composite(Image.new('RGB', out_size, (255, 205, 80)), im, glow.point(lambda v: int(v*0.85)))
+    d = ImageDraw.Draw(im)
+    for part in parts:
+        pts = [tr(px(*p)) for p in part]
+        d.line(pts+[pts[0]], fill=(255, 236, 170), width=max(3, int(4*s)), joint='curve')
+    im.save(out, optimize=False)
 
-
-def sun(x, y, r):
-    o = ['<circle cx="%d" cy="%d" r="%d" fill="url(#halo)"/>' % (x, y, r * 3.2),
-         '<circle cx="%d" cy="%d" r="%d" fill="%s"/>' % (x, y, r, SUN),
-         '<circle cx="%d" cy="%d" r="%d" fill="#fff4c9" opacity=".55"/>' % (x - r * .25, y - r * .25, r * .45)]
-    return "".join(o)
-
-
-def beams(sx, sy, targets):
-    """Soft light from the sun onto the panels."""
-    o = []
-    for (x1, y1), (x2, y2) in targets:
-        o.append('<path d="M%d %d L%d %d L%d %d Z" fill="url(#beam)" opacity=".38"/>' % (sx, sy, x1, y1, x2, y2))
-    return "".join(o)
-
-
-def panels(x, y, cols, rows, pw, ph, gap, colour):
-    o = []
-    for r in range(rows):
-        for c in range(cols):
-            px, py = x + c * (pw + gap), y + r * (ph + gap)
-            o.append('<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" rx="3" fill="%s"/>' % (px, py, pw, ph, colour))
-            o.append('<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="#fff" stroke-opacity=".35" stroke-width="2"/>'
-                     % (px + pw / 2, py + 3, px + pw / 2, py + ph - 3))
-    return "".join(o)
-
-
-def roof(x, y, s):
-    """An L-shaped house from above, like the app's roof picture: a long south-facing wing and a west wing.
-    Origin at the top-left of the house; unit = 1 px at s = 1. Returns the svg and the panel areas (for beams)."""
-    o = []
-    # lawn around it
-    o.append('<rect x="-70" y="-70" width="980" height="620" rx="34" fill="#4f8a3c"/>')
-    o.append('<rect x="-70" y="-70" width="980" height="620" rx="34" fill="url(#lawn)"/>')
-    # the house: main wing (east-west) and a west wing going south
-    body = "M0 120 H260 V0 H840 V330 H260 V470 H0 Z"
-    o.append('<path d="%s" fill="#000" opacity=".22" transform="translate(16 18)"/>' % body)
-    o.append('<path d="%s" fill="#7d8796"/>' % body)
-    # ridge lines: main wing ridge east-west, west wing ridge north-south
-    o.append('<path d="M260 165 H840" stroke="#5e6776" stroke-width="6"/>')
-    o.append('<path d="M130 120 V470" stroke="#5e6776" stroke-width="6"/>')
-    o.append('<path d="%s" fill="none" stroke="#e9eef9" stroke-width="7" stroke-linejoin="round"/>' % body)
-    # a skylight on the north slope, left free
-    o.append('<rect x="520" y="52" width="70" height="56" rx="6" fill="#9fc3ea" stroke="#e9eef9" stroke-width="4"/>')
-    # south slope of the main wing: panels in one block, 40 cm free at the edges
-    sp = panels(306, 190, 8, 2, 54, 54 * 1.6 / 1.1 * 0.62, 7, SOUTH)
-    o.append(sp)
-    # west slope of the west wing: a short column
-    o.append(panels(34, 214, 2, 4, 40, 52, 7, WEST))
-    svg = '<g transform="translate(%.1f %.1f) scale(%.3f)">%s</g>' % (x, y, s, "".join(o))
-    # beam targets in page coordinates: top edge of the south block, and of the west column
-    south = ((x + 306 * s, y + 190 * s), (x + (306 + 8 * 61) * s, y + 190 * s))
-    west = ((x + 34 * s, y + 214 * s), (x + (34 + 2 * 47) * s, y + 214 * s))
-    return svg, [south, west]
-
-
-def flow(x, y, w, h):
-    """The year's power: used at once, stored, sold (the answer card's bar)."""
-    parts = [(USED, .19), (STORED, .23), (SOLD, .58)]
-    o, cx = [], x
-    for colour, share in parts:
-        pw = w * share - 8
-        o.append('<rect x="%.1f" y="%.1f" width="%.1f" height="%d" rx="%d" fill="%s"/>' % (cx, y, pw, h, h / 2, colour))
-        cx += w * share
-    return "".join(o)
-
-
-def specks(w, h, n, seed):
-    r = random.Random(seed)
-    return "".join('<circle cx="%d" cy="%d" r="%.1f" fill="#fff" opacity="%.2f"/>' % (
-        r.uniform(0, w), r.uniform(0, h), r.uniform(1, 2.4), r.uniform(.12, .35)) for _ in range(n))
-
-
-DEFS = ('<defs>'
-        '<radialGradient id="halo"><stop offset="0" stop-color="#ffe08a" stop-opacity=".75"/>'
-        '<stop offset=".45" stop-color="#ffc83d" stop-opacity=".22"/><stop offset="1" stop-color="#ffc83d" stop-opacity="0"/></radialGradient>'
-        '<linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a3" stop-opacity=".9"/>'
-        '<stop offset="1" stop-color="#ffe9a3" stop-opacity=".05"/></linearGradient>'
-        '<linearGradient id="lawn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6fae52" stop-opacity=".6"/>'
-        '<stop offset="1" stop-color="#2f5e2a" stop-opacity=".5"/></linearGradient>'
-        '<linearGradient id="foot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1d47" stop-opacity="0"/>'
-        '<stop offset="1" stop-color="#0b1d47" stop-opacity=".85"/></linearGradient>'
-        '</defs>')
-
-
-def page(w, h, bg, svg):
-    return ('<html><body style="margin:0;width:%dpx;height:%dpx;overflow:hidden;%s">'
-            '<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d">%s%s</svg></body></html>' % (w, h, bg, w, h, DEFS, svg))
-
-
-def card():
-    # Apple lays the badge top left and the title over the lower left: keep both clear.
-    W, H = 1920, 1080
-    sx, sy = 1700, 150
-    house, targets = roof(800, 320, 0.90)
-    svg = ('<rect x="0" y="%d" width="%d" height="%d" fill="url(#foot)"/>' % (H * .62, W, H * .38)
-           + specks(W, H, 40, 11) + house + beams(sx, sy, targets) + flow(866, 820, 840, 30) + sun(sx, sy, 88))
-    return W, H, page(W, H, sky(W, H, sx, sy), svg)
-
-
-def details():
-    W, H = 1080, 1920
-    sx, sy = 820, 300
-    house, targets = roof(90, 760, 0.97)
-    svg = ('<rect x="0" y="%d" width="%d" height="%d" fill="url(#foot)"/>' % (H * .70, W, H * .30)
-           + specks(W, H, 40, 5) + house + beams(sx, sy, targets) + flow(150, 1330, 780, 30) + sun(sx, sy, 96))
-    return W, H, page(W, H, sky(W, H, sx, sy), svg)
-
-
-if __name__ == "__main__":
-    from playwright.sync_api import sync_playwright
-    out = sys.argv[1]
-    os.makedirs(out, exist_ok=True)
-    with sync_playwright() as p:
-        b = p.chromium.launch()
-        for name, (w, h, html) in (("card", card()), ("details", details())):
-            pg = b.new_page(viewport={"width": w, "height": h})
-            pg.set_content(html)
-            pg.screenshot(path=os.path.join(out, name + ".png"))
-        b.close()
+src = sys.argv[1]
+make(f'{src}-wide.jpg', 64, 36, (0, 0, 2560, 1440), (1920, 1080), sys.argv[3]+'/card.png')
+make(f'{src}-tall.jpg', 30, 53.3, (70, 249, 1300, 2311), (1080, 1920), sys.argv[3]+'/details.png')
