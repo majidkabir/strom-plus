@@ -1,0 +1,19 @@
+drop tek025TilOmbygAar,tek026Placering,tek066Ejerforhold,tek034IndvendigBeklaedning,tek067Fabrikationsnummer
+
+drop tek035SloejfningOlietank,tek103Vindmoellenummer,tek105Effekt,tek106Effekt,tek107Effekt
+
+drop tek108Effekt
+
+kaalagervej24 bygning: { eq: "b16ddf17-f28f-474b-ace7-cffc06c019ec" } 200 {"data":{"BBR_TekniskAnlaeg":{"nodes":[{"id_lokalId":"4d163405-ffd1-4c74-900c-46b5e6ae7ea0","status":"6","bygning":"b16ddf17-f28f-474b-ace7-cffc06c019ec","grund":null,"husnummer":"0a3f507a-b274-32b8-e044-0003ba298018","tek020Klassifikation":"1230","tek021FabrikatType":null,"tek024Etableringsaar":2012,"tek032Stoerrelse":null,"tek033Type":null,"tek104FabrikatSolcelleanlaegSolvarme":null,"tek110Driftstatus":"1","tek500Notatlinjer":null,"tek027Placering":null,"tek102FabrikatVindmoelle":null,"tek068Materiale":null,"tek007Anlaegsnummer":99,"tek036Rumfang":null,"tek037Areal":null,"tek038Hoejde":null,"tek039Effekt":5,"tek040Fredning":null,"tek101Gyldighedsdato":null,"tek111DatoForSenesteInspektion":null},{"id_lokalId":"4d163405-ffd1-4c74-900c-46b5e6ae7ea0","status":"6","bygning":"b16ddf17-f28f-474b-ace7-cffc06c019ec","grund":null,"husnummer":"0a3f507a-b274-32b8-e044-0003ba298018","tek020Klassifikation":"1230","tek021FabrikatType":null,"tek024Etableringsaar":2012,"tek032Stoerrelse":null,"tek033Type":null,"tek104FabrikatSolcelleanlaegSolvarme":null,"tek110Driftstatus":"1","tek500Notatlinjer":null,"tek027Placering":null,"tek102FabrikatVindmoelle":null,"tek068Materiale":null,"tek007Anlaegsnummer":99,"tek036Rumfang":null,"tek037Areal":null,"tek038Hoejde":null,"tek039Effekt":5,"tek040Fredning":null,"tek101Gyldighedsdato":null,"tek111DatoForSenesteInspektion":null},{"id_lokalId":"4d163405-ffd1-4c74-900c-46b5e6ae7ea0","status":"6","bygning":"b16ddf17-f28f-474b-ace7-cffc06c019ec","grund":null,"husnummer":"0a3f507a-b274-32b8-e044-0003ba298018","tek020Klassifikation":"1230","tek021FabrikatType":null,"tek024Etableringsaar":2012,"tek032Stoerrelse":null,"tek033Type":null,"tek104FabrikatSolcelleanlaegSolvarme":null,"tek110Driftstatus":"1","tek500Notatlinjer":null,"tek027Placering":null,"tek102FabrikatVindmoelle":null,"tek068Materiale":null,"tek007Anlaegsnummer":99,"tek036Rumfang":null,"tek037Areal":null,"tek038Hoejde":null,"tek039Effekt":5,"tek040Fredning":null,"tek101Gyldighedsdato":null,"tek111DatoForSenesteInspektion":null}]}}}
+
+kaalagervej24 bygning: { eq: "B16DDF17-F28F-474B-ACE7-CFFC06C019EC" } 200 {"data":{"BBR_TekniskAnlaeg":{"nodes":[]}}}
+
+code 1230 200 40 rows; kW 6,6,6,6,3,3,7,7,4,3,3,3,4,4,4,6,6,6,6,6 ; m2 42,42,42,42,42,42,40,188,188,188,71,71 ; years 2013,2013,2013,2013,2023,2023,2022,2022,2013,2013
+
+code 1235 200 40 rows; kW 6,6,3,3,65,65,6,6,1,1,4,4 ; m2 6,6,6,6,150,150,7,7,5,6,6,19500,21,3,3,4,4,5 ; years 2009,2009,2009,2009,2012,2012,,,,2025
+
+code 1240 200 40 rows; kW 2000,2000,200,200,200,1100,1100,500,500,500,500,500 ; m2 2944,2944,2944,2944,2944,74,74,74,74,23,3,3,3,3,74,74,16,13,13,13 ; years ,,2026,,,,,,,
+
+code 1250 200 40 rows; kW  ; m2 11,11,22,22,22,3,3,3,3,3,3,3,3,4,4,5,5,4,5,5 ; years 1000,1000,1000,1000,1000,1976,1976,,,
+
+code 1220 200 40 rows; kW  ; m2  ; years 2021,2021,2021,1982,1982,1982,2019,2014,2014,2014

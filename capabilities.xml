@@ -1,0 +1,1123 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE WMT_MS_Capabilities SYSTEM "http://schemas.opengis.net/wms/1.1.1/WMS_MS_Capabilities.dtd"[
+ <!ELEMENT VendorSpecificCapabilities EMPTY>
+ ]>
+<!-- end of DOCTYPE declaration -->
+<WMT_MS_Capabilities version="1.1.1">
+  <!-- MapServer version 7.6.7 OUTPUT=PNG OUTPUT=JPEG SUPPORTS=PROJ SUPPORTS=AGG SUPPORTS=FREETYPE SUPPORTS=CAIRO SUPPORTS=ICONV SUPPORTS=FRIBIDI SUPPORTS=WMS_SERVER SUPPORTS=WFS_SERVER SUPPORTS=WCS_SERVER SUPPORTS=FASTCGI SUPPORTS=GEOS SUPPORTS=POINT_Z_M SUPPORTS=PBF INPUT=JPEG INPUT=POSTGIS INPUT=OGR INPUT=GDAL INPUT=SHAPEFILE -->
+  <Service>
+    <Name>OGC:WMS</Name>
+    <Title>orto_foraar</Title>
+    <Abstract>SDFE Kortforsyningen OGC:WMS - Ortofoto forår</Abstract>
+    <KeywordList>
+      <Keyword>ortofoto</Keyword>
+      <Keyword>forår</Keyword>
+      <Keyword>foraar</Keyword>
+      <Keyword>geodanmark</Keyword>
+    </KeywordList>
+    <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://wms.datafordeler.dk/GeoDanmarkOrto/orto_foraar/1.0.0/WMS?apikey=jYuJFhGownQCPubojpfygYbqULHEyuak4jIhdlpDN9nJhbWWxKXMlbygMj2anFVZdXFjrSOCHZpEB4rDYSSQoGkaKGrkeDsS2&amp;" />
+    <ContactInformation></ContactInformation>
+  </Service>
+  <Capability>
+    <Request>
+      <GetCapabilities>
+        <Format>application/vnd.ogc.wms_xml</Format>
+        <DCPType>
+          <HTTP>
+            <Get>
+              <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://wms.datafordeler.dk/GeoDanmarkOrto/orto_foraar/1.0.0/WMS?apikey=jYuJFhGownQCPubojpfygYbqULHEyuak4jIhdlpDN9nJhbWWxKXMlbygMj2anFVZdXFjrSOCHZpEB4rDYSSQoGkaKGrkeDsS2&amp;" />
+            </Get>
+          </HTTP>
+        </DCPType>
+      </GetCapabilities>
+      <GetMap>
+        <Format>image/jpeg</Format>
+        <Format>image/png</Format>
+        <DCPType>
+          <HTTP>
+            <Get>
+              <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://wms.datafordeler.dk/GeoDanmarkOrto/orto_foraar/1.0.0/WMS?apikey=jYuJFhGownQCPubojpfygYbqULHEyuak4jIhdlpDN9nJhbWWxKXMlbygMj2anFVZdXFjrSOCHZpEB4rDYSSQoGkaKGrkeDsS2&amp;" />
+            </Get>
+          </HTTP>
+        </DCPType>
+      </GetMap>
+      <DescribeLayer>
+        <Format>text/xml</Format>
+        <DCPType>
+          <HTTP>
+            <Get>
+              <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://wms.datafordeler.dk/GeoDanmarkOrto/orto_foraar/1.0.0/WMS?apikey=jYuJFhGownQCPubojpfygYbqULHEyuak4jIhdlpDN9nJhbWWxKXMlbygMj2anFVZdXFjrSOCHZpEB4rDYSSQoGkaKGrkeDsS2&amp;" />
+            </Get>
+          </HTTP>
+        </DCPType>
+      </DescribeLayer>
+      <GetLegendGraphic>
+        <Format>image/jpeg</Format>
+        <Format>image/png</Format>
+        <Format>image/png; mode=8bit</Format>
+        <Format>image/vnd.jpeg-png</Format>
+        <Format>image/vnd.jpeg-png8</Format>
+        <DCPType>
+          <HTTP>
+            <Get>
+              <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://wms.datafordeler.dk/GeoDanmarkOrto/orto_foraar/1.0.0/WMS?apikey=jYuJFhGownQCPubojpfygYbqULHEyuak4jIhdlpDN9nJhbWWxKXMlbygMj2anFVZdXFjrSOCHZpEB4rDYSSQoGkaKGrkeDsS2&amp;" />
+            </Get>
+          </HTTP>
+        </DCPType>
+      </GetLegendGraphic>
+      <GetStyles>
+        <Format>text/xml</Format>
+        <DCPType>
+          <HTTP>
+            <Get>
+              <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://wms.datafordeler.dk/GeoDanmarkOrto/orto_foraar/1.0.0/WMS?apikey=jYuJFhGownQCPubojpfygYbqULHEyuak4jIhdlpDN9nJhbWWxKXMlbygMj2anFVZdXFjrSOCHZpEB4rDYSSQoGkaKGrkeDsS2&amp;" />
+            </Get>
+          </HTTP>
+        </DCPType>
+      </GetStyles>
+    </Request>
+    <Exception>
+      <Format>application/vnd.ogc.se_xml</Format>
+      <Format>application/vnd.ogc.se_inimage</Format>
+      <Format>application/vnd.ogc.se_blank</Format>
+    </Exception>
+    <VendorSpecificCapabilities />
+    <UserDefinedSymbolization SupportSLD="1" UserLayer="0" UserStyle="1" RemoteWFS="0" />
+    <Layer queryable="1">
+      <!-- WARNING: The layer name 'GeoDanmark ortofoto' might contain spaces or invalid characters or may start with a number. This could lead to potential problems. -->
+      <Name>GeoDanmark ortofoto</Name>
+      <Title>orto_foraar</Title>
+      <Abstract>SDFE Kortforsyningen OGC:WMS - Ortofoto forår</Abstract>
+      <KeywordList>
+        <Keyword>ortofoto</Keyword>
+        <Keyword>forår</Keyword>
+        <Keyword>foraar</Keyword>
+        <Keyword>geodanmark</Keyword>
+      </KeywordList>
+      <SRS>EPSG:25832</SRS>
+      <SRS>EPSG:25833</SRS>
+      <SRS>EPSG:32632</SRS>
+      <SRS>EPSG:32633</SRS>
+      <SRS>EPSG:4326</SRS>
+      <SRS>EPSG:4258</SRS>
+      <SRS>EPSG:4093</SRS>
+      <SRS>EPSG:4094</SRS>
+      <SRS>EPSG:4095</SRS>
+      <SRS>EPSG:4096</SRS>
+      <SRS>EPSG:3395</SRS>
+      <SRS>EPSG:3857</SRS>
+      <SRS>EPSG:2196</SRS>
+      <SRS>EPSG:2197</SRS>
+      <SRS>EPSG:2198</SRS>
+      <LatLonBoundingBox minx="2.47842" miny="53.015" maxx="17.5578" maxy="58.6403" />
+      <BoundingBox SRS="EPSG:25832" minx="120000" miny="5.9e+06" maxx="1e+06" maxy="6.5e+06" />
+      <BoundingBox SRS="EPSG:25833" minx="-280235" miny="5.87493e+06" maxx="649671" maxy="6.54973e+06" />
+      <BoundingBox SRS="EPSG:32632" minx="120000" miny="5.9e+06" maxx="1e+06" maxy="6.5e+06" />
+      <BoundingBox SRS="EPSG:32633" minx="-280235" miny="5.87493e+06" maxx="649671" maxy="6.54973e+06" />
+      <BoundingBox SRS="EPSG:4326" minx="2.47842" miny="53.015" maxx="17.5578" maxy="58.6403" />
+      <BoundingBox SRS="EPSG:4258" minx="2.47842" miny="53.015" maxx="17.5578" maxy="58.6403" />
+      <BoundingBox SRS="EPSG:4093" minx="-180144" miny="902243" maxx="700190" maxy="1.50247e+06" />
+      <BoundingBox SRS="EPSG:4094" minx="-46994" miny="895713" maxx="841906" maxy="1.50858e+06" />
+      <BoundingBox SRS="EPSG:4095" minx="36116.8" miny="886552" maxx="939765" maxy="1.52136e+06" />
+      <BoundingBox SRS="EPSG:4096" minx="19452.9" miny="877286" maxx="949731" maxy="1.55235e+06" />
+      <BoundingBox SRS="EPSG:3395" minx="275897" miny="6.95162e+06" maxx="1.95452e+06" maxy="8.06652e+06" />
+      <BoundingBox SRS="EPSG:3857" minx="275897" miny="6.98577e+06" maxx="1.95452e+06" maxy="8.10304e+06" />
+      <BoundingBox SRS="EPSG:2196" minx="-213561" miny="5.89868e+06" maxx="671042" maxy="6.50522e+06" />
+      <BoundingBox SRS="EPSG:2197" minx="-80552.6" miny="5.8853e+06" maxx="825151" maxy="6.52321e+06" />
+      <BoundingBox SRS="EPSG:2198" minx="119453" miny="5.87729e+06" maxx="1.04973e+06" maxy="6.55235e+06" />
+      <Layer>
+        <Name>orto_foraar</Name>
+        <!-- WARNING: Mandatory metadata '..._GROUP_TITLE' was missing in this context. -->
+        <Title>orto_foraar</Title>
+        <Abstract>orto_foraar</Abstract>
+        <Style>
+          <Name>default</Name>
+          <Title>default</Title>
+        </Style>
+        <Layer queryable="0" opaque="0" cascaded="0">
+          <Name>orto_foraar_12_5</Name>
+          <Title>Ortofoto forår 12,5cm</Title>
+          <SRS>epsg:25832</SRS>
+          <LatLonBoundingBox minx="7.99125" miny="54.4258" maxx="15.6162" maxy="57.778" />
+          <BoundingBox SRS="epsg:25832" minx="440000" miny="6.048e+06" maxx="895000" maxy="6.404e+06" />
+          <MetadataURL type="TC211">
+            <Format>text/xml</Format>
+            <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://wms.datafordeler.dk/GeoDanmarkOrto/orto_foraar/1.0.0/WMS?apikey=jYuJFhGownQCPubojpfygYbqULHEyuak4jIhdlpDN9nJhbWWxKXMlbygMj2anFVZdXFjrSOCHZpEB4rDYSSQoGkaKGrkeDsS2&amp;" />
+          </MetadataURL>
+          <ScaleHint min="0.000498902848429637" max="49890.2848429637" />
+        </Layer>
+        <Layer queryable="0" opaque="0" cascaded="0">
+          <Name>orto_foraar_10</Name>
+          <Title>Ortofoto forår 10cm</Title>
+          <SRS>epsg:25832</SRS>
+          <LatLonBoundingBox minx="7.99125" miny="54.4258" maxx="15.6162" maxy="57.778" />
+          <BoundingBox SRS="epsg:25832" minx="440000" miny="6.048e+06" maxx="895000" maxy="6.404e+06" />
+          <MetadataURL type="TC211">
+            <Format>text/xml</Format>
+            <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://wms.datafordeler.dk/GeoDanmarkOrto/orto_foraar/1.0.0/WMS?apikey=jYuJFhGownQCPubojpfygYbqULHEyuak4jIhdlpDN9nJhbWWxKXMlbygMj2anFVZdXFjrSOCHZpEB4rDYSSQoGkaKGrkeDsS2&amp;" />
+          </MetadataURL>
+          <ScaleHint min="0.000498902848429637" max="49890.2848429637" />
+        </Layer>
+      </Layer>
+      <Layer>
+        <Name>orto_foraar_cir</Name>
+        <!-- WARNING: Mandatory metadata '..._GROUP_TITLE' was missing in this context. -->
+        <Title>orto_foraar_cir</Title>
+        <Abstract>orto_foraar_cir</Abstract>
+        <Style>
+          <Name>default</Name>
+          <Title>default</Title>
+        </Style>
+        <Layer queryable="0" opaque="0" cascaded="0">
+          <Name>orto_foraar_12_5_cir</Name>
+          <Title>Ortofoto forår 12,5cm, CIR</Title>
+          <Abstract>Datagrundlaget til dette lag er det samme som orto_foraar_12_5, men i stedet for RGB, vises kanalerne NirRG</Abstract>
+          <SRS>epsg:25832</SRS>
+          <LatLonBoundingBox minx="7.99125" miny="54.4258" maxx="15.6162" maxy="57.778" />
+          <BoundingBox SRS="epsg:25832" minx="440000" miny="6.048e+06" maxx="895000" maxy="6.404e+06" />
+          <MetadataURL type="TC211">
+            <Format>text/xml</Format>
+            <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://wms.datafordeler.dk/GeoDanmarkOrto/orto_foraar/1.0.0/WMS?apikey=jYuJFhGownQCPubojpfygYbqULHEyuak4jIhdlpDN9nJhbWWxKXMlbygMj2anFVZdXFjrSOCHZpEB4rDYSSQoGkaKGrkeDsS2&amp;" />
+          </MetadataURL>
+          <ScaleHint min="0.000498902848429637" max="49890.2848429637" />
+        </Layer>
+        <Layer queryable="0" opaque="0" cascaded="0">
+          <Name>orto_foraar_10_cir</Name>
+          <Title>Ortofoto forår 10cm, CIR</Title>
+          <Abstract>Datagrundlaget til dette lag er det samme som orto_foraar_10, men i stedet for RGB, vises kanalerne NirRG</Abstract>
+          <SRS>epsg:25832</SRS>
+          <LatLonBoundingBox minx="7.99125" miny="54.4258" maxx="15.6162" maxy="57.778" />
+          <BoundingBox SRS="epsg:25832" minx="440000" miny="6.048e+06" maxx="895000" maxy="6.404e+06" />
+          <MetadataURL type="TC211">
+            <Format>text/xml</Format>
+            <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://wms.datafordeler.dk/GeoDanmarkOrto/orto_foraar/1.0.0/WMS?apikey=jYuJFhGownQCPubojpfygYbqULHEyuak4jIhdlpDN9nJhbWWxKXMlbygMj2anFVZdXFjrSOCHZpEB4rDYSSQoGkaKGrkeDsS2&amp;" />
+          </MetadataURL>
+          <ScaleHint min="0.000498902848429637" max="49890.2848429637" />
+        </Layer>
+      </Layer>
+      <Layer queryable="1" opaque="0" cascaded="0">
+        <Name>fotoindex</Name>
+        <Title>Optagetidspunkt</Title>
+        <SRS>epsg:25832</SRS>
+        <LatLonBoundingBox minx="7.99125" miny="54.4258" maxx="15.6162" maxy="57.778" />
+        <BoundingBox SRS="epsg:25832" minx="440000" miny="6.048e+06" maxx="895000" maxy="6.404e+06" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://wms.datafordeler.dk/GeoDanmarkOrto/orto_foraar/1.0.0/WMS?apikey=jYuJFhGownQCPubojpfygYbqULHEyuak4jIhdlpDN9nJhbWWxKXMlbygMj2anFVZdXFjrSOCHZpEB4rDYSSQoGkaKGrkeDsS2&amp;" />
+        </MetadataURL>
+        <Style>
+          <Name>Optagetidspunkt</Name>
+          <Title>Optagetidspunkt</Title>
+        </Style>
+        <ScaleHint min="0.000498902848429637" max="79.8244557487419" />
+      </Layer>
+      <Layer queryable="0" opaque="0" cascaded="0">
+        <Name>geodanmark_2026_12_5cm</Name>
+        <Title>geodanmark_2026_12_5cm</Title>
+        <SRS>epsg:25832</SRS>
+        <LatLonBoundingBox minx="7.99125" miny="54.4258" maxx="15.6162" maxy="57.778" />
+        <BoundingBox SRS="epsg:25832" minx="440000" miny="6.048e+06" maxx="895000" maxy="6.404e+06" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://wms.datafordeler.dk/GeoDanmarkOrto/orto_foraar/1.0.0/WMS?apikey=jYuJFhGownQCPubojpfygYbqULHEyuak4jIhdlpDN9nJhbWWxKXMlbygMj2anFVZdXFjrSOCHZpEB4rDYSSQoGkaKGrkeDsS2&amp;" />
+        </MetadataURL>
+        <ScaleHint min="0.000498902848429637" max="49890.2848429637" />
+      </Layer>
+      <Layer queryable="0" opaque="0" cascaded="0">
+        <Name>geodanmark_2026_12_5cm_cir</Name>
+        <Title>geodanmark_2026_12_5cm_cir</Title>
+        <Abstract>Datagrundlaget til dette lag er det samme som ”geodanmark_2026_12_5cm”, men i stedet for RGB, vises kanalerne NirRG</Abstract>
+        <SRS>epsg:25832</SRS>
+        <LatLonBoundingBox minx="7.99125" miny="54.4258" maxx="15.6162" maxy="57.778" />
+        <BoundingBox SRS="epsg:25832" minx="440000" miny="6.048e+06" maxx="895000" maxy="6.404e+06" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://wms.datafordeler.dk/GeoDanmarkOrto/orto_foraar/1.0.0/WMS?apikey=jYuJFhGownQCPubojpfygYbqULHEyuak4jIhdlpDN9nJhbWWxKXMlbygMj2anFVZdXFjrSOCHZpEB4rDYSSQoGkaKGrkeDsS2&amp;" />
+        </MetadataURL>
+        <ScaleHint min="0.000498902848429637" max="49890.2848429637" />
+      </Layer>
+      <Layer queryable="0" opaque="0" cascaded="0">
+        <Name>geodanmark_2026_10cm</Name>
+        <Title>geodanmark_2026_10cm</Title>
+        <SRS>epsg:25832</SRS>
+        <LatLonBoundingBox minx="7.99125" miny="54.4258" maxx="15.6162" maxy="57.778" />
+        <BoundingBox SRS="epsg:25832" minx="440000" miny="6.048e+06" maxx="895000" maxy="6.404e+06" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://wms.datafordeler.dk/GeoDanmarkOrto/orto_foraar/1.0.0/WMS?apikey=jYuJFhGownQCPubojpfygYbqULHEyuak4jIhdlpDN9nJhbWWxKXMlbygMj2anFVZdXFjrSOCHZpEB4rDYSSQoGkaKGrkeDsS2&amp;" />
+        </MetadataURL>
+        <ScaleHint min="0.000498902848429637" max="49890.2848429637" />
+      </Layer>
+      <Layer queryable="0" opaque="0" cascaded="0">
+        <Name>geodanmark_2026_10cm_cir</Name>
+        <Title>geodanmark_2026_10cm_cir</Title>
+        <Abstract>Datagrundlaget til dette lag er det samme som ”geodanmark_2026_10cm”, men i stedet for RGB, vises kanalerne NirRG</Abstract>
+        <SRS>epsg:25832</SRS>
+        <LatLonBoundingBox minx="7.99125" miny="54.4258" maxx="15.6162" maxy="57.778" />
+        <BoundingBox SRS="epsg:25832" minx="440000" miny="6.048e+06" maxx="895000" maxy="6.404e+06" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://wms.datafordeler.dk/GeoDanmarkOrto/orto_foraar/1.0.0/WMS?apikey=jYuJFhGownQCPubojpfygYbqULHEyuak4jIhdlpDN9nJhbWWxKXMlbygMj2anFVZdXFjrSOCHZpEB4rDYSSQoGkaKGrkeDsS2&amp;" />
+        </MetadataURL>
+        <ScaleHint min="0.000498902848429637" max="49890.2848429637" />
+      </Layer>
+      <Layer queryable="1" opaque="0" cascaded="0">
+        <Name>fotoindex_2026</Name>
+        <Title>Optagetidspunkt 2026</Title>
+        <SRS>epsg:25832</SRS>
+        <LatLonBoundingBox minx="7.99125" miny="54.4258" maxx="15.6162" maxy="57.778" />
+        <BoundingBox SRS="epsg:25832" minx="440000" miny="6.048e+06" maxx="895000" maxy="6.404e+06" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://wms.datafordeler.dk/GeoDanmarkOrto/orto_foraar/1.0.0/WMS?apikey=jYuJFhGownQCPubojpfygYbqULHEyuak4jIhdlpDN9nJhbWWxKXMlbygMj2anFVZdXFjrSOCHZpEB4rDYSSQoGkaKGrkeDsS2&amp;" />
+        </MetadataURL>
+        <Style>
+          <Name>Optagetidspunkt</Name>
+          <Title>Optagetidspunkt</Title>
+        </Style>
+        <ScaleHint min="0.000498902848429637" max="79.8244557487419" />
+      </Layer>
+      <Layer queryable="0" opaque="0" cascaded="0">
+        <Name>geodanmark_2025_12_5cm</Name>
+        <Title>geodanmark_2025_12_5cm</Title>
+        <SRS>epsg:25832</SRS>
+        <LatLonBoundingBox minx="7.99125" miny="54.4258" maxx="15.6162" maxy="57.778" />
+        <BoundingBox SRS="epsg:25832" minx="440000" miny="6.048e+06" maxx="895000" maxy="6.404e+06" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://wms.datafordeler.dk/GeoDanmarkOrto/orto_foraar/1.0.0/WMS?apikey=jYuJFhGownQCPubojpfygYbqULHEyuak4jIhdlpDN9nJhbWWxKXMlbygMj2anFVZdXFjrSOCHZpEB4rDYSSQoGkaKGrkeDsS2&amp;" />
+        </MetadataURL>
+        <ScaleHint min="0.000498902848429637" max="49890.2848429637" />
+      </Layer>
+      <Layer queryable="0" opaque="0" cascaded="0">
+        <Name>geodanmark_2025_12_5cm_cir</Name>
+        <Title>geodanmark_2025_12_5cm_cir</Title>
+        <Abstract>Datagrundlaget til dette lag er det samme som ”geodanmark_2025_12_5cm”, men i stedet for RGB, vises kanalerne NirRG</Abstract>
+        <SRS>epsg:25832</SRS>
+        <LatLonBoundingBox minx="7.99125" miny="54.4258" maxx="15.6162" maxy="57.778" />
+        <BoundingBox SRS="epsg:25832" minx="440000" miny="6.048e+06" maxx="895000" maxy="6.404e+06" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://wms.datafordeler.dk/GeoDanmarkOrto/orto_foraar/1.0.0/WMS?apikey=jYuJFhGownQCPubojpfygYbqULHEyuak4jIhdlpDN9nJhbWWxKXMlbygMj2anFVZdXFjrSOCHZpEB4rDYSSQoGkaKGrkeDsS2&amp;" />
+        </MetadataURL>
+        <ScaleHint min="0.000498902848429637" max="49890.2848429637" />
+      </Layer>
+      <Layer queryable="0" opaque="0" cascaded="0">
+        <Name>geodanmark_2025_10cm</Name>
+        <Title>geodanmark_2025_10cm</Title>
+        <SRS>epsg:25832</SRS>
+        <LatLonBoundingBox minx="7.99125" miny="54.4258" maxx="15.6162" maxy="57.778" />
+        <BoundingBox SRS="epsg:25832" minx="440000" miny="6.048e+06" maxx="895000" maxy="6.404e+06" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://wms.datafordeler.dk/GeoDanmarkOrto/orto_foraar/1.0.0/WMS?apikey=jYuJFhGownQCPubojpfygYbqULHEyuak4jIhdlpDN9nJhbWWxKXMlbygMj2anFVZdXFjrSOCHZpEB4rDYSSQoGkaKGrkeDsS2&amp;" />
+        </MetadataURL>
+        <ScaleHint min="0.000498902848429637" max="49890.2848429637" />
+      </Layer>
+      <Layer queryable="0" opaque="0" cascaded="0">
+        <Name>geodanmark_2025_10cm_cir</Name>
+        <Title>geodanmark_2025_10cm_cir</Title>
+        <Abstract>Datagrundlaget til dette lag er det samme som ”geodanmark_2025_10cm”, men i stedet for RGB, vises kanalerne NirRG</Abstract>
+        <SRS>epsg:25832</SRS>
+        <LatLonBoundingBox minx="7.99125" miny="54.4258" maxx="15.6162" maxy="57.778" />
+        <BoundingBox SRS="epsg:25832" minx="440000" miny="6.048e+06" maxx="895000" maxy="6.404e+06" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://wms.datafordeler.dk/GeoDanmarkOrto/orto_foraar/1.0.0/WMS?apikey=jYuJFhGownQCPubojpfygYbqULHEyuak4jIhdlpDN9nJhbWWxKXMlbygMj2anFVZdXFjrSOCHZpEB4rDYSSQoGkaKGrkeDsS2&amp;" />
+        </MetadataURL>
+        <ScaleHint min="0.000498902848429637" max="49890.2848429637" />
+      </Layer>
+      <Layer queryable="1" opaque="0" cascaded="0">
+        <Name>fotoindex_2025</Name>
+        <Title>Optagetidspunkt 2025</Title>
+        <SRS>epsg:25832</SRS>
+        <LatLonBoundingBox minx="7.99125" miny="54.4258" maxx="15.6162" maxy="57.778" />
+        <BoundingBox SRS="epsg:25832" minx="440000" miny="6.048e+06" maxx="895000" maxy="6.404e+06" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://wms.datafordeler.dk/GeoDanmarkOrto/orto_foraar/1.0.0/WMS?apikey=jYuJFhGownQCPubojpfygYbqULHEyuak4jIhdlpDN9nJhbWWxKXMlbygMj2anFVZdXFjrSOCHZpEB4rDYSSQoGkaKGrkeDsS2&amp;" />
+        </MetadataURL>
+        <Style>
+          <Name>Optagetidspunkt</Name>
+          <Title>Optagetidspunkt</Title>
+        </Style>
+        <ScaleHint min="0.000498902848429637" max="79.8244557487419" />
+      </Layer>
+      <Layer queryable="0" opaque="0" cascaded="0">
+        <Name>geodanmark_2024_12_5cm</Name>
+        <Title>geodanmark_2024_12_5cm</Title>
+        <SRS>epsg:25832</SRS>
+        <LatLonBoundingBox minx="7.99125" miny="54.4258" maxx="15.6162" maxy="57.778" />
+        <BoundingBox SRS="epsg:25832" minx="440000" miny="6.048e+06" maxx="895000" maxy="6.404e+06" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://wms.datafordeler.dk/GeoDanmarkOrto/orto_foraar/1.0.0/WMS?apikey=jYuJFhGownQCPubojpfygYbqULHEyuak4jIhdlpDN9nJhbWWxKXMlbygMj2anFVZdXFjrSOCHZpEB4rDYSSQoGkaKGrkeDsS2&amp;" />
+        </MetadataURL>
+        <ScaleHint min="0.000498902848429637" max="49890.2848429637" />
+      </Layer>
+      <Layer queryable="0" opaque="0" cascaded="0">
+        <Name>geodanmark_2024_12_5cm_cir</Name>
+        <Title>geodanmark_2024_12_5cm_cir</Title>
+        <Abstract>Datagrundlaget til dette lag er det samme som ”geodanmark_2024_12_5cm”, men i stedet for RGB, vises kanalerne NirRG</Abstract>
+        <SRS>epsg:25832</SRS>
+        <LatLonBoundingBox minx="7.99125" miny="54.4258" maxx="15.6162" maxy="57.778" />
+        <BoundingBox SRS="epsg:25832" minx="440000" miny="6.048e+06" maxx="895000" maxy="6.404e+06" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://wms.datafordeler.dk/GeoDanmarkOrto/orto_foraar/1.0.0/WMS?apikey=jYuJFhGownQCPubojpfygYbqULHEyuak4jIhdlpDN9nJhbWWxKXMlbygMj2anFVZdXFjrSOCHZpEB4rDYSSQoGkaKGrkeDsS2&amp;" />
+        </MetadataURL>
+        <ScaleHint min="0.000498902848429637" max="49890.2848429637" />
+      </Layer>
+      <Layer queryable="0" opaque="0" cascaded="0">
+        <Name>geodanmark_2024_10cm</Name>
+        <Title>geodanmark_2024_10cm</Title>
+        <SRS>epsg:25832</SRS>
+        <LatLonBoundingBox minx="7.99125" miny="54.4258" maxx="15.6162" maxy="57.778" />
+        <BoundingBox SRS="epsg:25832" minx="440000" miny="6.048e+06" maxx="895000" maxy="6.404e+06" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://wms.datafordeler.dk/GeoDanmarkOrto/orto_foraar/1.0.0/WMS?apikey=jYuJFhGownQCPubojpfygYbqULHEyuak4jIhdlpDN9nJhbWWxKXMlbygMj2anFVZdXFjrSOCHZpEB4rDYSSQoGkaKGrkeDsS2&amp;" />
+        </MetadataURL>
+        <ScaleHint min="0.000498902848429637" max="49890.2848429637" />
+      </Layer>
+      <Layer queryable="0" opaque="0" cascaded="0">
+        <Name>geodanmark_2024_10cm_cir</Name>
+        <Title>geodanmark_2024_10cm_cir</Title>
+        <Abstract>Datagrundlaget til dette lag er det samme som ”geodanmark_2024_10cm”, men i stedet for RGB, vises kanalerne NirRG</Abstract>
+        <SRS>epsg:25832</SRS>
+        <LatLonBoundingBox minx="7.99125" miny="54.4258" maxx="15.6162" maxy="57.778" />
+        <BoundingBox SRS="epsg:25832" minx="440000" miny="6.048e+06" maxx="895000" maxy="6.404e+06" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://wms.datafordeler.dk/GeoDanmarkOrto/orto_foraar/1.0.0/WMS?apikey=jYuJFhGownQCPubojpfygYbqULHEyuak4jIhdlpDN9nJhbWWxKXMlbygMj2anFVZdXFjrSOCHZpEB4rDYSSQoGkaKGrkeDsS2&amp;" />
+        </MetadataURL>
+        <ScaleHint min="0.000498902848429637" max="49890.2848429637" />
+      </Layer>
+      <Layer queryable="1" opaque="0" cascaded="0">
+        <Name>fotoindex_2024</Name>
+        <Title>Optagetidspunkt 2024</Title>
+        <SRS>epsg:25832</SRS>
+        <LatLonBoundingBox minx="7.99125" miny="54.4258" maxx="15.6162" maxy="57.778" />
+        <BoundingBox SRS="epsg:25832" minx="440000" miny="6.048e+06" maxx="895000" maxy="6.404e+06" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://wms.datafordeler.dk/GeoDanmarkOrto/orto_foraar/1.0.0/WMS?apikey=jYuJFhGownQCPubojpfygYbqULHEyuak4jIhdlpDN9nJhbWWxKXMlbygMj2anFVZdXFjrSOCHZpEB4rDYSSQoGkaKGrkeDsS2&amp;" />
+        </MetadataURL>
+        <Style>
+          <Name>Optagetidspunkt</Name>
+          <Title>Optagetidspunkt</Title>
+        </Style>
+        <ScaleHint min="0.000498902848429637" max="79.8244557487419" />
+      </Layer>
+      <Layer queryable="0" opaque="0" cascaded="0">
+        <Name>geodanmark_2023_12_5cm</Name>
+        <Title>geodanmark_2023_12_5cm</Title>
+        <SRS>epsg:25832</SRS>
+        <LatLonBoundingBox minx="7.99125" miny="54.4258" maxx="15.6162" maxy="57.778" />
+        <BoundingBox SRS="epsg:25832" minx="440000" miny="6.048e+06" maxx="895000" maxy="6.404e+06" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://wms.datafordeler.dk/GeoDanmarkOrto/orto_foraar/1.0.0/WMS?apikey=jYuJFhGownQCPubojpfygYbqULHEyuak4jIhdlpDN9nJhbWWxKXMlbygMj2anFVZdXFjrSOCHZpEB4rDYSSQoGkaKGrkeDsS2&amp;" />
+        </MetadataURL>
+        <ScaleHint min="0.000498902848429637" max="49890.2848429637" />
+      </Layer>
+      <Layer queryable="0" opaque="0" cascaded="0">
+        <Name>geodanmark_2023_12_5cm_cir</Name>
+        <Title>geodanmark_2023_12_5cm_cir</Title>
+        <Abstract>Datagrundlaget til dette lag er det samme som ”geodanmark_2023_12_5cm”, men i stedet for RGB, vises kanalerne NirRG</Abstract>
+        <SRS>epsg:25832</SRS>
+        <LatLonBoundingBox minx="7.99125" miny="54.4258" maxx="15.6162" maxy="57.778" />
+        <BoundingBox SRS="epsg:25832" minx="440000" miny="6.048e+06" maxx="895000" maxy="6.404e+06" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://wms.datafordeler.dk/GeoDanmarkOrto/orto_foraar/1.0.0/WMS?apikey=jYuJFhGownQCPubojpfygYbqULHEyuak4jIhdlpDN9nJhbWWxKXMlbygMj2anFVZdXFjrSOCHZpEB4rDYSSQoGkaKGrkeDsS2&amp;" />
+        </MetadataURL>
+        <ScaleHint min="0.000498902848429637" max="49890.2848429637" />
+      </Layer>
+      <Layer queryable="0" opaque="0" cascaded="0">
+        <Name>geodanmark_2023_10cm</Name>
+        <Title>geodanmark_2023_10cm</Title>
+        <SRS>epsg:25832</SRS>
+        <LatLonBoundingBox minx="7.99125" miny="54.4258" maxx="15.6162" maxy="57.778" />
+        <BoundingBox SRS="epsg:25832" minx="440000" miny="6.048e+06" maxx="895000" maxy="6.404e+06" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://wms.datafordeler.dk/GeoDanmarkOrto/orto_foraar/1.0.0/WMS?apikey=jYuJFhGownQCPubojpfygYbqULHEyuak4jIhdlpDN9nJhbWWxKXMlbygMj2anFVZdXFjrSOCHZpEB4rDYSSQoGkaKGrkeDsS2&amp;" />
+        </MetadataURL>
+        <ScaleHint min="0.000498902848429637" max="49890.2848429637" />
+      </Layer>
+      <Layer queryable="0" opaque="0" cascaded="0">
+        <Name>geodanmark_2023_10cm_cir</Name>
+        <Title>geodanmark_2023_10cm_cir</Title>
+        <Abstract>Datagrundlaget til dette lag er det samme som ”geodanmark_2023_10cm”, men i stedet for RGB, vises kanalerne NirRG</Abstract>
+        <SRS>epsg:25832</SRS>
+        <LatLonBoundingBox minx="7.99125" miny="54.4258" maxx="15.6162" maxy="57.778" />
+        <BoundingBox SRS="epsg:25832" minx="440000" miny="6.048e+06" maxx="895000" maxy="6.404e+06" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://wms.datafordeler.dk/GeoDanmarkOrto/orto_foraar/1.0.0/WMS?apikey=jYuJFhGownQCPubojpfygYbqULHEyuak4jIhdlpDN9nJhbWWxKXMlbygMj2anFVZdXFjrSOCHZpEB4rDYSSQoGkaKGrkeDsS2&amp;" />
+        </MetadataURL>
+        <ScaleHint min="0.000498902848429637" max="49890.2848429637" />
+      </Layer>
+      <Layer queryable="1" opaque="0" cascaded="0">
+        <Name>fotoindex_2023</Name>
+        <Title>Optagetidspunkt 2023</Title>
+        <SRS>epsg:25832</SRS>
+        <LatLonBoundingBox minx="7.99125" miny="54.4258" maxx="15.6162" maxy="57.778" />
+        <BoundingBox SRS="epsg:25832" minx="440000" miny="6.048e+06" maxx="895000" maxy="6.404e+06" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://wms.datafordeler.dk/GeoDanmarkOrto/orto_foraar/1.0.0/WMS?apikey=jYuJFhGownQCPubojpfygYbqULHEyuak4jIhdlpDN9nJhbWWxKXMlbygMj2anFVZdXFjrSOCHZpEB4rDYSSQoGkaKGrkeDsS2&amp;" />
+        </MetadataURL>
+        <Style>
+          <Name>Optagetidspunkt</Name>
+          <Title>Optagetidspunkt</Title>
+        </Style>
+        <ScaleHint min="0.000498902848429637" max="79.8244557487419" />
+      </Layer>
+      <Layer queryable="0" opaque="0" cascaded="0">
+        <Name>geodanmark_2022_12_5cm</Name>
+        <Title>geodanmark_2022_12_5cm</Title>
+        <SRS>epsg:25832</SRS>
+        <LatLonBoundingBox minx="7.99125" miny="54.4258" maxx="15.6162" maxy="57.778" />
+        <BoundingBox SRS="epsg:25832" minx="440000" miny="6.048e+06" maxx="895000" maxy="6.404e+06" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://wms.datafordeler.dk/GeoDanmarkOrto/orto_foraar/1.0.0/WMS?apikey=jYuJFhGownQCPubojpfygYbqULHEyuak4jIhdlpDN9nJhbWWxKXMlbygMj2anFVZdXFjrSOCHZpEB4rDYSSQoGkaKGrkeDsS2&amp;" />
+        </MetadataURL>
+        <ScaleHint min="0.000498902848429637" max="49890.2848429637" />
+      </Layer>
+      <Layer queryable="0" opaque="0" cascaded="0">
+        <Name>geodanmark_2022_12_5cm_cir</Name>
+        <Title>geodanmark_2022_12_5cm_cir</Title>
+        <Abstract>Datagrundlaget til dette lag er det samme som ”geodanmark_2022_12_5cm”, men i stedet for RGB, vises kanalerne NirRG</Abstract>
+        <SRS>epsg:25832</SRS>
+        <LatLonBoundingBox minx="7.99125" miny="54.4258" maxx="15.6162" maxy="57.778" />
+        <BoundingBox SRS="epsg:25832" minx="440000" miny="6.048e+06" maxx="895000" maxy="6.404e+06" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://wms.datafordeler.dk/GeoDanmarkOrto/orto_foraar/1.0.0/WMS?apikey=jYuJFhGownQCPubojpfygYbqULHEyuak4jIhdlpDN9nJhbWWxKXMlbygMj2anFVZdXFjrSOCHZpEB4rDYSSQoGkaKGrkeDsS2&amp;" />
+        </MetadataURL>
+        <ScaleHint min="0.000498902848429637" max="49890.2848429637" />
+      </Layer>
+      <Layer queryable="0" opaque="0" cascaded="0">
+        <Name>geodanmark_2022_10cm</Name>
+        <Title>geodanmark_2022_10cm</Title>
+        <SRS>epsg:25832</SRS>
+        <LatLonBoundingBox minx="7.99125" miny="54.4258" maxx="15.6162" maxy="57.778" />
+        <BoundingBox SRS="epsg:25832" minx="440000" miny="6.048e+06" maxx="895000" maxy="6.404e+06" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://wms.datafordeler.dk/GeoDanmarkOrto/orto_foraar/1.0.0/WMS?apikey=jYuJFhGownQCPubojpfygYbqULHEyuak4jIhdlpDN9nJhbWWxKXMlbygMj2anFVZdXFjrSOCHZpEB4rDYSSQoGkaKGrkeDsS2&amp;" />
+        </MetadataURL>
+        <ScaleHint min="0.000498902848429637" max="49890.2848429637" />
+      </Layer>
+      <Layer queryable="0" opaque="0" cascaded="0">
+        <Name>geodanmark_2022_10cm_cir</Name>
+        <Title>geodanmark_2022_10cm_cir</Title>
+        <Abstract>Datagrundlaget til dette lag er det samme som ”geodanmark_2022_10cm”, men i stedet for RGB, vises kanalerne NirRG</Abstract>
+        <SRS>epsg:25832</SRS>
+        <LatLonBoundingBox minx="7.99125" miny="54.4258" maxx="15.6162" maxy="57.778" />
+        <BoundingBox SRS="epsg:25832" minx="440000" miny="6.048e+06" maxx="895000" maxy="6.404e+06" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://wms.datafordeler.dk/GeoDanmarkOrto/orto_foraar/1.0.0/WMS?apikey=jYuJFhGownQCPubojpfygYbqULHEyuak4jIhdlpDN9nJhbWWxKXMlbygMj2anFVZdXFjrSOCHZpEB4rDYSSQoGkaKGrkeDsS2&amp;" />
+        </MetadataURL>
+        <ScaleHint min="0.000498902848429637" max="49890.2848429637" />
+      </Layer>
+      <Layer queryable="1" opaque="0" cascaded="0">
+        <Name>fotoindex_2022</Name>
+        <Title>Optagetidspunkt 2022</Title>
+        <SRS>epsg:25832</SRS>
+        <LatLonBoundingBox minx="7.99125" miny="54.4258" maxx="15.6162" maxy="57.778" />
+        <BoundingBox SRS="epsg:25832" minx="440000" miny="6.048e+06" maxx="895000" maxy="6.404e+06" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://wms.datafordeler.dk/GeoDanmarkOrto/orto_foraar/1.0.0/WMS?apikey=jYuJFhGownQCPubojpfygYbqULHEyuak4jIhdlpDN9nJhbWWxKXMlbygMj2anFVZdXFjrSOCHZpEB4rDYSSQoGkaKGrkeDsS2&amp;" />
+        </MetadataURL>
+        <Style>
+          <Name>Optagetidspunkt</Name>
+          <Title>Optagetidspunkt</Title>
+        </Style>
+        <ScaleHint min="0.000498902848429637" max="79.8244557487419" />
+      </Layer>
+      <Layer queryable="0" opaque="0" cascaded="0">
+        <Name>geodanmark_2021_12_5cm</Name>
+        <Title>geodanmark_2021_12_5cm</Title>
+        <SRS>epsg:25832</SRS>
+        <LatLonBoundingBox minx="7.99125" miny="54.4258" maxx="15.6162" maxy="57.778" />
+        <BoundingBox SRS="epsg:25832" minx="440000" miny="6.048e+06" maxx="895000" maxy="6.404e+06" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://wms.datafordeler.dk/GeoDanmarkOrto/orto_foraar/1.0.0/WMS?apikey=jYuJFhGownQCPubojpfygYbqULHEyuak4jIhdlpDN9nJhbWWxKXMlbygMj2anFVZdXFjrSOCHZpEB4rDYSSQoGkaKGrkeDsS2&amp;" />
+        </MetadataURL>
+        <ScaleHint min="0.000498902848429637" max="49890.2848429637" />
+      </Layer>
+      <Layer queryable="0" opaque="0" cascaded="0">
+        <Name>geodanmark_2021_12_5cm_cir</Name>
+        <Title>geodanmark_2021_12_5cm_cir</Title>
+        <Abstract>Datagrundlaget til dette lag er det samme som ”geodanmark_2021_12_5cm”, men i stedet for RGB, vises kanalerne NirRG</Abstract>
+        <SRS>epsg:25832</SRS>
+        <LatLonBoundingBox minx="7.99125" miny="54.4258" maxx="15.6162" maxy="57.778" />
+        <BoundingBox SRS="epsg:25832" minx="440000" miny="6.048e+06" maxx="895000" maxy="6.404e+06" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://wms.datafordeler.dk/GeoDanmarkOrto/orto_foraar/1.0.0/WMS?apikey=jYuJFhGownQCPubojpfygYbqULHEyuak4jIhdlpDN9nJhbWWxKXMlbygMj2anFVZdXFjrSOCHZpEB4rDYSSQoGkaKGrkeDsS2&amp;" />
+        </MetadataURL>
+        <ScaleHint min="0.000498902848429637" max="49890.2848429637" />
+      </Layer>
+      <Layer queryable="0" opaque="0" cascaded="0">
+        <Name>geodanmark_2021_10cm</Name>
+        <Title>geodanmark_2021_10cm</Title>
+        <SRS>epsg:25832</SRS>
+        <LatLonBoundingBox minx="7.99125" miny="54.4258" maxx="15.6162" maxy="57.778" />
+        <BoundingBox SRS="epsg:25832" minx="440000" miny="6.048e+06" maxx="895000" maxy="6.404e+06" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://wms.datafordeler.dk/GeoDanmarkOrto/orto_foraar/1.0.0/WMS?apikey=jYuJFhGownQCPubojpfygYbqULHEyuak4jIhdlpDN9nJhbWWxKXMlbygMj2anFVZdXFjrSOCHZpEB4rDYSSQoGkaKGrkeDsS2&amp;" />
+        </MetadataURL>
+        <ScaleHint min="0.000498902848429637" max="49890.2848429637" />
+      </Layer>
+      <Layer queryable="0" opaque="0" cascaded="0">
+        <Name>geodanmark_2021_10cm_cir</Name>
+        <Title>geodanmark_2021_10cm_cir</Title>
+        <Abstract>Datagrundlaget til dette lag er det samme som ”geodanmark_2021_10cm”, men i stedet for RGB, vises kanalerne NirRG</Abstract>
+        <SRS>epsg:25832</SRS>
+        <LatLonBoundingBox minx="7.99125" miny="54.4258" maxx="15.6162" maxy="57.778" />
+        <BoundingBox SRS="epsg:25832" minx="440000" miny="6.048e+06" maxx="895000" maxy="6.404e+06" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://wms.datafordeler.dk/GeoDanmarkOrto/orto_foraar/1.0.0/WMS?apikey=jYuJFhGownQCPubojpfygYbqULHEyuak4jIhdlpDN9nJhbWWxKXMlbygMj2anFVZdXFjrSOCHZpEB4rDYSSQoGkaKGrkeDsS2&amp;" />
+        </MetadataURL>
+        <ScaleHint min="0.000498902848429637" max="49890.2848429637" />
+      </Layer>
+      <Layer queryable="1" opaque="0" cascaded="0">
+        <Name>fotoindex_2021</Name>
+        <Title>Optagetidspunkt 2021</Title>
+        <SRS>epsg:25832</SRS>
+        <LatLonBoundingBox minx="7.99125" miny="54.4258" maxx="15.6162" maxy="57.778" />
+        <BoundingBox SRS="epsg:25832" minx="440000" miny="6.048e+06" maxx="895000" maxy="6.404e+06" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://wms.datafordeler.dk/GeoDanmarkOrto/orto_foraar/1.0.0/WMS?apikey=jYuJFhGownQCPubojpfygYbqULHEyuak4jIhdlpDN9nJhbWWxKXMlbygMj2anFVZdXFjrSOCHZpEB4rDYSSQoGkaKGrkeDsS2&amp;" />
+        </MetadataURL>
+        <Style>
+          <Name>Optagetidspunkt</Name>
+          <Title>Optagetidspunkt</Title>
+        </Style>
+        <ScaleHint min="0.000498902848429637" max="79.8244557487419" />
+      </Layer>
+      <Layer queryable="0" opaque="0" cascaded="0">
+        <Name>geodanmark_2020_12_5cm</Name>
+        <Title>geodanmark_2020_12_5cm</Title>
+        <SRS>epsg:25832</SRS>
+        <LatLonBoundingBox minx="7.99125" miny="54.4258" maxx="15.6162" maxy="57.778" />
+        <BoundingBox SRS="epsg:25832" minx="440000" miny="6.048e+06" maxx="895000" maxy="6.404e+06" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://wms.datafordeler.dk/GeoDanmarkOrto/orto_foraar/1.0.0/WMS?apikey=jYuJFhGownQCPubojpfygYbqULHEyuak4jIhdlpDN9nJhbWWxKXMlbygMj2anFVZdXFjrSOCHZpEB4rDYSSQoGkaKGrkeDsS2&amp;" />
+        </MetadataURL>
+        <ScaleHint min="0.000498902848429637" max="49890.2848429637" />
+      </Layer>
+      <Layer queryable="0" opaque="0" cascaded="0">
+        <Name>geodanmark_2020_12_5cm_cir</Name>
+        <Title>geodanmark_2020_12_5cm_cir</Title>
+        <Abstract>Datagrundlaget til dette lag er det samme som ”geodanmark_2020_12_5cm”, men i stedet for RGB, vises kanalerne NirRG</Abstract>
+        <SRS>epsg:25832</SRS>
+        <LatLonBoundingBox minx="7.99125" miny="54.4258" maxx="15.6162" maxy="57.778" />
+        <BoundingBox SRS="epsg:25832" minx="440000" miny="6.048e+06" maxx="895000" maxy="6.404e+06" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://wms.datafordeler.dk/GeoDanmarkOrto/orto_foraar/1.0.0/WMS?apikey=jYuJFhGownQCPubojpfygYbqULHEyuak4jIhdlpDN9nJhbWWxKXMlbygMj2anFVZdXFjrSOCHZpEB4rDYSSQoGkaKGrkeDsS2&amp;" />
+        </MetadataURL>
+        <ScaleHint min="0.000498902848429637" max="49890.2848429637" />
+      </Layer>
+      <Layer queryable="0" opaque="0" cascaded="0">
+        <Name>geodanmark_2020_10cm</Name>
+        <Title>geodanmark_2020_10cm</Title>
+        <SRS>epsg:25832</SRS>
+        <LatLonBoundingBox minx="7.99125" miny="54.4258" maxx="15.6162" maxy="57.778" />
+        <BoundingBox SRS="epsg:25832" minx="440000" miny="6.048e+06" maxx="895000" maxy="6.404e+06" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://wms.datafordeler.dk/GeoDanmarkOrto/orto_foraar/1.0.0/WMS?apikey=jYuJFhGownQCPubojpfygYbqULHEyuak4jIhdlpDN9nJhbWWxKXMlbygMj2anFVZdXFjrSOCHZpEB4rDYSSQoGkaKGrkeDsS2&amp;" />
+        </MetadataURL>
+        <ScaleHint min="0.000498902848429637" max="49890.2848429637" />
+      </Layer>
+      <Layer queryable="0" opaque="0" cascaded="0">
+        <Name>geodanmark_2020_10cm_cir</Name>
+        <Title>geodanmark_2020_10cm_cir</Title>
+        <Abstract>Datagrundlaget til dette lag er det samme som ”geodanmark_2020_10cm”, men i stedet for RGB, vises kanalerne NirRG</Abstract>
+        <SRS>epsg:25832</SRS>
+        <LatLonBoundingBox minx="7.99125" miny="54.4258" maxx="15.6162" maxy="57.778" />
+        <BoundingBox SRS="epsg:25832" minx="440000" miny="6.048e+06" maxx="895000" maxy="6.404e+06" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://wms.datafordeler.dk/GeoDanmarkOrto/orto_foraar/1.0.0/WMS?apikey=jYuJFhGownQCPubojpfygYbqULHEyuak4jIhdlpDN9nJhbWWxKXMlbygMj2anFVZdXFjrSOCHZpEB4rDYSSQoGkaKGrkeDsS2&amp;" />
+        </MetadataURL>
+        <ScaleHint min="0.000498902848429637" max="49890.2848429637" />
+      </Layer>
+      <Layer queryable="1" opaque="0" cascaded="0">
+        <Name>fotoindex_2020</Name>
+        <Title>Optagetidspunkt 2020</Title>
+        <SRS>epsg:25832</SRS>
+        <LatLonBoundingBox minx="7.99125" miny="54.4258" maxx="15.6162" maxy="57.778" />
+        <BoundingBox SRS="epsg:25832" minx="440000" miny="6.048e+06" maxx="895000" maxy="6.404e+06" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://wms.datafordeler.dk/GeoDanmarkOrto/orto_foraar/1.0.0/WMS?apikey=jYuJFhGownQCPubojpfygYbqULHEyuak4jIhdlpDN9nJhbWWxKXMlbygMj2anFVZdXFjrSOCHZpEB4rDYSSQoGkaKGrkeDsS2&amp;" />
+        </MetadataURL>
+        <Style>
+          <Name>Optagetidspunkt</Name>
+          <Title>Optagetidspunkt</Title>
+        </Style>
+        <ScaleHint min="0.000498902848429637" max="79.8244557487419" />
+      </Layer>
+      <Layer queryable="0" opaque="0" cascaded="0">
+        <Name>geodanmark_2019_12_5cm</Name>
+        <Title>geodanmark_2019_12_5cm</Title>
+        <SRS>epsg:25832</SRS>
+        <LatLonBoundingBox minx="7.99125" miny="54.4258" maxx="15.6162" maxy="57.778" />
+        <BoundingBox SRS="epsg:25832" minx="440000" miny="6.048e+06" maxx="895000" maxy="6.404e+06" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://wms.datafordeler.dk/GeoDanmarkOrto/orto_foraar/1.0.0/WMS?apikey=jYuJFhGownQCPubojpfygYbqULHEyuak4jIhdlpDN9nJhbWWxKXMlbygMj2anFVZdXFjrSOCHZpEB4rDYSSQoGkaKGrkeDsS2&amp;" />
+        </MetadataURL>
+        <ScaleHint min="0.000498902848429637" max="49890.2848429637" />
+      </Layer>
+      <Layer queryable="0" opaque="0" cascaded="0">
+        <Name>geodanmark_2019_12_5cm_cir</Name>
+        <Title>geodanmark_2019_12_5cm_cir</Title>
+        <Abstract>Datagrundlaget til dette lag er det samme som ”geodanmark_2019_12_5cm”, men i stedet for RGB, vises kanalerne NirRG</Abstract>
+        <SRS>epsg:25832</SRS>
+        <LatLonBoundingBox minx="7.99125" miny="54.4258" maxx="15.6162" maxy="57.778" />
+        <BoundingBox SRS="epsg:25832" minx="440000" miny="6.048e+06" maxx="895000" maxy="6.404e+06" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://wms.datafordeler.dk/GeoDanmarkOrto/orto_foraar/1.0.0/WMS?apikey=jYuJFhGownQCPubojpfygYbqULHEyuak4jIhdlpDN9nJhbWWxKXMlbygMj2anFVZdXFjrSOCHZpEB4rDYSSQoGkaKGrkeDsS2&amp;" />
+        </MetadataURL>
+        <ScaleHint min="0.000498902848429637" max="49890.2848429637" />
+      </Layer>
+      <Layer queryable="0" opaque="0" cascaded="0">
+        <Name>geodanmark_2019_10cm</Name>
+        <Title>geodanmark_2019_10cm</Title>
+        <SRS>epsg:25832</SRS>
+        <LatLonBoundingBox minx="7.99125" miny="54.4258" maxx="15.6162" maxy="57.778" />
+        <BoundingBox SRS="epsg:25832" minx="440000" miny="6.048e+06" maxx="895000" maxy="6.404e+06" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://wms.datafordeler.dk/GeoDanmarkOrto/orto_foraar/1.0.0/WMS?apikey=jYuJFhGownQCPubojpfygYbqULHEyuak4jIhdlpDN9nJhbWWxKXMlbygMj2anFVZdXFjrSOCHZpEB4rDYSSQoGkaKGrkeDsS2&amp;" />
+        </MetadataURL>
+        <ScaleHint min="0.000498902848429637" max="49890.2848429637" />
+      </Layer>
+      <Layer queryable="0" opaque="0" cascaded="0">
+        <Name>geodanmark_2019_10cm_cir</Name>
+        <Title>geodanmark_2019_10cm_cir</Title>
+        <Abstract>Datagrundlaget til dette lag er det samme som ”geodanmark_2019_10cm”, men i stedet for RGB, vises kanalerne NirRG</Abstract>
+        <SRS>epsg:25832</SRS>
+        <LatLonBoundingBox minx="7.99125" miny="54.4258" maxx="15.6162" maxy="57.778" />
+        <BoundingBox SRS="epsg:25832" minx="440000" miny="6.048e+06" maxx="895000" maxy="6.404e+06" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://wms.datafordeler.dk/GeoDanmarkOrto/orto_foraar/1.0.0/WMS?apikey=jYuJFhGownQCPubojpfygYbqULHEyuak4jIhdlpDN9nJhbWWxKXMlbygMj2anFVZdXFjrSOCHZpEB4rDYSSQoGkaKGrkeDsS2&amp;" />
+        </MetadataURL>
+        <ScaleHint min="0.000498902848429637" max="49890.2848429637" />
+      </Layer>
+      <Layer queryable="1" opaque="0" cascaded="0">
+        <Name>fotoindex_2019</Name>
+        <Title>Optagetidspunkt 2019</Title>
+        <SRS>epsg:25832</SRS>
+        <LatLonBoundingBox minx="7.99125" miny="54.4258" maxx="15.6162" maxy="57.778" />
+        <BoundingBox SRS="epsg:25832" minx="440000" miny="6.048e+06" maxx="895000" maxy="6.404e+06" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://wms.datafordeler.dk/GeoDanmarkOrto/orto_foraar/1.0.0/WMS?apikey=jYuJFhGownQCPubojpfygYbqULHEyuak4jIhdlpDN9nJhbWWxKXMlbygMj2anFVZdXFjrSOCHZpEB4rDYSSQoGkaKGrkeDsS2&amp;" />
+        </MetadataURL>
+        <Style>
+          <Name>Optagetidspunkt</Name>
+          <Title>Optagetidspunkt</Title>
+        </Style>
+        <ScaleHint min="0.000498902848429637" max="79.8244557487419" />
+      </Layer>
+      <Layer queryable="0" opaque="0" cascaded="0">
+        <Name>geodanmark_2018_12_5cm</Name>
+        <Title>geodanmark_2018_12_5cm</Title>
+        <SRS>epsg:25832</SRS>
+        <LatLonBoundingBox minx="7.99125" miny="54.4258" maxx="15.6162" maxy="57.778" />
+        <BoundingBox SRS="epsg:25832" minx="440000" miny="6.048e+06" maxx="895000" maxy="6.404e+06" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://wms.datafordeler.dk/GeoDanmarkOrto/orto_foraar/1.0.0/WMS?apikey=jYuJFhGownQCPubojpfygYbqULHEyuak4jIhdlpDN9nJhbWWxKXMlbygMj2anFVZdXFjrSOCHZpEB4rDYSSQoGkaKGrkeDsS2&amp;" />
+        </MetadataURL>
+        <ScaleHint min="0.000498902848429637" max="49890.2848429637" />
+      </Layer>
+      <Layer queryable="0" opaque="0" cascaded="0">
+        <Name>geodanmark_2018_12_5cm_cir</Name>
+        <Title>geodanmark_2018_12_5cm_cir</Title>
+        <Abstract>Datagrundlaget til dette lag er det samme som ”geodanmark_2018_12_5cm”, men i stedet for RGB, vises kanalerne NirRG</Abstract>
+        <SRS>epsg:25832</SRS>
+        <LatLonBoundingBox minx="7.99125" miny="54.4258" maxx="15.6162" maxy="57.778" />
+        <BoundingBox SRS="epsg:25832" minx="440000" miny="6.048e+06" maxx="895000" maxy="6.404e+06" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://wms.datafordeler.dk/GeoDanmarkOrto/orto_foraar/1.0.0/WMS?apikey=jYuJFhGownQCPubojpfygYbqULHEyuak4jIhdlpDN9nJhbWWxKXMlbygMj2anFVZdXFjrSOCHZpEB4rDYSSQoGkaKGrkeDsS2&amp;" />
+        </MetadataURL>
+        <ScaleHint min="0.000498902848429637" max="49890.2848429637" />
+      </Layer>
+      <Layer queryable="0" opaque="0" cascaded="0">
+        <Name>geodanmark_2018_10cm</Name>
+        <Title>geodanmark_2018_10cm</Title>
+        <SRS>epsg:25832</SRS>
+        <LatLonBoundingBox minx="7.99125" miny="54.4258" maxx="15.6162" maxy="57.778" />
+        <BoundingBox SRS="epsg:25832" minx="440000" miny="6.048e+06" maxx="895000" maxy="6.404e+06" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://wms.datafordeler.dk/GeoDanmarkOrto/orto_foraar/1.0.0/WMS?apikey=jYuJFhGownQCPubojpfygYbqULHEyuak4jIhdlpDN9nJhbWWxKXMlbygMj2anFVZdXFjrSOCHZpEB4rDYSSQoGkaKGrkeDsS2&amp;" />
+        </MetadataURL>
+        <ScaleHint min="0.000498902848429637" max="49890.2848429637" />
+      </Layer>
+      <Layer queryable="0" opaque="0" cascaded="0">
+        <Name>geodanmark_2018_10cm_cir</Name>
+        <Title>geodanmark_2018_10cm_cir</Title>
+        <Abstract>Datagrundlaget til dette lag er det samme som ”geodanmark_2018_10cm”, men i stedet for RGB, vises kanalerne NirRG</Abstract>
+        <SRS>epsg:25832</SRS>
+        <LatLonBoundingBox minx="7.99125" miny="54.4258" maxx="15.6162" maxy="57.778" />
+        <BoundingBox SRS="epsg:25832" minx="440000" miny="6.048e+06" maxx="895000" maxy="6.404e+06" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://wms.datafordeler.dk/GeoDanmarkOrto/orto_foraar/1.0.0/WMS?apikey=jYuJFhGownQCPubojpfygYbqULHEyuak4jIhdlpDN9nJhbWWxKXMlbygMj2anFVZdXFjrSOCHZpEB4rDYSSQoGkaKGrkeDsS2&amp;" />
+        </MetadataURL>
+        <ScaleHint min="0.000498902848429637" max="49890.2848429637" />
+      </Layer>
+      <Layer queryable="1" opaque="0" cascaded="0">
+        <Name>fotoindex_2018</Name>
+        <Title>Optagetidspunkt 2018</Title>
+        <SRS>epsg:25832</SRS>
+        <LatLonBoundingBox minx="7.99125" miny="54.4258" maxx="15.6162" maxy="57.778" />
+        <BoundingBox SRS="epsg:25832" minx="440000" miny="6.048e+06" maxx="895000" maxy="6.404e+06" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://wms.datafordeler.dk/GeoDanmarkOrto/orto_foraar/1.0.0/WMS?apikey=jYuJFhGownQCPubojpfygYbqULHEyuak4jIhdlpDN9nJhbWWxKXMlbygMj2anFVZdXFjrSOCHZpEB4rDYSSQoGkaKGrkeDsS2&amp;" />
+        </MetadataURL>
+        <Style>
+          <Name>Optagetidspunkt</Name>
+          <Title>Optagetidspunkt</Title>
+        </Style>
+        <ScaleHint min="0.000498902848429637" max="79.8244557487419" />
+      </Layer>
+      <Layer queryable="0" opaque="0" cascaded="0">
+        <Name>geodanmark_2017_12_5cm</Name>
+        <Title>geodanmark_2017_12_5cm</Title>
+        <SRS>epsg:25832</SRS>
+        <LatLonBoundingBox minx="7.99125" miny="54.4258" maxx="15.6162" maxy="57.778" />
+        <BoundingBox SRS="epsg:25832" minx="440000" miny="6.048e+06" maxx="895000" maxy="6.404e+06" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://wms.datafordeler.dk/GeoDanmarkOrto/orto_foraar/1.0.0/WMS?apikey=jYuJFhGownQCPubojpfygYbqULHEyuak4jIhdlpDN9nJhbWWxKXMlbygMj2anFVZdXFjrSOCHZpEB4rDYSSQoGkaKGrkeDsS2&amp;" />
+        </MetadataURL>
+        <ScaleHint min="0.000498902848429637" max="49890.2848429637" />
+      </Layer>
+      <Layer queryable="0" opaque="0" cascaded="0">
+        <Name>geodanmark_2017_12_5cm_cir</Name>
+        <Title>geodanmark_2017_12_5cm_cir</Title>
+        <Abstract>Datagrundlaget til dette lag er det samme som ”geodanmark_2017_12_5cm”, men i stedet for RGB, vises kanalerne NirRG</Abstract>
+        <SRS>epsg:25832</SRS>
+        <LatLonBoundingBox minx="7.99125" miny="54.4258" maxx="15.6162" maxy="57.778" />
+        <BoundingBox SRS="epsg:25832" minx="440000" miny="6.048e+06" maxx="895000" maxy="6.404e+06" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://wms.datafordeler.dk/GeoDanmarkOrto/orto_foraar/1.0.0/WMS?apikey=jYuJFhGownQCPubojpfygYbqULHEyuak4jIhdlpDN9nJhbWWxKXMlbygMj2anFVZdXFjrSOCHZpEB4rDYSSQoGkaKGrkeDsS2&amp;" />
+        </MetadataURL>
+        <ScaleHint min="0.000498902848429637" max="49890.2848429637" />
+      </Layer>
+      <Layer queryable="0" opaque="0" cascaded="0">
+        <Name>geodanmark_2017_10cm</Name>
+        <Title>geodanmark_2017_10cm</Title>
+        <SRS>epsg:25832</SRS>
+        <LatLonBoundingBox minx="7.99125" miny="54.4258" maxx="15.6162" maxy="57.778" />
+        <BoundingBox SRS="epsg:25832" minx="440000" miny="6.048e+06" maxx="895000" maxy="6.404e+06" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://wms.datafordeler.dk/GeoDanmarkOrto/orto_foraar/1.0.0/WMS?apikey=jYuJFhGownQCPubojpfygYbqULHEyuak4jIhdlpDN9nJhbWWxKXMlbygMj2anFVZdXFjrSOCHZpEB4rDYSSQoGkaKGrkeDsS2&amp;" />
+        </MetadataURL>
+        <ScaleHint min="0.000498902848429637" max="49890.2848429637" />
+      </Layer>
+      <Layer queryable="0" opaque="0" cascaded="0">
+        <Name>geodanmark_2017_10cm_cir</Name>
+        <Title>geodanmark_2017_10cm_cir</Title>
+        <Abstract>Datagrundlaget til dette lag er det samme som ”geodanmark_2017_10cm”, men i stedet for RGB, vises kanalerne NirRG</Abstract>
+        <SRS>epsg:25832</SRS>
+        <LatLonBoundingBox minx="7.99125" miny="54.4258" maxx="15.6162" maxy="57.778" />
+        <BoundingBox SRS="epsg:25832" minx="440000" miny="6.048e+06" maxx="895000" maxy="6.404e+06" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://wms.datafordeler.dk/GeoDanmarkOrto/orto_foraar/1.0.0/WMS?apikey=jYuJFhGownQCPubojpfygYbqULHEyuak4jIhdlpDN9nJhbWWxKXMlbygMj2anFVZdXFjrSOCHZpEB4rDYSSQoGkaKGrkeDsS2&amp;" />
+        </MetadataURL>
+        <ScaleHint min="0.000498902848429637" max="49890.2848429637" />
+      </Layer>
+      <Layer queryable="1" opaque="0" cascaded="0">
+        <Name>fotoindex_2017</Name>
+        <Title>Optagetidspunkt 2017</Title>
+        <SRS>epsg:25832</SRS>
+        <LatLonBoundingBox minx="7.99125" miny="54.4258" maxx="15.6162" maxy="57.778" />
+        <BoundingBox SRS="epsg:25832" minx="440000" miny="6.048e+06" maxx="895000" maxy="6.404e+06" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://wms.datafordeler.dk/GeoDanmarkOrto/orto_foraar/1.0.0/WMS?apikey=jYuJFhGownQCPubojpfygYbqULHEyuak4jIhdlpDN9nJhbWWxKXMlbygMj2anFVZdXFjrSOCHZpEB4rDYSSQoGkaKGrkeDsS2&amp;" />
+        </MetadataURL>
+        <Style>
+          <Name>Optagetidspunkt</Name>
+          <Title>Optagetidspunkt</Title>
+        </Style>
+        <ScaleHint min="0.000498902848429637" max="79.8244557487419" />
+      </Layer>
+      <Layer queryable="0" opaque="0" cascaded="0">
+        <Name>geodanmark_2016_12_5cm</Name>
+        <Title>geodanmark_2016_12_5cm</Title>
+        <SRS>epsg:25832</SRS>
+        <LatLonBoundingBox minx="7.991" miny="53.1013" maxx="15.651" maxy="57.787" />
+        <BoundingBox SRS="epsg:25832" minx="440000" miny="5.9e+06" maxx="897000" maxy="6.405e+06" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://wms.datafordeler.dk/GeoDanmarkOrto/orto_foraar/1.0.0/WMS?apikey=jYuJFhGownQCPubojpfygYbqULHEyuak4jIhdlpDN9nJhbWWxKXMlbygMj2anFVZdXFjrSOCHZpEB4rDYSSQoGkaKGrkeDsS2&amp;" />
+        </MetadataURL>
+        <ScaleHint min="0.000498902848429637" max="49890.2848429637" />
+      </Layer>
+      <Layer queryable="0" opaque="0" cascaded="0">
+        <Name>geodanmark_2016_12_5cm_cir</Name>
+        <Title>geodanmark_2016_12_5cm_cir</Title>
+        <Abstract>Datagrundlaget til dette lag er det samme som ”geodanmark_2016_12_5cm”, men i stedet for RGB, vises kanalerne NirRG</Abstract>
+        <SRS>epsg:25832</SRS>
+        <LatLonBoundingBox minx="7.991" miny="53.1013" maxx="15.651" maxy="57.787" />
+        <BoundingBox SRS="epsg:25832" minx="440000" miny="5.9e+06" maxx="897000" maxy="6.405e+06" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://wms.datafordeler.dk/GeoDanmarkOrto/orto_foraar/1.0.0/WMS?apikey=jYuJFhGownQCPubojpfygYbqULHEyuak4jIhdlpDN9nJhbWWxKXMlbygMj2anFVZdXFjrSOCHZpEB4rDYSSQoGkaKGrkeDsS2&amp;" />
+        </MetadataURL>
+        <ScaleHint min="0.000498902848429637" max="49890.2848429637" />
+      </Layer>
+      <Layer queryable="1" opaque="0" cascaded="0">
+        <Name>fotoindex_2016</Name>
+        <Title>Optagetidspunkt 2016</Title>
+        <SRS>epsg:25832</SRS>
+        <LatLonBoundingBox minx="7.99125" miny="54.4258" maxx="15.6162" maxy="57.778" />
+        <BoundingBox SRS="epsg:25832" minx="440000" miny="6.048e+06" maxx="895000" maxy="6.404e+06" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://wms.datafordeler.dk/GeoDanmarkOrto/orto_foraar/1.0.0/WMS?apikey=jYuJFhGownQCPubojpfygYbqULHEyuak4jIhdlpDN9nJhbWWxKXMlbygMj2anFVZdXFjrSOCHZpEB4rDYSSQoGkaKGrkeDsS2&amp;" />
+        </MetadataURL>
+        <Style>
+          <Name>Optagetidspunkt</Name>
+          <Title>Optagetidspunkt</Title>
+        </Style>
+        <ScaleHint min="0.000498902848429637" max="79.8244557487419" />
+      </Layer>
+      <Layer queryable="0" opaque="0" cascaded="0">
+        <Name>hrks_2015_10cm</Name>
+        <Title>hrks_2015_10cm</Title>
+        <SRS>epsg:25832</SRS>
+        <LatLonBoundingBox minx="11.5827" miny="55.0154" maxx="12.8835" maxy="56.2133" />
+        <BoundingBox SRS="epsg:25832" minx="665000" miny="6.103e+06" maxx="741000" maxy="6.233e+06" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://wms.datafordeler.dk/GeoDanmarkOrto/orto_foraar/1.0.0/WMS?apikey=jYuJFhGownQCPubojpfygYbqULHEyuak4jIhdlpDN9nJhbWWxKXMlbygMj2anFVZdXFjrSOCHZpEB4rDYSSQoGkaKGrkeDsS2&amp;" />
+        </MetadataURL>
+        <ScaleHint min="0.000498902848429637" max="49890.2848429637" />
+      </Layer>
+      <Layer queryable="0" opaque="0" cascaded="0">
+        <Name>hrks_2015_10cm_cir</Name>
+        <Title>hrks_2015_10cm_cir</Title>
+        <Abstract>Datagrundlaget til dette lag er det samme som ”hrks_2015_10cm”, men i stedet for RGB, vises kanalerne NirRG</Abstract>
+        <SRS>epsg:25832</SRS>
+        <LatLonBoundingBox minx="11.5827" miny="55.0154" maxx="12.8835" maxy="56.2133" />
+        <BoundingBox SRS="epsg:25832" minx="665000" miny="6.103e+06" maxx="741000" maxy="6.233e+06" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://wms.datafordeler.dk/GeoDanmarkOrto/orto_foraar/1.0.0/WMS?apikey=jYuJFhGownQCPubojpfygYbqULHEyuak4jIhdlpDN9nJhbWWxKXMlbygMj2anFVZdXFjrSOCHZpEB4rDYSSQoGkaKGrkeDsS2&amp;" />
+        </MetadataURL>
+        <ScaleHint min="0.000498902848429637" max="49890.2848429637" />
+      </Layer>
+      <Layer queryable="0" opaque="0" cascaded="0">
+        <Name>geodanmark_2015_12_5cm</Name>
+        <Title>geodanmark_2015_12_5cm</Title>
+        <SRS>epsg:25832</SRS>
+        <LatLonBoundingBox minx="7.991" miny="53.1013" maxx="15.651" maxy="57.787" />
+        <BoundingBox SRS="epsg:25832" minx="440000" miny="5.9e+06" maxx="897000" maxy="6.405e+06" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://wms.datafordeler.dk/GeoDanmarkOrto/orto_foraar/1.0.0/WMS?apikey=jYuJFhGownQCPubojpfygYbqULHEyuak4jIhdlpDN9nJhbWWxKXMlbygMj2anFVZdXFjrSOCHZpEB4rDYSSQoGkaKGrkeDsS2&amp;" />
+        </MetadataURL>
+        <ScaleHint min="0.000498902848429637" max="49890.2848429637" />
+      </Layer>
+      <Layer queryable="0" opaque="0" cascaded="0">
+        <Name>geodanmark_2015_12_5cm_cir</Name>
+        <Title>geodanmark_2015_12_5cm_cir</Title>
+        <Abstract>Datagrundlaget til dette lag er det samme som ”geodanmark_2015_12_5cm”, men i stedet for RGB, vises kanalerne NirRG</Abstract>
+        <SRS>epsg:25832</SRS>
+        <LatLonBoundingBox minx="7.991" miny="53.1013" maxx="15.651" maxy="57.787" />
+        <BoundingBox SRS="epsg:25832" minx="440000" miny="5.9e+06" maxx="897000" maxy="6.405e+06" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://wms.datafordeler.dk/GeoDanmarkOrto/orto_foraar/1.0.0/WMS?apikey=jYuJFhGownQCPubojpfygYbqULHEyuak4jIhdlpDN9nJhbWWxKXMlbygMj2anFVZdXFjrSOCHZpEB4rDYSSQoGkaKGrkeDsS2&amp;" />
+        </MetadataURL>
+        <ScaleHint min="0.000498902848429637" max="49890.2848429637" />
+      </Layer>
+      <Layer queryable="0" opaque="0" cascaded="0">
+        <Name>geomidt_2014_10cm</Name>
+        <Title>geomidt_2014_10cm</Title>
+        <SRS>epsg:25832</SRS>
+        <LatLonBoundingBox minx="8.67207" miny="55.6471" maxx="11.7365" maxy="56.8528" />
+        <BoundingBox SRS="epsg:25832" minx="480000" miny="6.17e+06" maxx="667000" maxy="6.301e+06" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://wms.datafordeler.dk/GeoDanmarkOrto/orto_foraar/1.0.0/WMS?apikey=jYuJFhGownQCPubojpfygYbqULHEyuak4jIhdlpDN9nJhbWWxKXMlbygMj2anFVZdXFjrSOCHZpEB4rDYSSQoGkaKGrkeDsS2&amp;" />
+        </MetadataURL>
+        <ScaleHint min="0.000498902848429637" max="49890.2848429637" />
+      </Layer>
+      <Layer queryable="0" opaque="0" cascaded="0">
+        <Name>hrks_2014_10cm</Name>
+        <Title>hrks_2014_10cm</Title>
+        <SRS>epsg:25832</SRS>
+        <LatLonBoundingBox minx="11.5827" miny="54.9156" maxx="15.3831" maxy="56.2133" />
+        <BoundingBox SRS="epsg:25832" minx="665000" miny="6.103e+06" maxx="897000" maxy="6.233e+06" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://wms.datafordeler.dk/GeoDanmarkOrto/orto_foraar/1.0.0/WMS?apikey=jYuJFhGownQCPubojpfygYbqULHEyuak4jIhdlpDN9nJhbWWxKXMlbygMj2anFVZdXFjrSOCHZpEB4rDYSSQoGkaKGrkeDsS2&amp;" />
+        </MetadataURL>
+        <ScaleHint min="0.000498902848429637" max="49890.2848429637" />
+      </Layer>
+      <Layer queryable="0" opaque="0" cascaded="0">
+        <Name>geosjaelland_2014_10cm</Name>
+        <Title>geosjaelland_2014_10cm</Title>
+        <SRS>epsg:25832</SRS>
+        <LatLonBoundingBox minx="10.7946" miny="54.5371" maxx="12.6549" maxy="56.0212" />
+        <BoundingBox SRS="epsg:25832" minx="616000" miny="6.049e+06" maxx="728000" maxy="6.21e+06" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://wms.datafordeler.dk/GeoDanmarkOrto/orto_foraar/1.0.0/WMS?apikey=jYuJFhGownQCPubojpfygYbqULHEyuak4jIhdlpDN9nJhbWWxKXMlbygMj2anFVZdXFjrSOCHZpEB4rDYSSQoGkaKGrkeDsS2&amp;" />
+        </MetadataURL>
+        <ScaleHint min="0.000498902848429637" max="49890.2848429637" />
+      </Layer>
+      <Layer queryable="0" opaque="0" cascaded="0">
+        <Name>geofyn_2013_10cm</Name>
+        <Title>geofyn_2013_10cm</Title>
+        <SRS>epsg:25832</SRS>
+        <LatLonBoundingBox minx="9.61992" miny="54.6346" maxx="11.0645" maxy="55.6382" />
+        <BoundingBox SRS="epsg:25832" minx="540000" miny="6.056e+06" maxx="630000" maxy="6.166e+06" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://wms.datafordeler.dk/GeoDanmarkOrto/orto_foraar/1.0.0/WMS?apikey=jYuJFhGownQCPubojpfygYbqULHEyuak4jIhdlpDN9nJhbWWxKXMlbygMj2anFVZdXFjrSOCHZpEB4rDYSSQoGkaKGrkeDsS2&amp;" />
+        </MetadataURL>
+        <ScaleHint min="0.000498902848429637" max="49890.2848429637" />
+      </Layer>
+      <Layer queryable="0" opaque="0" cascaded="0">
+        <Name>geomidt_2013_10cm</Name>
+        <Title>geomidt_2013_10cm</Title>
+        <SRS>epsg:25832</SRS>
+        <LatLonBoundingBox minx="8.01979" miny="55.6673" maxx="10.4865" maxy="56.718" />
+        <BoundingBox SRS="epsg:25832" minx="440000" miny="6.17e+06" maxx="591000" maxy="6.286e+06" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://wms.datafordeler.dk/GeoDanmarkOrto/orto_foraar/1.0.0/WMS?apikey=jYuJFhGownQCPubojpfygYbqULHEyuak4jIhdlpDN9nJhbWWxKXMlbygMj2anFVZdXFjrSOCHZpEB4rDYSSQoGkaKGrkeDsS2&amp;" />
+        </MetadataURL>
+        <ScaleHint min="0.000498902848429637" max="49890.2848429637" />
+      </Layer>
+      <Layer queryable="0" opaque="0" cascaded="0">
+        <Name>hrks_2013_10cm</Name>
+        <Title>hrks_2013_10cm</Title>
+        <SRS>epsg:25832</SRS>
+        <LatLonBoundingBox minx="11.5827" miny="54.9156" maxx="15.3831" maxy="56.2133" />
+        <BoundingBox SRS="epsg:25832" minx="665000" miny="6.103e+06" maxx="897000" maxy="6.233e+06" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://wms.datafordeler.dk/GeoDanmarkOrto/orto_foraar/1.0.0/WMS?apikey=jYuJFhGownQCPubojpfygYbqULHEyuak4jIhdlpDN9nJhbWWxKXMlbygMj2anFVZdXFjrSOCHZpEB4rDYSSQoGkaKGrkeDsS2&amp;" />
+        </MetadataURL>
+        <ScaleHint min="0.000498902848429637" max="49890.2848429637" />
+      </Layer>
+      <Layer queryable="0" opaque="0" cascaded="0">
+        <Name>geosjaelland_2013_10cm</Name>
+        <Title>geosjaelland_2013_10cm</Title>
+        <SRS>epsg:25832</SRS>
+        <LatLonBoundingBox minx="10.7946" miny="54.5371" maxx="12.6549" maxy="56.0212" />
+        <BoundingBox SRS="epsg:25832" minx="616000" miny="6.049e+06" maxx="728000" maxy="6.21e+06" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://wms.datafordeler.dk/GeoDanmarkOrto/orto_foraar/1.0.0/WMS?apikey=jYuJFhGownQCPubojpfygYbqULHEyuak4jIhdlpDN9nJhbWWxKXMlbygMj2anFVZdXFjrSOCHZpEB4rDYSSQoGkaKGrkeDsS2&amp;" />
+        </MetadataURL>
+        <ScaleHint min="0.000498902848429637" max="49890.2848429637" />
+      </Layer>
+      <Layer queryable="0" opaque="0" cascaded="0">
+        <Name>hrks_2012_10cm</Name>
+        <Title>hrks_2012_10cm</Title>
+        <SRS>epsg:25832</SRS>
+        <LatLonBoundingBox minx="11.6173" miny="55.5444" maxx="12.8835" maxy="56.2133" />
+        <BoundingBox SRS="epsg:25832" minx="665000" miny="6.162e+06" maxx="741000" maxy="6.233e+06" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://wms.datafordeler.dk/GeoDanmarkOrto/orto_foraar/1.0.0/WMS?apikey=jYuJFhGownQCPubojpfygYbqULHEyuak4jIhdlpDN9nJhbWWxKXMlbygMj2anFVZdXFjrSOCHZpEB4rDYSSQoGkaKGrkeDsS2&amp;" />
+        </MetadataURL>
+        <ScaleHint min="0.000498902848429637" max="49890.2848429637" />
+      </Layer>
+      <Layer queryable="0" opaque="0" cascaded="0">
+        <Name>geosjaelland_2012_10cm</Name>
+        <Title>geosjaelland_2012_10cm</Title>
+        <SRS>epsg:25832</SRS>
+        <LatLonBoundingBox minx="10.7958" miny="54.564" maxx="12.6549" maxy="56.0212" />
+        <BoundingBox SRS="epsg:25832" minx="616000" miny="6.052e+06" maxx="728000" maxy="6.21e+06" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://wms.datafordeler.dk/GeoDanmarkOrto/orto_foraar/1.0.0/WMS?apikey=jYuJFhGownQCPubojpfygYbqULHEyuak4jIhdlpDN9nJhbWWxKXMlbygMj2anFVZdXFjrSOCHZpEB4rDYSSQoGkaKGrkeDsS2&amp;" />
+        </MetadataURL>
+        <ScaleHint min="0.000498902848429637" max="49890.2848429637" />
+      </Layer>
+      <Layer queryable="0" opaque="0" cascaded="0">
+        <Name>viborg_skive_2012_10cm</Name>
+        <Title>viborg_skive_2012_10cm</Title>
+        <SRS>epsg:25832</SRS>
+        <LatLonBoundingBox minx="8.67207" miny="56.2124" maxx="9.8034" maxy="56.8528" />
+        <BoundingBox SRS="epsg:25832" minx="480000" miny="6.23e+06" maxx="549000" maxy="6.301e+06" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://wms.datafordeler.dk/GeoDanmarkOrto/orto_foraar/1.0.0/WMS?apikey=jYuJFhGownQCPubojpfygYbqULHEyuak4jIhdlpDN9nJhbWWxKXMlbygMj2anFVZdXFjrSOCHZpEB4rDYSSQoGkaKGrkeDsS2&amp;" />
+        </MetadataURL>
+        <ScaleHint min="0.000498902848429637" max="49890.2848429637" />
+      </Layer>
+      <Layer queryable="0" opaque="0" cascaded="0">
+        <Name>geonord_2012_10cm</Name>
+        <Title>geonord_2012_10cm</Title>
+        <SRS>epsg:25832</SRS>
+        <LatLonBoundingBox minx="8.1087" miny="56.4923" maxx="11.2526" maxy="57.787" />
+        <BoundingBox SRS="epsg:25832" minx="447000" miny="6.263e+06" maxx="634000" maxy="6.405e+06" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://wms.datafordeler.dk/GeoDanmarkOrto/orto_foraar/1.0.0/WMS?apikey=jYuJFhGownQCPubojpfygYbqULHEyuak4jIhdlpDN9nJhbWWxKXMlbygMj2anFVZdXFjrSOCHZpEB4rDYSSQoGkaKGrkeDsS2&amp;" />
+        </MetadataURL>
+        <ScaleHint min="0.000498902848429637" max="49890.2848429637" />
+      </Layer>
+      <Layer queryable="0" opaque="0" cascaded="0">
+        <Name>sydkort_2012_10cm</Name>
+        <Title>sydkort_2012_10cm</Title>
+        <SRS>epsg:25832</SRS>
+        <LatLonBoundingBox minx="8.43962" miny="54.7904" maxx="10.1047" maxy="55.9454" />
+        <BoundingBox SRS="epsg:25832" minx="465000" miny="6.072e+06" maxx="569000" maxy="6.2e+06" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://wms.datafordeler.dk/GeoDanmarkOrto/orto_foraar/1.0.0/WMS?apikey=jYuJFhGownQCPubojpfygYbqULHEyuak4jIhdlpDN9nJhbWWxKXMlbygMj2anFVZdXFjrSOCHZpEB4rDYSSQoGkaKGrkeDsS2&amp;" />
+        </MetadataURL>
+        <ScaleHint min="0.000498902848429637" max="49890.2848429637" />
+      </Layer>
+      <Layer queryable="0" opaque="0" cascaded="0">
+        <Name>geofyn_2012_10cm</Name>
+        <Title>geofyn_2012_10cm</Title>
+        <SRS>epsg:25832</SRS>
+        <LatLonBoundingBox minx="9.62088" miny="54.6988" maxx="10.9851" maxy="55.6382" />
+        <BoundingBox SRS="epsg:25832" minx="540000" miny="6.063e+06" maxx="625000" maxy="6.166e+06" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://wms.datafordeler.dk/GeoDanmarkOrto/orto_foraar/1.0.0/WMS?apikey=jYuJFhGownQCPubojpfygYbqULHEyuak4jIhdlpDN9nJhbWWxKXMlbygMj2anFVZdXFjrSOCHZpEB4rDYSSQoGkaKGrkeDsS2&amp;" />
+        </MetadataURL>
+        <ScaleHint min="0.000498902848429637" max="49890.2848429637" />
+      </Layer>
+    </Layer>
+  </Capability>
+</WMT_MS_Capabilities>
