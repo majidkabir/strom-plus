@@ -1,0 +1,29 @@
+{
+ "referenceName": "Solar: what panels would save (1.3.0)",
+ "badge": "MAJOR_UPDATE",
+ "purchaseRequirement": "NO_COST_ASSOCIATED",
+ "primaryLocale": "en-GB",
+ "priority": "HIGH",
+ "purpose": "APPROPRIATE_FOR_ALL_USERS",
+ "territories": [
+  "DNK"
+ ],
+ "publishStart": "2026-12-19T07:00:00Z",
+ "eventStart": "2026-12-19T07:00:00Z",
+ "eventEnd": "2027-01-18T22:00:00Z",
+ "localizations": {
+  "en-GB": {
+   "name": "What solar would save you",
+   "shortDescription": "Your roof, your use, a year of sun",
+   "longDescription": "See what panels on your own roof would save a year and when they pay back. Plan them side by side."
+  },
+  "da": {
+   "name": "Det ville solceller spare dig",
+   "shortDescription": "Dit tag, dit forbrug, et års sol",
+   "longDescription": "Se hvad solceller på dit eget tag ville spare om året, og hvornår de tjener sig hjem. Planlæg side for side."
+  }
+ },
+ "card": "card.png",
+ "details": "details.png",
+ "deepLink": "stromplus://insights"
+}

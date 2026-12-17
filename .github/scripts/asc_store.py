@@ -5,7 +5,8 @@
                               price free, Denmark only) to the app and its 1.0 version, attaches the newest build
   asc_store.py screenshots  → replaces the version's iPhone 6.9" screenshots with store/<locale>/screenshots/*.png
   asc_store.py previews     → replaces the version's iPhone 6.9" app previews with store/<locale>/previews/*.mp4
-  asc_store.py event        → creates or updates the In-App Event in store/event/ (texts, schedule, art)
+  asc_store.py event        → creates or updates the In-App Event in store/$EVENT/ (default store/event/: texts, schedule, art)
+  asc_store.py submitevents → sends events that are ready to App Review on their own
   asc_store.py nominate     → sends the featuring nomination in store/nomination.json (once per name)
   asc_store.py accessibility → publishes the Accessibility Nutrition Label in store/accessibility.json
   asc_store.py cpp          → creates or updates the custom product pages in store/cpp/<page>/
@@ -302,7 +303,7 @@ def rel(kind, id_):
 
 def event():
     """The In-App Event: one per referenceName, editable while a draft (or rejected)."""
-    folder = os.path.join(STORE, "event")
+    folder = os.path.join(STORE, os.environ.get("EVENT") or "event")
     cfg = json.load(open(os.path.join(folder, "event.json"), encoding="utf-8"))
     a = app()
     sched = [{"territories": cfg["territories"], "publishStart": cfg["publishStart"],
@@ -338,6 +339,24 @@ def event():
         note(f"Event {loc}: texts and art")
     state = call("GET", f"/appEvents/{ev['id']}")["data"]["attributes"]["eventState"]
     note(f"Event {ev['id']}: {state}")
+
+
+def submit_events():
+    """Sends the In-App Events that are ready (draft or rejected) to App Review on their own, without a version."""
+    a = app()
+    evs = [e for e in get_all(f"/apps/{a['id']}/appEvents") if e["attributes"]["eventState"] in ("DRAFT", "READY_FOR_REVIEW", "REJECTED")]
+    if not evs:
+        note("No event waiting for review")
+        return
+    sub = call("POST", "/reviewSubmissions", {"data": {"type": "reviewSubmissions", "attributes": {"platform": "IOS"},
+                                                        "relationships": {"app": {"data": {"type": "apps", "id": a["id"]}}}}})["data"]
+    for e in evs:
+        call("POST", "/reviewSubmissionItems", {"data": {"type": "reviewSubmissionItems", "relationships": {
+            "reviewSubmission": rel("reviewSubmissions", sub["id"]), "appEvent": rel("appEvents", e["id"])}}})
+        note(f"Event {e['attributes']['referenceName']} added")
+    call("PATCH", f"/reviewSubmissions/{sub['id']}", {"data": {"type": "reviewSubmissions", "id": sub["id"],
+                                                               "attributes": {"submitted": True}}})
+    note("Events submitted for App Review")
 
 
 def nominate():
@@ -477,7 +496,7 @@ def submit():
 if __name__ == "__main__":
     try:
         {"status": status, "apply": apply, "screenshots": screenshots, "previews": previews,
-         "submit": submit, "event": event, "nominate": nominate, "accessibility": accessibility,
+         "submit": submit, "event": event, "submitevents": submit_events, "nominate": nominate, "accessibility": accessibility,
          "cpp": cpp, "cancel": cancel}[sys.argv[1]]()
     except Exception as e:  # noqa: BLE001 - show every failure as an annotation
         import traceback

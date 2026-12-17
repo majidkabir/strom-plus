@@ -9,6 +9,7 @@ Everything on the product page, per language (`en-GB`, `da`):
   `preview/**`); `preview/make.py <clips> store` cuts them.
 - `header.png`: the product page header (3840x1646), from `header/header.py`. Upload it in App Store Connect
   (Header and Search Results); the API has no call for it.
+- `event/`, `event-solar/`: In-App Events (texts, schedule, art from `event.py`). Workflow App Store, action `event` with `event` = the folder, then `submitevents` sends them to App Review on their own.
 
 The App Store workflow applies texts (`apply`), screenshots (`screenshots`) and previews (`previews`) to the
 version given as `version`. Media can only change while a version is being prepared, not while it is in review.
