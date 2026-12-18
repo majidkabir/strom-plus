@@ -1,3 +1,3 @@
-Ny solcelleside, lettere at læse: svaret først (hvad solceller på dit tag ville spare dig om året, og hvornår de tjener sig hjem), derefter din plan, side for side på dit eget tag, med batteri med ét tryk. Måneder, en dag, retninger og batteristørrelser foldes ud, når du vil se dem.
+Tesla: en bil, der er lidt om at vågne, får nu også sin ladeplan, og det koster mindre på din Tesla-udviklerkonto at vække den.
 
-Har du allerede solceller? Strøm+ finder anlægget i BBR, viser hvad det har sendt ud på nettet, og planlægger kun de sider, hvor dine ikke sidder.
+Stadig nyt fra 1.3.0: solcellesiden viser svaret først — hvad solceller på dit tag ville spare dig om året, og hvornår de tjener sig hjem.

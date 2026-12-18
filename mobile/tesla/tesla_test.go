@@ -1,11 +1,14 @@
 package stromtesla
 
 import (
+	"context"
 	"crypto/ecdsa"
 	"crypto/x509"
 	"encoding/json"
 	"encoding/pem"
 	"errors"
+	"net/http"
+	"net/http/httptest"
 	"net/url"
 	"strings"
 	"testing"
@@ -105,5 +108,36 @@ func TestAlreadySet(t *testing.T) {
 	}
 	if alreadySet(errors.New("car could not execute command: not_charging")) || alreadySet(nil) {
 		t.Fatal("other answers are real errors")
+	}
+}
+
+// TestWakeOnce: one wake_up, then reads of the car's state until it is online.
+func TestWakeOnce(t *testing.T) {
+	var wakes, reads int
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		switch {
+		case r.Method == "POST" && r.URL.Path == "/api/1/vehicles/VIN1/wake_up":
+			wakes++
+			w.Write([]byte(`{"response":{"state":"asleep"}}`))
+		case r.Method == "GET" && r.URL.Path == "/api/1/vehicles/VIN1":
+			reads++
+			state := "asleep"
+			if reads == 3 {
+				state = "online"
+			}
+			w.Write([]byte(`{"response":{"state":"` + state + `"}}`))
+		default:
+			http.Error(w, "unexpected "+r.Method+" "+r.URL.Path, 400)
+		}
+	}))
+	defer srv.Close()
+	old, oldPause := fleetAPI, wakePause
+	fleetAPI, wakePause = srv.URL, time.Millisecond
+	defer func() { fleetAPI, wakePause = old, oldPause }()
+	if err := wake(context.Background(), "token", "VIN1"); err != nil {
+		t.Fatal(err)
+	}
+	if wakes != 1 || reads != 3 {
+		t.Fatalf("wakes %d, reads %d; want 1 and 3", wakes, reads)
 	}
 }

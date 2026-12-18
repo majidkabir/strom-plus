@@ -387,12 +387,19 @@ func Charge(token, vin string) string {
 		ChargerPowerKW: c.ChargerPower, MinutesToFull: c.MinutesToFullCharge, Updated: c.Timestamp / 1000}, nil)
 }
 
+// wakePause is how long wake waits between looks at the car.
+var wakePause = 5 * time.Second
+
+// wake asks the car to wake up once, then waits for it to come online by reading its state, which
+// doesn't wake it. Tesla charges each wake_up as much as 10 data reads and allows only 3 a minute, so
+// asking again every few seconds cost money and was refused by a car that took long to wake.
 func wake(ctx context.Context, token, vin string) error {
-	for i := 0; i < 12; i++ {
-		b, err := fleet(ctx, token, "POST", "/api/1/vehicles/"+url.PathEscape(vin)+"/wake_up", nil)
-		if err != nil {
-			return err
-		}
+	path := "/api/1/vehicles/" + url.PathEscape(vin)
+	b, err := fleet(ctx, token, "POST", path+"/wake_up", nil)
+	if err != nil {
+		return err
+	}
+	for i := 0; ; i++ {
 		var r struct {
 			Response struct {
 				State string `json:"state"`
@@ -401,13 +408,18 @@ func wake(ctx context.Context, token, vin string) error {
 		if json.Unmarshal(b, &r) == nil && r.Response.State == "online" {
 			return nil
 		}
+		if i == 12 {
+			return errors.New("the car didn't wake up within a minute")
+		}
 		select {
 		case <-ctx.Done():
 			return ctx.Err()
-		case <-time.After(5 * time.Second):
+		case <-time.After(wakePause):
+		}
+		if b, err = fleet(ctx, token, "GET", path, nil); err != nil {
+			return err
 		}
 	}
-	return errors.New("the car didn't wake up within a minute")
 }
 
 func location(ctx context.Context, token, vin string) (lat, lon float64, err error) {
