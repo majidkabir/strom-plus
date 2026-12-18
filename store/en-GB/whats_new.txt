@@ -1,3 +1,3 @@
-New solar page, easier to read: the answer first (what panels on your roof would save you a year, and when they pay back), then your plan, side by side on your own roof, with a battery in one tap. Months, a day, directions and battery sizes fold out when you want them.
+Tesla: a car that takes a while to wake up now gets its charge plan too, and waking it costs less on your Tesla developer account.
 
-Already have panels? Strøm+ finds them in BBR, shows what they sent to the grid, and plans only the sides without yours.
+Still new from 1.3.0: the solar page shows the answer first — what panels on your roof would save you a year, and when they pay back.
