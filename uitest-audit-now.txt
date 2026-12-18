@@ -1,0 +1,20 @@
+COUNT light now contrast 0
+ISSUE light now dynamicType: Dynamic Type font sizes are unsupported | 48 '12'
+ISSUE light now dynamicType: Dynamic Type font sizes are unsupported | 48 '2,91'
+ISSUE light now dynamicType: Dynamic Type font sizes are unsupported | 48 '03:00'
+ISSUE light now dynamicType: Dynamic Type font sizes are partially unsupported | 48 'Expensive'
+ISSUE light now dynamicType: Dynamic Type font sizes are partially unsupported | 48 'Now'
+ISSUE light now dynamicType: Dynamic Type font sizes are unsupported | 48 '06'
+ISSUE light now dynamicType: Dynamic Type font sizes are partially unsupported | 48 'kr/kWh'
+ISSUE light now dynamicType: Dynamic Type font sizes are unsupported | 48 'Sat'
+ISSUE light now dynamicType: Dynamic Type font sizes are partially unsupported | 48 'Now 20:30–20:45'
+ISSUE light now dynamicType: Dynamic Type font sizes are unsupported | 48 '18'
+COUNT light now dynamicType 10
+COUNT light now elementDetection 0
+COUNT light now hitRegion 0
+COUNT light now description 0
+COUNT light now textClipped 0
+COUNT light now trait 0
+COUNT dark now contrast 0
+COUNT ax3 now contrast 0
+COUNT ax3 now textClipped 0
