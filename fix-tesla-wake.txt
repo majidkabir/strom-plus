@@ -1,0 +1,46 @@
+ref: fix/tesla-wake
+sha: 2db8f10ef1d26a8160e4a1762bdf55398209b345
+result: failure
+
+
+--- last lines ---
+    cd /Users/runner/work/strom-plus/strom-plus
+    builtin-SwiftPerFileCompile RoofModel.swift
+
+SwiftCompile normal x86_64 /Users/runner/work/strom-plus/strom-plus/StromPlus/UI/RoofViews.swift (in target 'StromPlus' from project 'StromPlus')
+    cd /Users/runner/work/strom-plus/strom-plus
+    builtin-SwiftPerFileCompile RoofViews.swift
+
+/Users/runner/work/strom-plus/strom-plus/StromPlus/Core/Links.swift:208:118: warning: main actor-isolated static property 'tokensKey' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+ 49 |     private let defaults = UserDefaults.standard
+ 50 |     private var refreshing = false
+ 51 |     private static let tokensKey = "ha.tokens"
+    |                        `- note: static property declared here
+ 52 | 
+ 53 |     private init() {
+    :
+206 | 
+207 |     private nonisolated func save(_ t: HomeAssistant.Tokens) {
+208 |         if let data = try? JSONEncoder().encode(t) { Keychain.write(String(decoding: data, as: UTF8.self), for: Self.tokensKey) }
+    |                                                                                                                      `- warning: main actor-isolated static property 'tokensKey' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+209 |     }
+210 | 
+
+/Users/runner/work/strom-plus/strom-plus/StromPlus/Core/Planner.swift:49:13: warning: immutable value 'h' was never used; consider replacing with '_' or removing it [#NoUsage]
+ 47 |         let minutes = max(0, Int(Time.date(start).timeIntervalSince(.now) / 60))
+ 48 |         let rounded = Int((Double(minutes) / 15).rounded()) * 15
+ 49 |         let h = rounded / 60, m = rounded % 60
+    |             `- warning: immutable value 'h' was never used; consider replacing with '_' or removing it [#NoUsage]
+ 50 |         if rounded == 0 { return String(localized: "Start now") }
+ 51 |         return Format.duration(minutes: rounded)
+
+/Users/runner/work/strom-plus/strom-plus/StromPlus/Core/Planner.swift:49:31: warning: immutable value 'm' was never used; consider replacing with '_' or removing it [#NoUsage]
+ 47 |         let minutes = max(0, Int(Time.date(start).timeIntervalSince(.now) / 60))
+ 48 |         let rounded = Int((Double(minutes) / 15).rounded()) * 15
+ 49 |         let h = rounded / 60, m = rounded % 60
+    |                               `- warning: immutable value 'm' was never used; consider replacing with '_' or removing it [#NoUsage]
+ 50 |         if rounded == 0 { return String(localized: "Start now") }
+ 51 |         return Format.duration(minutes: rounded)
+
+[#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>
+SwiftCompile normal x86_64 Compiling\ SettingsView.swift,\ SharedState.swift,\ SmartHome.swift,\ SmartHomeView.swift,\ Solar.swift,\ SolarView.swift,\ StromPlusApp.swift,\ Style.swift,\ Tesla.swift,\ TeslaViews.swift,\ UsageGaps.swift,\ UsageView.swift,\ WidgetGallery.swift,\ GeneratedAssetSymbols.swift /Users/runner/work/strom-plus/strom-plus/StromPlus/UI/SettingsView.swift /Users/runner/work/strom-plus/strom-plus/Shared/SharedState.swift /Users/runner/work/strom-plus/strom-plus/StromPlus/Core/SmartHome.swift /Users/runner/work/strom-plus/strom-plus/StromPlus/UI/SmartHomeView.swift /Users/runner/work/strom-plus/strom-plus/StromPlus/Core/Solar.swift /Users/runner/work/strom-plus/strom-plus/StromPlus/UI/SolarView.swift /Users/runner/work/strom-plus/strom-plus/StromPlus/StromPlusApp.swift /Users/runner/work/strom-plus/strom-plus/Shared/Style.swift /Users/runner/work/strom-plus/strom-plus/StromPlus/Core/Tesla.swift /Users/runner/work/strom-plus/strom-plus/StromPlus/UI/TeslaViews.swift /Users/runner/work/strom-plus/strom-plus/StromPlus/Core/UsageGaps.swift /Users/runner/work/strom-plus/strom-plus/StromPlus/UI/UsageView.swift /Users/runner/work/strom-plus/strom-plus/StromPlus/UI/WidgetGallery.swift /Users/runner/Library/Developer/Xcode/DerivedData/StromPlus-gmjpucpscensohaieoeacfciycfk/Build/Intermediates.noindex/StromPlus.build/Debug-iphonesimulator/StromPlus.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'StromPlus' from project 'StromPlus')
