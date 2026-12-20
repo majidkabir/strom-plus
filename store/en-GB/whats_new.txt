@@ -1,3 +1,3 @@
-Tesla: a car that takes a while to wake up now gets its charge plan too, and waking it costs less on your Tesla developer account.
+Help and contact now live at stromplus.dk/support. The app itself is the same as 1.3.1.
 
-Still new from 1.3.0: the solar page shows the answer first — what panels on your roof would save you a year, and when they pay back.
+Still new from 1.3.1: a Tesla that takes a while to wake up gets its charge plan too, and waking it costs less on your Tesla developer account.
