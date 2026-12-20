@@ -100,7 +100,7 @@ jobs:
       - name: Check
         run: |
           sleep 20
-          for p in / /privacy /callback /og.png /robots.txt /nope; do
+          for p in / /support /privacy /callback /og.png /robots.txt /nope; do
             r=$(curl -s -o /dev/null -m 20 -w '%{http_code} %{size_download}' "https://stromplus.dk$p" || echo "no answer")
             echo "::notice title=stromplus.dk$p::$r"
           done
