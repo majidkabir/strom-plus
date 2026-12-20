@@ -1,3 +1,3 @@
-Tesla: en bil, der er lidt om at vågne, får nu også sin ladeplan, og det koster mindre på din Tesla-udviklerkonto at vække den.
+Hjælp og kontakt ligger nu på stromplus.dk/support. Selve appen er den samme som 1.3.1.
 
-Stadig nyt fra 1.3.0: solcellesiden viser svaret først — hvad solceller på dit tag ville spare dig om året, og hvornår de tjener sig hjem.
+Stadig nyt fra 1.3.1: en Tesla, der er lidt om at vågne, får nu også sin ladeplan, og det koster mindre på din Tesla-udviklerkonto at vække den.
