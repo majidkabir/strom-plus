@@ -1,6 +1,8 @@
-# Strøm+ website (stromplus.dk): static files in public/. Deployed by .github/workflows/worker.yml.
+# Strøm+ website (stromplus.dk): our pages are static files in public/; everything else (the home page too) is the
+# web app on CloudFront, passed on by src/index.js. Deployed by .github/workflows/worker.yml.
 name = "strom-plus-site"
 compatibility_date = "2026-12-01"
+main = "src/index.js"
 workers_dev = false
 routes = [
   { pattern = "stromplus.dk", custom_domain = true },
@@ -10,4 +12,3 @@ routes = [
 [assets]
 directory = "./public"
 html_handling = "drop-trailing-slash"
-not_found_handling = "404-page"

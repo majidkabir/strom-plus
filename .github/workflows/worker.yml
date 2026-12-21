@@ -100,7 +100,9 @@ jobs:
       - name: Check
         run: |
           sleep 20
-          for p in / /support /privacy /callback /og.png /robots.txt /nope; do
+          for p in / /support /privacy /callback /og.png /robots.txt /manifest.webmanifest /api/prices; do
             r=$(curl -s -o /dev/null -m 20 -w '%{http_code} %{size_download}' "https://stromplus.dk$p" || echo "no answer")
             echo "::notice title=stromplus.dk$p::$r"
           done
+          t=$(curl -s -m 20 https://stromplus.dk/ | grep -o '<title>[^<]*' | head -1)
+          echo "::notice title=stromplus.dk/ title::${t#<title>}"

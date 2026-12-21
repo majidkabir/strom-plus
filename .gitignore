@@ -9,3 +9,4 @@ StromPlusWidget/Info.plist
 *.entitlements
 Frameworks/
 __pycache__/
+.wrangler/
