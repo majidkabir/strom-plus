@@ -1,0 +1,20 @@
+COUNT light now contrast 0
+ISSUE light now dynamicType: Dynamic Type font sizes are unsupported | 48 '18'
+ISSUE light now dynamicType: Dynamic Type font sizes are partially unsupported | 48 'kr/kWh'
+ISSUE light now dynamicType: Dynamic Type font sizes are partially unsupported | 48 'Electricity 0,97 kr'
+ISSUE light now dynamicType: Dynamic Type font sizes are unsupported | 48 '12'
+ISSUE light now dynamicType: Dynamic Type font sizes are unsupported | 48 'Tue'
+ISSUE light now dynamicType: Dynamic Type font sizes are partially unsupported | 48 'Now'
+ISSUE light now dynamicType: Dynamic Type font sizes are partially unsupported | 48 'Now 14:15–14:30'
+ISSUE light now dynamicType: Dynamic Type font sizes are unsupported | 48 '06'
+ISSUE light now dynamicType: Dynamic Type font sizes are partially unsupported | 48 'Cheap'
+ISSUE light now dynamicType: Dynamic Type font sizes are unsupported | 48 '1,63'
+COUNT light now dynamicType 10
+COUNT light now elementDetection 0
+COUNT light now hitRegion 0
+COUNT light now description 0
+COUNT light now textClipped 0
+COUNT light now trait 0
+COUNT dark now contrast 0
+COUNT ax3 now contrast 0
+COUNT ax3 now textClipped 0
